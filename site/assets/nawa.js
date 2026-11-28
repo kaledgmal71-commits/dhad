@@ -503,10 +503,10 @@
     var dia = null; try { if (!mr && window.NawaDia && window.NawaDia.wants(t)) dia = window.NawaDia.run(t).then(function (txt) { return { 'نوع': 'تشكيل', 'ثقة': 94, 'لغة': '', 'خطة': [{ 'محرك': 'مشكّل_عصبي', 'حالة': 'نُفّذ', 'تفصيل': 'نموذج Transformer مدرَّب من الصفر، خطؤه ٥٫٦٪ على اختبار مستقل' }], 'نتائج': {}, 'ذكريات': [], 'رد': txt }; }); } catch (e) { dia = null; }
     var sc0 = null; try { if (!mr && !dia && (SCOPE_SET.test(t) || SCOPE_OFF.test(t) || SCOPE_TRAIN.test(t))) sc0 = scopeCommand(t).then(function (txt) { return txt == null ? null : { 'نوع': 'نطاق_بحثي', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'نطاق_بحثي', 'حالة': 'نُفّذ', 'تفصيل': 'تعيين نطاق المهمة وتهيئته' }], 'نتائج': {}, 'ذكريات': [], 'رد': txt }; }); } catch (e) { sc0 = null; }
     var fq = null; try { if (!mr && !dia && window.NawaFiqh && window.NawaFiqh.wants(t)) fq = window.NawaFiqh.run(t).then(function (txt) { return { 'نوع': 'بحث_فقهي', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'فهرس_نصوص', 'حالة': 'نُفّذ', 'تفصيل': 'نصوص حرفية بمواضعها من كتب الشافعية' }], 'نتائج': {}, 'ذكريات': [], 'رد': txt }; }); } catch (e) { fq = null; }
-    (mr ? Promise.resolve(mr) : dia ? dia : sc0 ? sc0 : fq ? fq : ready.then(function () { return call('نية', t).then(function (n) { return n.نية; }, function () { return ''; }); }).then(function (nia) { return prepareLinked(t, nia).catch(function () {}); }).then(function () { return call('اسأل', t); }).then(function (r0) { return isGeneral(r0) ? generate(r0, t, pending) : r0; })).then(function (r) {
+    completeVerse(t).catch(function () { return null; }).then(function (vc) { return vc ? { 'نوع': 'استرجاع', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'استرجاع_حرفي', 'حالة': 'نُفّذ', 'تفصيل': 'نص المصحف' }], 'نتائج': {}, 'ذكريات': [], 'رد': vc } : (mr ? Promise.resolve(mr) : dia ? dia : sc0 ? sc0 : fq ? fq : ready.then(function () { return call('نية', t).then(function (n) { return n.نية; }, function () { return ''; }); }).then(function (nia) { return prepareLinked(t, nia).catch(function () {}); }).then(function () { return call('اسأل', t); }).then(function (r0) { return isGeneral(r0) ? generate(r0, t, pending) : r0; })); }).then(function (r) {
       if (my !== reqId) return 'x';
       var en = { role: 'a', res: r }; curConv.msgs.push(en);
-      if (mr || dia || fq || sc0 || r['نوع'] === 'توليد') call('سجّل_ردّ', r['رد']).catch(function () {});
+      if (mr || dia || fq || sc0 || r['نوع'] === 'توليد' || r['نوع'] === 'استرجاع') call('سجّل_ردّ', r['رد']).catch(function () {});
       var node = answer(r); pending.querySelector('.tx').replaceChildren(node); en.txt = plainOf(node); addExtras(r, node, t, curConv.msgs.length - 2); if (SET.autotrace) { var trb = node.querySelectorAll('.acts button'); if (trb.length) trb[trb.length - 1].click(); }
     }, function (err) {
       if (my !== reqId) return 'x';
@@ -546,25 +546,36 @@
     top.forEach(function (e) { for (var d = -1; d <= 1; d++) { var j = e[0] + d; if (j >= 0 && j < quranData.length) pick[j] = 1; } });
     return Object.keys(pick).map(Number).sort(function (x, y) { return x - y; }).map(function (i) { var v = quranData[i]; return { 'مصدر': 'القرآن الكريم — سورة ' + v[0] + ' آية ' + v[1], 'نص': v[2] }; });
   }
-  // إكمال آية من بدايتها بالاسترجاع الحرفي من نص المصحف (بلا نموذج توليد): يطابق كلمات البداية على حدود الكلمات ويعيد الآية كاملة مع السورة والرقم؛ وعند تعدد المطابقات يعرضها كلها (حتى خمس)
-  async function completeVerse(t) {
-    var m = /^\s*(?:أكمل|اكمل|أتمم|اتمم|تابع)\s+(?:الآية|الاية|قوله تعالى|قول الله تعالى)?\s*[:：]?\s*(.+)$/.exec(t);
-    if (!m) return null;
-    var q = qnorm(m[1].replace(/[﴿﴾{}«»"]/g, ''));
-    if (q.length < 2) return null;
-    if (!quranData) { try { var rs = await fetch('/assets/quran/quran.json'); quranData = await rs.json(); } catch (e) { return null; } }
+  // أسئلة المصحف تُجاب بالاسترجاع الحرفي من نصه بلا نموذج توليد: إكمال آية من بدايتها، وتعيين موضع عبارة، وعرض آية بالاسم أو بالرقم
+  var SURAH = 'الفاتحة،البقرة،آل عمران،النساء،المائدة،الأنعام،الأعراف،الأنفال،التوبة،يونس،هود،يوسف،الرعد،إبراهيم،الحجر،النحل،الإسراء،الكهف،مريم،طه،الأنبياء،الحج،المؤمنون،النور،الفرقان،الشعراء،النمل،القصص،العنكبوت،الروم،لقمان،السجدة،الأحزاب،سبأ،فاطر،يس،الصافات،ص،الزمر،غافر،فصلت،الشورى،الزخرف،الدخان،الجاثية،الأحقاف،محمد،الفتح،الحجرات،ق،الذاريات،الطور،النجم،القمر،الرحمن،الواقعة،الحديد،المجادلة،الحشر،الممتحنة،الصف،الجمعة،المنافقون،التغابن،الطلاق،التحريم،الملك،القلم،الحاقة،المعارج،نوح،الجن،المزمل،المدثر،القيامة،الإنسان،المرسلات،النبأ،النازعات،عبس،التكوير،الانفطار،المطففين،الانشقاق،البروج،الطارق،الأعلى،الغاشية،الفجر،البلد،الشمس،الليل،الضحى،الشرح،التين،العلق،القدر،البينة،الزلزلة،العاديات،القارعة،التكاثر،العصر،الهمزة،الفيل،قريش،الماعون،الكوثر،الكافرون،النصر،المسد،الإخلاص،الفلق،الناس'.split('،');
+  function vtext(v) { return (v[1] === 1 && v[0] !== 1 && v[0] !== 9) ? v[2].split(' ').slice(4).join(' ') : v[2]; }
+  function fmtVerses(vs) { return vs.map(function (v) { return '﴿' + vtext(v) + '﴾\n— سورة ' + SURAH[v[0] - 1] + '، الآية ' + v[1]; }).join('\n\n'); }
+  function findPhrase(q, from, max) {
     var hits = [];
-    for (var i = 0; i < quranData.length && hits.length < 5; i++) {
+    for (var i = 0; i < quranData.length && hits.length < max; i++) {
       var w = qnorm(quranData[i][2]);
-      for (var k = 0; k + q.length <= w.length; k++) { var ok = true; for (var j = 0; j < q.length; j++) if (w[k + j] !== q[j]) { ok = false; break; } if (ok) { hits.push(quranData[i]); break; } }
+      for (var k = 0; k + q.length <= w.length; k++) { if (from && k) break; var ok = true; for (var j = 0; j < q.length; j++) if (w[k + j] !== q[j]) { ok = false; break; } if (ok) { hits.push(quranData[i]); break; } }
     }
-    if (!hits.length) return null;
-    return hits.map(function (v) { return '﴿' + v[2] + '﴾\n— سورة ' + v[0] + '، الآية ' + v[1]; }).join('\n\n');
+    return hits;
+  }
+  async function completeVerse(t) {
+    var m1 = /^\s*(?:أكمل|اكمل|أتمم|اتمم|تابع)\s+(?:الآية|الاية|قوله تعالى|قول الله تعالى)?\s*[:：]?\s*(.+)$/.exec(t);
+    var m2 = /^\s*(?:في أي (?:سورة|آية|اية)|أين (?:ورد|وردت|جاء|جاءت)|ما (?:هي )?(?:الآية|الاية) (?:التي|فيها)|من أي سورة)\s*[:：]?\s*(.+?)\s*[؟?]?\s*$/.exec(t);
+    var m3 = /^\s*(?:اقرأ|اقرا|اذكر|هات|اعرض)(?:\s+لي)?\s+(?:سورة\s+(\S+)\s+(?:الآية|آية|الاية)\s*(\d+)|(آية|الآية)\s+الكرسي)\s*[؟?.]?\s*$/.exec(t);
+    if (!m1 && !m2 && !m3) return null;
+    if (!quranData) { try { var rs = await fetch('/assets/quran/quran.json'); quranData = await rs.json(); } catch (e) { return null; } }
+    if (m3) {
+      var sn = m3[3] ? 2 : SURAH.indexOf(m3[1].replace(/^ال/, 'ال')) + 1, an = m3[3] ? 255 : parseInt(m3[2], 10);
+      var v = sn > 0 ? quranData.find(function (x) { return x[0] === sn && x[1] === an; }) : null;
+      return v ? fmtVerses([v]) : null;
+    }
+    var q = qnorm((m1 || m2)[1].replace(/[﴿﴾{}«»"]/g, '').replace(/^\s*(?:قوله(?: تعالى)?|قول الله تعالى|عبارة|الآية|آية)\s+/, ''));
+    if (q.length < 2) return null;
+    var hits = findPhrase(q, false, 5);
+    return hits.length ? fmtVerses(hits) : null;
   }
   async function generate(r, t, pending) {
     var L = window.NawaLLM;
-    var vc = await completeVerse(t);
-    if (vc) return { 'نوع': 'توليد', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'استرجاع_حرفي', 'حالة': 'نُفّذ', 'تفصيل': 'القرآن الكريم' }], 'نتائج': {}, 'ذكريات': [], 'رد': vc };
     if (!L.enabled()) return { 'نوع': 'توليد', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'نموذج_توليد', 'حالة': 'غير_متاح', 'تفصيل': 'لم يُفعَّل' }], 'نتائج': {}, 'ذكريات': [], 'رد': 'لم يُفعَّل نموذج التوليد بعد.', 'إعداد_نموذج': t };
     var tx = pending.querySelector('.tx'), last = 0, out;
     try {
