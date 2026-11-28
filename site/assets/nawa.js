@@ -546,12 +546,29 @@
     top.forEach(function (e) { for (var d = -1; d <= 1; d++) { var j = e[0] + d; if (j >= 0 && j < quranData.length) pick[j] = 1; } });
     return Object.keys(pick).map(Number).sort(function (x, y) { return x - y; }).map(function (i) { var v = quranData[i]; return { 'مصدر': 'القرآن الكريم — سورة ' + v[0] + ' آية ' + v[1], 'نص': v[2] }; });
   }
+  // إكمال آية من بدايتها بالاسترجاع الحرفي من نص المصحف (بلا نموذج توليد): يطابق كلمات البداية على حدود الكلمات ويعيد الآية كاملة مع السورة والرقم؛ وعند تعدد المطابقات يعرضها كلها (حتى خمس)
+  async function completeVerse(t) {
+    var m = /^\s*(?:أكمل|اكمل|أتمم|اتمم|تابع)\s+(?:الآية|الاية|قوله تعالى|قول الله تعالى)?\s*[:：]?\s*(.+)$/.exec(t);
+    if (!m) return null;
+    var q = qnorm(m[1].replace(/[﴿﴾{}«»"]/g, ''));
+    if (q.length < 2) return null;
+    if (!quranData) { try { var rs = await fetch('/assets/quran/quran.json'); quranData = await rs.json(); } catch (e) { return null; } }
+    var hits = [];
+    for (var i = 0; i < quranData.length && hits.length < 5; i++) {
+      var w = qnorm(quranData[i][2]);
+      for (var k = 0; k + q.length <= w.length; k++) { var ok = true; for (var j = 0; j < q.length; j++) if (w[k + j] !== q[j]) { ok = false; break; } if (ok) { hits.push(quranData[i]); break; } }
+    }
+    if (!hits.length) return null;
+    return hits.map(function (v) { return '﴿' + v[2] + '﴾\n— سورة ' + v[0] + '، الآية ' + v[1]; }).join('\n\n');
+  }
   async function generate(r, t, pending) {
     var L = window.NawaLLM;
+    var vc = await completeVerse(t);
+    if (vc) return { 'نوع': 'توليد', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'استرجاع_حرفي', 'حالة': 'نُفّذ', 'تفصيل': 'القرآن الكريم' }], 'نتائج': {}, 'ذكريات': [], 'رد': vc };
     if (!L.enabled()) return { 'نوع': 'توليد', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'نموذج_توليد', 'حالة': 'غير_متاح', 'تفصيل': 'لم يُفعَّل' }], 'نتائج': {}, 'ذكريات': [], 'رد': 'لم يُفعَّل نموذج التوليد بعد.', 'إعداد_نموذج': t };
     var tx = pending.querySelector('.tx'), last = 0, out;
     try {
-      out = await L.chat(llmMessages(t), function (txt) { var n = Date.now(); if (n - last > 120) { last = n; tx.replaceChildren(rich(txt)); scroll.scrollTop = scroll.scrollHeight; } }, function (st) { tx.replaceChildren(el('p', '', (st.text || 'يُهيَّأ النموذج…') + (st.progress != null ? ' ' + Math.round(st.progress * 100) + '٪' : ''))); });
+      out = await L.chat(llmMessages(t), function (txt) { var n = Date.now(); if (n - last > 120) { last = n; tx.replaceChildren(rich(txt)); scroll.scrollTop = scroll.scrollHeight; } }, function (st) { tx.replaceChildren(el('p', '', 'يُهيَّأ النموذج على جهازك…' + (st.progress != null ? ' ' + Math.round(st.progress * 100).toLocaleString('ar-EG') + '٪' : ''))); });
     } catch (e) {
       var m = String(e && e.message);
       return { 'نوع': 'توليد', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'نموذج_توليد', 'حالة': 'فشل', 'تفصيل': m }], 'نتائج': {}, 'ذكريات': [], 'رد': m === 'nogpu' ? 'متصفحك لا يدعم WebGPU فلا يعمل النموذج المحلي. جرّب كروم أو إيدج على الحاسوب.' : 'تعذّر التوليد (' + m + '). أعد المحاولة بعد قليل.', 'إعداد_نموذج': m === 'nogpu' ? t : '' };

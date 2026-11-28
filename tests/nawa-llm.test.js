@@ -39,6 +39,9 @@ srv.listen(0,async()=>{const port=srv.address().port;const b=await chromium.laun
   t=await ask(p,'اذكر آية عن الخمر',9000);
   ok(!/ولا تقربوا الخمر/.test(t)&&cnt(t)===c0+1,'آية مختلَقة تُحذف رغم أن ملف القرآن حاضر: '+t.slice(-300));
   await p.evaluate(()=>{window.__reply=null;});
+  t=await ask(p,'أكمل الآية: اليوم أكملت لكم',9000);
+  ok(/اليوم أكملت لكم دينكم/.test(t.split('أكمل الآية')[1]||'')&&/المائدة|سورة 5|سورة ٥/.test(t)||/الآية 3/.test(t),'إكمال الآية بالاسترجاع الحرفي مع السورة والرقم وبلا نموذج: '+t.slice(-300));
+  await p.evaluate(()=>{window.__reply=null;});
   t=await ask(p,'شكّل: ذهب الولد إلى المدرسة',20000);
   ok(/الْوَلَدِ|[\u064B-\u0652]/.test(t.split('شكّل')[1]||''),'المحركات تبقى أدوات: التشكيل لا يمرّ بالنموذج');
  }catch(e){fail++;console.log('ERR',e.message)}
