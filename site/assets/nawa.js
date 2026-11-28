@@ -558,22 +558,49 @@
     }
     return hits;
   }
+  // محلّل أسئلة المصحف: لا يعتمد صيغًا محفوظة للأوامر بل يستخرج (١) مرجعًا: اسم سورة مع رقم آية أو دونه، أو «آية الكرسي»؛ (٢) عبارة: أطول نافذة متصلة من كلمات السؤال توجد في المصحف بعد حذف كلمات الأمر. يُفعَّل بوجود كلمة قصدٍ ونافذة من كلمتين فأكثر، أو بنافذة من أربع كلمات فأكثر تغطي معظم السؤال
+  var Q_CMD = new Set(('اكمل كمل اتمم تابع تكمله تتمه بعد ما هي هو الايه اية ايه الاية قوله قول تعالي الله اين وردت ورد جاءت جاء في اي من سوره سورة اقرا اذكر هات اعرض لي كامله كاملا ارني اريد عبارة عباره التي فيها الذي').split(' '));
+  var Q_INTENT = new Set(('اكمل كمل اتمم تابع تكمله تتمه بعد قوله ورد وردت اين').split(' '));
+  var Q_ARNUM = { '٠': 0, '١': 1, '٢': 2, '٣': 3, '٤': 4, '٥': 5, '٦': 6, '٧': 7, '٨': 8, '٩': 9 };
+  function toNum(x) { return Number(String(x).replace(/[٠-٩]/g, function (d) { return Q_ARNUM[d]; })); }
+  var SURAH_N = null;
   async function completeVerse(t) {
-    var m1 = /^\s*(?:أكمل|اكمل|أتمم|اتمم|تابع)\s+(?:الآية|الاية|قوله تعالى|قول الله تعالى)?\s*[:：]?\s*(.+)$/.exec(t);
-    var m2 = /^\s*(?:في أي (?:سورة|آية|اية)|أين (?:ورد|وردت|جاء|جاءت)|ما (?:هي )?(?:الآية|الاية) (?:التي|فيها)|من أي سورة)\s*[:：]?\s*(.+?)\s*[؟?]?\s*$/.exec(t);
-    var m3 = /^\s*(?:اقرأ|اقرا|اذكر|هات|اعرض)(?:\s+لي)?\s+(?:سورة\s+(\S+)\s+(?:الآية|آية|الاية)\s*(\d+)|(آية|الآية)\s+الكرسي)\s*[؟?.]?\s*$/.exec(t);
-    if (!m1 && !m2 && !m3) return null;
-    if (!quranData) { try { var rs = await fetch('/assets/quran/quran.json'); quranData = await rs.json(); } catch (e) { return null; } }
-    if (m3) {
-      var sn = m3[3] ? 2 : SURAH.indexOf(m3[1].replace(/^ال/, 'ال')) + 1, an = m3[3] ? 255 : parseInt(m3[2], 10);
-      var v = sn > 0 ? quranData.find(function (x) { return x[0] === sn && x[1] === an; }) : null;
-      return v ? fmtVerses([v]) : null;
+    if (/(معنى|تفسير|شرح|لماذا|سبب نزول|حكم)/.test(t)) return null;
+    if (!SURAH_N) SURAH_N = SURAH.map(function (n) { return qnorm(n).join(''); });
+    var raw = t.replace(/[﴿﴾{}«»"]/g, ' '), toks = qnorm(raw);
+    if (!toks.length) return null;
+    var hasSurahWord = toks.indexOf('سوره') >= 0, numMatch = raw.match(/[0-9٠-٩]+/g), hasAyah = toks.some(function (w) { return w === 'ايه' || w === 'اية'; });
+    // (١) آية الكرسي
+    if (/(^|\s)(?:آية|اية|الآية|الاية)\s+الكرسي/.test(raw)) { await loadQuran(); return fmtVerses(quranData.filter(function (x) { return x[0] === 2 && x[1] === 255; })); }
+    // (٢) مرجع بالاسم والرقم: اسم السورة يُعدّ مرجعًا إن سبقته كلمة «سورة» أو جاور رقمًا (ليلتبس «في أي سورة قوله الجن…» بسورة الجن)
+    var sn = 0, rt = raw.match(/[ء-يً-ْ]+|[0-9٠-٩]+/g) || [];
+    var isNum = function (x) { return x != null && /^[0-9٠-٩]+$/.test(x); }, nz = function (x) { return qnorm(x).join(''); };
+    for (var k = 0; k < rt.length && !sn; k++) {
+      if (isNum(rt[k])) continue; var w = nz(rt[k]), w2 = w.replace(/^ال/, '');
+      var anchored = (k > 0 && nz(rt[k - 1]) === 'سوره') || isNum(rt[k - 1]) || isNum(rt[k + 1]);
+      if (!anchored) continue;
+      for (var n = 0; n < SURAH_N.length; n++) { if (SURAH_N[n] === w || SURAH_N[n].replace(/^ال/, '') === w2) { sn = n + 1; break; } }
     }
-    var q = qnorm((m1 || m2)[1].replace(/[﴿﴾{}«»"]/g, '').replace(/^\s*(?:قوله(?: تعالى)?|قول الله تعالى|عبارة|الآية|آية)\s+/, ''));
-    if (q.length < 2) return null;
-    var hits = findPhrase(q, false, 5);
-    return hits.length ? fmtVerses(hits) : null;
+    if (sn) {
+      var an = numMatch ? toNum(numMatch[numMatch.length - 1]) : 0;
+      await loadQuran();
+      var vs = quranData.filter(function (x) { return x[0] === sn; });
+      if (an) { var v = vs.filter(function (x) { return x[1] === an; }); return v.length ? fmtVerses(v) : 'سورة ' + SURAH[sn - 1] + ' فيها ' + vs.length + ' آية.'; }
+      if (vs.length <= 12) return '﴿سورة ' + SURAH[sn - 1] + '﴾\n\n' + vs.map(function (v) { return vtext(v) + ' (' + v[1] + ')'; }).join('\n');
+      return 'سورة ' + SURAH[sn - 1] + ' فيها ' + vs.length + ' آية؛ اطلب آية منها برقمها.\n\n' + fmtVerses(vs.slice(0, 1));
+    }
+    // (٣) عبارة: أطول نافذة متصلة موجودة في المصحف
+    var intent = toks.some(function (w) { return Q_INTENT.has(w); }) || /في\s+أي\s+(?:سورة|آية|اية)|من\s+أي\s+سورة|ما\s+(?:هي\s+)?(?:الآية|الاية)\s+التي/.test(raw), c = toks.slice(); while (c.length && Q_CMD.has(c[0])) c.shift(); while (c.length && Q_CMD.has(c[c.length - 1])) c.pop();
+    if (c.length < 2 || (!intent && c.length < 4)) return null;
+    await loadQuran();
+    for (var L = c.length; L >= 2; L--) {
+      if (!intent && L < 4) break;
+      if (L < c.length * 0.6) break;
+      for (var st = 0; st + L <= c.length; st++) { var hits = findPhrase(c.slice(st, st + L), false, 5); if (hits.length) return fmtVerses(hits); }
+    }
+    return null;
   }
+  async function loadQuran() { if (!quranData) { var rs = await fetch('/assets/quran/quran.json'); quranData = await rs.json(); } }
   async function generate(r, t, pending) {
     var L = window.NawaLLM;
     if (!L.enabled()) return { 'نوع': 'توليد', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'نموذج_توليد', 'حالة': 'غير_متاح', 'تفصيل': 'لم يُفعَّل' }], 'نتائج': {}, 'ذكريات': [], 'رد': 'لم يُفعَّل نموذج التوليد بعد.', 'إعداد_نموذج': t };
