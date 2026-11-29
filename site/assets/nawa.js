@@ -618,9 +618,10 @@
     return !!(n['مستندات'] && n['مستندات'].some(function (p) { return /^(ويب|github)\//.test(String(p['معرف'] || '')); }));
   }
   async function library(r0, t, pending) {
+    console.log('WANTLIB enter', t);
     var R = window.NawaRetrieve, ps = [];
     if (R && R.keyTokens(t).length >= 2) {
-      try { pending.querySelector('.tx').replaceChildren(el('p', '', 'يُبحث في المكتبة…')); ps = await R.search(t); } catch (e) { ps = []; }
+      try { pending.querySelector('.tx').replaceChildren(el('p', '', 'يُبحث في المكتبة…')); ps = await R.search(t); console.log('WANTLIB', t, ps.length); } catch (e) { ps = []; console.log('WANTLIB ERR', t, e && e.message); }
     }
     if (!ps.length) return isGeneral(r0) ? generate(r0, t, pending) : r0;
     lastSources = ps.map(function (p) { return { name: R.cite(p), url: '', text: p.text.slice(0, 1500) }; });
