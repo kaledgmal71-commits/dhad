@@ -1,0 +1,20 @@
+name: corpus-probe
+# يستكشف بنية OpenITI/RELEASE (بيانات وصفية وأحجام) قبل بناء مكتبة النصوص.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: استكشاف
+        run: |
+          set -x
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/OpenITI/RELEASE.git R
+          cd R && git sparse-checkout set metadata release_notes
+          ls -la metadata release_notes | head -40
+          for f in metadata/*.csv metadata/*.tsv; do [ -f "$f" ] && { echo "== $f"; wc -c "$f"; head -c 1500 "$f"; echo; }; done 2>/dev/null | head -80
+          git ls-tree -d HEAD data | head; git ls-tree HEAD data/ | wc -l
+          df -h . | tail -1
