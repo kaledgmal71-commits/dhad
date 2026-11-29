@@ -91,5 +91,19 @@ if os.environ.get('JAMI_SFT') == '1':
                 t = json.loads(ln)['text'].replace('\n\n', '\n')
                 f.write(t + '\n\n'); st['docs'] += 1; st['chars'] += len(t)
     except Exception as e: print('jami_sft تعذّر', e, flush=True)
+# ٦) أجزاء مكتبة نواة (OpenITI/الشاملة المفتوحة): LIB=ilal,... تُقرأ من الفهرس المسطّح وتدخل التدريب بوسم المصدر في أول كل مقطع
+if os.environ.get('LIB'):
+    import struct, zlib
+    from huggingface_hub import hf_hub_download
+    for sh_ in [x for x in os.environ['LIB'].split(',') if x]:
+        try:
+            cx = open(hf_hub_download('kaledgmal/nawa-corpus', f'nawa_{sh_}.cix', repo_type='dataset', token=os.environ.get('HF_TOKEN'), local_dir=SRC), 'rb').read(); N = len(cx) // 4 - 1
+            offs = struct.unpack('<%dI' % (N + 1), cx); ck = open(hf_hub_download('kaledgmal/nawa-corpus', f'nawa_{sh_}.chk', repo_type='dataset', token=os.environ.get('HF_TOKEN'), local_dir=SRC), 'rb')
+            w, f = writer('lib_' + sh_, dict(license='open-texts', tag='lib', rep=int(os.environ.get('LIB_REP') or 1), source='kaledgmal/nawa-corpus:' + sh_))
+            for i in range(N):
+                ck.seek(offs[i]); b = ck.read(offs[i + 1] - offs[i]); ml = b[0] | (b[1] << 8); m = b[2:2 + ml].decode('utf8').split('\x1f')
+                w(m[0] + (' — ' + m[1] if m[1] else '') + '\n' + zlib.decompress(b[2 + ml:]).decode('utf8'))
+            f.close()
+        except Exception as e: print('lib تعذّر', sh_, e, flush=True)
 json.dump(manifest, open(DATA + '/manifest.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 for k, v in manifest.items(): print(f"{k}: {v['docs']} وثيقة، {v['chars']/1e6:.1f}M حرف، {v['license']}", flush=True)

@@ -10,7 +10,8 @@
     "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH",
     "wiki_docs": "100000",
     "hf_repo": "kaledgmal/nawa-lm-base-muon",
-    "muon": "1"
+    "muon": "1",
+    "lib": "ilal"
    }
   },
   {
@@ -36,7 +37,8 @@
    "wiki_docs": "100000",
    "hf_repo": "kaledgmal/nawa-lm-base-muon",
    "muon": "1",
-   "steps": "200000"
+   "steps": "200000",
+   "lib": "ilal"
   }
  }
 }
