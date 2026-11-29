@@ -5,7 +5,7 @@ const dist=path.join(__dirname,'..','dist');if(!fs.existsSync(path.join(dist,'na
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.wasm':'application/wasm'};
 const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);let f=path.join(dist,u);if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':mime[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f));});
 const Q=[
-['ما نواقض الوضوء','نواقض|الوضوء'],['ما حكم صلاة الجماعة','الجماعة'],['ما شروط وجوب الزكاة','الزكاة'],['ما حكم بيع الغرر','الغرر'],
+['ما نواقض الوضوء','نواقض|الوضوء'],['ما حكم صلاة الجماعة','الجماع'],['ما شروط وجوب الزكاة','الزكا'],['ما حكم بيع الغرر','الغرر'],
 ['ما معنى حديث إنما الأعمال بالنيات','الأعمال|النيات|النية'],['حديث من كذب علي متعمدا','كذب'],['حديث الشفاعة يوم القيامة','الشفاع'],
 ['من هو أبو هريرة وما ترجمته','هريره'],['ترجمة الإمام مالك بن أنس','مالك'],['من هو سيبويه','سيبويه'],
 ['تفسير قوله تعالى وإذ قال ربك للملائكة إني جاعل في الأرض خليفة','خليفه'],['تفسير آية الربا','الربا'],
