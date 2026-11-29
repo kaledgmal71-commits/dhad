@@ -3,7 +3,7 @@
   var BASE = 'https://huggingface.co/datasets/kaledgmal/nawa-corpus/resolve/main/nawa_';
   var SHARDS = ['fiqh', 'hadith', 'tafsir', 'rijal', 'lugha'];
   var MARKS = /[ً-ٰٟـ]/g, PRE = /^(?:وال|فال|بال|لل|ال|و|ف|ب|ل)(?=.{3,})/;
-  var STOP = new Set(('ما هو هي هذا هذه ذلك التي الذي الذين في من على الي عن مع او ام لا لم لن ان انه انها كان كانت يكون هل كيف لماذا متي اين ايا اي كل بين عند بعد قبل حتي ثم قد لقد هنا هناك اذا اذ كما حكم معني تعريف شرح').split(' '));
+  var STOP = new Set(('ما هو هي هذا هذه ذلك التي الذي الذين في من على الي عن مع او ام لا لم لن ان انه انها كان كانت يكون هل كيف لماذا متي اين ايا اي كل بين عند بعد قبل حتي ثم قد لقد هنا هناك اذا اذ كما حكم معني تعريف شرح كلمه لغه اصطلاح مصطلح').split(' '));
   function norm(s) { return s.normalize('NFKC').replace(MARKS, '').replace(/[إأآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ة/g, 'ه'); }
   function tokens(s) { return (norm(s).match(/[ء-ي0-9]+/g) || []).map(function (t) { return t.replace(PRE, ''); }); }
   function keyTokens(q) {
@@ -61,7 +61,8 @@
     all.forEach(function (p) {
       var tk = tokens(p.text), pos = {}, h = 0, w = 0;
       tk.forEach(function (t, i) { if (k.indexOf(t) >= 0) (pos[t] || (pos[t] = [])).push(i); });
-      var ks = Object.keys(pos); h = ks.length / k.length; p.hit = h;
+      var tt = new Set(tokens((p.title || '') + ' ' + (p.author || ''))), extra = 0; k.forEach(function (t) { if (!pos[t] && tt.has(t)) extra++; });
+      var ks = Object.keys(pos); h = (ks.length + extra) / k.length; p.hit = h;
       // أقصر نافذة تضم كل الكلمات الموجودة: القرب يرجّح المقطع الذي يتناول الموضوع نفسه
       var ev = []; ks.forEach(function (t) { pos[t].forEach(function (i) { ev.push([i, t]); }); }); ev.sort(function (a, b) { return a[0] - b[0]; });
       var cnt = {}, have = 0, l = 0, best = 1e9;

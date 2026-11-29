@@ -13,7 +13,7 @@ const Q=[
 ['ما حكم الجمع بين الصلاتين في السفر','الجمع'],['كيف أتوضأ وضوء النبي','وضوء'],
 ];
 srv.listen(0,async()=>{const b=await chromium.launch();const p=await(await b.newContext()).newPage();
-p.on('pageerror',e=>console.log('pageerror',e.message));
+p.on('pageerror',e=>console.log('pageerror',e.message));p.on('console',m=>{if(/WANT/.test(m.text()))console.log(m.text())});
 await p.goto('http://localhost:'+srv.address().port+'/nawa/');await p.waitForSelector('#in');
 const ok=await p.evaluate(()=>fetch('https://huggingface.co/datasets/kaledgmal/nawa-corpus/resolve/main/README.md',{method:'HEAD'}).then(r=>r.ok,()=>false));
 if(!ok){console.log('تخطّي: لا وصول إلى المكتبة');await b.close();srv.close();process.exit(0);}

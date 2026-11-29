@@ -612,7 +612,8 @@
   function wantLib(r) {
     if (isGeneral(r)) return true;
     if (!r) return false;
-    if (/لم يتوفر بعد/.test(String(r['رد'] || ''))) return true;
+    if (/لم يتوفر بعد/.test(String(r['رد'] || '')) || r['نوع'] === 'شرح_مفهوم' || r['نوع'] === 'بحث_معرفة') return true;
+    console.log('WANT?', r['نوع'], Object.keys(r['نتائج'] || {}).join(','));
     var n = r['نتائج'] || {}, ks = Object.keys(n).filter(function (k) { return k !== 'مستندات' && k !== 'خلاصة'; });
     return !!(n['مستندات'] && n['مستندات'].length && !ks.length);
   }
