@@ -50,7 +50,7 @@
     lists.forEach(function (ids, i) { ids.forEach(function (id) { var c = cand[id] || (cand[id] = { n: 0, s: 0 }); c.n++; c.s += use[i].w; }); });
     var need = Math.min(2, use.length), arr = Object.keys(cand).map(function (id) { return { id: +id, n: cand[id].n, s: cand[id].s }; }).filter(function (x) { return x.n >= need; });
     arr.sort(function (a, b) { return b.s - a.s; });
-    var top = arr.slice(0, 4);
+    var top = arr.slice(0, 8);
     return Promise.all(top.map(function (x) { return chunk(sh, x.id).then(function (c) { c.score = x.s; return c; }); }));
   }
   // يرجع مقاطع مرتّبة بالصلة؛ كل مقطع نص حرفي مع عزوه
@@ -58,9 +58,19 @@
     var k = keyTokens(query); if (!k.length) return [];
     var res = await Promise.all((shards || SHARDS).map(function (s) { return one(s, k).catch(function (e) { if (dbg) throw e; return []; }); }));
     var all = [].concat.apply([], res);
-    all.forEach(function (p) { var n = new Set(tokens(p.text)), h = 0; k.forEach(function (t) { if (n.has(t)) h++; }); p.hit = h / k.length; });
-    all = all.filter(function (p) { return p.hit >= 0.5; });
-    all.sort(function (a, b) { return b.hit - a.hit || b.score - a.score; });
+    all.forEach(function (p) {
+      var tk = tokens(p.text), pos = {}, h = 0, w = 0;
+      tk.forEach(function (t, i) { if (k.indexOf(t) >= 0) (pos[t] || (pos[t] = [])).push(i); });
+      var ks = Object.keys(pos); h = ks.length / k.length; p.hit = h;
+      // أقصر نافذة تضم كل الكلمات الموجودة: القرب يرجّح المقطع الذي يتناول الموضوع نفسه
+      var ev = []; ks.forEach(function (t) { pos[t].forEach(function (i) { ev.push([i, t]); }); }); ev.sort(function (a, b) { return a[0] - b[0]; });
+      var cnt = {}, have = 0, l = 0, best = 1e9;
+      for (var r = 0; r < ev.length; r++) { var t1 = ev[r][1]; if (!cnt[t1]) have++; cnt[t1] = (cnt[t1] || 0) + 1; while (have === ks.length) { best = Math.min(best, ev[r][0] - ev[l][0] + 1); var t0 = ev[l][1]; cnt[t0]--; if (!cnt[t0]) have--; l++; } }
+      p.span = best;
+      p.final = p.score * (1 + 2 / (1 + Math.max(0, best - ks.length) / 6)) * (0.5 + h);
+    });
+    all = all.filter(function (p) { return p.hit >= 0.6 || (k.length === 1 && p.hit >= 1); });
+    all.sort(function (a, b) { return b.final - a.final; });
     return all.slice(0, 4);
   }
   function cite(p) { return (p.title || '') + (p.author ? ' — ' + p.author : '') + (p.head ? '، ' + p.head : '') + (p.page ? '، ' + p.page : ''); }
