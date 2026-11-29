@@ -1,0 +1,14 @@
+name: corpus-cors
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          U=https://huggingface.co/datasets/kaledgmal/nawa-corpus/resolve/main/nawa_lugha.db
+          curl -sIL -H "Origin: https://dhad-lang-beta.vercel.app" -H "Range: bytes=0-99" "$U" | grep -iE "^(HTTP|access-control|content-range|accept-ranges|content-length|location)"
+          curl -sL -o /dev/null -w "range-body=%{size_download} code=%{http_code}\n" -H "Range: bytes=0-99" "$U"
+          ls -l 2>/dev/null; curl -sL "https://huggingface.co/api/datasets/kaledgmal/nawa-corpus" | head -c 600
