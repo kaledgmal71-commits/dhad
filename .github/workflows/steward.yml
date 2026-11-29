@@ -24,12 +24,13 @@ jobs:
           python3 - <<'PY'
           import json, subprocess, datetime
           q = json.load(open('tools/ops/queue.json', encoding='utf8'))
-          if not q['jobs']: print('الطابور فارغ'); raise SystemExit
-          j = q['jobs'].pop(0)
+          if q['jobs']: j = q['jobs'].pop(0)
+          elif q.get('perpetual'): j = json.loads(json.dumps(q['perpetual']))
+          else: print('الطابور فارغ'); raise SystemExit
           args = ['gh', 'workflow', 'run', j['workflow'], '--ref', 'main'] + sum([['-f', f'{k}={v}'] for k, v in j['inputs'].items()], [])
           r = subprocess.run(args, capture_output=True, text=True); print(r.stdout, r.stderr)
           if r.returncode: raise SystemExit('تعذّر الإرسال')
-          j['dispatched'] = datetime.datetime.utcnow().isoformat() + 'Z'; q['done'].append(j)
+          j['dispatched'] = datetime.datetime.utcnow().isoformat() + 'Z'; q['done'] = (q['done'] + [j])[-30:]
           json.dump(q, open('tools/ops/queue.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
           PY
           git config user.name nawa-steward; git config user.email steward@nawa.local
