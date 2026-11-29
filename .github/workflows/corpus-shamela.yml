@@ -1,0 +1,36 @@
+name: corpus-shamela
+# يضيف جزءًا من مكتبة الشاملة (Shamela4) إلى مكتبة نواة: تنزيل التصنيف، تقطيع، فهرس مسطّح، رفع.
+on:
+  workflow_dispatch:
+    inputs:
+      include:
+        description: 'نمط التصنيف'
+        default: '09__*/**'
+      shard:
+        description: 'اسم الجزء'
+        default: 'ilal'
+permissions:
+  contents: read
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: pip -q install huggingface_hub
+      - run: |
+          mkdir -p d o
+          hf download AuthenticIlm/Shamela4_Full_DB --repo-type dataset --include "${{ inputs.include }}" --local-dir d >/dev/null 2>&1
+          python3 tools/corpus/shamela_to_db.py d o/s.db
+          python3 tools/corpus/convert_idx.py o/s.db o ${{ inputs.shard }}
+          rm o/s.db
+      - run: |
+          python3 - <<'PY'
+          import os, glob
+          from huggingface_hub import HfApi
+          a = HfApi(token=os.environ['HF_TOKEN']); rid = a.whoami()['name'] + '/nawa-corpus'
+          for f in sorted(glob.glob('o/nawa_*')):
+              a.upload_file(path_or_fileobj=f, path_in_repo=os.path.basename(f), repo_id=rid, repo_type='dataset'); print('up', f)
+          PY
