@@ -13,4 +13,4 @@ jobs:
         with: { node-version: 22 }
       - run: npm i playwright >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
       - run: node tools/embed_stdlib.js >/dev/null && node tools/build_bytecode.js >/dev/null 2>&1; node build.js >/dev/null && node site/pages.gen.js >/dev/null
-      - run: node tests/nawa-library.test.js
+      - run: DBGONLY=1 node tests/nawa-library.test.js
