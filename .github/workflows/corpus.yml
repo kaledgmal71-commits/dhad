@@ -1,0 +1,52 @@
+name: corpus
+# يبني مكتبة نصوص نواة: نسخ OpenITI المفتوحة (مصدرها المكتبة الشاملة وغيرها) مقطَّعةً ومفهرسةً (SQLite FTS5)، جزءًا لكل نوع، ويرفعها إلى HF (dataset خاص).
+on:
+  workflow_dispatch:
+    inputs:
+      shards: { description: 'الأجزاء (JSON)', default: '["fiqh","hadith","rijal","tafsir","lugha"]' }
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(inputs.shards) }}
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: مساحة
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android || true
+          df -h / | tail -1
+      - name: اختيار الكتب
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/OpenITI/RELEASE.git R
+          cd R && git sparse-checkout set metadata && cd ..
+          python3 tools/corpus/select.py R/metadata/OpenITI_metadata_2025-1-9.tsv ${{ matrix.shard }} out
+      - name: جلب النصوص المختارة
+        run: |
+          cd R
+          git sparse-checkout set --no-cone --stdin < ../out/paths.txt
+          git checkout -q 2>&1 | tail -3 || true
+          du -sh data | tail -1; df -h / | tail -1
+      - name: بناء القاعدة
+        run: python3 tools/corpus/build_shard.py R out ${{ matrix.shard }}
+      - name: رفع إلى HF
+        run: |
+          pip -q install huggingface_hub
+          python3 - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          a = HfApi(token=os.environ['HF_TOKEN']); me = a.whoami()['name']; rid = f'{me}/nawa-corpus'
+          a.create_repo(rid, repo_type='dataset', private=True, exist_ok=True)
+          s = '${{ matrix.shard }}'
+          a.upload_file(path_or_fileobj=f'out/nawa_{s}.db', path_in_repo=f'nawa_{s}.db', repo_id=rid, repo_type='dataset')
+          a.upload_file(path_or_fileobj='out/books.json', path_in_repo=f'books_{s}.json', repo_id=rid, repo_type='dataset')
+          print('UPLOADED', rid, s)
+          PY
