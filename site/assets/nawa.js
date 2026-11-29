@@ -503,7 +503,7 @@
     var dia = null; try { if (!mr && window.NawaDia && window.NawaDia.wants(t)) dia = window.NawaDia.run(t).then(function (txt) { return { 'نوع': 'تشكيل', 'ثقة': 94, 'لغة': '', 'خطة': [{ 'محرك': 'مشكّل_عصبي', 'حالة': 'نُفّذ', 'تفصيل': 'نموذج Transformer مدرَّب من الصفر، خطؤه ٥٫٦٪ على اختبار مستقل' }], 'نتائج': {}, 'ذكريات': [], 'رد': txt }; }); } catch (e) { dia = null; }
     var sc0 = null; try { if (!mr && !dia && (SCOPE_SET.test(t) || SCOPE_OFF.test(t) || SCOPE_TRAIN.test(t))) sc0 = scopeCommand(t).then(function (txt) { return txt == null ? null : { 'نوع': 'نطاق_بحثي', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'نطاق_بحثي', 'حالة': 'نُفّذ', 'تفصيل': 'تعيين نطاق المهمة وتهيئته' }], 'نتائج': {}, 'ذكريات': [], 'رد': txt }; }); } catch (e) { sc0 = null; }
     var fq = null; try { if (!mr && !dia && window.NawaFiqh && window.NawaFiqh.wants(t)) fq = window.NawaFiqh.run(t).then(function (txt) { return { 'نوع': 'بحث_فقهي', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'فهرس_نصوص', 'حالة': 'نُفّذ', 'تفصيل': 'نصوص حرفية بمواضعها من كتب الشافعية' }], 'نتائج': {}, 'ذكريات': [], 'رد': txt }; }); } catch (e) { fq = null; }
-    completeVerse(t).catch(function () { return null; }).then(function (vc) { return vc ? { 'نوع': 'استرجاع', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'استرجاع_حرفي', 'حالة': 'نُفّذ', 'تفصيل': 'نص المصحف' }], 'نتائج': {}, 'ذكريات': [], 'رد': vc } : (mr ? Promise.resolve(mr) : dia ? dia : sc0 ? sc0 : fq ? fq : ready.then(function () { return call('نية', t).then(function (n) { return n.نية; }, function () { return ''; }); }).then(function (nia) { return prepareLinked(t, nia).catch(function () {}); }).then(function () { return call('اسأل', t); }).then(function (r0) { return wantLib(r0) ? library(r0, t, pending) : r0; })); }).then(function (r) {
+    completeVerse(t).catch(function () { return null; }).then(function (vc) { return vc ? { 'نوع': 'استرجاع', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'استرجاع_حرفي', 'حالة': 'نُفّذ', 'تفصيل': 'نص المصحف' }], 'نتائج': {}, 'ذكريات': [], 'رد': vc } : (mr ? Promise.resolve(mr) : dia ? dia : sc0 ? sc0 : fq ? fq : ready.then(function () { return call('نية', t).then(function (n) { return n.نية; }, function () { return ''; }); }).then(function (nia) { return prepareLinked(t, nia).catch(function () {}); }).then(function () { return call('اسأل', t); }).then(function (r0) { return r0; })); }).then(function (r) { return r && r['نوع'] !== 'استرجاع' && r['نوع'] !== 'توليد' && wantLib(r) ? library(r, t, pending) : r; }).then(function (r) {
       if (my !== reqId) return 'x';
       var en = { role: 'a', res: r }; curConv.msgs.push(en);
       if (mr || dia || fq || sc0 || r['نوع'] === 'توليد' || r['نوع'] === 'استرجاع') call('سجّل_ردّ', r['رد']).catch(function () {});
@@ -613,7 +613,6 @@
     if (isGeneral(r)) return true;
     if (!r) return false;
     if (/لم يتوفر بعد/.test(String(r['رد'] || '')) || r['نوع'] === 'شرح_مفهوم' || r['نوع'] === 'بحث_معرفة') return true;
-    console.log('WANT?', r['نوع'], Object.keys(r['نتائج'] || {}).join(','));
     var n = r['نتائج'] || {}, ks = Object.keys(n).filter(function (k) { return k !== 'مستندات' && k !== 'خلاصة'; });
     return !!(n['مستندات'] && n['مستندات'].length && !ks.length);
   }

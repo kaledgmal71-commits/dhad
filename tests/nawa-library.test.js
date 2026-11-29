@@ -17,7 +17,6 @@ p.on('pageerror',e=>console.log('pageerror',e.message));p.on('console',m=>{if(/W
 await p.goto('http://localhost:'+srv.address().port+'/nawa/');await p.waitForSelector('#in');
 const ok=await p.evaluate(()=>fetch('https://huggingface.co/datasets/kaledgmal/nawa-corpus/resolve/main/README.md',{method:'HEAD'}).then(r=>r.ok,()=>false));
 if(!ok){console.log('تخطّي: لا وصول إلى المكتبة');await b.close();srv.close();process.exit(0);}
-const dbg=await p.evaluate(async()=>{const o={};for(const q of ['من هو سيبويه','ما معنى كلمة الكرم في اللغة']){o[q]={k:window.NawaRetrieve.keyTokens(q),r:window.NawaRetrieve.route(q)};for(const sh of ['rijal','lugha','fiqh']){try{const r=await window.NawaRetrieve.search(q,[sh],true);o[q][sh]=r.length;}catch(e){o[q][sh]='ERR '+e.message;}}}return o;});console.log('DEBUG',JSON.stringify(dbg));
 if(process.env.DBGONLY){await b.close();srv.close();process.exit(0);}
 let pass=0,fail=0;const nd=x=>x.replace(/[ً-ٰـ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
 for(const [q,exp] of Q){const t0=Date.now();const n0=(await p.$$('#col .msg')).length;await p.fill('#in',q);await p.keyboard.press('Enter');
