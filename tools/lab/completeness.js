@@ -1,0 +1,18 @@
+// مصفوفة الاكتمال: كل صنف أسئلة × مسار الرد على الصفحة بلا نموذج. التصنيف آلي بحسب نص الرد: جدار (لا نموذج/تنزيل)، امتناع صريح، جواب. «جواب» لا يعني الصحة؛ الصحة تُقاس حيث يوجد مفتاح (المصحف).
+// الاستعمال: node tools/lab/completeness.js [out.json]
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
+const root=path.join(__dirname,'..','..'),dist=path.join(root,'dist');
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json'};
+const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);let f=path.join(dist,u);if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,'index.html');if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':mime[path.extname(f)]||'application/octet-stream'});r.end(fs.readFileSync(f));});
+const C=JSON.parse(fs.readFileSync(path.join(root,'tests','data','completeness.json'),'utf8'));
+const WALL=/لم يُفعَّل نموذج التوليد|تنزيل ١ جيجابايت/, ABST=/(لم أجد|لا أعرف|خارج (?:نطاق|ما)|لا يتوفر|لا أملك|لا أستطيع)/;
+srv.listen(0,async()=>{const b=await chromium.launch();const p=await(await b.newContext()).newPage();
+await p.goto('http://localhost:'+srv.address().port+'/nawa/');await p.waitForSelector('#in');const out={};
+for(const [cls,qs] of Object.entries(C)){out[cls]=[];for(const q of qs){await p.fill('#in',q);await p.keyboard.press('Enter');await p.waitForTimeout(3000);
+const m=await p.$$eval('#col .msg',n=>n.map(x=>x.innerText));const l=(m[m.length-1]||'').replace(/\s+/g,' ');
+out[cls].push({q,kind:WALL.test(l)?'جدار':ABST.test(l)?'امتناع':'جواب',r:l.slice(0,140)});}}
+let T={w:0,a:0,x:0};const rows=[];
+for(const [c,a] of Object.entries(out)){const w=a.filter(x=>x.kind==='جدار').length,x=a.filter(x=>x.kind==='امتناع').length,g=a.length-w-x;T.w+=w;T.x+=x;T.a+=g;rows.push(c.padEnd(14)+' جواب '+g+' | امتناع '+x+' | جدار '+w+' / '+a.length);}
+console.log(rows.join('\n'));console.log('المجموع: جواب',T.a,'امتناع',T.x,'جدار',T.w);
+if(process.argv[2])fs.writeFileSync(process.argv[2],JSON.stringify(out,null,1));
+await b.close();srv.close();});

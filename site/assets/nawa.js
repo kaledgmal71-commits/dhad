@@ -565,7 +565,7 @@
   function toNum(x) { return Number(String(x).replace(/[٠-٩]/g, function (d) { return Q_ARNUM[d]; })); }
   var SURAH_N = null;
   async function completeVerse(t) {
-    if (/(معنى|تفسير|شرح|لماذا|سبب نزول|حكم)/.test(t)) return null;
+    if (/(معنى|تفسير|شرح|لماذا|سبب نزول|حكم|أعرب|اعرب|إعراب|اعراب|حلل|حلّل|وزن|جذر|شكّل|شكل|تشكيل|صرف|ترجم|لخص|لخّص|عرّف|عرف)/.test(t)) return null;
     if (!SURAH_N) SURAH_N = SURAH.map(function (n) { return qnorm(n).join(''); });
     var raw = t.replace(/[﴿﴾{}«»"]/g, ' '), toks = qnorm(raw);
     if (!toks.length) return null;
