@@ -54,14 +54,25 @@
     return Promise.all(top.map(function (x) { return chunk(sh, x.id).then(function (c) { c.score = x.s; return c; }); }));
   }
   // يرجع مقاطع مرتّبة بالصلة؛ كل مقطع نص حرفي مع عزوه
+  // توجيه الأجزاء بإشارات السؤال: يُقدَّم الأنسب وتُترك البقية إن وُجدت إشارة واضحة
+  function route(q) {
+    var n = norm(q), r = [];
+    if (/(حديث|رواه|روي|اخرجه|صحيح|ضعيف|سند|اسناد|تخريج|عن النبي|قال رسول)/.test(n)) r.push('hadith');
+    if (/(ترجمه|من هو|من هي|سيره|ولد|توفي|شيخه|تلاميذ|راوي|رجال|طبقه|عدالته|ثقه)/.test(n)) r.push('rijal');
+    if (/(تفسير|معني ايه|معني قوله|اي القران|اياته|نزلت|سبب نزول)/.test(n)) r.push('tafsir');
+    if (/(معني كلمه|في اللغه|لسان العرب|معجم|مادة|جذر|اشتقاق|مرادف|ضد |اعراب|نحو)/.test(n)) r.push('lugha');
+    if (/(حكم|يجوز|حرام|حلال|شروط|اركان|واجب|سنه|مكروه|مبطلات|نواقض|فقه|اصول|قياس|نسخ|دليل|اجماع|مذهب)/.test(n)) r.push('fiqh');
+    return r.length ? r : null;
+  }
   async function search(query, shards, dbg) {
     var k = keyTokens(query); if (!k.length) return [];
+    if (!shards) shards = route(query);
     var res = await Promise.all((shards || SHARDS).map(function (s) { return one(s, k).catch(function (e) { if (dbg) throw e; return []; }); }));
     var all = [].concat.apply([], res);
     all.forEach(function (p) {
       var tk = tokens(p.text), pos = {}, h = 0, w = 0;
       tk.forEach(function (t, i) { if (k.indexOf(t) >= 0) (pos[t] || (pos[t] = [])).push(i); });
-      var tt = new Set(tokens((p.title || '') + ' ' + (p.author || ''))), extra = 0; k.forEach(function (t) { if (!pos[t] && tt.has(t)) extra++; });
+      var tt = new Set(tokens((p.title || '') + ' ' + (p.author || '') + ' ' + (p.head || ''))), extra = 0; k.forEach(function (t) { if (!pos[t] && tt.has(t)) extra++; });
       var ks = Object.keys(pos); h = (ks.length + extra) / k.length; p.hit = h;
       // أقصر نافذة تضم كل الكلمات الموجودة: القرب يرجّح المقطع الذي يتناول الموضوع نفسه
       var ev = []; ks.forEach(function (t) { pos[t].forEach(function (i) { ev.push([i, t]); }); }); ev.sort(function (a, b) { return a[0] - b[0]; });
@@ -70,10 +81,10 @@
       p.span = best;
       p.final = p.score * (1 + 2 / (1 + Math.max(0, best - ks.length) / 6)) * (0.5 + h);
     });
-    all = all.filter(function (p) { return p.hit >= 0.6 || (k.length === 1 && p.hit >= 1); });
+    all = all.filter(function (p) { return k.length <= 3 ? p.hit >= 0.99 : p.hit >= 0.6; });
     all.sort(function (a, b) { return b.final - a.final; });
     return all.slice(0, 4);
   }
   function cite(p) { return (p.title || '') + (p.author ? ' — ' + p.author : '') + (p.head ? '، ' + p.head : '') + (p.page ? '، ' + p.page : ''); }
-  window.NawaRetrieve = { search: search, cite: cite, tokens: tokens, keyTokens: keyTokens };
+  window.NawaRetrieve = { route: route, search: search, cite: cite, tokens: tokens, keyTokens: keyTokens };
 })();
