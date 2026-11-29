@@ -17,11 +17,12 @@ p.on('pageerror',e=>console.log('pageerror',e.message));
 await p.goto('http://localhost:'+srv.address().port+'/nawa/');await p.waitForSelector('#in');
 const ok=await p.evaluate(()=>fetch('https://huggingface.co/datasets/kaledgmal/nawa-corpus/resolve/main/README.md',{method:'HEAD'}).then(r=>r.ok,()=>false));
 if(!ok){console.log('تخطّي: لا وصول إلى المكتبة');await b.close();srv.close();process.exit(0);}
-const dbg=await p.evaluate(async()=>{await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='/assets/vfs/nawa.vfs.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc);});
-const u='https://huggingface.co/datasets/kaledgmal/nawa-corpus/resolve/main/nawa_fiqh.db',o=[];
-for(const ck of [4096,65536,262144]){const t0=Date.now();let w;try{w=await NawaVfsLib.createDbWorker([{from:'inline',config:{serverMode:'full',requestChunkSize:ck,url:u}}],'/assets/vfs/sqlite.worker.js','/assets/vfs/sql-wasm.wasm',64*1024*1024);}catch(e){o.push([ck,'open ERR '+e.message]);continue;}
-const tOpen=Date.now()-t0;
-for(const [nm,q] of [['and2','"نواقض" AND "وضوء"'],['or4','"نواقض" OR "وضوء" OR "حكم" OR "صلاه"']]){const t1=Date.now(),b0=await w.worker.bytesRead;try{const r=await Promise.race([w.db.query('SELECT rowid,bm25(f) s FROM f WHERE f MATCH ? ORDER BY bm25(f) LIMIT 4',[q]),new Promise((_,no)=>setTimeout(()=>no(new Error('t60')),60000))]);o.push([ck,nm,'open'+tOpen,Date.now()-t1+'ms',((await w.worker.bytesRead)-b0)/1e6+'MB',r.length]);}catch(e){o.push([ck,nm,'ERR '+e.message]);}}}
+const dbg=await p.evaluate(async()=>{const u='https://huggingface.co/datasets/kaledgmal/nawa-corpus/resolve/main/nawa_fiqh.db',o={};
+const g=await fetch(u,{headers:{Range:'bytes=0-0'}});const cdn=g.url;
+async function seq(url,n,off){const t=Date.now();for(let i=0;i<n;i++){const r=await fetch(url,{headers:{Range:'bytes='+(off+i*4096*37)+'-'+(off+i*4096*37+4095)}});await r.arrayBuffer();}return Math.round((Date.now()-t)/n)+'ms/req';}
+o.resolveUrl=await seq(u,8,50000000);o.cdnUrl=await seq(cdn,8,90000000);o.cdnUrl64k=await (async()=>{const t=Date.now();for(let i=0;i<6;i++){const r=await fetch(cdn,{headers:{Range:'bytes='+(120000000+i*70000)+'-'+(120000000+i*70000+65535)}});await r.arrayBuffer();}return Math.round((Date.now()-t)/6)+'ms/req';})();
+// XHR sync-in-worker check of responseURL
+o.worker=await new Promise(ok=>{const code="const x=new XMLHttpRequest();x.open('GET','"+u+"',false);x.setRequestHeader('Range','bytes=0-0');x.send();postMessage([x.status,x.responseURL.slice(0,50)]);";const w=new Worker(URL.createObjectURL(new Blob([code])));w.onmessage=e=>ok(e.data);w.onerror=e=>ok('ERR '+e.message);});
 return o;});console.log('DEBUG',JSON.stringify(dbg));
 if(process.env.DBGONLY){await b.close();srv.close();process.exit(0);}
 let pass=0,fail=0;const nd=x=>x.replace(/[ً-ٰـ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
