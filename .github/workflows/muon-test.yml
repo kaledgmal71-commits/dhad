@@ -1,0 +1,11 @@
+name: muon-test
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: pip -q install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python3 tools/lm/test_muon_wrapper.py

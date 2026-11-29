@@ -1,6 +1,6 @@
 # تدريب نموذج لغة سببي صغير من الصفر على متن نواة (عربية وقرآن وسنة وتراث). الأوزان والمجزّئ ملك المشروع؛ PyTorch أداة حساب فقط.
 # البيئة: DATA، OUT، PRESET (smoke|small|base)، HOURS (مدة هذا التشغيل)، MAX_STEPS (أفق الجدول)، HF_TOKEN، HF_REPO.
-import os, sys, json, math, time, random, glob
+import sys, os, sys, json, math, time, random, glob
 import numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 from tokenizers import Tokenizer, models, trainers, pre_tokenizers, decoders
 DATA = os.environ.get('DATA', '/kaggle/working/data'); OUT = os.environ.get('OUT', '/kaggle/working/ckpt'); os.makedirs(OUT, exist_ok=True)
@@ -106,6 +106,22 @@ class GPT(nn.Module):
 model = GPT(CFG).to(dev); npar = sum(p.numel() for p in model.parameters()); print(f"المعاملات {npar/1e6:.1f}M", flush=True)
 dec = [p for n, p in model.named_parameters() if p.dim() >= 2]; nod = [p for n, p in model.named_parameters() if p.dim() < 2]
 opt = torch.optim.AdamW([{'params': dec, 'weight_decay': 0.1}, {'params': nod, 'weight_decay': 0.0}], lr=CFG['lr'], betas=(0.9, 0.95), fused=(dev == 'cuda'))
+if os.environ.get('MUON') == '1':   # Muon (تعامد نيوتن–شولتس) لمصفوفات الطبقات، وAdamW لبقية المعاملات؛ أثره المقيس −0.119 في التجربة ٤
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lm')); sys.path.insert(0, '/kaggle/working/dhad/tools/lm')
+    from arch_v2 import Muon
+    mats = [p for n, p in model.named_parameters() if p.dim() == 2 and 'emb' not in n]; rest = [p for n, p in model.named_parameters() if not (p.dim() == 2 and 'emb' not in n)]
+    class Multi:
+        def __init__(s, opts): s.opts = opts; s.param_groups = [g for o in opts for g in o.param_groups]
+        def step(s):
+            for o in s.opts: o.step()
+        def zero_grad(s, set_to_none=True):
+            for o in s.opts: o.zero_grad(set_to_none=set_to_none)
+        def state_dict(s): return {'multi': [o.state_dict() for o in s.opts]}
+        def load_state_dict(s, d):
+            for o, sd in zip(s.opts, d['multi']): o.load_state_dict(sd)
+    om = Muon(mats, lr=0.02); oa = torch.optim.AdamW(rest, lr=CFG['lr'], betas=(0.9, 0.95), weight_decay=0.0)
+    for g in om.param_groups: g['scale'] = 0.02 / CFG['lr']
+    opt = Multi([om, oa]); print('المحسّن: Muon + AdamW', flush=True)
 scaler = torch.amp.GradScaler(enabled=(dev == 'cuda')); step = 0
 INIT_REPO = os.environ.get('INIT_REPO', '')
 last = hf_get('last.pt') or (OUT + '/last.pt' if os.path.exists(OUT + '/last.pt') else None)
@@ -139,7 +155,7 @@ def save(tag):
 # ٤) حلقة التدريب بمهلة زمنية
 budget = HOURS * 3600 - 420; model.train(); t_last = time.time(); t_ck = time.time(); tokens_seen = 0; ema = None
 while step < CFG['steps'] and (time.time() - T0) < budget:
-    for g in opt.param_groups: g['lr'] = lr_at(step)
+    for g in opt.param_groups: g['lr'] = lr_at(step) * g.get('scale', 1.0)
     tot = 0.0
     for _ in range(CFG['acc']):
         x, y = batch_of(train, CFG['mb'], CFG['T'])
