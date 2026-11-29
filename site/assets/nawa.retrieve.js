@@ -16,9 +16,7 @@
   function open(sh) {
     if (!dbs[sh]) dbs[sh] = lib().then(function () {
       var u = BASE + sh + '.db';
-      return fetch(u, { headers: { Range: 'bytes=0-0' } }).then(function (r) { return r.url || u; }).then(function (fin) {
-        return window.NawaVfsLib.createDbWorker([{ from: 'inline', config: { serverMode: 'full', requestChunkSize: 4096, url: fin } }], '/assets/vfs/sqlite.worker.js', '/assets/vfs/sql-wasm.wasm', 24 * 1024 * 1024);
-      });
+      return window.NawaVfsLib.createDbWorker([{ from: 'inline', config: { serverMode: 'full', requestChunkSize: 4096, url: u } }], '/assets/vfs/sqlite.worker.js', '/assets/vfs/sql-wasm.wasm', 24 * 1024 * 1024);
     }).catch(function (e) { delete dbs[sh]; throw e; });
     return dbs[sh];
   }
