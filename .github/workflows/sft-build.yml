@@ -1,0 +1,32 @@
+name: sft-build
+# يبني بيانات الضبط من المكتبة ويرفعها إلى مستودع بيانات خاص للتدريب.
+on:
+  workflow_dispatch:
+    inputs:
+      per_shard: { description: 'أمثلة لكل جزء', default: '40000' }
+permissions:
+  contents: read
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: pip -q install huggingface_hub
+      - run: |
+          mkdir -p w
+          for s in fiqh hadith tafsir rijal lugha ilal; do
+            for e in cix chk; do curl -sL -o w/nawa_$s.$e "https://huggingface.co/datasets/kaledgmal/nawa-corpus/resolve/main/nawa_$s.$e"; done
+            python3 tools/lm/sft_build.py w w/sft_$s.jsonl $s ${{ inputs.per_shard }}
+            rm w/nawa_$s.chk
+          done
+          cat w/sft_*.jsonl | shuf > w/sft.jsonl; wc -l w/sft.jsonl; head -3 w/sft.jsonl | cut -c1-500
+          python3 - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          a = HfApi(token=os.environ['HF_TOKEN']); rid = a.whoami()['name'] + '/nawa-sft'
+          a.create_repo(rid, repo_type='dataset', private=True, exist_ok=True)
+          a.upload_file(path_or_fileobj='w/sft.jsonl', path_in_repo='sft.jsonl', repo_id=rid, repo_type='dataset'); print('up', rid)
+          PY
