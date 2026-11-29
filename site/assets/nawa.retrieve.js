@@ -34,10 +34,10 @@
     return out;
   }
   // يرجع مقاطع مرتّبة بالصلة؛ كل مقطع نص حرفي مع عزوه
-  async function search(query, shards) {
+  async function search(query, shards, dbg) {
     var k = keyTokens(query); if (!k.length) return [];
     var q = k.map(function (t) { return '"' + t + '"'; }).join(' OR ');
-    var res = await Promise.all((shards || SHARDS).map(function (s) { return one(s, q).catch(function () { return []; }); }));
+    var res = await Promise.all((shards || SHARDS).map(function (s) { return one(s, q).catch(function (e) { if (dbg) throw e; return []; }); }));
     var all = [].concat.apply([], res);
     all.forEach(function (p) { var n = new Set(tokens(p.text)), h = 0; k.forEach(function (t) { if (n.has(t)) h++; }); p.hit = h / k.length; });
     all = all.filter(function (p) { return p.hit >= 0.5; });
