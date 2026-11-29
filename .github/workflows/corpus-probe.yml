@@ -9,12 +9,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - name: استكشاف
+      - uses: actions/checkout@v4
+      - name: استنساخ البيانات الوصفية فقط
         run: |
-          set -x
           git clone -q --depth 1 --filter=blob:none --sparse https://github.com/OpenITI/RELEASE.git R
-          cd R && git sparse-checkout set metadata release_notes
-          ls -la metadata release_notes | head -40
-          for f in metadata/*.csv metadata/*.tsv; do [ -f "$f" ] && { echo "== $f"; wc -c "$f"; head -c 1500 "$f"; echo; }; done 2>/dev/null | head -80
-          git ls-tree -d HEAD data | head; git ls-tree HEAD data/ | wc -l
-          df -h . | tail -1
+          cd R && git sparse-checkout set metadata
+      - name: تحليل
+        run: python3 tools/corpus/probe_meta.py R/metadata/OpenITI_metadata_2025-1-9.tsv
