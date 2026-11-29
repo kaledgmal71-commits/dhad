@@ -503,7 +503,7 @@
     var dia = null; try { if (!mr && window.NawaDia && window.NawaDia.wants(t)) dia = window.NawaDia.run(t).then(function (txt) { return { 'نوع': 'تشكيل', 'ثقة': 94, 'لغة': '', 'خطة': [{ 'محرك': 'مشكّل_عصبي', 'حالة': 'نُفّذ', 'تفصيل': 'نموذج Transformer مدرَّب من الصفر، خطؤه ٥٫٦٪ على اختبار مستقل' }], 'نتائج': {}, 'ذكريات': [], 'رد': txt }; }); } catch (e) { dia = null; }
     var sc0 = null; try { if (!mr && !dia && (SCOPE_SET.test(t) || SCOPE_OFF.test(t) || SCOPE_TRAIN.test(t))) sc0 = scopeCommand(t).then(function (txt) { return txt == null ? null : { 'نوع': 'نطاق_بحثي', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'نطاق_بحثي', 'حالة': 'نُفّذ', 'تفصيل': 'تعيين نطاق المهمة وتهيئته' }], 'نتائج': {}, 'ذكريات': [], 'رد': txt }; }); } catch (e) { sc0 = null; }
     var fq = null; try { if (!mr && !dia && window.NawaFiqh && window.NawaFiqh.wants(t)) fq = window.NawaFiqh.run(t).then(function (txt) { return { 'نوع': 'بحث_فقهي', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'فهرس_نصوص', 'حالة': 'نُفّذ', 'تفصيل': 'نصوص حرفية بمواضعها من كتب الشافعية' }], 'نتائج': {}, 'ذكريات': [], 'رد': txt }; }); } catch (e) { fq = null; }
-    completeVerse(t).catch(function () { return null; }).then(function (vc) { return vc ? { 'نوع': 'استرجاع', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'استرجاع_حرفي', 'حالة': 'نُفّذ', 'تفصيل': 'نص المصحف' }], 'نتائج': {}, 'ذكريات': [], 'رد': vc } : (mr ? Promise.resolve(mr) : dia ? dia : sc0 ? sc0 : fq ? fq : ready.then(function () { return call('نية', t).then(function (n) { return n.نية; }, function () { return ''; }); }).then(function (nia) { return prepareLinked(t, nia).catch(function () {}); }).then(function () { return call('اسأل', t); }).then(function (r0) { return isGeneral(r0) ? generate(r0, t, pending) : r0; })); }).then(function (r) {
+    completeVerse(t).catch(function () { return null; }).then(function (vc) { return vc ? { 'نوع': 'استرجاع', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'استرجاع_حرفي', 'حالة': 'نُفّذ', 'تفصيل': 'نص المصحف' }], 'نتائج': {}, 'ذكريات': [], 'رد': vc } : (mr ? Promise.resolve(mr) : dia ? dia : sc0 ? sc0 : fq ? fq : ready.then(function () { return call('نية', t).then(function (n) { return n.نية; }, function () { return ''; }); }).then(function (nia) { return prepareLinked(t, nia).catch(function () {}); }).then(function () { return call('اسأل', t); }).then(function (r0) { return isGeneral(r0) ? library(r0, t, pending) : r0; })); }).then(function (r) {
       if (my !== reqId) return 'x';
       var en = { role: 'a', res: r }; curConv.msgs.push(en);
       if (mr || dia || fq || sc0 || r['نوع'] === 'توليد' || r['نوع'] === 'استرجاع') call('سجّل_ردّ', r['رد']).catch(function () {});
@@ -601,6 +601,25 @@
     return null;
   }
   async function loadQuran() { if (!quranData) { var rs = await fetch('/assets/quran/quran.json'); quranData = await rs.json(); } }
+  // المكتبة: نصوص مفتوحة حرفية بعزوها؛ مع النموذج المحلي تُعطى مصادرَ للتوليد المقيَّد، وبدونه تُعرض مقتطفاتها كما هي
+  function snippet(p, k) {
+    var tx = p.text.replace(/\s+/g, ' '), at = 0;
+    for (var i = 0; i < k.length; i++) { var j = qnormIdx(tx, k[i]); if (j >= 0) { at = j; break; } }
+    var a = Math.max(0, at - 160), b = Math.min(tx.length, a + 560);
+    return (a > 0 ? '… ' : '') + tx.slice(a, b).trim() + (b < tx.length ? ' …' : '');
+  }
+  function qnormIdx(tx, tok) { var m = new RegExp(tok.split('').join('[\\u064B-\\u0652\\u0640]*')).exec(tx); return m ? m.index : -1; }
+  async function library(r0, t, pending) {
+    var R = window.NawaRetrieve, ps = [];
+    if (R && R.keyTokens(t).length >= 2) {
+      try { pending.querySelector('.tx').replaceChildren(el('p', '', 'يُبحث في المكتبة…')); ps = await R.search(t); } catch (e) { ps = []; }
+    }
+    if (!ps.length) return generate(r0, t, pending);
+    lastSources = ps.map(function (p) { return { name: R.cite(p), url: '', text: p.text.slice(0, 1500) }; });
+    if (window.NawaLLM && window.NawaLLM.enabled()) return generate(r0, t, pending);
+    var k = R.keyTokens(t), out = ps.slice(0, 3).map(function (p) { return '«' + snippet(p, k) + '»\n— ' + R.cite(p); }).join('\n\n');
+    return { 'نوع': 'استرجاع', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'استرجاع_حرفي', 'حالة': 'نُفّذ', 'تفصيل': 'مكتبة النصوص' }], 'نتائج': {}, 'ذكريات': [], 'رد': out };
+  }
   async function generate(r, t, pending) {
     var L = window.NawaLLM;
     if (!L.enabled()) return { 'نوع': 'توليد', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'نموذج_توليد', 'حالة': 'غير_متاح', 'تفصيل': 'لم يُفعَّل' }], 'نتائج': {}, 'ذكريات': [], 'رد': 'لم يُفعَّل نموذج التوليد بعد.', 'إعداد_نموذج': t };
