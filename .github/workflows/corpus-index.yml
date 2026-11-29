@@ -1,0 +1,36 @@
+name: corpus-index
+# يحوّل شظايا SQLite المرفوعة إلى ملفات بحث مسطّحة سريعة القراءة من المتصفح ويرفعها إلى مستودع المكتبة.
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: 'JSON'
+        default: '["fiqh","hadith","tafsir","rijal","lugha"]'
+permissions:
+  contents: read
+jobs:
+  conv:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(inputs.shards) }}
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: pip -q install huggingface_hub
+      - run: |
+          mkdir -p w o
+          curl -sL -o w/s.db "https://huggingface.co/datasets/kaledgmal/nawa-corpus/resolve/main/nawa_${{ matrix.shard }}.db"
+          ls -l w/s.db
+          python3 tools/corpus/convert_idx.py w/s.db o ${{ matrix.shard }}
+      - run: |
+          python3 - <<'PY'
+          import os, glob
+          from huggingface_hub import HfApi
+          a = HfApi(token=os.environ['HF_TOKEN']); rid = a.whoami()['name'] + '/nawa-corpus'
+          for f in sorted(glob.glob('o/nawa_*')):
+              a.upload_file(path_or_fileobj=f, path_in_repo=os.path.basename(f), repo_id=rid, repo_type='dataset'); print('up', f)
+          PY
