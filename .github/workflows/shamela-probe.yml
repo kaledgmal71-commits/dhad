@@ -1,0 +1,14 @@
+name: shamela-probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip -q install huggingface_hub
+      - run: |
+          mkdir -p d && hf download AuthenticIlm/Shamela4_Full_DB --repo-type dataset --include "09__*/**" --local-dir d >/dev/null 2>&1
+          find d -type f | head -8; find d -type f | wc -l; du -sh d
+          f=$(find d -type f | head -1); echo "$f"; head -c 600 "$f" | cat -v | head -20; file "$f"
