@@ -17,13 +17,7 @@ p.on('pageerror',e=>console.log('pageerror',e.message));
 await p.goto('http://localhost:'+srv.address().port+'/nawa/');await p.waitForSelector('#in');
 const ok=await p.evaluate(()=>fetch('https://huggingface.co/datasets/kaledgmal/nawa-corpus/resolve/main/README.md',{method:'HEAD'}).then(r=>r.ok,()=>false));
 if(!ok){console.log('تخطّي: لا وصول إلى المكتبة');await b.close();srv.close();process.exit(0);}
-const dbg=await p.evaluate(async()=>{const u='https://huggingface.co/datasets/kaledgmal/nawa-corpus/resolve/main/nawa_fiqh.db',o={};
-const g=await fetch(u,{headers:{Range:'bytes=0-0'}});const cdn=g.url;
-async function seq(url,n,off){const t=Date.now();for(let i=0;i<n;i++){const r=await fetch(url,{headers:{Range:'bytes='+(off+i*4096*37)+'-'+(off+i*4096*37+4095)}});await r.arrayBuffer();}return Math.round((Date.now()-t)/n)+'ms/req';}
-o.resolveUrl=await seq(u,8,50000000);o.cdnUrl=await seq(cdn,8,90000000);o.cdnUrl64k=await (async()=>{const t=Date.now();for(let i=0;i<6;i++){const r=await fetch(cdn,{headers:{Range:'bytes='+(120000000+i*70000)+'-'+(120000000+i*70000+65535)}});await r.arrayBuffer();}return Math.round((Date.now()-t)/6)+'ms/req';})();
-// XHR sync-in-worker check of responseURL
-o.worker=await new Promise(ok=>{const code="const x=new XMLHttpRequest();x.open('GET','"+u+"',false);x.setRequestHeader('Range','bytes=0-0');x.send();postMessage([x.status,x.responseURL.slice(0,50)]);";const w=new Worker(URL.createObjectURL(new Blob([code])));w.onmessage=e=>ok(e.data);w.onerror=e=>ok('ERR '+e.message);});
-return o;});console.log('DEBUG',JSON.stringify(dbg));
+const dbg=await p.evaluate(async()=>{const o={};for(const sh of ['rijal']){for(const q of ['من هو أبو هريرة','ترجمة الإمام مالك بن أنس']){const t=Date.now();try{const r=await Promise.race([window.NawaRetrieve.search(q,[sh],true),new Promise((_,no)=>setTimeout(()=>no(new Error('timeout60')),60000))]);o[sh+':'+q]=[r.length,Date.now()-t,r[0]&&window.NawaRetrieve.cite(r[0]),r[0]&&r[0].text.slice(0,80)];}catch(e){o[sh+':'+q]='ERR '+(e&&e.message||e);}}}return o;});console.log('DEBUG',JSON.stringify(dbg));
 if(process.env.DBGONLY){await b.close();srv.close();process.exit(0);}
 let pass=0,fail=0;const nd=x=>x.replace(/[ً-ٰـ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
 for(const [q,exp] of Q){const t0=Date.now();const n0=(await p.$$('#col .msg')).length;await p.fill('#in',q);await p.keyboard.press('Enter');
