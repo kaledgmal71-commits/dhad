@@ -16,3 +16,13 @@ for r in rows:
     try: b[int(r['date'])//100] += int(r['char_length'] or 0)
     except: pass
 print('chars by century (hijri/100)', sorted((k, round(v/1e6)) for k, v in b.items()))
+print('---- underscore genre tags (pri, not OCR, not MSS): count, Mchars')
+g = collections.Counter(); gc = collections.Counter()
+for r in rows:
+    if r['status']!='pri' or r['uncorrected_OCR']=='True' or r['subcorpus']!='ara' or r['language']!='ara': continue
+    for t in set(re.findall(r'_[A-Z_]+', r['tags'])):
+        g[t]+=1; gc[t]+=int(r['char_length'] or 0)
+print(sorted(((t, g[t], round(gc[t]/1e6)) for t in g), key=lambda x:-x[2]))
+sh = sum(int(r['char_length'] or 0) for r in rows if r['status']=='pri' and 'Shia' in r['tags'] and r['uncorrected_OCR']!='True')
+print('pri shia chars M', round(sh/1e6))
+print('pri total chars M', round(sum(int(r['char_length'] or 0) for r in rows if r['status']=='pri' and r['uncorrected_OCR']!='True' and r['subcorpus']=='ara')/1e6))
