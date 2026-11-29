@@ -1,0 +1,48 @@
+name: vfs-build
+# يبني حزمة sql.js-httpvfs (قراءة قاعدة SQLite عن بعد بطلبات جزئية) ويختبر FTS5 وفك الضغط في متصفح حقيقي، ثم يودع الملفات الجاهزة في site/assets/vfs.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: بناء
+        run: |
+          mkdir -p w && cp tools/vfs/entry.js tools/vfs/test.js w/ && cd w
+          npm init -y >/dev/null && npm i sql.js-httpvfs esbuild playwright >/dev/null 2>&1
+          ls node_modules/sql.js-httpvfs/dist | head
+          npx esbuild entry.js --bundle --format=iife --global-name=NawaVfsLib --minify --outfile=nawa.vfs.js
+          cp node_modules/sql.js-httpvfs/dist/sqlite.worker.js node_modules/sql.js-httpvfs/dist/sql-wasm.wasm .
+          ls -la nawa.vfs.js sqlite.worker.js sql-wasm.wasm
+      - name: قاعدة اختبار
+        run: |
+          cd w && python3 - <<'PY'
+          import sqlite3, zlib, sys
+          sys.path.insert(0, '../tools/corpus')
+          from common import tokens
+          db = sqlite3.connect('t.db'); c = db.cursor()
+          c.executescript("PRAGMA page_size=4096; CREATE TABLE chunks(id INTEGER PRIMARY KEY, txt BLOB); CREATE VIRTUAL TABLE f USING fts5(t, content='', tokenize='unicode61', detail=none);")
+          docs = ['ينقض الوضوء خروج الخارج من السبيلين والنوم الكثير', 'فصل في صلاة الجماعة وحكمها عند الشافعية', 'باب نواقض الوضوء ومس الفرج']
+          for i in range(3000): docs.append('نص عشوائي رقم %d عن البيع والشراء والربا' % i)
+          for i, d in enumerate(docs, 1):
+              c.execute('INSERT INTO chunks VALUES(?,?)', (i, zlib.compress(d.encode()))); c.execute('INSERT INTO f(rowid,t) VALUES(?,?)', (i, ' '.join(tokens(d))))
+          c.execute("INSERT INTO f(f) VALUES('optimize')"); db.commit(); db.execute('VACUUM'); db.close()
+          PY
+          echo '<!doctype html><meta charset=utf-8><script src="nawa.vfs.js"></script>' > index.html
+      - name: اختبار المتصفح
+        run: |
+          cd w && npx playwright install --with-deps chromium >/dev/null 2>&1 && node test.js .
+      - name: إيداع الملفات
+        run: |
+          mkdir -p site/assets/vfs && cp w/nawa.vfs.js w/sqlite.worker.js w/sql-wasm.wasm site/assets/vfs/
+          git config user.name nawa-builder && git config user.email builder@nawa.local
+          git add site/assets/vfs && git commit -qm "حزمة sql.js-httpvfs المبنية والمختبرة (FTS5 + bm25 + zlib)" || true
+          git pull -q --rebase origin main && git push origin main
