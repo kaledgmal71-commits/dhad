@@ -1,0 +1,8 @@
+{
+  "ملاحظة": "طابور المناوب: يُرسَل أول عنصر حين لا يعمل تدريب ولا ينتظر في train.yml، ثم يُنقل إلى done. الترتيب = أولوية.",
+  "jobs": [
+    {"id": "base-muon", "workflow": "train.yml", "inputs": {"preset": "base", "hours": "9", "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH", "wiki_docs": "100000", "hf_repo": "kaledgmal/nawa-lm-base-muon", "muon": "1"}},
+    {"id": "nb1-base", "workflow": "train.yml", "inputs": {"preset": "base", "hours": "0.3", "init_repo": "kaledgmal/nawa-lm-base", "hf_repo": "kaledgmal/nawa-lm-lab", "lab": "/kaggle/working/dhad/tools/lab/e5_nb1.py"}}
+  ],
+  "done": []
+}

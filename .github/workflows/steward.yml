@@ -1,0 +1,36 @@
+name: steward
+# المناوب: يسهر على طابور نواة دون توقف. كل ساعتين يفحص: إن لم يكن تدريب يعمل أو ينتظر أرسل أول عنصر من tools/ops/queue.json ونقله إلى done.
+on:
+  schedule:
+    - cron: '23 */2 * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  actions: write
+concurrency: steward
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: فحص ثم إرسال التالي
+        run: |
+          BUSY=$(gh run list --workflow train.yml --json status --jq '[.[]|select(.status=="in_progress" or .status=="queued" or .status=="pending" or .status=="waiting")]|length')
+          echo "مشغول: $BUSY"
+          [ "$BUSY" != "0" ] && exit 0
+          python3 - <<'PY'
+          import json, subprocess, datetime
+          q = json.load(open('tools/ops/queue.json', encoding='utf8'))
+          if not q['jobs']: print('الطابور فارغ'); raise SystemExit
+          j = q['jobs'].pop(0)
+          args = ['gh', 'workflow', 'run', j['workflow'], '--ref', 'main'] + sum([['-f', f'{k}={v}'] for k, v in j['inputs'].items()], [])
+          r = subprocess.run(args, capture_output=True, text=True); print(r.stdout, r.stderr)
+          if r.returncode: raise SystemExit('تعذّر الإرسال')
+          j['dispatched'] = datetime.datetime.utcnow().isoformat() + 'Z'; q['done'].append(j)
+          json.dump(q, open('tools/ops/queue.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+          PY
+          git config user.name nawa-steward; git config user.email steward@nawa.local
+          git add tools/ops/queue.json; git diff --cached --quiet || { git commit -qm "المناوب: أُرسل عنصر من الطابور"; git pull -q --rebase origin main; git push -q origin main; }
