@@ -1,0 +1,30 @@
+name: corpus-public
+# يجعل مستودع مكتبة النصوص عامًّا (النصوص مفتوحة من OpenITI) ليقرأه المتصفح بطلبات جزئية، ويكتب بطاقته.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pub:
+    runs-on: ubuntu-latest
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip -q install huggingface_hub
+      - run: |
+          python3 - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          a = HfApi(token=os.environ['HF_TOKEN']); rid = a.whoami()['name'] + '/nawa-corpus'
+          card = '''---
+          language: [ar]
+          license: other
+          pretty_name: مكتبة نصوص نواة
+          ---
+          مكتبة نصوص عربية شرعية ولغوية مقطَّعة ومفهرسة (SQLite FTS5) من نسخ OpenITI المفتوحة (مصدرها المكتبة الشاملة وغيرها)، نسخ أولية مصحَّحة بلا OCR ولا مخطوطات. خمسة أجزاء: فقه، حديث، رجال وتراجم، تفسير وعلوم، لغة. تُقرأ من المتصفح بطلبات جزئية.
+          '''.replace('\n          ', '\n')
+          a.upload_file(path_or_fileobj=card.encode(), path_in_repo='README.md', repo_id=rid, repo_type='dataset')
+          a.update_repo_settings(rid, repo_type='dataset', private=False)
+          print('PUBLIC', rid)
+          PY
