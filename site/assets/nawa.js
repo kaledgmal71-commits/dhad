@@ -614,7 +614,8 @@
     if (!r) return false;
     if (/لم يتوفر بعد/.test(String(r['رد'] || '')) || r['نوع'] === 'شرح_مفهوم' || r['نوع'] === 'بحث_معرفة') return true;
     var n = r['نتائج'] || {}, ks = Object.keys(n).filter(function (k) { return k !== 'مستندات' && k !== 'خلاصة'; });
-    return !!(n['مستندات'] && n['مستندات'].length && !ks.length);
+    if (n['مستندات'] && n['مستندات'].length && !ks.length) return true;
+    return !!(n['مستندات'] && n['مستندات'].some(function (p) { return /^(ويب|github)\//.test(String(p['معرف'] || '')); }));
   }
   async function library(r0, t, pending) {
     var R = window.NawaRetrieve, ps = [];
