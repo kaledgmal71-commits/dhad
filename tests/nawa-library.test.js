@@ -17,6 +17,7 @@ p.on('pageerror',e=>console.log('pageerror',e.message));
 await p.goto('http://localhost:'+srv.address().port+'/nawa/');await p.waitForSelector('#in');
 const ok=await p.evaluate(()=>fetch('https://huggingface.co/datasets/kaledgmal/nawa-corpus/resolve/main/README.md',{method:'HEAD'}).then(r=>r.ok,()=>false));
 if(!ok){console.log('تخطّي: لا وصول إلى المكتبة');await b.close();srv.close();process.exit(0);}
+const dbg=await p.evaluate(async()=>{const o={};for(const sh of ['fiqh','hadith','lugha']){const t=Date.now();try{const r=await window.NawaRetrieve.search('ما نواقض الوضوء',[sh]);o[sh]=[r.length,Date.now()-t,r[0]&&r[0].text.slice(0,60)];}catch(e){o[sh]='ERR '+(e&&e.message||e);}}return o;});console.log('DEBUG',JSON.stringify(dbg));
 let pass=0,fail=0;const nd=x=>x.replace(/[ً-ٰـ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
 for(const [q,exp] of Q){const t0=Date.now();const n0=(await p.$$('#col .msg')).length;await p.fill('#in',q);await p.keyboard.press('Enter');
 let l='';for(let i=0;i<60;i++){await p.waitForTimeout(1000);const m=await p.$$eval('#col .msg',n=>n.map(x=>x.innerText));l=m[m.length-1]||'';if(m.length>n0+1&&!/يُبحث في المكتبة/.test(l)&&l.length>5)break;}
