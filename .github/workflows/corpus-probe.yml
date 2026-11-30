@@ -1,0 +1,47 @@
+name: corpus-probe
+# يفحص عناوين الأبواب (head) في شظايا المكتبة: نسبة الامتلاء وعينات وأكثر العناوين تكرارًا، لتقرير قناة الترتيب بالعناوين.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [fiqh, hadith, tafsir, rijal, lugha, ilal]
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: |
+          mkdir -p w
+          S=${{ matrix.shard }}
+          if [ "$S" = "ilal" ]; then
+            for e in cix chk; do curl -sL -o w/nawa_$S.$e "https://huggingface.co/datasets/kaledgmal/nawa-corpus/resolve/main/nawa_$S.$e"; done
+          else
+            curl -sL -o w/s.db "https://huggingface.co/datasets/kaledgmal/nawa-corpus/resolve/main/nawa_$S.db"
+          fi
+          python3 - <<'PY'
+          import os, sys, sqlite3, struct, zlib, random, collections, re
+          sys.path.insert(0, 'tools/corpus')
+          from common import tokens
+          S = '${{ matrix.shard }}'; rnd = random.Random(5)
+          heads = []; books = []
+          if S == 'ilal':
+              cix = open(f'w/nawa_{S}.cix', 'rb').read(); N = len(cix) // 4 - 1; offs = struct.unpack('<%dI' % (N + 1), cix); chk = open(f'w/nawa_{S}.chk', 'rb')
+              for i in range(N):
+                  chk.seek(offs[i]); b = chk.read(offs[i + 1] - offs[i]); ml = b[0] | (b[1] << 8); m = b[2:2 + ml].decode('utf8').split('\x1f'); heads.append(m[3]); books.append(m[0])
+          else:
+              db = sqlite3.connect('w/s.db')
+              for h, bk in db.execute('SELECT head, book FROM chunks'): heads.append(h or ''); books.append(bk)
+          N = len(heads); ne = [h for h in heads if h.strip()]
+          print(f'== {S}: chunks {N}, head غير فارغ {len(ne)} ({100*len(ne)/max(1,N):.1f}%), عناوين مختلفة {len(set(ne))}, كتب {len(set(books))}')
+          print('عيّنة:', ' | '.join(rnd.sample(ne, min(14, len(ne)))) if ne else '(لا شيء)')
+          print('الأكثر تكرارًا:', collections.Counter(ne).most_common(8))
+          tk = collections.Counter(t for h in set(ne) for t in set(tokens(h)))
+          print('أكثر كلمات العناوين:', tk.most_common(25))
+          # نسبة المقاطع التي يحمل عنوانُها كلمةً بعينها
+          for w in ['ربا', 'وضوء', 'جماع', 'زكا', 'فاعل', 'شافع', 'قياس', 'نسخ', 'صدق', 'اجماع', 'وتر']:
+              print(' ', w, sum(1 for h in ne if w in tokens(h)))
+          PY

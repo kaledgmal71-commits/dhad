@@ -1,0 +1,85 @@
+# بيانات الضبط المسنود بالمصادر: صيغة واحدة للتدريب والتقييم (والمتصفح لاحقًا بنسخة JS مطابقة).
+# المقاطع المسترجعة من المكتبة تُوضع في السياق، والجواب ينقل منها حرفيًا ويحيل برقم [ن]، أو يمتنع إن لم يجد.
+# (القياس NB-1 أثبت أن الأوزان الصغيرة لا تحفظ النصوص المنسوبة؛ فالتعلُّم المطلوب هو النقل من السياق لا الاستحضار.)
+# الملف بلا اعتماد على torch ولا tokenizers ليُختبر محليًّا.
+import json, re, random
+OPEN, QTAG, ATAG = '<|مصادر|>', '<|سؤال|>', '<|جواب|>'
+ABSTAIN = 'لم أجد هذا النص في المصادر المعروضة.'
+_WS = re.compile(r'\s+')
+def ws(s): return _WS.sub(' ', s).strip()
+def short(t, n=7): return ' '.join(t.split()[:n])
+
+def render(sources, q):
+    """sources: [(عنوان، نص)] → السياق كله حتى علامة الجواب (يُولَّد بعدها)."""
+    return OPEN + '\n' + '\n'.join('[%d] %s: %s' % (i + 1, t, x) for i, (t, x) in enumerate(sources)) + '\n' + QTAG + '\n' + q + '\n' + ATAG + '\n'
+
+def split_text(text):
+    """نص مثال كامل → (السياق، الجواب)."""
+    k = text.index('\n' + ATAG + '\n') + len(ATAG) + 2
+    return text[:k], text[k:]
+
+def sources_of(prompt):
+    """يستخرج {ن: نص المقطع} من السياق. كل مقطع في سطر واحد: «[ن] عنوان: نص»."""
+    body = prompt.split('\n' + QTAG + '\n', 1)[0]
+    out = {}
+    for ln in body.split('\n')[1:]:
+        m = re.match(r'^\[(\d+)\] (.*)$', ln)
+        if m: out[int(m.group(1))] = m.group(2)
+    return out
+
+_Q = re.compile(r'«([^»]+)»')
+def judge(task, prompt, gold, pred):
+    """يحكم على جواب مولَّد. يعيد قاموسًا من 0/1: faithful (كل ما بين «» أو المنقول موجود حرفيًّا في مقطع)،
+    source_ok (الإحالة [ن] صحيحة)، exact (مطابق للمرجع)، abstained (امتنع)، وresponded (أجاب بصيغة مفهومة)."""
+    srcs = sources_of(prompt); pred = pred.strip(); gold = gold.strip()
+    ab = int(pred.startswith('لم أجد'))
+    r = dict(abstained=ab, exact=int(pred == gold), faithful=1, source_ok=0, responded=0)
+    m = re.search(r'\[(\d+)\]\s*\.?\s*$', pred); n = int(m.group(1)) if m else None
+    gm = re.search(r'\[(\d+)\]\s*\.?\s*$', gold); gn = int(gm.group(1)) if gm else None
+    if task == 'abstain':
+        r['responded'] = 1; r['source_ok'] = ab; r['faithful'] = 1; return r
+    if ab: r['responded'] = 1; r['faithful'] = 1; return r        # امتناع على سؤال له جواب: أمين لكنه خطأ (يُحصى بـfalse_abstain)
+    if task == 'attribute':
+        r['responded'] = int(n is not None); r['source_ok'] = int(n is not None and n == gn); return r
+    # locate / continue / synth: الاقتباس الحرفي
+    body = pred[:m.start()].strip() if m else pred
+    body = body.rstrip('—- ').strip()
+    quotes = _Q.findall(body) or ([body] if body else [])
+    r['responded'] = int(bool(quotes) and n is not None)
+    if not quotes: r['faithful'] = 0; return r
+    pool = [srcs[n]] if (n in srcs) else list(srcs.values())
+    r['faithful'] = int(all(any(q.strip() in x for x in pool) for q in quotes))
+    r['source_ok'] = int(n is not None and n == gn)
+    return r
+
+def summarize(items):
+    """items: [(task, judge_dict)] → مقاييس إجمالية وبحسب المهمة."""
+    out = {}
+    for t in sorted(set(t for t, _ in items)) + ['all']:
+        xs = [j for tt, j in items if t == 'all' or tt == t]
+        if not xs: continue
+        k = lambda f: round(sum(j[f] for j in xs) / len(xs), 4)
+        out[t] = dict(n=len(xs), faithful=k('faithful'), source_ok=k('source_ok'), exact=k('exact'), abstained=k('abstained'), responded=k('responded'))
+    return out
+
+def from_distill(rows, rnd, max_dist_words=50):
+    """صفوف التجربة ٨ (messages) → [(task, prompt, answer)] بالصيغة الموحَّدة، مع مشتِّتات من مقاطع أخرى.
+    لا يُقبل إلا ما كان كل اقتباس فيه حرفيًّا (بعد توحيد المسافات فقط) في مقطعه."""
+    pool = []
+    for r in rows:
+        try:
+            u = r['messages'][1]['content']; m = re.match(r'المصدر:\n(.*)\n\nالسؤال: (.*)$', u, re.S)
+            if not m: continue
+            text, q = ws(m.group(1)), ws(m.group(2)); a = ws(re.sub(r'\n— .*$', '', r['messages'][2]['content'], flags=re.S))
+            qs = _Q.findall(a)
+            if not qs or not all(ws(x) in text for x in qs): continue
+            pool.append((short(r.get('source', '')), text, q, a))
+        except Exception: continue
+    out = []
+    for (t, text, q, a) in pool:
+        items = [(t, text)]
+        for _ in range(rnd.choice([0, 1, 1, 2])):
+            t2, x2, _q, _a = rnd.choice(pool); items.append((t2, ' '.join(x2.split()[:max_dist_words])))
+        k = rnd.randrange(len(items)); items[0], items[k] = items[k], items[0]
+        out.append(('synth', render(items, q), '%s [%d]' % (a, k + 1)))
+    return out
