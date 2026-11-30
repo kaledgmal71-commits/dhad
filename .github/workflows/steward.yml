@@ -1,53 +1,33 @@
 name: steward
-# المناوب: يسهر على طابور نواة دون توقف. كل ساعتين: إن لم يكن تدريب يعمل (في GitHub ولا على Kaggle) حكم على نتيجة آخر عنصر أُرسل
-# (نجح → done؛ فشل على Kaggle → يُعاد إلى رأس الطابور حتى ٣ محاولات، فاستنفاد حصة GPU الأسبوعية مثلًا لا يضيّع العنصر)، ثم أرسل التالي.
+# المناوب: حلقة دائمة لا تعتمد على جدولة GitHub (فهي لم تُنفَّذ إلا مرة في ١٢ ساعة). المهمة تفحص كل ٣ دقائق ≤ ٥ س ٣٥ د،
+# ثم تُعيد إطلاق نفسها؛ والـconcurrency يضمن نسخة واحدة تعمل وأخرى بانتظارها فلا فجوة. الجدولة هنا احتياط فقط لإحياء السلسلة إن انقطعت.
+# منطقه في tools/ops/steward.py (مختبَر بـtools/ops/test_steward.py): ينتظر ما دام تدريب يعمل في GitHub أو Kaggle، ثم يحكم على آخر عنصر، ويرسل التالي.
 on:
   schedule:
-    - cron: '23 */2 * * *'
+    - cron: '7,37 * * * *'
   workflow_dispatch: {}
 permissions:
   contents: write
   actions: write
-concurrency: steward
+concurrency:
+  group: steward
+  cancel-in-progress: false
 jobs:
   s:
     runs-on: ubuntu-latest
+    timeout-minutes: 355
     env:
       GH_TOKEN: ${{ github.token }}
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
       KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      PYTHONIOENCODING: utf-8
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
       - run: pip -q install kaggle six python-slugify requests tqdm
-      - name: فحص ثم إرسال التالي
-        run: |
-          BUSY=$(gh run list --workflow train.yml --json status --jq '[.[]|select(.status=="in_progress" or .status=="queued" or .status=="pending" or .status=="waiting")]|length')
-          KS=$(kaggle kernels status ${KAGGLE_USERNAME}/nawa-lm 2>&1 | tr -d '\n'); echo "مشغول في GitHub: $BUSY | Kaggle: $KS"
-          [ "$BUSY" != "0" ] && exit 0
-          case "$KS" in *RUNNING*|*QUEUED*) echo "الكيرنل ما زال يعمل على Kaggle"; exit 0;; esac
-          export KS
-          python3 - <<'PY'
-          import json, os, subprocess, datetime
-          q = json.load(open('tools/ops/queue.json', encoding='utf8')); ks = os.environ.get('KS', '')
-          r0 = q.get('running')
-          if r0:   # حُكم على آخر ما أُرسل الآن وقد فرغ العمل
-              failed = 'ERROR' in ks or 'CANCEL' in ks
-              if failed and r0.get('tries', 1) < 3:
-                  r0['tries'] = r0.get('tries', 1) + 1; r0.pop('dispatched', None); q['jobs'].insert(0, r0); print('فشل على Kaggle، إعادة المحاولة', r0['id'], r0['tries'])
-              else:
-                  r0['result'] = 'failed' if failed else 'ok'; q['done'] = (q['done'] + [r0])[-30:]
-              q['running'] = None
-          if q['jobs']: j = q['jobs'].pop(0)
-          elif q.get('perpetual'): j = json.loads(json.dumps(q['perpetual']))
-          else: print('الطابور فارغ'); j = None
-          if j:
-              args = ['gh', 'workflow', 'run', j['workflow'], '--ref', 'main'] + sum([['-f', f'{k}={v}'] for k, v in j['inputs'].items()], [])
-              r = subprocess.run(args, capture_output=True, text=True); print(r.stdout, r.stderr)
-              if r.returncode: raise SystemExit('تعذّر الإرسال')
-              j['dispatched'] = datetime.datetime.utcnow().isoformat() + 'Z'; j.setdefault('tries', 1); q['running'] = j
-          json.dump(q, open('tools/ops/queue.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
-          PY
-          git config user.name nawa-steward; git config user.email steward@nawa.local
-          git add tools/ops/queue.json; git diff --cached --quiet || { git commit -qm "المناوب: أُرسل عنصر من الطابور"; git pull -q --rebase origin main; git push -q origin main; }
+      - name: حلقة المناوب
+        run: python3 tools/ops/steward.py --loop 335
+      - name: إعادة الإطلاق الذاتي
+        if: always()
+        run: gh workflow run steward.yml --ref main
