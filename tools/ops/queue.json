@@ -2,18 +2,6 @@
  "ملاحظة": "طابور المناوب: يُرسَل أول عنصر حين لا يعمل تدريب (GitHub ولا Kaggle)، فيُحكم على نتيجته في الجولة التالية (running → done، أو يُعاد حتى ٣ محاولات). الترتيب = أولوية. إذا فرغ الطابور أُرسل perpetual: استئناف تدريب نموذجنا من آخر نقطة حفظ (last.pt) في مستودعه الخاص، بلا توقف، والأوزان لا تُحذف. مدة العنصر ≤ ٥ ساعات لأن GitHub يقطع المهمة المستضافة عند ٦ ساعات. البداية الدافئة: muon يبدأ من أوزان الأساس (init_repo) فلا تضيع ساعاته التسع.",
  "jobs": [
   {
-   "id": "nb1-base",
-   "workflow": "train.yml",
-   "inputs": {
-    "preset": "base",
-    "hours": "0.1",
-    "centuries": "0300AH",
-    "init_repo": "kaledgmal/nawa-lm-base",
-    "hf_repo": "kaledgmal/nawa-lm-lab",
-    "lab": "/kaggle/working/dhad/tools/lab/e5_nb1.py"
-   }
-  },
-  {
    "id": "muon-warm",
    "workflow": "train.yml",
    "inputs": {
@@ -45,5 +33,18 @@
    "lib": "ilal"
   }
  },
- "running": null
+ "running": {
+  "id": "nb1-base",
+  "workflow": "train.yml",
+  "inputs": {
+   "preset": "base",
+   "hours": "0.1",
+   "centuries": "0300AH",
+   "init_repo": "kaledgmal/nawa-lm-base",
+   "hf_repo": "kaledgmal/nawa-lm-lab",
+   "lab": "/kaggle/working/dhad/tools/lab/e5_nb1.py"
+  },
+  "dispatched": "2026-11-30T08:02:45Z",
+  "tries": 1
+ }
 }
