@@ -1,28 +1,31 @@
 {
- "ملاحظة": "طابور المناوب: يُرسَل أول عنصر حين لا يعمل تدريب ولا ينتظر في train.yml، ثم يُنقل إلى done. الترتيب = أولوية. إذا فرغ الطابور أُرسل perpetual: استئناف تدريب نموذجنا من آخر نقطة حفظ (last.pt) في مستودعه الخاص، دورة بعد دورة بلا توقف، والأوزان لا تُحذف.",
+ "ملاحظة": "طابور المناوب: يُرسَل أول عنصر حين لا يعمل تدريب (GitHub ولا Kaggle)، فيُحكم على نتيجته في الجولة التالية (running → done، أو يُعاد حتى ٣ محاولات). الترتيب = أولوية. إذا فرغ الطابور أُرسل perpetual: استئناف تدريب نموذجنا من آخر نقطة حفظ (last.pt) في مستودعه الخاص، بلا توقف، والأوزان لا تُحذف. مدة العنصر ≤ ٥ ساعات لأن GitHub يقطع المهمة المستضافة عند ٦ ساعات. البداية الدافئة: muon يبدأ من أوزان الأساس (init_repo) فلا تضيع ساعاته التسع.",
  "jobs": [
-  {
-   "id": "base-muon",
-   "workflow": "train.yml",
-   "inputs": {
-    "preset": "base",
-    "hours": "9",
-    "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH",
-    "wiki_docs": "100000",
-    "hf_repo": "kaledgmal/nawa-lm-base-muon",
-    "muon": "1",
-    "lib": "ilal"
-   }
-  },
   {
    "id": "nb1-base",
    "workflow": "train.yml",
    "inputs": {
     "preset": "base",
-    "hours": "0.3",
+    "hours": "0.1",
+    "centuries": "0300AH",
     "init_repo": "kaledgmal/nawa-lm-base",
     "hf_repo": "kaledgmal/nawa-lm-lab",
     "lab": "/kaggle/working/dhad/tools/lab/e5_nb1.py"
+   }
+  },
+  {
+   "id": "muon-warm",
+   "workflow": "train.yml",
+   "inputs": {
+    "preset": "base",
+    "hours": "4.5",
+    "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH",
+    "wiki_docs": "100000",
+    "hf_repo": "kaledgmal/nawa-lm-base-muon",
+    "init_repo": "kaledgmal/nawa-lm-base",
+    "muon": "1",
+    "steps": "200000",
+    "lib": "ilal"
    }
   }
  ],
@@ -32,13 +35,15 @@
   "workflow": "train.yml",
   "inputs": {
    "preset": "base",
-   "hours": "9",
+   "hours": "4.5",
    "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH",
    "wiki_docs": "100000",
    "hf_repo": "kaledgmal/nawa-lm-base-muon",
+   "init_repo": "kaledgmal/nawa-lm-base",
    "muon": "1",
    "steps": "200000",
    "lib": "ilal"
   }
- }
+ },
+ "running": null
 }
