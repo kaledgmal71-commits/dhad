@@ -1,6 +1,7 @@
 // عامل نواة: يشغّل جلسة نواة (المكتوبة بضاد) بمحرك ضاد نفسه بعيدًا عن واجهة الصفحة.
-importScripts('/assets/engine.api.js');
+try { importScripts('/assets/engine.api.js'); } catch (err) { self.postMessage({ boot: false, e: 'تعذّر تحميل المحرك: ' + String((err && err.message) || err) }); throw err; }
 var api = self.__api, vm = null;
+if (!api) { self.postMessage({ boot: false, e: 'تحميل المحرك لم يكتمل (واجهته غير معرَّفة)' }); throw new Error('engine api missing'); }
 function conv(v) {
   if (v === null || v === undefined) return null;
   if (Object.prototype.toString.call(v) === '[object Map]') { var o = {}; v.forEach(function (x, k) { o[k] = conv(x); }); return o; }

@@ -11,12 +11,50 @@
   };
 
   // ===== عامل نواة =====
-  var worker = new Worker('/assets/nawa.worker.js'), seq = 0, pend = {};
-  worker.onmessage = function (e) { var m = e.data, p = pend[m.id]; if (!p) return; delete pend[m.id]; if (m.ok) p.res(m.r); else p.rej(new Error(m.e)); };
-  worker.onerror = function (e) { Object.keys(pend).forEach(function (k) { pend[k].rej(new Error(e.message || 'خطأ في العامل')); delete pend[k]; }); };
-  function call(a, x, y) { return new Promise(function (res, rej) { var id = ++seq; pend[id] = { res: res, rej: rej }; worker.postMessage({ id: id, a: a, x: x, y: y }); }); }
-  var ready = call('تهيئة');
-  window.NawaCore = { call: call, ready: ready };
+  // يتعافى العامل وحده: فشل تحميل عابر (شبكة، ذاكرة مؤقتة قديمة) لا يترك الصفحة معطّلة حتى تُعاد؛ تُعاد التهيئة بعامل جديد،
+  // وبعد فشل المحاولات يُصلَح التخزين المؤقت مرة واحدة في الجلسة وتُعاد الصفحة. وسبب العطل الحقيقي يظهر بدل عبارة عامة.
+  var worker = null, seq = 0, pend = {}, initP = null, bootWhy = '';
+  function failAll(w, err) { Object.keys(pend).forEach(function (k) { if (pend[k].w === w) { pend[k].rej(err); delete pend[k]; } }); }
+  function spawn() {
+    var w = new Worker('/assets/nawa.worker.js');
+    w.onmessage = function (e) {
+      var m = e.data; if (m && m.boot === false) { bootWhy = m.e || ''; return; }
+      var p = pend[m.id]; if (!p) return; delete pend[m.id]; if (m.ok) p.res(m.r); else p.rej(new Error(m.e));
+    };
+    w.onerror = function (e) {
+      var why = bootWhy || (e && e.message) || ('تعذّر تشغيل محرك نواة' + (e && e.filename ? ' (' + String(e.filename).split('/').pop() + (e.lineno ? ':' + e.lineno : '') + ')' : ''));
+      var err = new Error(why); err.dead = true; if (worker === w) worker = null; try { w.terminate(); } catch (x) {} failAll(w, err);
+    };
+    return w;
+  }
+  function post(a, x, y) { return new Promise(function (res, rej) { if (!worker) worker = spawn(); var id = ++seq; pend[id] = { res: res, rej: rej, w: worker }; worker.postMessage({ id: id, a: a, x: x, y: y }); }); }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function repair() {
+    var ss = null; try { ss = window.sessionStorage; if (ss.getItem('nawa.repaired')) return Promise.resolve(false); ss.setItem('nawa.repaired', '1'); } catch (e) { return Promise.resolve(false); }
+    var jobs = [];
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+    if (window.caches && caches.keys) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+    return Promise.all(jobs).then(function () { location.reload(); return new Promise(function () {}); }, function () { return false; });
+  }
+  function attempt(n) {
+    return post('تهيئة').catch(function (e) {
+      if (worker) { try { worker.terminate(); } catch (x) {} worker = null; }
+      if (n >= 2) { initP = null; return repair().then(function () { throw e; }); }
+      return wait(600 * (n + 1)).then(function () { return attempt(n + 1); });
+    });
+  }
+  function init() { return initP || (initP = attempt(0)); }
+  function call(a, x, y) {
+    if (a === 'تهيئة') return init();
+    return init().then(function () {
+      return post(a, x, y).catch(function (e) {
+        if (!e || !e.dead) throw e;   // مات العامل بعد التهيئة: عامل جديد وتهيئة جديدة ثم محاولة أخيرة واحدة
+        initP = null; return init().then(function () { try { restoreDocs(); } catch (x2) {} return post(a, x, y); });
+      });
+    });
+  }
+  var ready = init();
+  window.NawaCore = { call: call, ready: ready, init: init };
   ready.then(restoreDocs, function () {});
 
   // ===== ملفات المستخدم (تُحفظ في المتصفح فقط) =====
@@ -436,7 +474,7 @@
     hd.appendChild(h); hd.appendChild(cl); dlg.appendChild(hd); dlg.appendChild(body); ov.appendChild(dlg); document.body.appendChild(ov);
     function close() { if (handle) handle.destroy(); ov.remove(); }
     cl.onclick = close; ov.onclick = function (e) { if (e.target === ov) close(); };
-    Promise.all([loadApp(), loadTpl(), window.NawaCore.ready]).then(function (x) { return window.NawaApp.run(window.NawaCore, x[1][ap['اسم']], body); }).then(function (hnd) { handle = hnd; }, function () { body.textContent = 'تعذّر فتح التطبيق'; });
+    Promise.all([loadApp(), loadTpl(), window.NawaCore.init()]).then(function (x) { return window.NawaApp.run(window.NawaCore, x[1][ap['اسم']], body); }).then(function (hnd) { handle = hnd; }, function () { body.textContent = 'تعذّر فتح التطبيق'; });
   }
   function appCard(ap) {
     var c = el('div', 'appcard'), t = el('b', '', ap['عنوان']), d = el('span', '', ap['وصف']), b = el('button', 'abtn', 'فتح');
@@ -503,7 +541,7 @@
     var dia = null; try { if (!mr && window.NawaDia && window.NawaDia.wants(t)) dia = window.NawaDia.run(t).then(function (txt) { return { 'نوع': 'تشكيل', 'ثقة': 94, 'لغة': '', 'خطة': [{ 'محرك': 'مشكّل_عصبي', 'حالة': 'نُفّذ', 'تفصيل': 'نموذج Transformer مدرَّب من الصفر، خطؤه ٥٫٦٪ على اختبار مستقل' }], 'نتائج': {}, 'ذكريات': [], 'رد': txt }; }); } catch (e) { dia = null; }
     var sc0 = null; try { if (!mr && !dia && (SCOPE_SET.test(t) || SCOPE_OFF.test(t) || SCOPE_TRAIN.test(t))) sc0 = scopeCommand(t).then(function (txt) { return txt == null ? null : { 'نوع': 'نطاق_بحثي', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'نطاق_بحثي', 'حالة': 'نُفّذ', 'تفصيل': 'تعيين نطاق المهمة وتهيئته' }], 'نتائج': {}, 'ذكريات': [], 'رد': txt }; }); } catch (e) { sc0 = null; }
     var fq = null; try { if (!mr && !dia && window.NawaFiqh && window.NawaFiqh.wants(t)) fq = window.NawaFiqh.run(t).then(function (txt) { return { 'نوع': 'بحث_فقهي', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'فهرس_نصوص', 'حالة': 'نُفّذ', 'تفصيل': 'نصوص حرفية بمواضعها من كتب الشافعية' }], 'نتائج': {}, 'ذكريات': [], 'رد': txt }; }); } catch (e) { fq = null; }
-    completeVerse(t).catch(function () { return null; }).then(function (vc) { return vc ? { 'نوع': 'استرجاع', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'استرجاع_حرفي', 'حالة': 'نُفّذ', 'تفصيل': 'نص المصحف' }], 'نتائج': {}, 'ذكريات': [], 'رد': vc } : (mr ? Promise.resolve(mr) : dia ? dia : sc0 ? sc0 : fq ? fq : ready.then(function () { return call('نية', t).then(function (n) { return n.نية; }, function () { return ''; }); }).then(function (nia) { return prepareLinked(t, nia).catch(function () {}); }).then(function () { return call('اسأل', t); }).then(function (r0) { return r0; })); }).then(function (r) { return r && r['نوع'] !== 'استرجاع' && r['نوع'] !== 'توليد' && wantLib(r) ? library(r, t, pending) : r; }).then(function (r) {
+    completeVerse(t).catch(function () { return null; }).then(function (vc) { return vc ? { 'نوع': 'استرجاع', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'استرجاع_حرفي', 'حالة': 'نُفّذ', 'تفصيل': 'نص المصحف' }], 'نتائج': {}, 'ذكريات': [], 'رد': vc } : (mr ? Promise.resolve(mr) : dia ? dia : sc0 ? sc0 : fq ? fq : init().then(function () { return call('نية', t).then(function (n) { return n.نية; }, function () { return ''; }); }).then(function (nia) { return prepareLinked(t, nia).catch(function () {}); }).then(function () { return call('اسأل', t); }).then(function (r0) { return r0; })); }).then(function (r) { return r && r['نوع'] !== 'استرجاع' && r['نوع'] !== 'توليد' && wantLib(r) ? library(r, t, pending) : r; }).then(function (r) {
       if (my !== reqId) return 'x';
       var en = { role: 'a', res: r }; curConv.msgs.push(en);
       if (mr || dia || fq || sc0 || r['نوع'] === 'توليد' || r['نوع'] === 'استرجاع') call('سجّل_ردّ', r['رد']).catch(function () {});
