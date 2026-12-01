@@ -1,0 +1,50 @@
+name: prepare
+# محطة التجهيز: عتاد نواة (محلل صرفي، مجزّئ، فحوص الجودة والتشكيل) على الشظايا الخام، مهمة لكل مصدر بالتوازي، ثم تجميع المقاييس.
+on:
+  workflow_dispatch:
+    inputs:
+      sources: { description: 'مصادر مفصولة بفاصلة (فارغ = الكل)', default: '' }
+      max_shards: { description: 'أقصى شظايا لكل مصدر', default: '' }
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { matrix: '${{ steps.m.outputs.matrix }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        env: { SRCS: '${{ inputs.sources }}' }
+        run: |
+          python3 - <<'PY' >> $GITHUB_OUTPUT
+          import json, os
+          ids = [s['id'] for s in json.load(open('tools/data/sources.json', encoding='utf8'))['sources']]
+          want = [x.strip() for x in os.environ.get('SRCS', '').split(',') if x.strip()]
+          print('matrix=' + json.dumps({'src': [i for i in ids if not want or i in want]}))
+          PY
+  prep:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    concurrency: { group: 'prep-${{ matrix.src }}', cancel-in-progress: false }
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      BUDGET_MIN: '320'
+      PYTHONIOENCODING: utf-8
+      MAXS: ${{ inputs.max_shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: pip -q install huggingface_hub tokenizers
+      - run: |
+          ARGS="--source ${{ matrix.src }}"; [ -n "$MAXS" ] && ARGS="$ARGS --max-shards $MAXS"
+          python3 tools/data/prepare.py $ARGS
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'rep-${{ matrix.src }}', path: /tmp/nawa-prep/prep-report.json, if-no-files-found: ignore }
