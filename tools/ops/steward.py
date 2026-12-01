@@ -136,6 +136,9 @@ def tick():
         q3, j3, n3 = ladder_step(q, q2, runs, ks, t)
         if n3: q2, job, note = q3, j3, n3
     print('[%s] %s | Kaggle: %s' % (iso(t), note, ks.strip()[-60:]), flush=True)
+    if job is None and 'تهدئة' in note and 'ladder' in q and q['ladder'].get('station') in ('train', 'eval'):
+        # GPU محجوبة (حصة/فشل): لا يُترك المعالج عاطلًا؛ تستمر محطة البيانات ريثما تنقضي التهدئة (لا تمسّ الطابور)
+        r = sh('gh', 'workflow', 'run', 'ingest.yml', '--ref', 'main'); print('استيعاب أثناء التهدئة:', 'أُرسل' if not r.returncode else (r.stderr or r.stdout)[-120:], flush=True)
     if q2 == q: return
     save(q2)
     if not publish('المناوب: ' + note): print('تعذّر دفع الطابور؛ أُعيد الحكم لاحقًا', flush=True); return
