@@ -13,7 +13,7 @@
    "commercial_ok": true,
    "weight": 1,
    "tag": "general",
-   "per_run": 150000
+   "per_run": 500000
   },
   {
    "id": "wikisource_ar",
@@ -26,7 +26,7 @@
    "commercial_ok": true,
    "weight": 2,
    "tag": "classical",
-   "per_run": 150000
+   "per_run": 500000
   },
   {
    "id": "fineweb2_arb",
@@ -39,7 +39,7 @@
    "commercial_ok": true,
    "weight": 1,
    "tag": "web",
-   "per_run": 200000
+   "per_run": 500000
   },
   {
    "id": "openiti",
@@ -90,7 +90,7 @@
    "commercial_ok": true,
    "weight": 1,
    "tag": "web",
-   "per_run": 300000
+   "per_run": 500000
   },
   {
    "id": "fineweb2_arz",
@@ -103,7 +103,7 @@
    "commercial_ok": true,
    "weight": 1,
    "tag": "dialect",
-   "per_run": 150000
+   "per_run": 500000
   },
   {
    "id": "wikipedia_arz",
@@ -116,7 +116,7 @@
    "commercial_ok": true,
    "weight": 1,
    "tag": "dialect",
-   "per_run": 150000
+   "per_run": 500000
   }
  ]
 }

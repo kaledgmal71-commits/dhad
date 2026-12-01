@@ -17,15 +17,25 @@ def hf():
     return HfApi(token=TOKEN)
 
 
-def load_state():
+def load_state(only=None):
     from huggingface_hub import hf_hub_download
     api = hf()
     try: api.create_repo(REPO, repo_type='dataset', private=True, exist_ok=True)
     except Exception as e: print('create_repo', repr(e)[:120], flush=True)
     st = {'sources': {}, 'totals': {}}; seen = b''
-    try: st = json.load(open(hf_hub_download(REPO, 'state.json', repo_type='dataset', token=TOKEN, local_dir=WORK + '/dl')))
+    def dl(name):
+        return hf_hub_download(REPO, name, repo_type='dataset', token=TOKEN, local_dir=WORK + '/dl')
+    if only:   # وضع التوازي: حالة وبصمات لكل مصدر على حدة فلا تتزاحم المهام؛ الأصل القديم المشترك يُورَّث مرة واحدة
+        try: st = json.load(open(dl('state/%s.json' % only))); seen = open(dl('seen/%s.bin' % only), 'rb').read()
+        except Exception:
+            try: old = json.load(open(dl('state.json'))); st = {'sources': {only: old['sources'][only]} if only in old.get('sources', {}) else {}, 'totals': {}}
+            except Exception: print('حالة جديدة', flush=True)
+            try: seen = open(dl('seen.bin'), 'rb').read()
+            except Exception: pass
+        return st, {seen[i:i + 8] for i in range(0, len(seen) - 7, 8)}
+    try: st = json.load(open(dl('state.json')))
     except Exception: print('حالة جديدة', flush=True)
-    try: seen = open(hf_hub_download(REPO, 'seen.bin', repo_type='dataset', token=TOKEN, local_dir=WORK + '/dl'), 'rb').read()
+    try: seen = open(dl('seen.bin'), 'rb').read()
     except Exception: pass
     return st, {seen[i:i + 8] for i in range(0, len(seen) - 7, 8)}
 
@@ -70,7 +80,7 @@ def openiti_docs(s, done):
 
 def main():
     only = sys.argv[sys.argv.index('--source') + 1] if '--source' in sys.argv else None
-    st, seen = load_state(); s = pick(st, only); ss = st['sources'].setdefault(s['id'], {'offset': 0, 'docs_out': 0, 'chars_out': 0, 'runs': 0, 'centuries_done': []})
+    st, seen = load_state(only); s = pick(st, only); ss = st['sources'].setdefault(s['id'], {'offset': 0, 'docs_out': 0, 'chars_out': 0, 'runs': 0, 'centuries_done': []})
     n = int(sys.argv[sys.argv.index('--max-docs') + 1]) if '--max-docs' in sys.argv else s.get('per_run', 100000)
     print('المصدر', s['id'], 'من', ss['offset'], 'حتى', n, 'وثيقة', flush=True)
     dd = P.Dedup(seen); cnt = [0]
@@ -93,8 +103,9 @@ def main():
     print('مقبول', stat['out'], 'من', stat['in'], '| أحرف', stat['chars_out'], '| مرفوض', stat['rej'], '| الإجمالي', tot, flush=True)
     api = hf()
     if stat['out']: api.upload_file(path_or_fileobj=sp, path_in_repo=shard, repo_id=REPO, repo_type='dataset')
-    api.upload_file(path_or_fileobj=WORK + '/seen.bin', path_in_repo='seen.bin', repo_id=REPO, repo_type='dataset')
-    api.upload_file(path_or_fileobj=WORK + '/state.json', path_in_repo='state.json', repo_id=REPO, repo_type='dataset')   # آخرًا: لا يتقدّم المؤشر إلا بعد رفع الشظية
+    sd, so = ('seen/%s.bin' % s['id'], 'state/%s.json' % s['id']) if only else ('seen.bin', 'state.json')
+    api.upload_file(path_or_fileobj=WORK + '/seen.bin', path_in_repo=sd, repo_id=REPO, repo_type='dataset')
+    api.upload_file(path_or_fileobj=WORK + '/state.json', path_in_repo=so, repo_id=REPO, repo_type='dataset')   # آخرًا: لا يتقدّم المؤشر إلا بعد رفع الشظية
     # مقاييس عامة صغيرة (بلا نص) تُنشر على builder-results للنافذة الحية
     pub = {'updated': st['updated'], 'totals': tot, 'sources': {k: {x: v[x] for x in ('docs_out', 'chars_out', 'runs', 'offset', 'license', 'commercial_ok')} for k, v in st['sources'].items()}, 'log': st['log'][-20:]}
     json.dump(pub, open(WORK + '/data-metrics.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)

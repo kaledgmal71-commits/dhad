@@ -1,0 +1,16 @@
+# يجمع حالات المصادر (state/*.json وstate.json القديم) في مقاييس واحدة تُنشر للنافذة الحية. لا نص هنا.
+import os, json, glob, datetime as dt
+from huggingface_hub import HfApi, hf_hub_download
+REG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sources.json'), encoding='utf8')); REPO = REG['hf_repo']; TOK = os.environ.get('HF_TOKEN')
+api = HfApi(token=TOK); src = {}; log = []
+files = api.list_repo_files(REPO, repo_type='dataset')
+def get(n): return json.load(open(hf_hub_download(REPO, n, repo_type='dataset', token=TOK, local_dir='/tmp/agg')))
+if 'state.json' in files:
+    o = get('state.json'); src.update(o.get('sources', {})); log += o.get('log', [])
+for f in files:
+    if f.startswith('state/') and f.endswith('.json'):
+        o = get(f); src.update(o.get('sources', {})); log += o.get('log', [])   # الأحدث (لكل مصدر) يغلب القديم
+log = sorted(log, key=lambda x: x['t'])[-20:]
+tot = {'docs': sum(v['docs_out'] for v in src.values()), 'chars': sum(v['chars_out'] for v in src.values()), 'sources': len(src)}
+pub = {'updated': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'totals': tot, 'sources': {k: {x: v.get(x) for x in ('docs_out', 'chars_out', 'runs', 'offset', 'license', 'commercial_ok')} for k, v in src.items()}, 'log': log}
+os.makedirs('/tmp/nawa-data', exist_ok=True); json.dump(pub, open('/tmp/nawa-data/data-metrics.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1); print(tot)

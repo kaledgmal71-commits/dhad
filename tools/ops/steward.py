@@ -62,7 +62,7 @@ def sh(*a):
 def gh_runs():
     """تشغيلات train.yml وingest.yml معًا: أي منها نشط يمنع الإرسال، ويُحكم على الأحدث بعد الإرسال."""
     out = []
-    for wf in ('train.yml', 'ingest.yml'):
+    for wf in ('train.yml', 'ingest.yml', 'ingest-par.yml'):
         p = sh('gh', 'run', 'list', '--workflow', wf, '--limit', '12', '--json', 'databaseId,status,conclusion,createdAt')
         try:
             if p.returncode != 0: return None
@@ -138,7 +138,7 @@ def tick():
     print('[%s] %s | Kaggle: %s' % (iso(t), note, ks.strip()[-60:]), flush=True)
     if job is None and 'تهدئة' in note and 'ladder' in q and q['ladder'].get('station') in ('train', 'eval'):
         # GPU محجوبة (حصة/فشل): لا يُترك المعالج عاطلًا؛ تستمر محطة البيانات ريثما تنقضي التهدئة (لا تمسّ الطابور)
-        r = sh('gh', 'workflow', 'run', 'ingest.yml', '--ref', 'main'); print('استيعاب أثناء التهدئة:', 'أُرسل' if not r.returncode else (r.stderr or r.stdout)[-120:], flush=True)
+        r = sh('gh', 'workflow', 'run', 'ingest-par.yml', '--ref', 'main'); print('استيعاب أثناء التهدئة:', 'أُرسل' if not r.returncode else (r.stderr or r.stdout)[-120:], flush=True)
     if q2 == q: return
     save(q2)
     if not publish('المناوب: ' + note): print('تعذّر دفع الطابور؛ أُعيد الحكم لاحقًا', flush=True); return

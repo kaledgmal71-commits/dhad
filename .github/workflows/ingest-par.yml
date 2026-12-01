@@ -1,0 +1,65 @@
+name: ingest-par
+# محطة البيانات المتوازية: مهمة لكل مصدر في آنٍ واحد (حالة وبصمات لكل مصدر)، ثم تجميع المقاييس للنافذة الحية.
+on:
+  workflow_dispatch:
+    inputs:
+      sources: { description: 'مصادر مفصولة بفاصلة (فارغ = كل المصادر)', default: '' }
+      max_docs: { description: 'أقصى وثائق لكل مصدر (فارغ = حسب السجل)', default: '' }
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { matrix: '${{ steps.m.outputs.matrix }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        env: { SRCS: '${{ inputs.sources }}' }
+        run: |
+          python3 - <<'PY' >> $GITHUB_OUTPUT
+          import json, os
+          ids = [s['id'] for s in json.load(open('tools/data/sources.json', encoding='utf8'))['sources']]
+          want = [x.strip() for x in os.environ.get('SRCS', '').split(',') if x.strip()]
+          print('matrix=' + json.dumps({'src': [i for i in ids if not want or i in want]}))
+          PY
+  ingest:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    concurrency: { group: 'ingest-${{ matrix.src }}', cancel-in-progress: false }
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      BUDGET_MIN: '320'
+      PYTHONIOENCODING: utf-8
+      MAXD: ${{ inputs.max_docs }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip -q install datasets huggingface_hub
+      - run: python3 tools/data/test_process.py
+      - run: |
+          ARGS="--source ${{ matrix.src }}"
+          [ -n "$MAXD" ] && ARGS="$ARGS --max-docs $MAXD"
+          python3 tools/data/ingest.py $ARGS
+  publish:
+    needs: ingest
+    if: always()
+    runs-on: ubuntu-latest
+    concurrency: { group: ingest-publish, cancel-in-progress: false }
+    env: { HF_TOKEN: '${{ secrets.HF_TOKEN }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip -q install huggingface_hub
+      - run: python3 tools/data/aggregate.py
+      - run: |
+          git config user.name nawa-builder; git config user.email builder@nawa.local
+          git fetch origin builder-results 2>/dev/null && git checkout -B builder-results origin/builder-results || { git checkout --orphan builder-results; git rm -rfq .; }
+          mkdir -p lm; cp /tmp/nawa-data/data-metrics.json lm/data-metrics.json
+          git add lm; git commit -qm "مقاييس محطة البيانات (متوازية)" || echo "لا جديد"
+          git pull -q --rebase origin builder-results || true; git push origin builder-results

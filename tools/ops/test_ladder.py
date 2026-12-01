@@ -14,8 +14,8 @@ st, n = L.on_done(S, st, j, {}, 't'); j = L.next_job(S, st); check(st['station']
 # ٣) بلا عتبات مسجَّلة (الأساس): ينجح ويسجّل عتبات م٢ من مقاييسه
 m1 = {'val_loss': 2.0, 'pair_acc_Q': 0.99, 'pair_acc_H': 0.98}
 st, n = L.on_done(S, st, j, m1, 't'); check(st['level'] == 2 and st['thresholds'] == {'pair_acc_Q_min': 0.98, 'pair_acc_H_min': 0.97}, 'ارتقاء وتسجيل عتبات')
-# ٣ب) بعد الارتقاء تبدأ محطة البيانات (ingest.yml) ثم التدريب
-j = L.next_job(S, st); check(j['id'] == 'L2-data-1' and j['workflow'] == 'ingest.yml' and st['station'] == 'data', 'محطة البيانات أولًا')
+# ٣ب) بعد الارتقاء تبدأ محطة البيانات (ingest-par.yml) ثم التدريب
+j = L.next_job(S, st); check(j['id'] == 'L2-data-1' and j['workflow'] == 'ingest-par.yml' and st['station'] == 'data', 'محطة البيانات أولًا')
 st, _ = L.on_done(S, st, j, {}, 't'); j = L.next_job(S, st); check(j['id'] == 'L2-data-2', 'جرعة ثانية')
 st, _ = L.on_done(S, st, j, {}, 't'); check(st['station'] == 'train', 'بعد الجرعات إلى التدريب')
 # ٤) المستوى ٢ مفتوح (لا ميزات مطلوبة)؛ وتدريبه يبدأ من أوزان م١

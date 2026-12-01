@@ -37,7 +37,7 @@ def next_job(spec, st):
     if l is None: return None
     if l['id'] != st['level']: st['level'] = l['id']; st['station'] = 'data'; st['data_done'] = 0
     if st['station'] == 'data':   # محطة البيانات: جرعات استيعاب (المصدر الأقل استيعابًا بوزنه) قبل تدريب المستوى
-        return {'id': 'L%d-data-%d' % (l['id'], st.get('data_done', 0) + 1), 'workflow': 'ingest.yml', 'inputs': {}, 'ladder': {'level': l['id'], 'station': 'data'}}
+        return {'id': 'L%d-data-%d' % (l['id'], st.get('data_done', 0) + 1), 'workflow': 'ingest-par.yml', 'inputs': {}, 'ladder': {'level': l['id'], 'station': 'data'}}
     ins = {k: str(v) for k, v in l['train'].items()}
     repo = repo_of(spec, l['id'])
     if st['station'] == 'train':

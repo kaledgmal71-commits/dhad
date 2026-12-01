@@ -30,7 +30,7 @@ t2b = t2 + dt.timedelta(minutes=3); q, j, n = step(q, t2b, [run(t + dt.timedelta
 # ٤) مقاييس سليمة: ارتقاء إلى م٢ وإرسال تدريبه
 S.read_metrics = lambda repo: {'val_loss': 2.0, 'pair_acc_Q': 0.99, 'pair_acc_H': 0.98}
 t3 = t2b + dt.timedelta(minutes=60); q, j, n = step(q, t3, [run(t2b + dt.timedelta(seconds=20))])
-check(j and j['id'] == 'L2-data-1' and j['workflow'] == 'ingest.yml' and q['ladder']['level'] == 2 and q['ladder']['thresholds'].get('pair_acc_Q_min') == 0.98, 'ارتقاء إلى م٢ ثم بيانات: ' + n)
+check(j and j['id'] == 'L2-data-1' and j['workflow'] == 'ingest-par.yml' and q['ladder']['level'] == 2 and q['ladder']['thresholds'].get('pair_acc_Q_min') == 0.98, 'ارتقاء إلى م٢ ثم بيانات: ' + n)
 t3b = t3 + dt.timedelta(minutes=40); q, j, n = step(q, t3b, [run(t3 + dt.timedelta(seconds=20))]); check(j and j['id'] == 'L2-data-2', 'جرعة بيانات ثانية: ' + n)
 t3c = t3b + dt.timedelta(minutes=40); q, j, n = step(q, t3c, [run(t3b + dt.timedelta(seconds=20))]); check(j and j['id'] == 'L2-train', 'ثم تدريب م٢: ' + n)
 check(j['inputs']['init_repo'] == 'kaledgmal/nawa-L1' and j['inputs']['hf_repo'] == 'kaledgmal/nawa-L2', 'م٢ يبدأ من أوزان م١ ويحفظ باسمه')
