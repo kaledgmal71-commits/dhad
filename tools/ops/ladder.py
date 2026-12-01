@@ -36,6 +36,8 @@ def next_job(spec, st):
     l, _ = open_level(spec, st)
     if l is None: return None
     if l['id'] != st['level']: st['level'] = l['id']; st['station'] = 'data'; st['data_done'] = 0
+    if st['station'] == 'prep':   # محطة التجهيز: عتاد نواة على الشظايا الخام قبل التدريب
+        return {'id': 'L%d-prep' % l['id'], 'workflow': 'prepare.yml', 'inputs': {}, 'ladder': {'level': l['id'], 'station': 'prep'}}
     if st['station'] == 'data':   # محطة البيانات: جرعات استيعاب (المصدر الأقل استيعابًا بوزنه) قبل تدريب المستوى
         return {'id': 'L%d-data-%d' % (l['id'], st.get('data_done', 0) + 1), 'workflow': 'ingest-par.yml', 'inputs': {}, 'ladder': {'level': l['id'], 'station': 'data'}}
     ins = {k: str(v) for k, v in l['train'].items()}
@@ -98,8 +100,10 @@ def on_done(spec, st, item, metrics, t):
     if lv != st['level']: return st, 'عنصر من مستوى قديم'
     if sta == 'data':
         st['data_done'] = st.get('data_done', 0) + 1
-        if st['data_done'] >= spec.get('data_runs_per_level', 2): st['station'] = 'train'; st['data_done'] = 0
+        if st['data_done'] >= spec.get('data_runs_per_level', 2): st['station'] = 'prep'; st['data_done'] = 0
         return st, 'جرعة بيانات للمستوى %d (%d)' % (lv, st['data_done'])
+    if sta == 'prep':
+        st['station'] = 'train'; return st, 'اكتمل تجهيز بيانات المستوى %d' % lv
     if sta == 'train':
         st['station'] = 'eval'; return st, 'انتهى تدريب المستوى %d؛ إلى التقييم' % lv
     ok, why = judge(st['thresholds'], metrics)

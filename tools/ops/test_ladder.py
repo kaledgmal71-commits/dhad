@@ -17,7 +17,9 @@ st, n = L.on_done(S, st, j, m1, 't'); check(st['level'] == 2 and st['thresholds'
 # ٣ب) بعد الارتقاء تبدأ محطة البيانات (ingest-par.yml) ثم التدريب
 j = L.next_job(S, st); check(j['id'] == 'L2-data-1' and j['workflow'] == 'ingest-par.yml' and st['station'] == 'data', 'محطة البيانات أولًا')
 st, _ = L.on_done(S, st, j, {}, 't'); j = L.next_job(S, st); check(j['id'] == 'L2-data-2', 'جرعة ثانية')
-st, _ = L.on_done(S, st, j, {}, 't'); check(st['station'] == 'train', 'بعد الجرعات إلى التدريب')
+st, _ = L.on_done(S, st, j, {}, 't'); check(st['station'] == 'prep', 'بعد الجرعات إلى التجهيز')
+j = L.next_job(S, st); check(j['id'] == 'L2-prep' and j['workflow'] == 'prepare.yml', 'محطة التجهيز')
+st, _ = L.on_done(S, st, j, {}, 't'); check(st['station'] == 'train', 'بعد التجهيز إلى التدريب')
 # ٤) المستوى ٢ مفتوح (لا ميزات مطلوبة)؛ وتدريبه يبدأ من أوزان م١
 j = L.next_job(S, st); check(j['id'] == 'L2-train' and j['inputs']['init_repo'] == 'kaledgmal/nawa-L1', 'م٢ يبدأ من م١')
 # ٥) فشل البوابة: لا ارتقاء، محاولة إضافية

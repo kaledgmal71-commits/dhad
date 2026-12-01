@@ -62,7 +62,7 @@ def sh(*a):
 def gh_runs():
     """تشغيلات train.yml وingest.yml معًا: أي منها نشط يمنع الإرسال، ويُحكم على الأحدث بعد الإرسال."""
     out = []
-    for wf in ('train.yml', 'ingest.yml', 'ingest-par.yml'):
+    for wf in ('train.yml', 'ingest.yml', 'ingest-par.yml', 'prepare.yml'):
         p = sh('gh', 'run', 'list', '--workflow', wf, '--limit', '12', '--json', 'databaseId,status,conclusion,createdAt')
         try:
             if p.returncode != 0: return None

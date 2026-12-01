@@ -110,15 +110,20 @@ if os.environ.get('HF_TOKEN') and os.environ.get('STATION', '1') == '1':
     try:
         import gzip
         from huggingface_hub import HfApi, hf_hub_download
-        api = HfApi(token=os.environ['HF_TOKEN']); files = [f for f in api.list_repo_files('kaledgmal/nawa-data', repo_type='dataset') if f.startswith('data/') and f.endswith('.jsonl.gz')]
-        stt = json.load(open(hf_hub_download('kaledgmal/nawa-data', 'state.json', repo_type='dataset', token=os.environ['HF_TOKEN'], local_dir=SRC)))
+        api = HfApi(token=os.environ['HF_TOKEN']); allf = api.list_repo_files('kaledgmal/nawa-data', repo_type='dataset')
+        reg = {x['id']: x for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'sources.json'), encoding='utf8'))['sources']}   # الأوزان والتراخيص من السجل لا من حالة قديمة
+        raw = {f[5:] for f in allf if f.startswith('data/') and f.endswith('.jsonl.gz')}; prepd = {f[5:] for f in allf if f.startswith('prep/') and f.endswith('.jsonl.gz')}
+        use = sorted(('prep/' + r) if r in prepd else ('data/' + r) for r in raw)   # المجهّزة أولى بالاستعمال؛ الخام احتياطًا
         by = collections.defaultdict(list)
-        for f in files: by[f.split('/')[1]].append(f)
+        for f in use: by[f.split('/')[1]].append(f)
         for src, fs_ in by.items():
-            meta = stt['sources'].get(src, {})
+            meta = reg.get(src, {})
             w, f = writer('st_' + src, dict(license=meta.get('license', '?'), tag=meta.get('tag', 'station'), rep=int(meta.get('weight', 1)), source='kaledgmal/nawa-data:' + src, commercial_ok=meta.get('commercial_ok', False), cap_mb=int(os.environ.get('STATION_MB') or 300)))
-            for fn in sorted(fs_):
-                for ln in gzip.open(hf_hub_download('kaledgmal/nawa-data', fn, repo_type='dataset', token=os.environ['HF_TOKEN'], local_dir=SRC), 'rt', encoding='utf8'): w(json.loads(ln)['text'])
+            for fn in fs_:
+                for ln in gzip.open(hf_hub_download('kaledgmal/nawa-data', fn, repo_type='dataset', token=os.environ['HF_TOKEN'], local_dir=SRC), 'rt', encoding='utf8'):
+                    d = json.loads(ln)
+                    if 'lat' in d and (d['lat'] > 0.25 or d['w'] < 30): continue   # انتقاء بحقول التجهيز: لاتينية غالبة أو قِصَر
+                    w(d['text'])
             f.close()
     except Exception as e: print('محطة البيانات تعذّرت', repr(e)[:200], flush=True)
 json.dump(manifest, open(DATA + '/manifest.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
