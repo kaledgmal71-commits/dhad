@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-01T01:39:18Z",
+ "updated": "2026-12-01T08:28:51Z",
  "totals": {
-  "docs": 2914,
-  "chars": 38324380,
-  "sources": 1,
-  "seen_hashes": 2914
+  "docs": 40083,
+  "chars": 586913193,
+  "sources": 2,
+  "seen_hashes": 40083
  },
  "sources": {
   "wikipedia_ar": {
@@ -12,6 +12,14 @@
    "chars_out": 38324380,
    "runs": 1,
    "offset": 3000,
+   "license": "CC-BY-SA-3.0/GFDL",
+   "commercial_ok": true
+  },
+  "wikisource_ar": {
+   "docs_out": 37169,
+   "chars_out": 548588813,
+   "runs": 1,
+   "offset": 38235,
    "license": "CC-BY-SA-3.0/GFDL",
    "commercial_ok": true
   }
@@ -31,6 +39,23 @@
    "exact_dup": 0,
    "near_dup": 0,
    "minutes": 1.3
+  },
+  {
+   "t": "2026-12-01T08:28:51Z",
+   "source": "wikisource_ar",
+   "read": 38235,
+   "kept": 37169,
+   "chars": 548588813,
+   "rejected": {
+    "قصير": 822,
+    "غير عربي": 5,
+    "تكرار أسطر": 91,
+    "مكرر": 147,
+    "رموز": 1
+   },
+   "exact_dup": 21,
+   "near_dup": 126,
+   "minutes": 14.8
   }
  ]
 }
