@@ -20,7 +20,7 @@ def writer(name, meta):
     def w(doc):
         doc = doc.strip()
         if len(doc) < 20 or ar_ratio(doc) < 0.6: return
-        if st['chars'] > MAXMB * 1e6: return
+        if st['chars'] > st.get('cap_mb', MAXMB) * 1e6: return
         f.write(doc + '\n\n'); st['docs'] += 1; st['chars'] += len(doc)
     return w, f
 # ١) الحديث (ODbL: للتدريب والإحصاء فقط)
@@ -105,5 +105,21 @@ if os.environ.get('LIB'):
                 w(m[0] + (' — ' + m[1] if m[1] else '') + '\n' + zlib.decompress(b[2 + ml:]).decode('utf8'))
             f.close()
         except Exception as e: print('lib تعذّر', sh_, e, flush=True)
+# ٧) محطة البيانات (kaledgmal/nawa-data): شظايا مُطبَّعة ومنقّاة ومنزوعة التكرار، يوزَّن كل مصدر بوزنه في state.json. تُقرأ كلها ما دام الحدّ المسموح
+if os.environ.get('HF_TOKEN') and os.environ.get('STATION', '1') == '1':
+    try:
+        import gzip
+        from huggingface_hub import HfApi, hf_hub_download
+        api = HfApi(token=os.environ['HF_TOKEN']); files = [f for f in api.list_repo_files('kaledgmal/nawa-data', repo_type='dataset') if f.startswith('data/') and f.endswith('.jsonl.gz')]
+        stt = json.load(open(hf_hub_download('kaledgmal/nawa-data', 'state.json', repo_type='dataset', token=os.environ['HF_TOKEN'], local_dir=SRC)))
+        by = collections.defaultdict(list)
+        for f in files: by[f.split('/')[1]].append(f)
+        for src, fs_ in by.items():
+            meta = stt['sources'].get(src, {})
+            w, f = writer('st_' + src, dict(license=meta.get('license', '?'), tag=meta.get('tag', 'station'), rep=int(meta.get('weight', 1)), source='kaledgmal/nawa-data:' + src, commercial_ok=meta.get('commercial_ok', False), cap_mb=int(os.environ.get('STATION_MB') or 300)))
+            for fn in sorted(fs_):
+                for ln in gzip.open(hf_hub_download('kaledgmal/nawa-data', fn, repo_type='dataset', token=os.environ['HF_TOKEN'], local_dir=SRC), 'rt', encoding='utf8'): w(json.loads(ln)['text'])
+            f.close()
+    except Exception as e: print('محطة البيانات تعذّرت', repr(e)[:200], flush=True)
 json.dump(manifest, open(DATA + '/manifest.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 for k, v in manifest.items(): print(f"{k}: {v['docs']} وثيقة، {v['chars']/1e6:.1f}M حرف، {v['license']}", flush=True)

@@ -8,7 +8,7 @@ LF = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ladder.json')
 def load(): return json.load(open(LF, encoding='utf8'))
 
 
-def new_state(): return {'level': 1, 'station': 'train', 'features': [], 'history': [], 'thresholds': {}, 'attempts': {}, 'best': {}}
+def new_state(): return {'level': 1, 'station': 'data', 'data_done': 0, 'features': [], 'history': [], 'thresholds': {}, 'attempts': {}, 'best': {}}
 
 
 def level_def(spec, n):
@@ -35,7 +35,9 @@ def next_job(spec, st):
     """المهمة المطلوب إرسالها الآن، أو None إن لم يُفتح مستوى (فيستمر التدريب الدائم القديم)."""
     l, _ = open_level(spec, st)
     if l is None: return None
-    if l['id'] != st['level']: st['level'] = l['id']; st['station'] = 'train'
+    if l['id'] != st['level']: st['level'] = l['id']; st['station'] = 'data'; st['data_done'] = 0
+    if st['station'] == 'data':   # محطة البيانات: جرعات استيعاب (المصدر الأقل استيعابًا بوزنه) قبل تدريب المستوى
+        return {'id': 'L%d-data-%d' % (l['id'], st.get('data_done', 0) + 1), 'workflow': 'ingest.yml', 'inputs': {}, 'ladder': {'level': l['id'], 'station': 'data'}}
     ins = {k: str(v) for k, v in l['train'].items()}
     repo = repo_of(spec, l['id'])
     if st['station'] == 'train':
@@ -94,12 +96,16 @@ def on_done(spec, st, item, metrics, t):
     """يُستدعى حين ينجح عنصر سلّمي. يعيد (الحالة الجديدة، ملاحظة). الفشل التقني تعالجه إعادة المحاولة في steward."""
     st = json.loads(json.dumps(st)); lv = item['ladder']['level']; sta = item['ladder']['station']
     if lv != st['level']: return st, 'عنصر من مستوى قديم'
+    if sta == 'data':
+        st['data_done'] = st.get('data_done', 0) + 1
+        if st['data_done'] >= spec.get('data_runs_per_level', 2): st['station'] = 'train'; st['data_done'] = 0
+        return st, 'جرعة بيانات للمستوى %d (%d)' % (lv, st['data_done'])
     if sta == 'train':
         st['station'] = 'eval'; return st, 'انتهى تدريب المستوى %d؛ إلى التقييم' % lv
     ok, why = judge(st['thresholds'], metrics)
     st['history'].append({'level': lv, 'ok': ok, 'metrics': metrics, 'thresholds': st['thresholds'], 'why': why, 't': t})
     if ok:
-        st['best'] = metrics; st['last_repo'] = repo_of(spec, lv); st['level'] = lv + 1; st['station'] = 'train'; st['attempts'] = {}
+        st['best'] = metrics; st['last_repo'] = repo_of(spec, lv); st['level'] = lv + 1; st['station'] = 'data'; st['data_done'] = 0; st['attempts'] = {}
         nl, _ = open_level(spec, st); st['thresholds'] = register_thresholds(spec, metrics, nl)
         return st, 'نجح المستوى %d؛ ارتقاء إلى %d بعتبات %s' % (lv, lv + 1, json.dumps(st['thresholds'], ensure_ascii=False))
     n = st['attempts'].get(str(lv), 0) + 1; st['attempts'][str(lv)] = n; st['station'] = 'train'

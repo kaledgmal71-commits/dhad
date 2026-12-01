@@ -1,6 +1,6 @@
 // صفحات نواة الخاصة: دروس نواة، دليل نواة، شروح مكوّناتها بالرسوم. شريط نواة وتبويباتها هنا لا تبويبات ضاد.
 const SITE = process.env.SITE_URL || 'https://dhad-lang-beta.vercel.app';
-const TABS = [['/nawa/', 'المحادثة'], ['/nawa/learn/', 'دروس'], ['/nawa/guide/', 'الدليل'], ['/nawa/explain/', 'الشروح']];
+const TABS = [['/nawa/', 'المحادثة'], ['/nawa/learn/', 'دروس'], ['/nawa/guide/', 'الدليل'], ['/nawa/explain/', 'الشروح'], ['/nawa/live/', 'مباشر']];
 const ICON = "data:image/svg+xml," + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='96' fill='#9a6b12'/><text x='256' y='372' font-family='Cairo,Tahoma,sans-serif' font-size='320' font-weight='800' text-anchor='middle' fill='white'>ن</text></svg>");
 const CONN_SVG = '<svg viewBox="0 0 24 24"><path d="M9 7V3m6 4V3M7 11h10v3a5 5 0 0 1-10 0v-3zM12 19v2"/></svg>';
 const { lbar } = require('./layers.js');
@@ -117,4 +117,69 @@ ${comp('ضاد/نواة_حوار', 'الحوار', 'يميّز السلام وا
 ${comp('ضاد/مصفوفات', 'المصفوفات', 'مصفوفات متعددة الأبعاد: الأشكال والبثّ كما في NumPy والضرب والاختزال. إعادة التشكيل تشارك البيانات بلا نسخ.', 'تمثيل: بيانات مسطحة وشكل')}
 ${comp('ضاد/تفاضل', 'التفاضل التلقائي', 'كل عملية تبني عقدة، والانتشار العكسي يرتّبها طوبولوجيًا ويراكم التدرجات. تُتحقَّق التدرجات بالفروق المنتهية في الاختبارات.', 'يدخل: خسارة · يخرج: تدرجات الأوزان')}</div>`);
 
-module.exports = { header, pages: { 'nawa/learn/index.html': LEARN, 'nawa/guide/index.html': GUIDE, 'nawa/explain/index.html': EXPLAIN }, urls: ['/nawa/learn/', '/nawa/guide/', '/nawa/explain/'] };
+
+// ---------- نافذة مباشرة: تقرأ حالة العمل الدائم من المستودع العام (raw + واجهة Actions) وتحدّث نفسها ----------
+const LIVE_CSS = `<style>
+.lv{display:grid;gap:14px;margin-top:8px}.lv .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.lv .card{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:16px 18px}
+.lv .card h3{margin:0 0 8px;font-size:16px}.lv .st{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
+.lv .dot{width:12px;height:12px;border-radius:50%;background:#999;flex:none}.lv .dot.on{background:#2e9e5b;box-shadow:0 0 0 0 rgba(46,158,91,.6);animation:p 1.8s infinite}.lv .dot.off{background:#c0392b}
+@keyframes p{70%{box-shadow:0 0 0 10px rgba(46,158,91,0)}100%{box-shadow:0 0 0 0 rgba(46,158,91,0)}}
+.lv .k{color:var(--muted,#7a7468);font-size:13.5px}.lv .v{font-weight:700}.lv table{width:100%;border-collapse:collapse;font-size:14px}
+.lv td,.lv th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}.lv th{font-weight:700;color:var(--muted,#7a7468)}
+.lv pre{margin:0;white-space:pre-wrap;word-break:break-word;font:12.5px/1.6 ui-monospace,Menlo,monospace;max-height:260px;overflow:auto;direction:ltr;text-align:left}
+.lv .ok{color:#2e9e5b}.lv .bad{color:#c0392b}.lv .bar{height:8px;border-radius:6px;background:var(--line);overflow:hidden}.lv .bar i{display:block;height:100%;background:var(--acc)}
+</style>`;
+const LIVE_JS = `<script>(function(){
+var R='https://raw.githubusercontent.com/kaledgmal71-commits/dhad/',A='https://api.github.com/repos/kaledgmal71-commits/dhad/';
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ago(t){if(!t)return '—';var s=Math.max(0,(Date.now()-new Date(t).getTime())/1000);if(s<90)return 'قبل لحظات';if(s<5400)return 'قبل '+Math.round(s/60)+' دقيقة';if(s<172800)return 'قبل '+Math.round(s/3600)+' ساعة';return 'قبل '+Math.round(s/86400)+' يوم'}
+function dur(t){if(!t)return '—';var m=Math.round((Date.now()-new Date(t).getTime())/60000);return m<60?m+' د':Math.floor(m/60)+' س '+(m%60)+' د'}
+function num(n){return Number(n||0).toLocaleString('ar-EG')}
+function get(u,j){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return j?r.json():r.text()})}
+var NAMES={'steward':'المناوب','train':'التدريب','ingest':'محطة البيانات','builder':'خط التحقق','collect':'الجمع'};
+function render(q,m,runs,log){
+  var act=(runs||[]).filter(function(r){return r.status==='in_progress'||r.status==='queued'});
+  var alive=runs?act.length>0:!!(q&&q.running), last=(runs&&runs[0])?runs[0].updated_at:null;
+  $('state').innerHTML='<span class="dot '+(alive?'on':'off')+'"></span><span>'+(alive?'تعمل الآن':'لا نشاط ظاهر')+'</span>';
+  $('stateSub').textContent=alive?(runs?act.length+' مهمة جارية: '+act.map(function(r){return NAMES[r.name]||r.name}).filter(function(x,i,a){return a.indexOf(x)===i}).join('، '):'تدريب جارٍ'):(runs?'آخر نشاط '+ago(last):'تعذّرت قراءة التشغيلات الآن');
+  var run=q&&q.running;
+  $('train').innerHTML=run?('<div class="v">'+esc(run.id)+'</div><div class="k">المحاولة '+esc(run.tries||1)+' · أُرسل '+ago(run.dispatched)+' · مدّته '+dur(run.dispatched)+'</div><div class="k">'+esc(Object.keys(run.inputs||{}).filter(function(k){return /preset|hours|steps|lib|hf_repo|muon/.test(k)}).map(function(k){return k+'='+run.inputs[k]}).join(' · '))+'</div>'):'<div class="k">لا تدريب جارٍ في هذه اللحظة'+(q&&q.hold_until?'؛ تهدئة حتى '+esc(q.hold_until):'')+'</div>';
+  var L=q&&q.ladder;
+  if(L){var h=(L.history||[]).slice(-6).reverse().map(function(x){return '<tr><td>'+x.level+'</td><td class="'+(x.ok?'ok':'bad')+'">'+(x.ok?'اجتاز':'لم يجتز')+'</td><td>'+esc(ago(x.t))+'</td></tr>'}).join('');
+    $('ladder').innerHTML='<div class="st">المستوى '+num(L.level)+'</div><div class="k">المحطة: '+({train:'تدريب',eval:'تقييم'}[L.station]||esc(L.station))+'</div>'+(Object.keys(L.attempts||{}).length?'<div class="k">محاولات إعادة: '+Object.keys(L.attempts).map(function(k){return 'م'+k+'×'+L.attempts[k]}).join('، ')+'</div>':'')+(L.stuck?'<div class="bad">تعثّر المستوى '+L.stuck.level+' (للتدخل)</div>':'')+(h?'<table><tr><th>مستوى</th><th>الحكم</th><th>متى</th></tr>'+h+'</table>':'<div class="k">لم يُحكم على مستوى بعد</div>');}
+  else $('ladder').innerHTML='<div class="k">—</div>';
+  var d=(q&&q.done||[]).slice(-6).reverse().map(function(x){return '<tr><td>'+esc(x.id)+'</td><td class="'+(x.result==='ok'?'ok':'bad')+'">'+(x.result==='ok'?'نجح':'فشل')+'</td><td>'+esc(ago(x.dispatched))+'</td></tr>'}).join('');
+  $('done').innerHTML=d?'<table><tr><th>العنصر</th><th>النتيجة</th><th>متى</th></tr>'+d+'</table>':'<div class="k">—</div>';
+  if(m){var rows=Object.keys(m.sources||{}).map(function(k){var s=m.sources[k];return '<tr><td>'+esc(k)+'</td><td>'+num(s.docs_out)+'</td><td>'+num(Math.round(s.chars_out/1e6))+' م</td><td>'+(s.commercial_ok?'':'غير تجاري')+'</td></tr>'}).join('');
+    $('data').innerHTML='<div class="st">'+num(Math.round((m.totals.chars||0)/1e6))+' مليون حرف</div><div class="k">'+num(m.totals.docs)+' وثيقة مقبولة · '+num(m.totals.sources)+' مصدر · آخر تحديث '+ago(m.updated)+'</div><table><tr><th>المصدر</th><th>وثائق</th><th>حجم</th><th></th></tr>'+rows+'</table>';
+    var lg=(m.log||[]).slice(-5).reverse().map(function(x){return '<tr><td>'+esc(x.source)+'</td><td>'+num(x.kept)+'/'+num(x.read)+'</td><td>'+esc(ago(x.t))+'</td></tr>'}).join('');
+    $('dlog').innerHTML=lg?'<table><tr><th>المصدر</th><th>مقبول/مقروء</th><th>متى</th></tr>'+lg+'</table>':'';}
+  else $('data').innerHTML='<div class="k">لم تبدأ محطة البيانات بعد</div>';
+  $('runs').innerHTML=(runs||[]).slice(0,8).map(function(r){var c=r.status!=='completed'?'جارٍ':(r.conclusion==='success'?'نجح':(r.conclusion==='cancelled'?'أُلغي':'فشل'));return '<tr><td>'+esc(NAMES[r.name]||r.name)+'</td><td class="'+(c==='نجح'?'ok':(c==='جارٍ'?'':'bad'))+'">'+c+'</td><td>'+esc(ago(r.updated_at))+'</td></tr>'}).join('');
+  var t=(log||'').trim().split('\\n').filter(function(l){return l&&!/Warning|NbConvert|mistune|cells\\[|text = re/.test(l)}).slice(-12).join('\\n');
+  $('log').textContent=t||'—';
+  $('upd').textContent='تحديث '+new Date().toLocaleTimeString('ar-EG');
+}
+var cnt=0,lastRuns=null;
+function tick(){
+  var q=null,m=null,runs=lastRuns,log=null,n=4,fetchRuns=(cnt++%3===0);
+  function done(){if(--n===0)render(q,m,runs,log)}
+  get(R+'main/tools/ops/queue.json',1).then(function(x){q=x}).catch(function(){}).then(done);
+  get(R+'builder-results/lm/data-metrics.json',1).then(function(x){m=x}).catch(function(){}).then(done);
+  (fetchRuns?get(A+'actions/runs?per_page=12',1).then(function(x){runs=lastRuns=x.workflow_runs}).catch(function(){}):Promise.resolve()).then(done);
+  get(R+'builder-results/lm/last-log.txt',0).then(function(x){log=x}).catch(function(){}).then(done);
+}
+tick();setInterval(tick,60000);
+})();</script>`;
+const LIVE = shell('نواة مباشرة', 'ما تفعله نواة الآن: التدريب الجاري والسلّم ومحطة البيانات وآخر التشغيلات، يتجدد وحده.',
+  '/nawa/live/', 'حالة العمل الدائم كما هي الآن.',
+  `${LIVE_CSS}<div class="lv">
+<div class="card"><div class="st" id="state">…</div><div class="k" id="stateSub"></div><div class="k" id="upd"></div></div>
+<div class="row"><div class="card"><h3>التدريب الجاري</h3><div id="train"></div></div><div class="card"><h3>السلّم</h3><div id="ladder"></div></div></div>
+<div class="row"><div class="card"><h3>محطة البيانات</h3><div id="data"></div><div id="dlog"></div></div><div class="card"><h3>آخر تدريبات الطابور</h3><div id="done"></div></div></div>
+<div class="row"><div class="card"><h3>آخر التشغيلات</h3><table id="runs"></table></div><div class="card"><h3>سجل التدريب</h3><pre id="log"></pre></div></div>
+</div>${LIVE_JS}`);
+
+module.exports = { header, pages: { 'nawa/live/index.html': LIVE, 'nawa/learn/index.html': LEARN, 'nawa/guide/index.html': GUIDE, 'nawa/explain/index.html': EXPLAIN }, urls: ['/nawa/live/', '/nawa/learn/', '/nawa/guide/', '/nawa/explain/'] };

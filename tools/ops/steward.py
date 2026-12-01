@@ -60,9 +60,15 @@ def sh(*a):
 
 
 def gh_runs():
-    p = sh('gh', 'run', 'list', '--workflow', 'train.yml', '--limit', '12', '--json', 'databaseId,status,conclusion,createdAt')
-    try: return json.loads(p.stdout) if p.returncode == 0 else None
-    except Exception: return None
+    """تشغيلات train.yml وingest.yml معًا: أي منها نشط يمنع الإرسال، ويُحكم على الأحدث بعد الإرسال."""
+    out = []
+    for wf in ('train.yml', 'ingest.yml'):
+        p = sh('gh', 'run', 'list', '--workflow', wf, '--limit', '12', '--json', 'databaseId,status,conclusion,createdAt')
+        try:
+            if p.returncode != 0: return None
+            out += json.loads(p.stdout)
+        except Exception: return None
+    return out
 
 
 def kaggle_status():

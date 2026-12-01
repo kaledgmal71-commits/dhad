@@ -89,12 +89,13 @@
  "fails": 0,
  "ladder": {
   "level": 1,
-  "station": "train",
+  "station": "data",
   "features": [],
   "history": [],
   "thresholds": {},
   "attempts": {},
-  "best": {}
+  "best": {},
+  "data_done": 0
  },
  "fallback": {
   "id": "continue",
