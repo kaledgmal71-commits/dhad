@@ -21,11 +21,12 @@ jobs:
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
       KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
       PYTHONIOENCODING: utf-8
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
-      - run: pip -q install kaggle six python-slugify requests tqdm
+      - run: pip -q install kaggle six python-slugify requests tqdm huggingface_hub
       - name: حلقة المناوب
         run: python3 tools/ops/steward.py --loop 335
       - name: إعادة الإطلاق الذاتي

@@ -4,6 +4,8 @@
 # الفشل: إعادة محاولة حتى ٣، وتهدئة متصاعدة (١٠ ثم ٢٠ ثم ٤٠ ... حتى ١٨٠ د) كي لا تدور الحلقة بسرعة إذا نفدت حصة GPU الأسبوعية.
 # الاستعمال: steward.py --loop <دقائق> | --once
 import json, os, subprocess, sys, time, datetime as dt
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ladder as LD
 
 QF = 'tools/ops/queue.json'
 ACTIVE_GH = ('in_progress', 'queued', 'pending', 'waiting', 'requested')
@@ -86,11 +88,47 @@ def publish(msg):
 def save(q): json.dump(q, open(QF, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 
 
+def read_metrics(repo):
+    """مقاييس محطة التقييم: val_loss من nawa_lm.json في مستودع المستوى، ودقة التمييز من سجل builder-results. يعيد {} إن تعذّرت القراءة."""
+    meta = ''
+    try:
+        from huggingface_hub import hf_hub_download
+        meta = open(hf_hub_download(repo, 'nawa_lm.json', token=os.environ.get('HF_TOKEN'))).read()
+    except Exception as e: print('تعذّرت قراءة', repo, repr(e)[:120], flush=True)
+    sh('git', 'fetch', '-q', 'origin', '+builder-results:refs/remotes/origin/builder-results')
+    log = sh('git', 'show', 'origin/builder-results:lm/last-log.txt').stdout
+    return LD.parse_metrics(meta, log)
+
+
+def ladder_step(q, q2, runs, ks, t):
+    """بعد حكم decide: إن اكتمل عنصر سلّمي بنجاح يرتقي السلّم (تدريب ← تقييم ← بوّابة) ويُعاد الحكم لإرسال المحطة التالية فورًا."""
+    spec = LD.load(); st = q2['ladder']
+    newly = [d for d in q2['done'] if d not in q['done']]
+    if not newly or not newly[-1].get('ladder') or newly[-1].get('result') != 'ok': return q2, None, None
+    item = newly[-1]; m = {}
+    if item['ladder']['station'] == 'eval':
+        m = read_metrics(LD.repo_of(spec, item['ladder']['level']))
+        if not m and st.get('eval_reads', 0) < 2:   # لا تُحكَم بوّابة على قياس ناقص: أعد التقييم مرتين ثم احكم فشلًا
+            st['eval_reads'] = st.get('eval_reads', 0) + 1; q2['running'] = None; return q2, None, 'تعذّرت قراءة مقاييس التقييم؛ يُعاد'
+        st['eval_reads'] = 0
+    q2['ladder'], note = LD.on_done(spec, st, item, m, iso(t))
+    q2['running'] = None   # أُلغي الإرسال المبني على محطة قديمة
+    q2['perpetual'] = LD.next_job(spec, q2['ladder']) or q2.get('fallback')
+    q3, job, n3 = decide(q2, runs, ks, t)
+    return q3, job, note + ' | ' + n3
+
+
 def tick():
     sh('git', 'pull', '-q', '--rebase', 'origin', 'main')
     q = json.load(open(QF, encoding='utf8')); runs = gh_runs(); ks = kaggle_status(); t = utc()
     if runs is None or ks is None: print('[%s] تعذّر قراءة الحالة (GitHub=%s Kaggle=%s)، أنتظر' % (iso(t), runs is not None, ks is not None), flush=True); return
+    if 'ladder' in q:
+        spec = LD.load(); q.setdefault('fallback', q.get('perpetual'))
+        if q.get('running') is None: q['perpetual'] = LD.next_job(spec, q['ladder']) or q['fallback']
     q2, job, note = decide(q, runs, ks, t)
+    if 'ladder' in q:
+        q3, j3, n3 = ladder_step(q, q2, runs, ks, t)
+        if n3: q2, job, note = q3, j3, n3
     print('[%s] %s | Kaggle: %s' % (iso(t), note, ks.strip()[-60:]), flush=True)
     if q2 == q: return
     save(q2)

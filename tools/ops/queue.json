@@ -86,5 +86,29 @@
   "dispatched": "2026-11-30T21:42:35Z",
   "tries": 1
  },
- "fails": 0
+ "fails": 0,
+ "ladder": {
+  "level": 1,
+  "station": "train",
+  "features": [],
+  "history": [],
+  "thresholds": {},
+  "attempts": {},
+  "best": {}
+ },
+ "fallback": {
+  "id": "continue",
+  "workflow": "train.yml",
+  "inputs": {
+   "preset": "base",
+   "hours": "4.5",
+   "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH",
+   "wiki_docs": "100000",
+   "hf_repo": "kaledgmal/nawa-lm-base-muon",
+   "init_repo": "kaledgmal/nawa-lm-base",
+   "muon": "1",
+   "steps": "200000",
+   "lib": "ilal"
+  }
+ }
 }

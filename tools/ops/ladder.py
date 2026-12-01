@@ -1,0 +1,109 @@
+# سلّم الترقي: منطق صرف (بلا شبكة) يحدّد المهمة التالية ويحكم على المستوى ويرتقي به. يستعمله steward.py ويُختبر بـtest_ladder.py.
+# المحطات لكل مستوى: train ← eval ← judge. العتبات تُسجَّل في الحالة قبل تشغيل المستوى (تسجيل مسبق) ولا تُعدَّل بعد رؤية النتيجة.
+import json, os, re
+
+LF = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ladder.json')
+
+
+def load(): return json.load(open(LF, encoding='utf8'))
+
+
+def new_state(): return {'level': 1, 'station': 'train', 'features': [], 'history': [], 'thresholds': {}, 'attempts': {}, 'best': {}}
+
+
+def level_def(spec, n):
+    for l in spec['levels']:
+        if l['id'] == n: return l
+    return None
+
+
+def open_level(spec, st):
+    """أول مستوى ≥ الحالي كل ما يحتاجه من ميزات مبنيّ؛ ويعيد (المستوى، قائمة المحجوب بالميزات)."""
+    blocked = []
+    for l in sorted(spec['levels'], key=lambda x: x['id']):
+        if l['id'] < st['level']: continue
+        miss = [f for f in l.get('needs', []) if f not in st['features']]
+        if not miss: return l, blocked
+        blocked.append({'level': l['id'], 'needs': miss})
+    return None, blocked
+
+
+def repo_of(spec, n): return spec['repo_prefix'] + str(n)
+
+
+def next_job(spec, st):
+    """المهمة المطلوب إرسالها الآن، أو None إن لم يُفتح مستوى (فيستمر التدريب الدائم القديم)."""
+    l, _ = open_level(spec, st)
+    if l is None: return None
+    if l['id'] != st['level']: st['level'] = l['id']; st['station'] = 'train'
+    ins = {k: str(v) for k, v in l['train'].items()}
+    repo = repo_of(spec, l['id'])
+    if st['station'] == 'train':
+        prev = st.get('last_repo')   # آخر مستوى اجتاز البوّابة فعلًا (المتخطَّى المحجوب لا مستودع له)
+        ins.setdefault('init_repo', prev or ins.get('init_repo', ''))
+        if not ins.get('init_repo'): ins.pop('init_repo', None)
+        ins['hf_repo'] = repo
+        return {'id': 'L%d-train' % l['id'], 'workflow': 'train.yml', 'inputs': ins, 'ladder': {'level': l['id'], 'station': 'train'}}
+    return {'id': 'L%d-eval' % l['id'], 'workflow': 'train.yml', 'inputs': {'preset': ins.get('preset', 'base'), 'hours': '0.1', 'centuries': '0300AH', 'init_repo': repo, 'hf_repo': 'kaledgmal/nawa-lm-lab', 'lab': '/kaggle/working/dhad/tools/lab/e5_nb1.py'}, 'ladder': {'level': l['id'], 'station': 'eval'}}
+
+
+def register_thresholds(spec, prev_metrics, nxt=None):
+    """عتبات المستوى التالي من مقاييس سابقه: الخسارة تتحسن بنسبة delta على الأقل، ودقة التمييز لا تنزل أكثر من الهامش."""
+    if not prev_metrics: return {}
+    t = {}
+    # الخسارة لا تُقارَن إلا إن بقيت بيانات التحقق نفسها (comparable_val في تعريف المستوى)؛ وإلا يُكتفى بالمقاييس المجمَّدة
+    if 'val_loss' in prev_metrics and nxt and nxt.get('comparable_val'): t['val_loss_max'] = round(prev_metrics['val_loss'] * (1 - spec['delta']['val_loss']), 4)
+    for k in ('pair_acc_Q', 'pair_acc_H'):
+        if k in prev_metrics: t[k + '_min'] = round(prev_metrics[k] - spec['delta']['pair_acc_floor_drop'], 4)
+    return t
+
+
+def judge(thr, m):
+    """(نجح؟، أسباب). مقياس مطلوب غائب = فشل (لا نجاح بلا قياس)."""
+    why = []
+    for key, v in thr.items():
+        name, kind = key.rsplit('_', 1)
+        if name not in m: why.append('غاب ' + name); continue
+        if kind == 'max' and not m[name] <= v: why.append('%s=%s>%s' % (name, m[name], v))
+        if kind == 'min' and not m[name] >= v: why.append('%s=%s<%s' % (name, m[name], v))
+    return (not why), why
+
+
+def parse_metrics(meta_json, log_text):
+    """يستخرج المقاييس: val_loss من nawa_lm.json، ودقة التمييز من سطر «نتيجة التجربة ٥» في السجل."""
+    m = {}
+    try:
+        v = json.loads(meta_json).get('val_loss')
+        if isinstance(v, (int, float)): m['val_loss'] = float(v)
+    except Exception: pass
+    for ln in (log_text or '').splitlines():
+        i = ln.find('نتيجة التجربة ٥')
+        if i < 0: continue
+        try: d = json.loads(ln[i + len('نتيجة التجربة ٥'):].strip())
+        except Exception: continue
+        g = d.get('grounded_pair', {})
+        if 'Q_pair' in g: m['pair_acc_Q'] = g['Q_pair']['acc']
+        if 'H_pair' in g: m['pair_acc_H'] = g['H_pair']['acc']
+    return m
+
+
+MAX_ATTEMPTS = 3
+
+
+def on_done(spec, st, item, metrics, t):
+    """يُستدعى حين ينجح عنصر سلّمي. يعيد (الحالة الجديدة، ملاحظة). الفشل التقني تعالجه إعادة المحاولة في steward."""
+    st = json.loads(json.dumps(st)); lv = item['ladder']['level']; sta = item['ladder']['station']
+    if lv != st['level']: return st, 'عنصر من مستوى قديم'
+    if sta == 'train':
+        st['station'] = 'eval'; return st, 'انتهى تدريب المستوى %d؛ إلى التقييم' % lv
+    ok, why = judge(st['thresholds'], metrics)
+    st['history'].append({'level': lv, 'ok': ok, 'metrics': metrics, 'thresholds': st['thresholds'], 'why': why, 't': t})
+    if ok:
+        st['best'] = metrics; st['last_repo'] = repo_of(spec, lv); st['level'] = lv + 1; st['station'] = 'train'; st['attempts'] = {}
+        nl, _ = open_level(spec, st); st['thresholds'] = register_thresholds(spec, metrics, nl)
+        return st, 'نجح المستوى %d؛ ارتقاء إلى %d بعتبات %s' % (lv, lv + 1, json.dumps(st['thresholds'], ensure_ascii=False))
+    n = st['attempts'].get(str(lv), 0) + 1; st['attempts'][str(lv)] = n; st['station'] = 'train'
+    if n >= MAX_ATTEMPTS:
+        st['features'] = st['features']; st['stuck'] = {'level': lv, 'why': why}
+        return st, 'تعثّر المستوى %d بعد %d محاولات: %s (للتدخل)' % (lv, n, '؛ '.join(why))
+    return st, 'لم يجتز المستوى %d (%s)؛ تدريب إضافي (محاولة %d)' % (lv, '؛ '.join(why), n + 1)
