@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-01T09:02:40Z",
+ "updated": "2026-12-01T10:29:01Z",
  "totals": {
-  "docs": 239547,
-  "chars": 1233310765,
-  "sources": 3,
-  "seen_hashes": 239547
+  "docs": 508278,
+  "chars": 2032241740,
+  "sources": 4,
+  "seen_hashes": 508278
  },
  "sources": {
   "wikipedia_ar": {
@@ -28,6 +28,14 @@
    "chars_out": 646397572,
    "runs": 1,
    "offset": 200000,
+   "license": "ODC-By-1.0",
+   "commercial_ok": true
+  },
+  "c4_ar": {
+   "docs_out": 268731,
+   "chars_out": 798930975,
+   "runs": 1,
+   "offset": 300000,
    "license": "ODC-By-1.0",
    "commercial_ok": true
   }
@@ -80,6 +88,25 @@
    "exact_dup": 0,
    "near_dup": 20,
    "minutes": 30.4
+  },
+  {
+   "t": "2026-12-01T10:29:01Z",
+   "source": "c4_ar",
+   "read": 300000,
+   "kept": 268731,
+   "chars": 798930975,
+   "rejected": {
+    "غير عربي": 6503,
+    "قصير": 24125,
+    "رموز": 85,
+    "طول كلمة شاذ": 127,
+    "مكرر": 356,
+    "تكرار أسطر": 68,
+    "درجة": 5
+   },
+   "exact_dup": 6,
+   "near_dup": 350,
+   "minutes": 41.1
   }
  ]
 }
