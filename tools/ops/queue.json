@@ -106,6 +106,24 @@
    "dispatched": "2026-12-01T02:37:37Z",
    "tries": 1,
    "result": "ok"
+  },
+  {
+   "id": "continue",
+   "workflow": "train.yml",
+   "inputs": {
+    "preset": "base",
+    "hours": "4.5",
+    "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH",
+    "wiki_docs": "100000",
+    "hf_repo": "kaledgmal/nawa-lm-base-muon",
+    "init_repo": "kaledgmal/nawa-lm-base",
+    "muon": "1",
+    "steps": "200000",
+    "lib": "ilal"
+   },
+   "dispatched": "2026-12-01T02:43:44Z",
+   "tries": 1,
+   "result": "ok"
   }
  ],
  "perpetual": {
@@ -137,7 +155,7 @@
    "steps": "200000",
    "lib": "ilal"
   },
-  "dispatched": "2026-12-01T02:43:44Z",
+  "dispatched": "2026-12-01T02:49:50Z",
   "tries": 1
  },
  "fails": 0,
