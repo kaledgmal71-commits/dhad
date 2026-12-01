@@ -1,0 +1,36 @@
+{
+ "updated": "2026-12-01T01:39:18Z",
+ "totals": {
+  "docs": 2914,
+  "chars": 38324380,
+  "sources": 1,
+  "seen_hashes": 2914
+ },
+ "sources": {
+  "wikipedia_ar": {
+   "docs_out": 2914,
+   "chars_out": 38324380,
+   "runs": 1,
+   "offset": 3000,
+   "license": "CC-BY-SA-3.0/GFDL",
+   "commercial_ok": true
+  }
+ },
+ "log": [
+  {
+   "t": "2026-12-01T01:39:18Z",
+   "source": "wikipedia_ar",
+   "read": 3000,
+   "kept": 2914,
+   "chars": 38324380,
+   "rejected": {
+    "قصير": 79,
+    "غير عربي": 5,
+    "تكرار أسطر": 2
+   },
+   "exact_dup": 0,
+   "near_dup": 0,
+   "minutes": 1.3
+  }
+ ]
+}
