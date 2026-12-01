@@ -1,64 +1,64 @@
 {
- "updated": "2026-12-01T11:46:31Z",
+ "updated": "2026-12-01T13:00:44Z",
  "totals": {
-  "docs": 2799771,
-  "chars": 7006282420,
+  "docs": 4897957,
+  "chars": 11633086869,
   "sources": 7
  },
  "sources": {
   "wikipedia_ar": {
-   "docs_out": 426306,
-   "chars_out": 837363510,
-   "runs": 2,
-   "offset": 503000,
+   "docs_out": 843276,
+   "chars_out": 1199129866,
+   "runs": 3,
+   "offset": 1003000,
    "license": "CC-BY-SA-3.0/GFDL",
    "commercial_ok": true
   },
   "wikisource_ar": {
    "docs_out": 37169,
    "chars_out": 548588813,
-   "runs": 2,
+   "runs": 3,
    "offset": 38235,
    "license": "CC-BY-SA-3.0/GFDL",
    "commercial_ok": true
   },
   "fineweb2_arb": {
-   "docs_out": 698144,
-   "chars_out": 2213368888,
-   "runs": 2,
-   "offset": 700000,
+   "docs_out": 1196809,
+   "chars_out": 3733540185,
+   "runs": 3,
+   "offset": 1200000,
    "license": "ODC-By-1.0",
    "commercial_ok": true
   },
   "c4_ar": {
-   "docs_out": 716575,
-   "chars_out": 2134307121,
-   "runs": 2,
-   "offset": 800000,
+   "docs_out": 1164294,
+   "chars_out": 3465022785,
+   "runs": 3,
+   "offset": 1300000,
    "license": "ODC-By-1.0",
    "commercial_ok": true
   },
   "fineweb2_arz": {
-   "docs_out": 495722,
-   "chars_out": 1061825148,
-   "runs": 1,
-   "offset": 500000,
+   "docs_out": 845694,
+   "chars_out": 1735562302,
+   "runs": 2,
+   "offset": 853290,
    "license": "ODC-By-1.0",
    "commercial_ok": true
   },
   "openiti": {
-   "docs_out": 163,
-   "chars_out": 46815505,
-   "runs": 1,
-   "offset": 169,
+   "docs_out": 1316,
+   "chars_out": 525709991,
+   "runs": 2,
+   "offset": 1374,
    "license": "CC-BY-NC-SA-4.0",
    "commercial_ok": false
   },
   "wikipedia_arz": {
-   "docs_out": 425692,
-   "chars_out": 164013435,
-   "runs": 1,
-   "offset": 500000,
+   "docs_out": 809399,
+   "chars_out": 425532927,
+   "runs": 2,
+   "offset": 1000000,
    "license": "CC-BY-SA-3.0/GFDL",
    "commercial_ok": true
   }
@@ -241,6 +241,116 @@
    "exact_dup": 3,
    "near_dup": 31,
    "minutes": 74.0
+  },
+  {
+   "t": "2026-12-01T11:52:02Z",
+   "source": "wikisource_ar",
+   "read": 0,
+   "kept": 0,
+   "chars": 0,
+   "rejected": {},
+   "exact_dup": 0,
+   "near_dup": 0,
+   "minutes": 0.4
+  },
+  {
+   "t": "2026-12-01T11:53:04Z",
+   "source": "wikipedia_arz",
+   "read": 500000,
+   "kept": 383707,
+   "chars": 261519492,
+   "rejected": {
+    "قصير": 113967,
+    "غير عربي": 763,
+    "مكرر": 1371,
+    "تكرار أسطر": 192
+   },
+   "exact_dup": 1371,
+   "near_dup": 0,
+   "minutes": 1.5
+  },
+  {
+   "t": "2026-12-01T11:58:26Z",
+   "source": "wikipedia_ar",
+   "read": 500000,
+   "kept": 416970,
+   "chars": 361766356,
+   "rejected": {
+    "غير عربي": 1587,
+    "قصير": 80942,
+    "تكرار أسطر": 349,
+    "درجة": 34,
+    "مكرر": 117,
+    "رموز": 1
+   },
+   "exact_dup": 18,
+   "near_dup": 99,
+   "minutes": 7.0
+  },
+  {
+   "t": "2026-12-01T12:00:36Z",
+   "source": "openiti",
+   "read": 1205,
+   "kept": 1153,
+   "chars": 478894486,
+   "rejected": {
+    "مكرر": 50,
+    "تكرار أسطر": 2
+   },
+   "exact_dup": 9,
+   "near_dup": 41,
+   "minutes": 9.1
+  },
+  {
+   "t": "2026-12-01T12:21:05Z",
+   "source": "fineweb2_arz",
+   "read": 353290,
+   "kept": 349972,
+   "chars": 673737154,
+   "rejected": {
+    "درجة": 30,
+    "تكرار أسطر": 887,
+    "غير عربي": 2057,
+    "مكرر": 344
+   },
+   "exact_dup": 55,
+   "near_dup": 289,
+   "minutes": 29.6
+  },
+  {
+   "t": "2026-12-01T12:46:38Z",
+   "source": "fineweb2_arb",
+   "read": 500000,
+   "kept": 498665,
+   "chars": 1520171297,
+   "rejected": {
+    "غير عربي": 1063,
+    "مكرر": 38,
+    "تكرار أسطر": 209,
+    "درجة": 25
+   },
+   "exact_dup": 11,
+   "near_dup": 27,
+   "minutes": 55.1
+  },
+  {
+   "t": "2026-12-01T13:00:19Z",
+   "source": "c4_ar",
+   "read": 500000,
+   "kept": 447719,
+   "chars": 1330715664,
+   "rejected": {
+    "قصير": 40197,
+    "غير عربي": 10936,
+    "طول كلمة شاذ": 203,
+    "تكرار أسطر": 118,
+    "رموز": 141,
+    "مكرر": 684,
+    "درجة": 2
+   },
+   "exact_dup": 6,
+   "near_dup": 678,
+   "minutes": 68.8
   }
  ]
 }
