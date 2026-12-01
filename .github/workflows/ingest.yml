@@ -1,0 +1,42 @@
+name: ingest
+# محطة البيانات: تستوعب جرعة من مصدر مفتوح (تطبيع، جودة، إزالة تكرار) وترفعها إلى HF (خاص) وتنشر مقاييسها على builder-results.
+on:
+  workflow_dispatch:
+    inputs:
+      source: { description: 'معرّف المصدر (فارغ = الأقل استيعابًا)', default: '' }
+      max_docs: { description: 'أقصى وثائق (فارغ = حسب السجل)', default: '' }
+concurrency: ingest
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      BUDGET_MIN: '300'
+      PYTHONIOENCODING: utf-8
+      SRC: ${{ inputs.source }}
+      MAXD: ${{ inputs.max_docs }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip -q install datasets huggingface_hub
+      - name: اختبار المعالجة
+        run: python3 tools/data/test_process.py
+      - name: استيعاب
+        run: |
+          ARGS=""
+          [ -n "$SRC" ] && ARGS="$ARGS --source $SRC"
+          [ -n "$MAXD" ] && ARGS="$ARGS --max-docs $MAXD"
+          python3 tools/data/ingest.py $ARGS
+      - name: نشر المقاييس
+        if: always()
+        run: |
+          [ -f /tmp/nawa-data/data-metrics.json ] || exit 0
+          git config user.name nawa-builder; git config user.email builder@nawa.local
+          git fetch origin builder-results 2>/dev/null && git checkout -B builder-results origin/builder-results || { git checkout --orphan builder-results; git rm -rfq .; }
+          mkdir -p lm; cp /tmp/nawa-data/data-metrics.json lm/data-metrics.json
+          git add lm; git commit -qm "مقاييس محطة البيانات" || echo "لا جديد"
+          git push origin builder-results
