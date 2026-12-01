@@ -16,24 +16,6 @@
     "steps": "200000",
     "lib": "ilal"
    },
-   "dispatched": "2026-12-01T05:16:22Z",
-   "tries": 1,
-   "result": "ok"
-  },
-  {
-   "id": "continue",
-   "workflow": "train.yml",
-   "inputs": {
-    "preset": "base",
-    "hours": "4.5",
-    "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH",
-    "wiki_docs": "100000",
-    "hf_repo": "kaledgmal/nawa-lm-base-muon",
-    "init_repo": "kaledgmal/nawa-lm-base",
-    "muon": "1",
-    "steps": "200000",
-    "lib": "ilal"
-   },
    "dispatched": "2026-12-01T05:22:29Z",
    "tries": 1,
    "result": "ok"
@@ -535,38 +517,70 @@
    "dispatched": "2026-12-01T08:13:36Z",
    "tries": 1,
    "result": "ok"
+  },
+  {
+   "id": "L1-data-2",
+   "workflow": "ingest.yml",
+   "inputs": {},
+   "ladder": {
+    "level": 1,
+    "station": "data"
+   },
+   "dispatched": "2026-12-01T08:31:53Z",
+   "tries": 1,
+   "result": "ok"
   }
  ],
  "perpetual": {
-  "id": "L1-data-2",
-  "workflow": "ingest.yml",
-  "inputs": {},
+  "id": "L1-train",
+  "workflow": "train.yml",
+  "inputs": {
+   "preset": "base",
+   "hours": "4.5",
+   "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH",
+   "wiki_docs": "100000",
+   "muon": "1",
+   "steps": "200000",
+   "lib": "ilal",
+   "init_repo": "kaledgmal/nawa-lm-base-muon",
+   "hf_repo": "kaledgmal/nawa-L1"
+  },
   "ladder": {
    "level": 1,
-   "station": "data"
+   "station": "train"
   }
  },
  "running": {
-  "id": "L1-data-2",
-  "workflow": "ingest.yml",
-  "inputs": {},
+  "id": "L1-train",
+  "workflow": "train.yml",
+  "inputs": {
+   "preset": "base",
+   "hours": "4.5",
+   "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH",
+   "wiki_docs": "100000",
+   "muon": "1",
+   "steps": "200000",
+   "lib": "ilal",
+   "init_repo": "kaledgmal/nawa-lm-base-muon",
+   "hf_repo": "kaledgmal/nawa-L1"
+  },
   "ladder": {
    "level": 1,
-   "station": "data"
+   "station": "train"
   },
-  "dispatched": "2026-12-01T08:31:53Z",
+  "dispatched": "2026-12-01T09:05:21Z",
   "tries": 1
  },
  "fails": 0,
  "ladder": {
   "level": 1,
-  "station": "data",
+  "station": "train",
   "features": [],
   "history": [],
   "thresholds": {},
   "attempts": {},
   "best": {},
-  "data_done": 1
+  "data_done": 0
  },
  "fallback": {
   "id": "continue",
