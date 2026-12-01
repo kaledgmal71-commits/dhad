@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-01T08:28:51Z",
+ "updated": "2026-12-01T09:02:40Z",
  "totals": {
-  "docs": 40083,
-  "chars": 586913193,
-  "sources": 2,
-  "seen_hashes": 40083
+  "docs": 239547,
+  "chars": 1233310765,
+  "sources": 3,
+  "seen_hashes": 239547
  },
  "sources": {
   "wikipedia_ar": {
@@ -21,6 +21,14 @@
    "runs": 1,
    "offset": 38235,
    "license": "CC-BY-SA-3.0/GFDL",
+   "commercial_ok": true
+  },
+  "fineweb2_arb": {
+   "docs_out": 199464,
+   "chars_out": 646397572,
+   "runs": 1,
+   "offset": 200000,
+   "license": "ODC-By-1.0",
    "commercial_ok": true
   }
  },
@@ -56,6 +64,22 @@
    "exact_dup": 21,
    "near_dup": 126,
    "minutes": 14.8
+  },
+  {
+   "t": "2026-12-01T09:02:40Z",
+   "source": "fineweb2_arb",
+   "read": 200000,
+   "kept": 199464,
+   "chars": 646397572,
+   "rejected": {
+    "غير عربي": 430,
+    "تكرار أسطر": 74,
+    "مكرر": 20,
+    "درجة": 12
+   },
+   "exact_dup": 0,
+   "near_dup": 20,
+   "minutes": 30.4
   }
  ]
 }
