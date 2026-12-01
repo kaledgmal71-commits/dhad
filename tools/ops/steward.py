@@ -130,7 +130,7 @@ def tick():
     if runs is None or ks is None: print('[%s] تعذّر قراءة الحالة (GitHub=%s Kaggle=%s)، أنتظر' % (iso(t), runs is not None, ks is not None), flush=True); return
     if 'ladder' in q:
         spec = LD.load(); q.setdefault('fallback', q.get('perpetual'))
-        if q.get('running') is None: q['perpetual'] = LD.next_job(spec, q['ladder']) or q['fallback']
+        q['perpetual'] = LD.next_job(spec, q['ladder']) or q['fallback']   # قبل decide دائمًا: وإلا أُرسل البديل القديم عقب اكتمال عنصر
     q2, job, note = decide(q, runs, ks, t)
     if 'ladder' in q:
         q3, j3, n3 = ladder_step(q, q2, runs, ks, t)
