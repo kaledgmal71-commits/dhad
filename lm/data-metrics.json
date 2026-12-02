@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T13:24:00Z",
+ "updated": "2026-12-02T14:43:07Z",
  "totals": {
   "docs": 15914389,
   "chars": 47634118974,
@@ -9,7 +9,7 @@
   "wikipedia_ar": {
    "docs_out": 1040634,
    "chars_out": 1585798506,
-   "runs": 15,
+   "runs": 16,
    "offset": 1219201,
    "license": "CC-BY-SA-3.0/GFDL",
    "commercial_ok": true
@@ -17,7 +17,7 @@
   "wikisource_ar": {
    "docs_out": 37169,
    "chars_out": 548588813,
-   "runs": 15,
+   "runs": 16,
    "offset": 38235,
    "license": "CC-BY-SA-3.0/GFDL",
    "commercial_ok": true
@@ -41,7 +41,7 @@
   "fineweb2_arz": {
    "docs_out": 845694,
    "chars_out": 1735562302,
-   "runs": 14,
+   "runs": 15,
    "offset": 853290,
    "license": "ODC-By-1.0",
    "commercial_ok": true
@@ -49,7 +49,7 @@
   "openiti": {
    "docs_out": 5986,
    "chars_out": 4994294788,
-   "runs": 14,
+   "runs": 15,
    "offset": 6422,
    "license": "CC-BY-NC-SA-4.0",
    "commercial_ok": false
@@ -57,76 +57,13 @@
   "wikipedia_arz": {
    "docs_out": 1212982,
    "chars_out": 573936764,
-   "runs": 14,
+   "runs": 15,
    "offset": 1620194,
    "license": "CC-BY-SA-3.0/GFDL",
    "commercial_ok": true
   }
  },
  "log": [
-  {
-   "t": "2026-12-02T00:11:29Z",
-   "source": "c4_ar",
-   "read": 500000,
-   "kept": 447891,
-   "chars": 1336443491,
-   "rejected": {
-    "قصير": 39976,
-    "غير عربي": 10933,
-    "مكرر": 724,
-    "رموز": 148,
-    "تكرار أسطر": 118,
-    "طول كلمة شاذ": 203,
-    "درجة": 7
-   },
-   "exact_dup": 24,
-   "near_dup": 700,
-   "minutes": 68.3
-  },
-  {
-   "t": "2026-12-02T06:11:33Z",
-   "source": "openiti",
-   "read": 0,
-   "kept": 0,
-   "chars": 0,
-   "rejected": {},
-   "exact_dup": 0,
-   "near_dup": 0,
-   "minutes": 0.0
-  },
-  {
-   "t": "2026-12-02T06:11:40Z",
-   "source": "wikipedia_arz",
-   "read": 0,
-   "kept": 0,
-   "chars": 0,
-   "rejected": {},
-   "exact_dup": 0,
-   "near_dup": 0,
-   "minutes": 0.2
-  },
-  {
-   "t": "2026-12-02T06:11:52Z",
-   "source": "wikisource_ar",
-   "read": 0,
-   "kept": 0,
-   "chars": 0,
-   "rejected": {},
-   "exact_dup": 0,
-   "near_dup": 0,
-   "minutes": 0.3
-  },
-  {
-   "t": "2026-12-02T06:11:55Z",
-   "source": "fineweb2_arz",
-   "read": 0,
-   "kept": 0,
-   "chars": 0,
-   "rejected": {},
-   "exact_dup": 0,
-   "near_dup": 0,
-   "minutes": 0.5
-  },
   {
    "t": "2026-12-02T06:11:59Z",
    "source": "wikipedia_ar",
@@ -317,36 +254,91 @@
    "exact_dup": 0,
    "near_dup": 0,
    "minutes": 0.4
+  },
+  {
+   "t": "2026-12-02T13:30:25Z",
+   "source": "openiti",
+   "read": 0,
+   "kept": 0,
+   "chars": 0,
+   "rejected": {},
+   "exact_dup": 0,
+   "near_dup": 0,
+   "minutes": 0.0
+  },
+  {
+   "t": "2026-12-02T13:30:37Z",
+   "source": "wikipedia_arz",
+   "read": 0,
+   "kept": 0,
+   "chars": 0,
+   "rejected": {},
+   "exact_dup": 0,
+   "near_dup": 0,
+   "minutes": 0.3
+  },
+  {
+   "t": "2026-12-02T13:30:40Z",
+   "source": "wikisource_ar",
+   "read": 0,
+   "kept": 0,
+   "chars": 0,
+   "rejected": {},
+   "exact_dup": 0,
+   "near_dup": 0,
+   "minutes": 0.3
+  },
+  {
+   "t": "2026-12-02T13:30:42Z",
+   "source": "fineweb2_arz",
+   "read": 0,
+   "kept": 0,
+   "chars": 0,
+   "rejected": {},
+   "exact_dup": 0,
+   "near_dup": 0,
+   "minutes": 0.4
+  },
+  {
+   "t": "2026-12-02T13:31:05Z",
+   "source": "wikipedia_ar",
+   "read": 0,
+   "kept": 0,
+   "chars": 0,
+   "rejected": {},
+   "exact_dup": 0,
+   "near_dup": 0,
+   "minutes": 0.7
   }
  ],
  "prep": {
-  "c4_ar": {
-   "raw": 14,
-   "prepared": 12
-  },
-  "fineweb2_arb": {
-   "raw": 14,
-   "prepared": 12
-  },
   "wikipedia_arz": {
    "raw": 4,
    "prepared": 4
-  },
-  "openiti": {
-   "raw": 9,
-   "prepared": 9
   },
   "fineweb2_arz": {
    "raw": 2,
    "prepared": 2
   },
-  "wikipedia_ar": {
-   "raw": 4,
-   "prepared": 4
+  "c4_ar": {
+   "raw": 14,
+   "prepared": 12
+  },
+  "openiti": {
+   "raw": 9,
+   "prepared": 9
   },
   "wikisource_ar": {
    "raw": 1,
    "prepared": 1
+  },
+  "fineweb2_arb": {
+   "raw": 14,
+   "prepared": 12
+  },
+  "wikipedia_ar": {
+   "raw": 4,
+   "prepared": 4
   }
  },
  "workers": []
