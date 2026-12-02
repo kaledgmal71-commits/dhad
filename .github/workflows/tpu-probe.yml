@@ -20,7 +20,7 @@ jobs:
         with: { python-version: '3.12' }
       - run: |
           pip -q install kaggle six python-slugify requests tqdm
-          mkdir kd && cp tools/lm/tpu/probe.py kd/ && sed "s/__USER__/${KAGGLE_USERNAME}/" tools/lm/tpu/kernel-metadata.json > kd/kernel-metadata.json
+          mkdir kd && cp tools/lm/tpu/probe.ipynb kd/ && sed "s/__USER__/${KAGGLE_USERNAME}/" tools/lm/tpu/kernel-metadata.json > kd/kernel-metadata.json
           kaggle kernels push -p kd --accelerator ${ACC:-TpuV5E8} 2>&1 | tee push.log
           for i in $(seq 1 40); do
             sleep 45; S=$(kaggle kernels status ${KAGGLE_USERNAME}/nawa-tpu-probe 2>&1 | tr -d '\n'); echo "$S"
