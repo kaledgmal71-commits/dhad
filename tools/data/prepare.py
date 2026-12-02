@@ -27,7 +27,9 @@ def main():
     src = sys.argv[sys.argv.index('--source') + 1]; mx = int(sys.argv[sys.argv.index('--max-shards') + 1]) if '--max-shards' in sys.argv else 10**9
     api = HfApi(token=TOKEN); files = api.list_repo_files(REPO, repo_type='dataset')
     raw = sorted(f for f in files if f.startswith('data/%s/' % src) and f.endswith('.jsonl.gz')); done = {f for f in files if f.startswith('prep/%s/' % src)}
-    todo = [f for f in raw if 'prep/' + f[5:] not in done][:mx]; print('مصدر', src, 'خام', len(raw), 'مجهّز', len(done), 'مطلوب', len(todo), flush=True)
+    todo = [f for f in raw if 'prep/' + f[5:] not in done]
+    if '--reverse' in sys.argv: todo.reverse()   # العامل المحلي يبدأ من الطرف الآخر فلا يزاحم Actions على الشظية نفسها
+    todo = todo[:mx]; print('مصدر', src, 'خام', len(raw), 'مجهّز', len(done), 'مطلوب', len(todo), flush=True)
     tok = None
     try:
         from tokenizers import Tokenizer
