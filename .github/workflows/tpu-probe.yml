@@ -1,12 +1,16 @@
 name: tpu-probe
 # فحص TPU على Kaggle (حصة TPU مستقلة عن حصة GPU): يدفع كيرنلًا صغيرًا ويطبع ما اكتشفه. لا يدرّب.
-on: { workflow_dispatch: {} }
+on:
+  workflow_dispatch:
+    inputs:
+      acc: { description: 'معرّف المسرّع (TpuV5E8 | TpuV6E8)', default: 'TpuV5E8' }
 permissions: { contents: read }
 jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
+      ACC: ${{ inputs.acc }}
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
       KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
       KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
@@ -17,7 +21,7 @@ jobs:
       - run: |
           pip -q install kaggle six python-slugify requests tqdm
           mkdir kd && cp tools/lm/tpu/probe.py kd/ && sed "s/__USER__/${KAGGLE_USERNAME}/" tools/lm/tpu/kernel-metadata.json > kd/kernel-metadata.json
-          kaggle kernels push -p kd 2>&1 | tee push.log
+          kaggle kernels push -p kd --accelerator ${ACC:-TpuV5E8} 2>&1 | tee push.log
           for i in $(seq 1 40); do
             sleep 45; S=$(kaggle kernels status ${KAGGLE_USERNAME}/nawa-tpu-probe 2>&1 | tr -d '\n'); echo "$S"
             case "$S" in *COMPLETE*|*ERROR*|*CANCEL*) break;; esac
