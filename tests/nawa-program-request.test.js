@@ -1,6 +1,6 @@
 // طلبات البرامج: لا جواب خاطئ بثقة، ولغة مسمّاة بلا وحدة تُعلَن، ووصف التطبيق الطويل ليس طلب برنامج، والجواب القصير يُكمل المعلّق.
 const {open}=require('../tools/lab/nawa_session.js');const s=open();let f=0;
-function t(n,q,type,has,no){const r=s.ask(q);const rd=String(r['رد']);const ok=(!type||r['نوع']===type)&&(!has||rd.includes(has))&&(!no||!rd.includes(no));if(!ok){f++;console.log('FAIL',n,r['نوع'],rd.slice(0,100));}s.reset();}
+function t(n,q,type,has,no){const r=s.ask(q);const rd=String(r['رد'])+' '+JSON.stringify(r['نتائج']||{});const ok=(!type||r['نوع']===type)&&(!has||rd.includes(has))&&(!no||!rd.includes(no));if(!ok){f++;console.log('FAIL',n,r['نوع'],rd.slice(0,100));}s.reset();}
 t('عكس نص لا يطبع عبارة','اكتب دالة تعكس نصًّا بلغة ضاد',null,'',' اطبع("بلغة ضاد")');
 t('جافاسكربت مسمّاة','برنامج حاسبة بسيطة بجافاسكربت','لغة_غير_متاحة','جافاسكربت');
 t('بايثون مسمّاة','اكتب برنامج بايثون يرتب قائمة','لغة_غير_متاحة','بايثون');

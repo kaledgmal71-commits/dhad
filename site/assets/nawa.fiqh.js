@@ -22,7 +22,7 @@
   function wants(t) { var m = CMD.exec(t || ''); return !!(m && tok(m[1]).length >= 1); }
   function load(base) { if (IDX) return Promise.resolve(IDX); if (loading) return loading; loading = fetch((base || '/assets/fiqh/') + 'rules.json').then(function (r) { return r.json(); }).then(function (d) { IDX = build(d); return IDX; }); return loading; }
   function format(res) {
-    if (!res.length) return 'لم أجد في الكتب المفهرسة نصًّا مطابقًا لهذا الطلب.';
+    if (!res.length) return '';
     return res.map(function (r, i) { return (i + 1) + '. «' + r.quote.replace(/^##\s*\|?\s*/, '') + '»\n— ' + (NAMES[r.book] || r.book) + '، ج' + r.vol + ' ص' + r.page; }).join('\n\n') + '\n\nنصوص حرفية من الكتب كما وردت دون استنتاج؛ المصدر النصي OpenITI (CC BY-NC-SA).';
   }
   function run(t) { var m = CMD.exec(t), q = m ? m[1] : t; return load().then(function (ix) { return format(search(ix, q, 4)); }); }

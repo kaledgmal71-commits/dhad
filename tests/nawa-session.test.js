@@ -21,7 +21,7 @@ const init=ask(vm,'تهيئة',B);ok(init['جاهز']===true&&init['أمثلة']
  const run=api.compile(api.parse(r['نتائج']['توليف']['شيفرة']));const out=[];new api.VM({maxSteps:1e8,onPrint:l=>out.push(l)}).run(run.mainChunkIndex,run.functionChunks);ok(out[0]&&out[0].startsWith('[٢، ٣، ٥'),'synth code really runs: '+out[0]);}
 {const r=ask(vm,'اسأل','اشرح لي الإغلاقات في ضاد');ok(r['نوع']==='شرح_مفهوم'&&r['نتائج']['استرجاع'].some(x=>x['معرف']==='lesson/closures'),'explain closures');}
 {const r=ask(vm,'اسأل','لماذا لا يعمل هذا الخطأ؟ ```\nمتغير عداد = ١\nاطبع(عدادد)\n```');ok(r['نتائج']['تشخيص']['تصنيف']==='اسم_غير_معرف'&&r['نتائج']['تشخيص']['أقرب_اسم']==='عداد'&&r['نتائج']['تشخيص']['سطر']===2,'diagnose typo');}
-{const r=ask(vm,'اسأل','مرحبا');ok(r['نوع']==='حوار'&&r['رد'].includes('أهلًا'),'greeting handled by dialogue');}
+{const r=ask(vm,'اسأل','مرحبا');ok(r['نوع']==='حوار'&&r['رد']==='','greeting handled by dialogue: no canned text');}
 {const r=ask(vm,'اسأل','ابنِ لي لعبة فضاء ثلاثية الأبعاد بمحرك فيزياء');ok(!r['نتائج']['توليف']||!r['نتائج']['توليف']['وُجد'],'no invented program');}
 // الحالة تبقى بين النداءات
 ok(ask(vm,'مستندات')['مستندات'].length===0,'no docs yet');
@@ -57,17 +57,17 @@ for(const d of ask(vm,'مستندات')['مستندات'])ask(vm,'إزالة',d[
   {const r=ask(vm,'اسأل','حلل هذا الملف واكتب عنه تقييما');ok(r['نوع']==='تحليل_ملف'&&r['رد'].includes('تحليل الملف «ملاحظات.txt»')&&r['رد'].includes('أبرز المصطلحات')&&!r['رد'].includes('مكتبة.txt'),'analysis targets the attachment only: '+r['رد'].slice(0,200));}
   // الحوار لا يتأثر بالملفات ويذكرها
   ask(vm,'عدد_مربوط',3);
-  {const r=ask(vm,'اسأل','ماذا تفعل؟');ok(r['نوع']==='حوار'&&r['رد'].includes('ملف مرفق: ملاحظات.txt')&&r['رد'].includes('المكتبة المربوطة'),'capabilities mention both: '+r['رد']);}
-  {const r=ask(vm,'اسأل','السلام عليكم');ok(r['رد'].startsWith('وعليكم السلام')&&r['نوع']==='حوار','salam');}
+  {const r=ask(vm,'اسأل','ماذا تفعل؟');ok(r['نوع']==='حوار'&&r['رد']==='','capabilities: no canned text: '+r['رد']);}
+  {const r=ask(vm,'اسأل','السلام عليكم');ok(r['رد']===''&&r['نوع']==='حوار','salam: no canned text');}
   // سؤال عادي يبحث في المرفق أولًا ثم المكتبة
   {const r=ask(vm,'اسأل','ما نصاب الزكاة؟');const p=r['نتائج']['مستندات'];ok(p&&p[0]['معرف'].startsWith('ملاحظات.txt#'),'question searches attachment first');}
   {const r=ask(vm,'اسأل','ما هو الوقف؟');const p=r['نتائج']['مستندات'];ok(p&&p.some(x=>x['معرف'].startsWith('مكتبة.txt#')&&x['مقتطف'].includes('الوقف')),'question also reaches the linked library');}
-  {const r=ask(vm,'اسأل','ماذا تفعل؟');ok(r['رد'].includes('٣ ملف'),'linked count comes from the connector, not from fetched files');}
+  {const r=ask(vm,'اسأل','ماذا تفعل؟');ok(r['رد']==='','capabilities reply carries no counts text');}
   ask(vm,'صفّر_المكتبة');ok(!ask(vm,'مستندات')['مستندات'].some(d=>d['نوع']==='ربط'),'clearing the library drops fetched files only');ask(vm,'مستند','مكتبة.txt',lib);
   // إزالة المرفق لا تمسّ المكتبة، وبعدها لا ملف للتحليل
   ask(vm,'إزالة_مرفق','ملاحظات.txt');
   ok(ask(vm,'مستندات')['مستندات'].every(d=>d['نوع']==='ربط'),'attach removed, library intact');
-  {const r=ask(vm,'اسأل','حلل هذا الملف');ok(r['نوع']==='تحليل_ملف'&&r['رد'].includes('لا أرى ملفًا مرفقًا'),'no attachment message');}
+  {const r=ask(vm,'اسأل','حلل هذا الملف');ok(r['نوع']==='تحليل_ملف'&&r['رد']===''&&r['نتائج']['حالة']==='لا_مرفق','no attachment: state not prose');}
   // الاسم نفسه في المجموعتين لا يتداخل
   ask(vm,'مرفق','مكتبة.txt','نص مختلف تماما عن الشركة والمضاربة.');
   ask(vm,'إزالة_مرفق','مكتبة.txt');
@@ -105,7 +105,7 @@ for(const d of ask(vm,'مستندات')['مستندات'])ask(vm,'إزالة',d[
   ask(vm,'صفّر_السياق');
   {const r=ask(vm,'اسأل','شغّله');ok(r['لغة']===''&&r['نوع']!=='تشغيل'&&!r['رد'].includes('شُغِّل'),'follow-up without context stays language-neutral: '+r['رد']);}
   ask(vm,'اسأل','اكتب لي برنامج الأعداد الأولية بضاد');
-  {const r=ask(vm,'اسأل','شغّله');ok(r['نوع']==='متابعة'&&r['نتائج']['تنفيذ']['ناجح']&&r['نتائج']['تنفيذ']['مخرجات'][0].startsWith('[٢، ٣، ٥')&&r['رد'].includes('شُغِّل البرنامج السابق'),'run last program: '+JSON.stringify(r['نتائج']['تنفيذ']));}
+  {const r=ask(vm,'اسأل','شغّله');ok(r['نوع']==='متابعة'&&r['نتائج']['تنفيذ']['ناجح']&&r['نتائج']['تنفيذ']['مخرجات'][0].startsWith('[٢، ٣، ٥')&&r['رد'].includes('٤٧'),'run last program: '+JSON.stringify(r['نتائج']['تنفيذ']));}
   {const r=ask(vm,'اسأل','جرّبه');ok(r['نوع']==='متابعة'&&r['نتائج']['تنفيذ']['ناجح'],'جرّبه also runs');}
   {const r=ask(vm,'اسأل','اشرح الكود');ok(r['نوع']==='شرح'&&r['نتائج']['شرح']['صحيح']&&r['رد'].includes('يعرّف دالة')&&r['رد'].includes('الناتج عند التشغيل'),'explain follow-up explains the program itself from its syntax tree: '+r['نوع']);}
   // اشرحه بعد شرح مفهوم لا يخلط بالبرنامج
@@ -117,15 +117,15 @@ for(const d of ask(vm,'مستندات')['مستندات'])ask(vm,'إزالة',d[
   ask(vm,'صفّر_السياق');ask(vm,'اسأل','اكتب لي برنامج الأعداد الأولية بضاد');ask(vm,'اسأل','اشرح لي القوائم');
   {const r=ask(vm,'اسأل','شغّله');ok(r['نتائج']['تنفيذ']&&r['نتائج']['تنفيذ']['ناجح'],'program context survives a later explanation');}
   // جملة طويلة فيها «شغّل» ليست متابعة
-  {const r=ask(vm,'اسأل','اكتب لي برنامج يشغّل عدادا ويطبع الأرقام من واحد إلى عشرة');ok(r['نوع']==='سؤال_لغة'&&r['رد'].includes('بأي لغة'),'program request without a language asks which: '+r['نوع']);}
+  {const r=ask(vm,'اسأل','اكتب لي برنامج يشغّل عدادا ويطبع الأرقام من واحد إلى عشرة');ok(r['نوع']==='سؤال_لغة'&&r['رد']===''&&r['نتائج']['لغات'].length>0,'program request without a language asks which: '+r['نوع']);}
   ask(vm,'صفّر_السياق');
 }
 
 // ===== تحية + طلب في رسالة واحدة =====
 {
   ask(vm,'صفّر_السياق');
-  {const r=ask(vm,'اسأل','السلام عليكم، اكتب لي برنامج الأعداد الأولية بضاد');ok(r['نوع']==='كتابة_برنامج'&&r['نتائج']['توليف']['وُجد']&&r['نتائج']['توليف']['مصدر']==='example/primes'&&r['بادئة'].startsWith('وعليكم السلام'),'greeting does not pollute synthesis: '+r['نوع']+' '+JSON.stringify(r['بادئة']));}
-  {const r=ask(vm,'اسأل','مرحبا اشرح لي الإغلاقات في ضاد');ok(r['نوع']==='شرح_مفهوم'&&r['نتائج']['استرجاع'].some(x=>x['معرف']==='lesson/closures')&&r['بادئة']==='أهلًا بك.','greeting + explain');}
+  {const r=ask(vm,'اسأل','السلام عليكم، اكتب لي برنامج الأعداد الأولية بضاد');ok(r['نوع']==='كتابة_برنامج'&&r['نتائج']['توليف']['وُجد']&&r['نتائج']['توليف']['مصدر']==='example/primes'&&r['بادئة']==='','greeting does not pollute synthesis: '+r['نوع']+' '+JSON.stringify(r['بادئة']));}
+  {const r=ask(vm,'اسأل','مرحبا اشرح لي الإغلاقات في ضاد');ok(r['نوع']==='شرح_مفهوم'&&r['نتائج']['استرجاع'].some(x=>x['معرف']==='lesson/closures')&&r['بادئة']==='','greeting + explain');}
   {const r=ask(vm,'اسأل','شغّله');ok(r['نتائج']['تنفيذ']&&r['نتائج']['تنفيذ']['ناجح'],'program from greeting-prefixed request is runnable');}
   ask(vm,'صفّر_السياق');
 }

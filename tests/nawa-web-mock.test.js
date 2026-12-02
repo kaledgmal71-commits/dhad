@@ -27,7 +27,7 @@ srv.listen(0,async()=>{const port=srv.address().port;const b=await chromium.laun
   p=await page(async p=>{await p.route(/wikipedia\.org|wikisource\.org|archive\.org|api\.github\.com/,r=>r.abort());});
   t=await ask(p,'ما هي الفوتوسنثيس',12000);
   ok(/نموذج مفتوح الأوزان على جهازك/.test(t)&&!/معرفة الموقع/.test(t),'مصادر معطّلة وبلا نموذج: بطاقة إعداد بلا ذكر لمعرفة الموقع');
-  t=await ask(p,'اكتب برنامجا يحسب مضروب ٥');ok(/بأي لغة/.test(t),'برنامج بلا لغة: يُسأل عنها');
+  t=await ask(p,'اكتب برنامجا يحسب مضروب ٥');ok(/ضاد/.test(t),'برنامج بلا لغة: تُعرض اللغات المتاحة أزرارًا');
   t=await ask(p,'بضاد',9000);ok(/١٢٠/.test(t),'جواب اللغة وحده يكمّل الطلب');
  }catch(e){fail++;console.log('ERR',e.message)}
  await b.close();srv.close();console.log('نجح',pass,'فشل',fail);process.exit(fail?1:0);});

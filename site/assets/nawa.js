@@ -413,12 +413,15 @@
     bar.appendChild(run); bar.appendChild(cp); bar.appendChild(ed);
     pre.textContent = code; out.style.display = 'none'; w.appendChild(bar); w.appendChild(pre); w.appendChild(out); return w;
   }
+  // حالات النظام: رموز تُعرض إشعارًا تشغيليًّا صغيرًا لا كلامًا منسوبًا إلى نواة؛ لا تُحفظ في سجلّ المحادثة ولا تُغذّى للنموذج ولا تُسجَّل ردًّا
+  var NOTE = { 'لا_مرفق': 'لا ملف مرفق', 'لا_نتائج': 'لا نتائج', 'لا_نص': 'لا نص في الطلب', 'لا_مصادر': 'لا مصادر مربوطة', 'لا_تصحيح': 'لا تصحيحات', 'محرك_غير_متاح': 'المحرك غير متاح', 'اقتباس_قصير': 'الاقتباس قصير', 'لا_اقتباس': 'لا اقتباس في الطلب', 'لا_شرح_سابق': 'لا شرح سابق', 'لا_شيفرة_سابقة': 'لا شيفرة سابقة', 'تعذر_بناء_أسئلة': 'تعذّر بناء أسئلة من النص', 'لا_برنامج_مطابق': 'لا برنامج موثَّق مطابق', 'نموذج_غير_مفعّل': 'نموذج التوليد غير مفعّل', 'لا_webgpu': 'WebGPU غير متاح في هذا المتصفح', 'فشل_التوليد': 'فشل التوليد', 'فشل_الطلب': 'فشل الطلب' };
+  function noteEl(code) { var d = el('div', 'note', NOTE[code] || 'لا نتائج'); d.dataset.code = code; return d; }
   function answer(r) {
     var box = el('div'), n = r['نتائج'] || {}, any = false;
     if (r['بادئة']) box.appendChild(el('p', '', r['بادئة']));
     var syn = n['توليف'];
     if (syn && syn['وُجد']) { any = true; box.appendChild(codeBlock(syn['شيفرة'], syn['مصدر'])); if (urlFor(syn['مصدر'])) { var s1 = el('div', 'srcline', 'المصدر: '), a1 = el('a', '', syn['مصدر']); a1.href = urlFor(syn['مصدر']); s1.appendChild(a1); box.appendChild(s1); } }
-    else if (syn) { any = true; box.appendChild(el('p', '', 'لم أجد برنامجًا موثوقًا يطابق الوصف. صِف المطلوب بكلمات أخرى، أو افتح المحرر وجرّب.')); }
+    else if (syn) { any = true; box.appendChild(noteEl('لا_برنامج_مطابق')); }
     var dg0 = n['دليل'];
     if (dg0) {
       any = true; box.appendChild(el('h4', '', dg0['عنوان']));
@@ -460,8 +463,16 @@
       var links = src.filter(function (s) { return urlFor(s['معرف']); });
       if (links.length) { any = true; box.appendChild(el('h4', '', 'من معرفة الموقع')); var sc = el('div', 'src'); links.forEach(function (s) { var a = el('a', '', s['عنوان']); a.href = urlFor(s['معرف']); sc.appendChild(a); }); box.appendChild(sc); }
     }
-    if (r['إعداد_نموذج']) { any = true; box.appendChild(el('p', '', r['رد'])); box.appendChild(llmCard(r['إعداد_نموذج'])); }
-    if (!any) { if (r['بادئة'] && box.firstChild && box.firstChild.tagName === 'P') box.removeChild(box.firstChild); box.appendChild(rich(r['رد'])); }
+    if (n['لغات'] && n['لغات'].length && n['معلّق']) {
+      any = true; var lr = el('div', 'fr'); lr.setAttribute('role', 'group'); lr.setAttribute('aria-label', 'اللغة');
+      n['لغات'].forEach(function (lg) { var b = el('button', 'ibtn', lg); b.type = 'button'; b.onclick = function () { inp.value = lg; go(); }; lr.appendChild(b); });
+      box.appendChild(lr);
+    }
+    if (r['حالة_نظام']) { any = true; box.appendChild(noteEl(r['حالة_نظام'])); if (r['إعداد_نموذج']) box.appendChild(llmCard(r['إعداد_نموذج'])); }
+    if (!any) {
+      if (r['بادئة'] && box.firstChild && box.firstChild.tagName === 'P') box.removeChild(box.firstChild);
+      if (String(r['رد'] || '').trim()) box.appendChild(rich(r['رد'])); else box.appendChild(noteEl(n['حالة'] || 'لا_نتائج'));
+    } else if (n['حالة'] && !String(r['رد'] || '').trim()) box.appendChild(noteEl(n['حالة']));
     box.appendChild(actions(r, box));
     return box;
   }
@@ -544,19 +555,26 @@
     completeVerse(t).catch(function () { return null; }).then(function (vc) { return vc ? { 'نوع': 'استرجاع', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'استرجاع_حرفي', 'حالة': 'نُفّذ', 'تفصيل': 'نص المصحف' }], 'نتائج': {}, 'ذكريات': [], 'رد': vc } : (mr ? Promise.resolve(mr) : dia ? dia : sc0 ? sc0 : fq ? fq : init().then(function () { return call('نية', t).then(function (n) { return n.نية; }, function () { return ''; }); }).then(function (nia) { return prepareLinked(t, nia).catch(function () {}); }).then(function () { return call('اسأل', t); }).then(function (r0) { return r0; })); }).then(function (r) { return r && r['نوع'] !== 'استرجاع' && r['نوع'] !== 'توليد' && wantLib(r) ? library(r, t, pending) : r; }).then(function (r) {
       if (my !== reqId) return 'x';
       var en = { role: 'a', res: r }; curConv.msgs.push(en);
-      if (mr || dia || fq || sc0 || r['نوع'] === 'توليد' || r['نوع'] === 'استرجاع') call('سجّل_ردّ', r['رد']).catch(function () {});
-      var node = answer(r); pending.querySelector('.tx').replaceChildren(node); en.txt = plainOf(node); addExtras(r, node, t, curConv.msgs.length - 2); if (SET.autotrace) { var trb = node.querySelectorAll('.acts button'); if (trb.length) trb[trb.length - 1].click(); }
+      var isNote = !String(r['رد'] || '').trim(); if (isNote) en.notice = true;
+      if (!isNote && (mr || dia || fq || sc0 || r['نوع'] === 'توليد' || r['نوع'] === 'استرجاع')) call('سجّل_ردّ', r['رد']).catch(function () {});
+      var node = answer(r); pending.querySelector('.tx').replaceChildren(node); en.txt = isNote ? '' : plainOf(node); addExtras(r, node, t, curConv.msgs.length - 2); if (SET.autotrace) { var trb = node.querySelectorAll('.acts button'); if (trb.length) trb[trb.length - 1].click(); }
     }, function (err) {
       if (my !== reqId) return 'x';
-      pending.querySelector('.tx').replaceChildren(el('p', '', 'تعذّر إتمام الطلب: ' + (err && err.message ? err.message : ''))); curConv.msgs.push({ role: 'a', text: 'تعذّر إتمام الطلب' });
+      pending.querySelector('.tx').replaceChildren(noteEl('فشل_الطلب')); curConv.msgs.push({ role: 'a', notice: true, text: '' });
     }).then(function (x) { if (x === 'x') return; busyAsk = false; curPending = null; grow(); saveConvs(); renderHist(); scroll.scrollTop = scroll.scrollHeight; });
   }
 
   // ===== خانة التوليد: الكلام العام يمرّ على نموذج توليد بسجلّ حواري كامل، والمحركات أدوات تُستدعى عند الحاجة =====
-  function isGeneral(r) { return !!r && (r['نوع'] === 'حوار' || r['نوع'] === 'خارج_النطاق' || r['نوع'] === '' || String(r['رد'] || '').indexOf('لم أجد ما يجيب هذا الطلب') >= 0); }
+  function isGeneral(r) {
+    if (!r) return false;
+    if (r['نوع'] === 'حوار' || r['نوع'] === 'خارج_النطاق' || r['نوع'] === 'إحالة' || r['نوع'] === 'دراسة_نص' || r['نوع'] === '') return true;
+    // لا محرك أنتج شيئًا (ردّ فارغ ولا نتائج بنيوية ولا حالة): السؤال للتوليد
+    var n = r['نتائج'] || {};
+    return !String(r['رد'] || '').trim() && !n['حالة'] && !Object.keys(n).some(function (k) { return k !== 'نية'; });
+  }
   function llmMessages(t) {
     var h = [], ms = curConv ? curConv.msgs : [];
-    ms.slice(-12).forEach(function (m) { if (m.role === 'u') h.push({ role: 'user', content: m.text }); else { var a = m.txt || (m.res && m.res['رد']) || m.text; if (a) h.push({ role: 'assistant', content: String(a).slice(0, 1800) }); } });
+    ms.slice(-12).forEach(function (m) { if (m.notice) return; if (m.role === 'u') h.push({ role: 'user', content: m.text }); else { var a = m.txt || (m.res && m.res['رد']) || m.text; if (a) h.push({ role: 'assistant', content: String(a).slice(0, 1800) }); } });
     if (!h.length || h[h.length - 1].role !== 'user') h.push({ role: 'user', content: t });
     return [{ role: 'system', content: window.NawaLLM.system(lastSources, window.NawaLLM.modelName()) }].concat(h);
   }
@@ -650,7 +668,7 @@
   function wantLib(r) {
     if (isGeneral(r)) return true;
     if (!r) return false;
-    if (/لم يتوفر بعد/.test(String(r['رد'] || '')) || r['نوع'] === 'شرح_مفهوم' || r['نوع'] === 'بحث_معرفة') return true;
+    if (r['نوع'] === 'شرح_مفهوم' || r['نوع'] === 'بحث_معرفة') return true;
     var n = r['نتائج'] || {}, ks = Object.keys(n).filter(function (k) { return k !== 'مستندات' && k !== 'خلاصة'; });
     if (n['مستندات'] && n['مستندات'].length && !ks.length) return true;
     return !!(n['مستندات'] && n['مستندات'].some(function (p) { return /^(ويب|github)\//.test(String(p['معرف'] || '')); }));
@@ -668,13 +686,13 @@
   }
   async function generate(r, t, pending) {
     var L = window.NawaLLM;
-    if (!L.enabled()) return { 'نوع': 'توليد', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'نموذج_توليد', 'حالة': 'غير_متاح', 'تفصيل': 'لم يُفعَّل' }], 'نتائج': {}, 'ذكريات': [], 'رد': 'لم يُفعَّل نموذج التوليد بعد.', 'إعداد_نموذج': t };
+    if (!L.enabled()) return { 'نوع': 'توليد', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'نموذج_توليد', 'حالة': 'غير_متاح', 'تفصيل': 'لم يُفعَّل' }], 'نتائج': {}, 'ذكريات': [], 'رد': '', 'حالة_نظام': 'نموذج_غير_مفعّل', 'إعداد_نموذج': t };
     var tx = pending.querySelector('.tx'), last = 0, out;
     try {
       out = await L.chat(llmMessages(t), function (txt) { var n = Date.now(); if (n - last > 120) { last = n; tx.replaceChildren(rich(txt)); scroll.scrollTop = scroll.scrollHeight; } }, function (st) { tx.replaceChildren(el('p', '', 'يُهيَّأ النموذج على جهازك…' + (st.progress != null ? ' ' + Math.round(st.progress * 100).toLocaleString('ar-EG') + '٪' : ''))); });
     } catch (e) {
       var m = String(e && e.message);
-      return { 'نوع': 'توليد', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'نموذج_توليد', 'حالة': 'فشل', 'تفصيل': m }], 'نتائج': {}, 'ذكريات': [], 'رد': m === 'nogpu' ? 'متصفحك لا يدعم WebGPU فلا يعمل النموذج المحلي. جرّب كروم أو إيدج على الحاسوب.' : 'تعذّر التوليد (' + m + '). أعد المحاولة بعد قليل.', 'إعداد_نموذج': m === 'nogpu' ? t : '' };
+      return { 'نوع': 'توليد', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'نموذج_توليد', 'حالة': 'فشل', 'تفصيل': m }], 'نتائج': {}, 'ذكريات': [], 'رد': '', 'حالة_نظام': m === 'nogpu' ? 'لا_webgpu' : 'فشل_التوليد', 'إعداد_نموذج': m === 'nogpu' ? t : '' };
     }
     var chk = null;
     var srcs = lastSources.map(function (x) { return { 'مصدر': x.name, 'نص': x.text }; });
