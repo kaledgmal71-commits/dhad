@@ -1,6 +1,7 @@
 # فحص عتاد TPU على Kaggle: أي أطر متاحة (jax / torch_xla / tensorflow)، وكم جهازًا، وسرعة ضرب مصفوفات فعلية. يطبع فقط؛ لا يدرّب.
 import sys, time, subprocess, importlib
 print('python', sys.version.split()[0], flush=True)
+print(subprocess.run('ls /dev | grep -iE "accel|vfio|tpu|nvidia" ; env | grep -iE "tpu|accel|kaggle_(accel|kernel)|xla" | cut -c1-120; nproc; free -g | head -2; pip list 2>/dev/null | grep -iE "libtpu|tpu"', shell=True, capture_output=True, text=True).stdout, flush=True)
 print(subprocess.run('pip list 2>/dev/null | grep -iE "^(jax|jaxlib|libtpu|torch|torch-xla|torch_xla|tensorflow|flax|optax|keras)"', shell=True, capture_output=True, text=True).stdout, flush=True)
 for m in ('jax', 'torch_xla', 'tensorflow'):
     try:
