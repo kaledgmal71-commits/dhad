@@ -48,3 +48,21 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: 'rep-${{ matrix.src }}', path: /tmp/nawa-prep/prep-report.json, if-no-files-found: ignore }
+  publish:
+    needs: prep
+    if: always()
+    runs-on: ubuntu-latest
+    concurrency: { group: ingest-publish, cancel-in-progress: false }
+    env: { HF_TOKEN: '${{ secrets.HF_TOKEN }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip -q install huggingface_hub
+      - run: python3 tools/data/aggregate.py
+      - run: |
+          git config user.name nawa-builder; git config user.email builder@nawa.local
+          git fetch origin builder-results 2>/dev/null && git checkout -B builder-results origin/builder-results || { git checkout --orphan builder-results; git rm -rfq .; }
+          mkdir -p lm; cp /tmp/nawa-data/data-metrics.json lm/data-metrics.json
+          git add lm; git commit -qm "مقاييس التجهيز" || echo "لا جديد"
+          git pull -q --rebase origin builder-results || true; git push origin builder-results

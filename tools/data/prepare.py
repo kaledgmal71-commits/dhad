@@ -35,6 +35,9 @@ def main():
         from tokenizers import Tokenizer
         tok = Tokenizer.from_file(hf_hub_download('kaledgmal/nawa-lm-base', 'tokenizer.json', token=TOKEN, local_dir=WORK + '/tk'))
     except Exception as e: print('لا مجزّئ:', repr(e)[:120], flush=True)
+    stats = {'shards': 0, 'docs': 0, 'chars': 0, 'words': 0, 'mc_sum': 0.0, 'dia_sum': 0.0}
+    try: stats.update(json.load(open(hf_hub_download(REPO, 'prep-stats/%s.json' % src, repo_type='dataset', token=TOKEN, local_dir=WORK + '/st'))))
+    except Exception: pass
     rep = {'source': src, 'shards': 0, 'docs': 0, 'chars': 0, 'words': 0, 'morph_cov_sum': 0.0, 'morph_err': 0, 'seconds': 0.0}
     for f in todo:
         if time.time() - T0 > BUDGET: break
@@ -50,6 +53,12 @@ def main():
                 d.update(m); g.write(json.dumps(d, ensure_ascii=False) + '\n')
                 rep['docs'] += 1; rep['chars'] += len(d['text']); rep['words'] += m['w']; rep['morph_cov_sum'] += m['mc']
         api.upload_file(path_or_fileobj=outp, path_in_repo='prep/' + f[5:], repo_id=REPO, repo_type='dataset')
+        sh = {'docs': 0, 'chars': 0, 'words': 0, 'mc_sum': 0.0, 'dia_sum': 0.0}
+        for l in gzip.open(outp, 'rt', encoding='utf8'):
+            d = json.loads(l); sh['docs'] += 1; sh['chars'] += len(d['text']); sh['words'] += d['w']; sh['mc_sum'] += d['mc']; sh['dia_sum'] += d['dia']
+        for k, v in sh.items(): stats[k] += v
+        stats['shards'] += 1; stats['updated'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+        sp = WORK + '/stats.json'; json.dump(stats, open(sp, 'w', encoding='utf8')); api.upload_file(path_or_fileobj=sp, path_in_repo='prep-stats/%s.json' % src, repo_id=REPO, repo_type='dataset')
         rep['shards'] += 1; rep['seconds'] += time.time() - t1; print('شظية', f, 'وثائق', len(docs), 'فريدة', len(uniq), 'ثوانٍ', round(time.time() - t1), flush=True)
     rep['morph_cov_mean'] = round(rep['morph_cov_sum'] / max(1, rep['docs']), 4); rep.pop('morph_cov_sum')
     json.dump(rep, open(WORK + '/prep-report.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1); print(json.dumps(rep, ensure_ascii=False), flush=True)
