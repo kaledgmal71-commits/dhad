@@ -1,27 +1,6 @@
 {
  "ملاحظة": "طابور المناوب: يُرسَل أول عنصر حين لا يعمل تدريب (GitHub ولا Kaggle)، فيُحكم على نتيجته في الجولة التالية (running → done، أو يُعاد حتى ٣ محاولات). الترتيب = أولوية. إذا فرغ الطابور أُرسل perpetual: استئناف تدريب نموذجنا من آخر نقطة حفظ (last.pt) في مستودعه الخاص، بلا توقف، والأوزان لا تُحذف. مدة العنصر ≤ ٥ ساعات لأن GitHub يقطع المهمة المستضافة عند ٦ ساعات. البداية الدافئة: muon يبدأ من أوزان الأساس (init_repo) فلا تضيع ساعاته التسع.",
- "jobs": [
-  {
-   "id": "L1-train",
-   "workflow": "train.yml",
-   "inputs": {
-    "preset": "base",
-    "hours": "4.5",
-    "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH",
-    "wiki_docs": "100000",
-    "muon": "1",
-    "steps": "200000",
-    "lib": "ilal",
-    "init_repo": "kaledgmal/nawa-lm-base-muon",
-    "hf_repo": "kaledgmal/nawa-L1"
-   },
-   "ladder": {
-    "level": 1,
-    "station": "train"
-   },
-   "tries": 2
-  }
- ],
+ "jobs": [],
  "done": [
   {
    "id": "continue",
@@ -587,7 +566,27 @@
    "station": "train"
   }
  },
- "running": null,
+ "running": {
+  "id": "L1-train",
+  "workflow": "train.yml",
+  "inputs": {
+   "preset": "base",
+   "hours": "4.5",
+   "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH",
+   "wiki_docs": "100000",
+   "muon": "1",
+   "steps": "200000",
+   "lib": "ilal",
+   "init_repo": "kaledgmal/nawa-lm-base-muon",
+   "hf_repo": "kaledgmal/nawa-L1"
+  },
+  "ladder": {
+   "level": 1,
+   "station": "train"
+  },
+  "tries": 2,
+  "dispatched": "2026-12-03T04:54:10Z"
+ },
  "fails": 13,
  "ladder": {
   "level": 1,
