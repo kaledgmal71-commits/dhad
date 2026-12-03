@@ -950,34 +950,22 @@ function parseRequest(text) {
   if (!askRoot && !askSarf && !/كلمه|لفظه/.test(n) && words.length > 1) return null;
   return words;
 }
-const fmtOne = a => {
+// حقول التحليل: أزواج [اسم الحقل، قيمته] تُعرض كما هي؛ لا جمل
+const fields = a => {
   if (a.kind === 'جامد') {
-    const s = [a.type + (a.base ? ' — الأصل: «' + a.base + '»' : '')]; if (a.pre) s.push('سابقة: ' + a.pre); if (a.enc) s.push('الضمير المتصل: ' + a.enc); return s.join(' · ');
+    const f = [['النوع', a.type]]; if (a.base) f.push(['الأصل', a.base]); if (a.pre) f.push(['سابقة', a.pre]); if (a.enc) f.push(['الضمير المتصل', a.enc]); return f;
   }
-  const s = [a.kind === 'فعل' ? 'فعل' : 'اسم']; s.push('الجذر: ' + a.root.split('').join(' ')); s.push('الوزن: ' + a.pattern + ' (' + a.type + (a.bab ? '، ' + a.bab : '') + ')');
-  if (a.who) s.push('الإسناد: ' + a.who); if (a.mood) s.push('الحالة: ' + a.mood);
-  if (a.pre) s.push('السوابق: ' + a.pre); if (a.al) s.push('«ال» التعريف'); if (a.enc) s.push((a.kind === 'فعل' ? 'ضمير المفعول: ' : 'ضمير الإضافة: ') + a.enc);
-  return s.join(' · ');
+  const f = [['الباب', a.kind === 'فعل' ? 'فعل' : 'اسم'], ['الجذر', a.root.split('').join(' ')], ['الوزن', a.pattern + ' (' + a.type + (a.bab ? '، ' + a.bab : '') + ')']];
+  if (a.who) f.push(['الإسناد', a.who]); if (a.mood) f.push(['الحالة', a.mood]);
+  if (a.pre) f.push(['السوابق', a.pre]); if (a.al) f.push(['التعريف', 'ال']); if (a.enc) f.push([a.kind === 'فعل' ? 'ضمير المفعول' : 'ضمير الإضافة', a.enc]);
+  return f;
 };
-function answer(text) {
+// تحليل الطلب: [{كلمة، تحليلات:[{حقول}]}] أو null إن لم يكن طلب صرف؛ كلمة بلا تحليل تحمل قائمة فارغة
+function analyze(text) {
   const words = parseRequest(text); if (!words) return null;
-  const blocks = []; let multi = false;
-  for (const w of words) {
-    const an = analyzeWord(w);
-    if (!an.length) {
-      blocks.push('«' + w + '»: لم أتعرف على هذه الصورة. ' + (HAR.test(w) ? 'قد تكون اسمًا خاصًّا أو وزنًا لم أغطِّه بعد.' : 'التحليل يعمل الآن على الكلمة المشكولة؛ أضف التشكيل (مثل «كَتَبَ») فأحلّلها.'));
-      continue;
-    }
-    if (an.length > 1) multi = true;
-    const shown = an.slice(0, 4);
-    const lines = ['«' + w + '»' + (an.length > 1 ? ' — ' + an.length + ' احتمالات (الأرجح أولًا)' : ''), ...shown.map(a => '- ' + fmtOne(a))];
-    if (an.length > shown.length) lines.push('- و' + (an.length - shown.length) + ' غيرها.');
-    blocks.push(lines.join('\n'));
-  }
-  return blocks.join('\n\n') + (multi ? '\n\nالتحليل بالوزن على الحروف الذرية وبلا معجم جذور بعد؛ فيظهر أكثر من احتمال لبعض الكلمات ويحسمه السياق.' : '');
+  return words.map(w => ({ 'كلمة': w, 'مشكولة': HAR.test(w), 'تحليلات': analyzeWord(w).slice(0, 4).map(a => ({ 'حقول': fields(a) })) }));
 }
-module.exports = { analyzeWord, parseRequest, answer };
-if (require.main === module) console.log(answer(process.argv.slice(2).join(' ')));
+module.exports = { analyzeWord, parseRequest, analyze, fields };
 
  };
  window.NawaMorph = req("morph_all");

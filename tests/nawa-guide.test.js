@@ -15,7 +15,7 @@ const g=ask(vm,'دليل',fs.readFileSync(path.join(dir,'guide.json'),'utf8'));
 ok(g['جاهز']===true&&g['مقاطع']>=300,'guide loaded '+JSON.stringify(g));
 const Q=t=>ask(vm,'اسأل',t);
 // سؤال عن ضاد: يجاب بنص الدرس وبرابطه
-{const r=Q('اشرح لي الإغلاقات في ضاد');const d=r['نتائج']['دليل'];ok(r['نوع']==='دليل'&&d&&/إغلاق|تتذكّر|التقط/.test(d['نص']+d['عنوان'])&&/^\/(learn|explain)\//.test(d['رابط']),'closures answered from guide '+JSON.stringify(r['نوع']));ok(r['رد'].includes('المصدر: /'),'source line');}
+{const r=Q('اشرح لي الإغلاقات في ضاد');const d=r['نتائج']['دليل'];ok(r['نوع']==='دليل'&&d&&/إغلاق|تتذكّر|التقط/.test(d['نص']+d['عنوان'])&&/^\/(learn|explain)\//.test(d['رابط']),'closures answered from guide '+JSON.stringify(r['نوع']));ok(r['رد']===''&&/^\/(learn|explain)\//.test(d['رابط']),'no composed reply');}
 // المتابعات: بسّط أقصر، عمّق أطول، والموضوع واحد
 {const a=Q('ما الاستدعاء الذاتي في ضاد؟');const n0=a['نتائج']['دليل']['نص'].length;const s=Q('بسّطه');const e=Q('عمّقه');
  ok(a['نوع']==='دليل'&&s['نوع']==='دليل'&&e['نوع']==='دليل','follow-ups stay in guide: '+[a['نوع'],s['نوع'],e['نوع']]);

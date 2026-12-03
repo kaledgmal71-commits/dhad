@@ -21,11 +21,9 @@
   var CMD = /^\s*(?:من فضلك\s+)?(?:(?:ابحث|بحث|فتّش|فتش)\s+(?:لي\s+)?(?:في|عن)\s+(?:الفقه|الفقه الشافعي|كتب الشافعية|نصوص الشافعية)|(?:نصوص|نص)\s+(?:الشافعية|الفقه الشافعي)\s+(?:في|عن)|عند الشافعية|في المذهب الشافعي)\s*[:：\-–—]?\s*([\s\S]*)$/;
   function wants(t) { var m = CMD.exec(t || ''); return !!(m && tok(m[1]).length >= 1); }
   function load(base) { if (IDX) return Promise.resolve(IDX); if (loading) return loading; loading = fetch((base || '/assets/fiqh/') + 'rules.json').then(function (r) { return r.json(); }).then(function (d) { IDX = build(d); return IDX; }); return loading; }
-  function format(res) {
-    if (!res.length) return '';
-    return res.map(function (r, i) { return (i + 1) + '. «' + r.quote.replace(/^##\s*\|?\s*/, '') + '»\n— ' + (NAMES[r.book] || r.book) + '، ج' + r.vol + ' ص' + r.page; }).join('\n\n') + '\n\nنصوص حرفية من الكتب كما وردت دون استنتاج؛ المصدر النصي OpenITI (CC BY-NC-SA).';
-  }
-  function run(t) { var m = CMD.exec(t), q = m ? m[1] : t; return load().then(function (ix) { return format(search(ix, q, 4)); }); }
-  var api = { wants: wants, run: run, load: load, _build: build, _search: search, _format: format };
+  // نتائج بيانات: النص الحرفي واسم الكتاب والجزء والصفحة
+  function rows(res) { return res.map(function (r) { return { 'نص': r.quote.replace(/^##\s*\|?\s*/, ''), 'كتاب': NAMES[r.book] || r.book, 'جزء': r.vol, 'صفحة': r.page }; }); }
+  function run(t) { var m = CMD.exec(t), q = m ? m[1] : t; return load().then(function (ix) { return rows(search(ix, q, 4)); }); }
+  var api = { wants: wants, run: run, load: load, _build: build, _search: search, _rows: rows };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.NawaFiqh = api;
 })(typeof window !== 'undefined' ? window : globalThis);

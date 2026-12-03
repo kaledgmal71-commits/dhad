@@ -21,9 +21,9 @@ t(has('لِمَا',a=>a.kind==='جامد'),'لِمَا');t(has('وَاللَّه
 t(has('مِنِّي',a=>a.kind==='جامد'),'مِنِّي');t(has('مَعَهُ',a=>a.kind==='جامد'),'مَعَهُ');t(has('إِنَّهُ',a=>a.kind==='جامد'),'إِنَّهُ');t(has('مِمَّا',a=>a.kind==='جامد'),'مِمَّا');
 t(PC.analyze('هُرَيْرَةَ').length===0&&PC.analyze('كِتَابٌ').length===0,'غير جامد لا يُلتقط');
 // صدق: كلمة غير مشكولة غير معروفة لا تُختلق
-const a=M.answer('ما جذر كلمة كتاب');t(a&&a.includes('أضف التشكيل'),'غير مشكولة: '+a);
+const a=M.analyze('ما جذر كلمة كتاب');t(a&&a[0]['مشكولة']===false&&a[0]['تحليلات'].length===0,'غير مشكولة بلا تحليل مختلق: '+JSON.stringify(a));
 // الحزمة المبنية للمتصفح تطابق الأصل
 const fs=require('fs'),path=require('path');global.window={};require(path.join(__dirname,'..','site','assets','nawa.morph.js'));
-for(const q of ['ما جذر كلمة يَكْتُبُونَهَا','حلل صرفيا وَالْكَاتِبُ','ما وزن «مَكْتُوبٌ»','حلل كلمة قِيلَ','ما جذر كتاب'])t(window.NawaMorph.answer(q)===M.answer(q),'الحزمة = الأصل: '+q);
-t(window.NawaMorph.answer('اكتب برنامجا')===null,'الحزمة: لا تلتقط غير الصرف');
+for(const q of ['ما جذر كلمة يَكْتُبُونَهَا','حلل صرفيا وَالْكَاتِبُ','ما وزن «مَكْتُوبٌ»','حلل كلمة قِيلَ','ما جذر كتاب'])t(JSON.stringify(window.NawaMorph.analyze(q))===JSON.stringify(M.analyze(q)),'الحزمة = الأصل: '+q);
+t(window.NawaMorph.analyze('اكتب برنامجا')===null,'الحزمة: لا تلتقط غير الصرف');
 console.log('نجح',ok,'فشل',bad);process.exit(bad?1:0);

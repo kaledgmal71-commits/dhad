@@ -14,13 +14,13 @@ srv.listen(0,async()=>{const port=srv.address().port;const b=await chromium.laun
   let p=await page(async p=>{await p.route(/wikipedia\.org|wikisource\.org|archive\.org|api\.github\.com/,r=>r.abort());});
   await p.evaluate(()=>{const dt=new DataTransfer();dt.items.add(new File(['باب الطهارة: الوضوء فرض وسنن. الغسل والتيمم من أحكام الطهارة المعروفة عند الفقهاء.'],'الشاملة-كتاب١.txt'));dt.items.add(new File(['الطهارة في هذا الكتاب الآخر لا علاقة له بالنطاق المعين أبدا.'],'اخرى-كتاب٢.txt'));const i=document.getElementById('dirIn');i.files=dt.files;i.dispatchEvent(new Event('change'));});await p.waitForTimeout(1500);
   let t=await ask(p,'نطاق عملك في هذه المهمة: المكتبة الشاملة',6000);
-  ok(/عيّنتُ النطاق/.test(t)&&/1 ملف|١ ملف|ملفًّا مربوطًا/.test(t),'تعيين النطاق يطابق ملفًّا واحدًا: '+t.slice(-200));
+  ok(/النطاق\s*المكتبة الشاملة/.test(t)&&/ملفات\s*[1١]/.test(t),'تعيين النطاق يطابق ملفًّا واحدًا: '+t.slice(-200));
   t=await ask(p,'تدرّب على النطاق',8000);
-  ok(/هيّأتُ النطاق/.test(t)&&/لا تدريب أوزان/.test(t),'تهيئة النطاق صادقة: '+t.slice(-200));
+  ok(/قُرئت\s*[1١] \/ [1١]/.test(t)&&/أبرز/.test(t),'تهيئة النطاق صادقة: '+t.slice(-200));
   t=await ask(p,'ما أحكام الطهارة',9000);
   ok(/كتاب١/.test(t)&&!/كتاب٢/.test(t),'البحث داخل النطاق وحده: '+t.slice(-300));
-  t=await ask(p,'ألغِ النطاق',6000);ok(/أُنهي النطاق/.test(t),'إنهاء النطاق');
+  t=await ask(p,'ألغِ النطاق',6000);ok(/انتهى النطاق/.test(t),'إنهاء النطاق');
   p=await page(async p=>{await p.route(/wikipedia\.org|wikisource\.org|archive\.org|api\.github\.com/,r=>r.abort());});
-  t=await ask(p,'تدرّب على النطاق',5000);ok(/لم يُعيَّن نطاق/.test(t),'تهيئة بلا نطاق: ردّ صريح');
+  t=await ask(p,'تدرّب على النطاق',5000);ok(/لا نطاق مُعيَّن/.test(t),'تهيئة بلا نطاق: حالة');
  }catch(e){fail++;console.log('ERR',e.message)}
  await b.close();srv.close();console.log('نجح',pass,'فشل',fail);process.exit(fail?1:0);});

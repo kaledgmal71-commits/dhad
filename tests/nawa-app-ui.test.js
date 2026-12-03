@@ -45,7 +45,7 @@ srv.listen(0,async()=>{const port=srv.address().port;const b=await chromium.laun
   await fr3.fill('#t',T);await fr3.click('#b');await p.waitForTimeout(3000);
   const q=await fr3.innerText('#q');ok(/[1١]\)/.test(q)&&/أ\)/.test(q),'الأسئلة ظهرت: '+q.slice(0,40));
   await fr3.fill('#a','١ أ ٢ أ ٣ أ');await fr3.click('#c');await p.waitForTimeout(2500);
-  ok(/نتيجتك/.test(await fr3.innerText('#r')),'التصحيح ظهر');
+  ok(/\d+ \/ \d+|[٠-٩]+ \/ [٠-٩]+/.test(await fr3.innerText('#r')),'التصحيح ظهر');
   await p.evaluate(()=>window.__h.destroy());
   // ٦) خطأ في التطبيق يُلتقط
   const r6=await p.evaluate(async()=>{const pr={name:'عاطل',files:{'index.html':'<html><head></head><body><script src="a.js"></script></body></html>','a.js':'undefinedFunction()','نواة.json':'{"خدمات":[]}'}};const x=await window.NawaApp.run(window.NawaCore,pr,document.getElementById('appHost'));const o={ok:x.ok,errors:x.errors};x.destroy();return o});

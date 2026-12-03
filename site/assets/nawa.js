@@ -205,13 +205,12 @@
     if (m) {
       var tx = m[m.length - 1].replace(/[.؟?]+$/, '').trim(), web = /ويكيبيديا|ويب|الانترنت|الإنترنت|github|جيت ?هاب/i.test(tx);
       scope = { text: tx, web: web, profile: null }; var n = web ? 0 : scopeFiles().length;
-      if (web) return 'عيّنتُ النطاق: ' + tx + '. أعمل في مصادر الويب وحدها لهذه المهمة.';
-      return n ? 'عيّنتُ النطاق: ' + tx + ' (' + n + ' ملفًّا مربوطًا). أبحث فيه وحده، ويمكنك أن تقول «تدرّب على النطاق» لأهيّئه قبل أن نبدأ الكتابة.' : 'عيّنتُ النطاق: ' + tx + '، لكن لا ملفات مربوطة تطابقه. اربطها من «الموصّلات» ثم أعد الطلب.';
+      return { 'عملية': 'تعيين', 'نص': tx, 'ويب': web, 'ملفات': n };
     }
-    if (SCOPE_OFF.test(t)) { var had = !!scope; scope = null; lastSel = null; return had ? 'أُنهي النطاق، وأعود إلى البحث العام.' : 'لا نطاق مُعيَّن.'; }
+    if (SCOPE_OFF.test(t)) { var had = !!scope; scope = null; lastSel = null; return had ? { 'عملية': 'إنهاء' } : { 'حالة': 'لا_نطاق' }; }
     if (SCOPE_TRAIN.test(t)) {
-      if (!scope) return 'لم يُعيَّن نطاق بعد. قل مثلًا: «نطاق عملك في هذه المهمة: المكتبة الشاملة».';
-      if (scope.web) return 'نطاق الويب يُجلب وقت السؤال؛ لا ما يُهيَّأ مسبقًا.';
+      if (!scope) return { 'حالة': 'لا_نطاق' };
+      if (scope.web) return { 'حالة': 'نطاق_ويب' };
       var fs = scopeFiles(), t0 = Date.now(), freq = {}, docsN = 0, chars = 0;
       for (var i = 0; i < fs.length && Date.now() - t0 < 30000; i++) {
         var r = await readLinked(fs[i]); if (!r) continue; docsN++; chars += r.content.length;
@@ -219,7 +218,7 @@
       }
       var top = Object.keys(freq).sort(function (a, b) { return freq[b] - freq[a]; }).slice(0, 15);
       scope.profile = { docs: docsN, of: fs.length, chars: chars, top: top, at: new Date().toISOString().slice(0, 16).replace('T', ' ') };
-      return 'هيّأتُ النطاق: قرأتُ ' + docsN + ' من ' + fs.length + ' ملفًّا (' + chars + ' حرفًا)، وأبرز مفرداته: ' + top.join('، ') + '. هذه تهيئة فهرسية لا تدريب أوزان.';
+      return { 'عملية': 'تهيئة', 'قُرئت': docsN, 'من': fs.length, 'أحرف': chars, 'أبرز': top };
     }
     return null;
   }
@@ -414,11 +413,142 @@
     pre.textContent = code; out.style.display = 'none'; w.appendChild(bar); w.appendChild(pre); w.appendChild(out); return w;
   }
   // حالات النظام: رموز تُعرض إشعارًا تشغيليًّا صغيرًا لا كلامًا منسوبًا إلى نواة؛ لا تُحفظ في سجلّ المحادثة ولا تُغذّى للنموذج ولا تُسجَّل ردًّا
-  var NOTE = { 'لا_مرفق': 'لا ملف مرفق', 'لا_نتائج': 'لا نتائج', 'لا_نص': 'لا نص في الطلب', 'لا_مصادر': 'لا مصادر مربوطة', 'لا_تصحيح': 'لا تصحيحات', 'محرك_غير_متاح': 'المحرك غير متاح', 'اقتباس_قصير': 'الاقتباس قصير', 'لا_اقتباس': 'لا اقتباس في الطلب', 'لا_شرح_سابق': 'لا شرح سابق', 'لا_شيفرة_سابقة': 'لا شيفرة سابقة', 'تعذر_بناء_أسئلة': 'تعذّر بناء أسئلة من النص', 'لا_برنامج_مطابق': 'لا برنامج موثَّق مطابق', 'نموذج_غير_مفعّل': 'نموذج التوليد غير مفعّل', 'لا_webgpu': 'WebGPU غير متاح في هذا المتصفح', 'فشل_التوليد': 'فشل التوليد', 'فشل_الطلب': 'فشل الطلب' };
+  var NOTE = { 'لا_مرفق': 'لا ملف مرفق', 'لا_نتائج': 'لا نتائج', 'لا_نص': 'لا نص في الطلب', 'لا_مصادر': 'لا مصادر مربوطة', 'لا_تصحيح': 'لا تصحيحات', 'محرك_غير_متاح': 'المحرك غير متاح', 'اقتباس_قصير': 'الاقتباس قصير', 'لا_اقتباس': 'لا اقتباس في الطلب', 'لا_شرح_سابق': 'لا شرح سابق', 'لا_شيفرة_سابقة': 'لا شيفرة سابقة', 'تعذر_بناء_أسئلة': 'تعذّر بناء أسئلة من النص', 'لا_برنامج_مطابق': 'لا برنامج موثَّق مطابق', 'نموذج_غير_مفعّل': 'نموذج التوليد غير مفعّل', 'لا_webgpu': 'WebGPU غير متاح في هذا المتصفح', 'فشل_التوليد': 'فشل التوليد', 'فشل_الطلب': 'فشل الطلب', 'مقابلة_ناقصة': 'تلزم نسختان للمقابلة', 'نص_طويل': 'النص فوق حدّ المقابلة', 'لا_فروق': 'لا فروق بين النسختين', 'لا_كلمة': 'لا كلمة في الطلب', 'لا_تحليل': 'لا تحليل لهذه الكلمة', 'لا_تشكيل': 'الكلمة غير مشكولة', 'لا_نطاق': 'لا نطاق مُعيَّن', 'نطاق_ويب': 'نطاق الويب يُجلب وقت السؤال', 'لا_ملفات_مربوطة': 'لا ملفات مربوطة', 'نطاق_منتهٍ': 'انتهى النطاق', 'سليمة': 'الشيفرة سليمة', 'تعذّر': 'تعذّر الإصلاح', 'تشخيص': 'تشخيص بلا إصلاح', 'لا_ما_يتابع': 'لا ما يُتابَع', 'لم_تتحقق': 'لم تتحقق الخطوة', 'لا_ناتج': 'لا ناتج', 'سقف_الخطوات': 'بلغت الخطة سقف الخطوات' };
   function noteEl(code) { var d = el('div', 'note', NOTE[code] || 'لا نتائج'); d.dataset.code = code; return d; }
-  function answer(r) {
+
+  // عارض النتائج المنظمة: المحركات تُرجع بيانات، والمفردات هنا أسماء حقول ورموز لا جمل
+  var FIX = { 'كلمات_إنجليزية': 'كلمات إنجليزية ← عربية', 'فواصل_لاتينية': 'فواصل لاتينية ← عربية', 'فاصلة_ختامية': 'فاصلة ختامية محذوفة', 'نصوص_مفتوحة': 'نص أُغلق', 'توازن_الأقواس': 'أقواس موازَنة', 'اسم_مبدَّل': 'اسم مبدَّل' };
+  var KEYS = { 'أعلام': 'الأعلام', 'أماكن': 'الأماكن', 'كتب': 'الكتب', 'آيات': 'الآيات' };
+  var LETTERS = ['أ', 'ب', 'ج', 'د'];
+  function ar(x) { return String(x).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  function pct(x) { return ar(Math.floor(Number(x) * 100)) + '٪'; }
+  function kv(box, label, value) { var d = el('div', 'kv'); d.appendChild(el('b', '', label)); d.appendChild(el('span', '', ar(value))); box.appendChild(d); }
+  function outEl(lines, ok) { var w = el('div', 'cb'), o = el('div', 'out' + (ok === false ? ' err' : '')); o.textContent = lines.join('\n'); w.appendChild(o); return w; }
+  function diagEl(dg) {
+    var d = el('div', 'diag'); d.appendChild(el('p', '', dg['تفسير']));
+    if (dg['نص_السطر']) d.appendChild(el('code', '', 'السطر ' + dg['سطر'] + ': ' + dg['نص_السطر']));
+    d.appendChild(el('p', '', dg['اقتراح'])); return d;
+  }
+  function listEl(items) { var u = el('ul', 'rl'); items.forEach(function (t) { u.appendChild(el('li', '', t)); }); return u; }
+  function explainEl(sh) {
+    var d = el('div', 'xp');
+    (sh['أسطر'] || []).forEach(function (r) { var row = el('div', 'xr'); row.style.paddingInlineStart = (r['عمق'] * 16) + 'px'; if (r['مصدر']) row.appendChild(el('code', '', String(r['مصدر']).trim())); row.appendChild(el('span', '', r['شرح'])); d.appendChild(row); });
+    if (sh['ناتج'] && sh['ناتج'].length) d.appendChild(outEl(sh['ناتج'].map(String)));
+    return d;
+  }
+  // يضيف كتل البيانات المنظمة إلى الصندوق ويعيد هل أضاف شيئًا
+  function dataBlocks(r, n, box) {
+    var any = false;
+    var fx = n['إصلاح'];
+    if (fx) {
+      any = true;
+      if (fx['إصلاحات'] && fx['إصلاحات'].length) box.appendChild(listEl(fx['إصلاحات'].map(function (f) { return f['نوع'] === 'اسم_مبدَّل' ? FIX[f['نوع']] + ': ' + f['من'] + ' ← ' + f['إلى'] : FIX[f['نوع']] + ' (' + ar(f['عدد']) + ')'; })));
+      if (fx['حالة'] === 'أُصلحت') box.appendChild(codeBlock(fx['شيفرة'], 'بعد الإصلاح')); else box.appendChild(noteEl(fx['حالة']));
+      if (fx['تشخيص']) box.appendChild(diagEl(fx['تشخيص']));
+      if (fx['ناتج'] && fx['ناتج'].length && (fx['حالة'] === 'سليمة' || fx['حالة'] === 'أُصلحت')) box.appendChild(outEl(fx['ناتج'].map(String)));
+    }
+    var nq = n['نطاق'];
+    if (nq) {
+      any = true; var nd = el('div', 'pas');
+      if (nq['عملية'] === 'تعيين') { kv(nd, 'النطاق', nq['نص']); kv(nd, 'المصدر', nq['ويب'] ? 'الويب' : 'ملفات مربوطة'); if (!nq['ويب']) { if (nq['ملفات']) kv(nd, 'ملفات', nq['ملفات']); else nd.appendChild(noteEl('لا_ملفات_مربوطة')); } }
+      else if (nq['عملية'] === 'تهيئة') { kv(nd, 'قُرئت', nq['قُرئت'] + ' / ' + nq['من']); kv(nd, 'أحرف', nq['أحرف']); kv(nd, 'أبرز', nq['أبرز'].join('، ')); }
+      else nd.appendChild(noteEl('نطاق_منتهٍ'));
+      box.appendChild(nd);
+    }
+    var fqh = n['فقه'];
+    if (fqh && fqh.length) { any = true; fqh.forEach(function (q) { var d = el('div', 'pas'); d.appendChild(el('b', '', '«' + q['نص'] + '»')); d.appendChild(el('span', 'srcline', q['كتاب'] + '، ج' + ar(q['جزء']) + ' ص' + ar(q['صفحة']))); box.appendChild(d); }); }
+    var mq = n['مقابلة'];
+    if (mq) {
+      any = true;
+      if (mq['حواش']) { var pre = el('pre', 'app'); pre.textContent = mq['حواش']; box.appendChild(pre); }
+      var ks = Object.keys(mq['ملخص'] || {}); if (ks.length) { var row = el('div', 'fr'); ks.sort().forEach(function (k) { row.appendChild(el('span', 'chip', k + ' ' + ar(mq['ملخص'][k]))); }); box.appendChild(row); }
+    }
+    var sr = n['صرف'];
+    if (sr && sr.length) {
+      any = true;
+      sr.forEach(function (t) {
+        var d = el('div', 'pas'); d.appendChild(el('b', '', t['وزن'] === 'مبني' ? t['نوع'] : t['جذر']));
+        if (t['وزن'] !== 'مبني') d.appendChild(el('span', '', t['وزن'] + (t['بادئة'] || t['لاحقة'] ? ' · ' + [t['بادئة'], t['جذع'], t['لاحقة']].filter(Boolean).join('+') : '') + ' · ' + pct(t['ثقة'])));
+        box.appendChild(d);
+      });
+    }
+    var sd = n['صرف_ذري'];
+    if (sd && sd.length) {
+      any = true;
+      sd.forEach(function (w) {
+        var d = el('div', 'pas'); d.appendChild(el('b', '', '«' + w['كلمة'] + '»'));
+        if (!w['تحليلات'].length) d.appendChild(noteEl(w['مشكولة'] ? 'لا_تحليل' : 'لا_تشكيل'));
+        w['تحليلات'].forEach(function (a) { var r = el('div', 'kvs'); a['حقول'].forEach(function (f) { kv(r, f[0], f[1]); }); d.appendChild(r); });
+        box.appendChild(d);
+      });
+    }
+    var ml = n['إملاء'];
+    if (ml && ml['اقتراحات'] && ml['اقتراحات'].length) {
+      any = true;
+      box.appendChild(listEl(ml['اقتراحات'].map(function (f) { return '«' + f['أصل'] + '» ← «' + f['اقتراح'] + '» (' + f['قاعدة'] + ')' + (f['غامض'] ? ' · غير مطبَّق: ' + f['شرح'] : ''); })));
+      if (ml['مصحَّح']) { var cb = el('div', 'cb'), pr = el('pre'); pr.textContent = ml['مصحَّح']; cb.appendChild(pr); box.appendChild(cb); }
+    }
+    var tk = n['تخريج'];
+    if (tk && tk['نتائج'] && tk['نتائج'].length) {
+      any = true;
+      tk['نتائج'].forEach(function (m) { var d = el('div', 'pas'); d.appendChild(el('b', '', m['معرف'])); d.appendChild(el('span', '', pct(m['تطابق']) + ' · ' + String(m['نص']).slice(0, 240))); box.appendChild(d); });
+    }
+    var ks2 = n['كشاف'];
+    if (ks2) {
+      Object.keys(KEYS).forEach(function (k) { if (ks2[k] && ks2[k].length) { any = true; box.appendChild(el('h4', '', KEYS[k])); box.appendChild(listEl(ks2[k])); } });
+    }
+    var au = n['تأليف'];
+    if (au) { any = true; box.appendChild(codeBlock(au['شيفرة'], 'مؤلَّف')); if (au['ناتج'] && au['ناتج'].length) box.appendChild(outEl(au['ناتج'].map(String))); }
+    var tl = n['تعليم'];
+    if (tl) { any = true; box.appendChild(el('p', '', tl['وصف'])); if (tl['شيفرة']) box.appendChild(codeBlock(tl['شيفرة'], 'مثال')); }
+    if (n['شرح'] && (n['شرح']['أسطر'] || n['شرح']['خطأ'])) { any = true; if (n['شرح']['صحيح'] === false) box.appendChild(el('code', '', n['شرح']['خطأ'])); else box.appendChild(explainEl(n['شرح'])); }
+    var qz = n['اختبار'];
+    if (qz && qz.length) {
+      any = true;
+      qz.forEach(function (q, i) { var d = el('div', 'pas'); d.appendChild(el('b', '', ar(i + 1) + ') ' + q['سؤال'])); q['خيارات'].forEach(function (c, k) { d.appendChild(el('span', '', LETTERS[k] + ') ' + c)); }); box.appendChild(d); });
+    }
+    var qa = n['أسئلة_وأجوبة'];
+    if (qa && qa.length) {
+      any = true;
+      qa.forEach(function (q) { var d = el('div', 'pas'); d.appendChild(el('b', '', q['سؤال'])); d.appendChild(el('span', '', q['خيارات'][q['صحيح']])); d.appendChild(el('span', 'srcline', '«' + q['مصدر'] + '»')); box.appendChild(d); });
+    }
+    var sc = n['تصحيح'];
+    if (sc) {
+      any = true; box.appendChild(el('h4', '', ar(sc['درجة']) + ' / ' + ar(sc['من'])));
+      (sc['بنود'] || []).forEach(function (b, i) {
+        var d = el('div', 'pas'); d.appendChild(el('b', '', ar(i + 1) + ') ' + (b['صحيحة'] ? '✓ ' : '✗ ') + b['سؤال']));
+        if (!b['صحيحة']) { d.appendChild(el('span', '', (b['اختيار'] >= 0 ? 'المختار: ' + LETTERS[b['اختيار']] + ') ' + b['خيارات'][b['اختيار']] + ' · ' : '') + 'الصحيح: ' + LETTERS[b['الصحيح']] + ') ' + b['خيارات'][b['الصحيح']])); d.appendChild(el('span', '', b['فخ'])); d.appendChild(el('span', '', b['احتياط'])); }
+        d.appendChild(el('span', 'srcline', '«' + b['مصدر'] + '»')); box.appendChild(d);
+      });
+    }
+    var sm2 = n['ملخص'];
+    if (sm2) { any = true; if (r['نوع'] === 'نقاط' && sm2['جمل']) box.appendChild(listEl(sm2['جمل'].map(function (j) { return j['نص']; }))); else box.appendChild(el('p', '', sm2['نص'])); }
+    var fl = n['ملف'];
+    if (fl && fl.length) {
+      any = true;
+      fl.forEach(function (t) {
+        var d = el('div', 'pas'); d.appendChild(el('b', '', t['اسم']));
+        kv(d, 'أحرف', t['أحرف']); kv(d, 'كلمات', t['كلمات']); kv(d, 'جمل', t['جمل']); kv(d, 'فقرات', t['فقرات']); kv(d, 'لغة', t['لغة']); kv(d, 'تنوع', t['تنوع'] + '٪'); kv(d, 'متوسط الجملة', t['متوسط_الجملة']);
+        if (t['مبتور']) kv(d, 'مبتور', 'نعم');
+        if (t['أبرز'] && t['أبرز'].length) kv(d, 'أبرز', t['أبرز'].map(function (b) { return b['كلمة'] + ' (' + b['تكرار'] + ')'; }).join('، '));
+        if (t['عناوين'] && t['عناوين'].length) kv(d, 'عناوين', t['عناوين'].join('، '));
+        if (t['جمل_دالة'] && t['جمل_دالة'].length) d.appendChild(listEl(t['جمل_دالة']));
+        if (t['تنفيذ']) d.appendChild(outEl(t['تنفيذ']['ناجح'] ? t['تنفيذ']['مخرجات'].map(String) : [t['تنفيذ']['خطأ']], t['تنفيذ']['ناجح']));
+        if (t['تشخيص']) d.appendChild(diagEl(t['تشخيص']));
+        box.appendChild(d);
+      });
+    }
+    var st = n['خطوات'];
+    if (st && st.length) {
+      any = true;
+      st.forEach(function (sub, i) { var w = el('div', 'step'); w.appendChild(el('h4', '', ar(i + 1) + ') ' + (sub['طلب_الخطوة'] || ''))); w.appendChild(body(sub)); box.appendChild(w); });
+      (n['توقفات'] || []).forEach(function (t) { box.appendChild(noteEl(t['سبب'])); });
+    }
+    return any;
+  }
+  function answer(r) { var box = body(r); box.appendChild(actions(r, box)); return box; }
+  function body(r) {
     var box = el('div'), n = r['نتائج'] || {}, any = false;
-    if (r['بادئة']) box.appendChild(el('p', '', r['بادئة']));
     var syn = n['توليف'];
     if (syn && syn['وُجد']) { any = true; box.appendChild(codeBlock(syn['شيفرة'], syn['مصدر'])); if (urlFor(syn['مصدر'])) { var s1 = el('div', 'srcline', 'المصدر: '), a1 = el('a', '', syn['مصدر']); a1.href = urlFor(syn['مصدر']); s1.appendChild(a1); box.appendChild(s1); } }
     else if (syn) { any = true; box.appendChild(noteEl('لا_برنامج_مطابق')); }
@@ -430,13 +560,9 @@
       var s0 = el('div', 'srcline', 'المصدر: '), a0 = el('a', '', dg0['رابط']); a0.href = dg0['رابط']; s0.appendChild(a0); box.appendChild(s0);
     }
     var ex = n['تنفيذ'];
-    if (ex) { any = true; var w = el('div', 'cb'), o = el('div', 'out' + (ex['ناجح'] ? '' : ' err')); o.textContent = ex['ناجح'] ? ex['مخرجات'].join('\n') : '✗ ' + ex['خطأ']; w.appendChild(o); box.appendChild(w); }
+    if (ex) { any = true; box.appendChild(outEl(ex['ناجح'] ? ex['مخرجات'].map(String) : ['✗ ' + ex['خطأ']], ex['ناجح'])); }
     var dg = n['تشخيص'];
-    if (dg) {
-      any = true; var d = el('div', 'diag'); d.appendChild(el('p', '', dg['تفسير']));
-      if (dg['نص_السطر']) { var c = el('code', '', 'السطر ' + dg['سطر'] + ': ' + dg['نص_السطر']); d.appendChild(c); }
-      d.appendChild(el('p', '', dg['اقتراح'])); box.appendChild(d);
-    }
+    if (dg) { any = true; box.appendChild(diagEl(dg)); }
     var ap = n['تطبيق'];
     if (ap) { any = true; box.appendChild(appCard(ap)); }
     var sm = n['خلاصة'];
@@ -468,12 +594,11 @@
       n['لغات'].forEach(function (lg) { var b = el('button', 'ibtn', lg); b.type = 'button'; b.onclick = function () { inp.value = lg; go(); }; lr.appendChild(b); });
       box.appendChild(lr);
     }
+    if (dataBlocks(r, n, box)) any = true;
     if (r['حالة_نظام']) { any = true; box.appendChild(noteEl(r['حالة_نظام'])); if (r['إعداد_نموذج']) box.appendChild(llmCard(r['إعداد_نموذج'])); }
     if (!any) {
-      if (r['بادئة'] && box.firstChild && box.firstChild.tagName === 'P') box.removeChild(box.firstChild);
       if (String(r['رد'] || '').trim()) box.appendChild(rich(r['رد'])); else box.appendChild(noteEl(n['حالة'] || 'لا_نتائج'));
     } else if (n['حالة'] && !String(r['رد'] || '').trim()) box.appendChild(noteEl(n['حالة']));
-    box.appendChild(actions(r, box));
     return box;
   }
   // تطبيقات المحيط: بطاقة في الحوار، وفتحها في إطار معزول فوق الصفحة
@@ -548,15 +673,14 @@
     curConv.msgs.push({ role: 'u', text: t });
     var dots = el('div', 'dots'); dots.innerHTML = '<i></i><i></i><i></i>'; var pending = msg('a', dots, curConv.msgs.length), my = ++reqId; curPending = pending;
     col.querySelectorAll('.sugg,.acts .rt').forEach(function (n) { n.remove(); });
-    var mr = null; try { var mt = window.NawaMorph && window.NawaMorph.answer(t); if (mt) mr = { 'نوع': 'صرف_ذري', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'صرف_ذري', 'حالة': 'نُفّذ', 'تفصيل': 'تحليل بالوزن على الحروف الذرية' }], 'نتائج': {}, 'ذكريات': [], 'رد': mt }; } catch (e) { mr = null; }
+    var mr = null; try { var mt = window.NawaMorph && window.NawaMorph.analyze(t); if (mt) mr = { 'نوع': 'صرف_ذري', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'صرف_ذري', 'حالة': 'نُفّذ', 'تفصيل': 'تحليل بالوزن على الحروف الذرية' }], 'نتائج': { 'صرف_ذري': mt }, 'ذكريات': [], 'رد': '' }; } catch (e) { mr = null; }
     var dia = null; try { if (!mr && window.NawaDia && window.NawaDia.wants(t)) dia = window.NawaDia.run(t).then(function (txt) { return { 'نوع': 'تشكيل', 'ثقة': 94, 'لغة': '', 'خطة': [{ 'محرك': 'مشكّل_عصبي', 'حالة': 'نُفّذ', 'تفصيل': 'نموذج Transformer مدرَّب من الصفر، خطؤه ٥٫٦٪ على اختبار مستقل' }], 'نتائج': {}, 'ذكريات': [], 'رد': txt }; }); } catch (e) { dia = null; }
-    var sc0 = null; try { if (!mr && !dia && (SCOPE_SET.test(t) || SCOPE_OFF.test(t) || SCOPE_TRAIN.test(t))) sc0 = scopeCommand(t).then(function (txt) { return txt == null ? null : { 'نوع': 'نطاق_بحثي', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'نطاق_بحثي', 'حالة': 'نُفّذ', 'تفصيل': 'تعيين نطاق المهمة وتهيئته' }], 'نتائج': {}, 'ذكريات': [], 'رد': txt }; }); } catch (e) { sc0 = null; }
-    var fq = null; try { if (!mr && !dia && window.NawaFiqh && window.NawaFiqh.wants(t)) fq = window.NawaFiqh.run(t).then(function (txt) { return { 'نوع': 'بحث_فقهي', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'فهرس_نصوص', 'حالة': 'نُفّذ', 'تفصيل': 'نصوص حرفية بمواضعها من كتب الشافعية' }], 'نتائج': {}, 'ذكريات': [], 'رد': txt }; }); } catch (e) { fq = null; }
+    var sc0 = null; try { if (!mr && !dia && (SCOPE_SET.test(t) || SCOPE_OFF.test(t) || SCOPE_TRAIN.test(t))) sc0 = scopeCommand(t).then(function (d) { return d == null ? null : { 'نوع': 'نطاق_بحثي', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'نطاق_بحثي', 'حالة': 'نُفّذ', 'تفصيل': 'تعيين نطاق المهمة وتهيئته' }], 'نتائج': d['حالة'] ? { 'حالة': d['حالة'] } : { 'نطاق': d }, 'ذكريات': [], 'رد': '' }; }); } catch (e) { sc0 = null; }
+    var fq = null; try { if (!mr && !dia && window.NawaFiqh && window.NawaFiqh.wants(t)) fq = window.NawaFiqh.run(t).then(function (rows) { return { 'نوع': 'بحث_فقهي', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'فهرس_نصوص', 'حالة': 'نُفّذ', 'تفصيل': 'نصوص حرفية بمواضعها من كتب الشافعية' }], 'نتائج': rows.length ? { 'فقه': rows } : { 'حالة': 'لا_نتائج' }, 'ذكريات': [], 'رد': '' }; }); } catch (e) { fq = null; }
     completeVerse(t).catch(function () { return null; }).then(function (vc) { return vc ? { 'نوع': 'استرجاع', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'استرجاع_حرفي', 'حالة': 'نُفّذ', 'تفصيل': 'نص المصحف' }], 'نتائج': {}, 'ذكريات': [], 'رد': vc } : (mr ? Promise.resolve(mr) : dia ? dia : sc0 ? sc0 : fq ? fq : init().then(function () { return call('نية', t).then(function (n) { return n.نية; }, function () { return ''; }); }).then(function (nia) { return prepareLinked(t, nia).catch(function () {}); }).then(function () { return call('اسأل', t); }).then(function (r0) { return r0; })); }).then(function (r) { return r && r['نوع'] !== 'استرجاع' && r['نوع'] !== 'توليد' && wantLib(r) ? library(r, t, pending) : r; }).then(function (r) {
       if (my !== reqId) return 'x';
       var en = { role: 'a', res: r }; curConv.msgs.push(en);
-      var isNote = !String(r['رد'] || '').trim(); if (isNote) en.notice = true;
-      if (!isNote && (mr || dia || fq || sc0 || r['نوع'] === 'توليد' || r['نوع'] === 'استرجاع')) call('سجّل_ردّ', r['رد']).catch(function () {});
+      var isNote = !String(r['رد'] || '').trim() && !hasData(r); if (isNote) en.notice = true;
       var node = answer(r); pending.querySelector('.tx').replaceChildren(node); en.txt = isNote ? '' : plainOf(node); addExtras(r, node, t, curConv.msgs.length - 2); if (SET.autotrace) { var trb = node.querySelectorAll('.acts button'); if (trb.length) trb[trb.length - 1].click(); }
     }, function (err) {
       if (my !== reqId) return 'x';
@@ -565,12 +689,14 @@
   }
 
   // ===== خانة التوليد: الكلام العام يمرّ على نموذج توليد بسجلّ حواري كامل، والمحركات أدوات تُستدعى عند الحاجة =====
+  // هل في الردّ بيانات منظمة غير وسم النية والحالة؟
+  function hasData(r) { var n = (r && r['نتائج']) || {}; return Object.keys(n).some(function (k) { return k !== 'نية' && k !== 'حالة'; }); }
   function isGeneral(r) {
     if (!r) return false;
     if (r['نوع'] === 'حوار' || r['نوع'] === 'خارج_النطاق' || r['نوع'] === 'إحالة' || r['نوع'] === 'دراسة_نص' || r['نوع'] === '') return true;
     // لا محرك أنتج شيئًا (ردّ فارغ ولا نتائج بنيوية ولا حالة): السؤال للتوليد
     var n = r['نتائج'] || {};
-    return !String(r['رد'] || '').trim() && !n['حالة'] && !Object.keys(n).some(function (k) { return k !== 'نية'; });
+    return !String(r['رد'] || '').trim() && !n['حالة'] && !hasData(r);
   }
   function llmMessages(t) {
     var h = [], ms = curConv ? curConv.msgs : [];

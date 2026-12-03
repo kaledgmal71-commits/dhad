@@ -304,3 +304,11 @@ header.top .tools .ibtn:hover{background:var(--accbg);color:var(--ink)}
 
 /*live-tabs*/@media(max-width:480px){nav.tabs a{padding:0 7px;font-size:13.5px}}
 .note{display:inline-block;font-size:13px;color:var(--mut,#5f5a4e);border:1px dashed var(--line);border-radius:10px;padding:5px 11px;margin:2px 0}
+.kv{display:flex;gap:8px;font-size:14px;line-height:1.9}.kv b{color:var(--mut);font-weight:600;min-width:84px}
+.rl{margin:6px 0 10px;padding-inline-start:22px;line-height:1.9}
+.xp{margin:6px 0 12px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--panel)}
+.xr{display:flex;flex-direction:column;gap:2px;padding:4px 0;border-bottom:1px dashed var(--line)}.xr:last-child{border:0}
+.xr code{font:500 13.5px Cairo,ui-monospace,monospace;color:var(--mut);white-space:pre-wrap}
+.step{padding:6px 0;border-top:1px solid var(--line)}.step:first-child{border:0}
+span.chip{cursor:default}span.chip:hover{border-color:var(--line)}
+pre.app{margin:6px 0;white-space:pre-wrap;font:500 14px/1.9 Cairo;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}

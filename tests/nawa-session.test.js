@@ -54,7 +54,7 @@ for(const d of ask(vm,'مستندات')['مستندات'])ask(vm,'إزالة',d[
   const L=ask(vm,'مستندات')['مستندات'];
   ok(L.some(d=>d['اسم']==='ملاحظات.txt'&&d['نوع']==='إرفاق')&&L.some(d=>d['اسم']==='مكتبة.txt'&&d['نوع']==='ربط'),'list marks attach vs link: '+JSON.stringify(L));
   // تحليل المرفق كاملًا لا رمي مقاطع
-  {const r=ask(vm,'اسأل','حلل هذا الملف واكتب عنه تقييما');ok(r['نوع']==='تحليل_ملف'&&r['رد'].includes('تحليل الملف «ملاحظات.txt»')&&r['رد'].includes('أبرز المصطلحات')&&!r['رد'].includes('مكتبة.txt'),'analysis targets the attachment only: '+r['رد'].slice(0,200));}
+  {const r=ask(vm,'اسأل','حلل هذا الملف واكتب عنه تقييما');ok(r['نوع']==='تحليل_ملف'&&r['نتائج']['ملف'][0]['اسم']==='ملاحظات.txt'&&r['نتائج']['ملف'][0]['أبرز'].length>0&&!JSON.stringify(r['نتائج']['ملف']).includes('مكتبة.txt'),'analysis targets the attachment only');}
   // الحوار لا يتأثر بالملفات ويذكرها
   ask(vm,'عدد_مربوط',3);
   {const r=ask(vm,'اسأل','ماذا تفعل؟');ok(r['نوع']==='حوار'&&r['رد']==='','capabilities: no canned text: '+r['رد']);}
@@ -77,14 +77,14 @@ for(const d of ask(vm,'مستندات')['مستندات'])ask(vm,'إزالة',d[
   ask(vm,'صفّر_المرفقات');ok(ask(vm,'مستندات')['مستندات'].every(d=>d['نوع']==='ربط'),'attachments cleared at once');
   // مرفق docx وhtml
   ask(vm,'مرفق_docx','ط.docx','<w:document><w:body><w:p><w:r><w:t>كتاب الطهارة الماء الطهور يرفع الحدث ويزيل الخبث بإذن الله</w:t></w:r></w:p></w:body></w:document>');
-  {const r=ask(vm,'اسأل','لخص المرفق');ok(r['رد'].includes('تحليل الملف «ط.docx»'),'docx attachment analysed');}
+  {const r=ask(vm,'اسأل','لخص المرفق');ok(r['نتائج']['ملف'][0]['اسم']==='ط.docx','docx attachment analysed');}
   ask(vm,'مرفق_html','ح.html','<html><body><p>نص عن الحج والعمرة وأركانهما وواجباتهما في الشريعة</p><script>var a=1</script></body></html>');
   ask(vm,'إزالة_مرفق','ط.docx');
-  {const r=ask(vm,'اسأل','حلل الملف');ok(r['رد'].includes('ح.html')&&!r['رد'].includes('var a'),'html attachment analysed without script');}
+  {const r=ask(vm,'اسأل','حلل الملف');ok(r['نتائج']['ملف'][0]['اسم']==='ح.html'&&!JSON.stringify(r['نتائج']['ملف']).includes('var a'),'html attachment analysed without script');}
   // ملف شيفرة مرفق يُشغَّل ويُشخَّص
   ask(vm,'صفّر_المرفقات');
   ask(vm,'مرفق','عطل.dhad','متغير عداد = ١\nاطبع(عدادد)');
-  {const r=ask(vm,'اسأل','افحص هذا الملف');ok(r['رد'].includes('التشغيل: فشل')&&r['رد'].includes('عداد'),'code attachment diagnosed: '+r['رد']);}
+  {const r=ask(vm,'اسأل','افحص هذا الملف');ok(r['نتائج']['ملف'][0]['تنفيذ']['ناجح']===false&&JSON.stringify(r['نتائج']['ملف'][0]['تشخيص']).includes('عداد'),'code attachment diagnosed');}
   ask(vm,'صفّر_المرفقات');
 }
 
@@ -105,9 +105,9 @@ for(const d of ask(vm,'مستندات')['مستندات'])ask(vm,'إزالة',d[
   ask(vm,'صفّر_السياق');
   {const r=ask(vm,'اسأل','شغّله');ok(r['لغة']===''&&r['نوع']!=='تشغيل'&&!r['رد'].includes('شُغِّل'),'follow-up without context stays language-neutral: '+r['رد']);}
   ask(vm,'اسأل','اكتب لي برنامج الأعداد الأولية بضاد');
-  {const r=ask(vm,'اسأل','شغّله');ok(r['نوع']==='متابعة'&&r['نتائج']['تنفيذ']['ناجح']&&r['نتائج']['تنفيذ']['مخرجات'][0].startsWith('[٢، ٣، ٥')&&r['رد'].includes('٤٧'),'run last program: '+JSON.stringify(r['نتائج']['تنفيذ']));}
+  {const r=ask(vm,'اسأل','شغّله');ok(r['نوع']==='متابعة'&&r['نتائج']['تنفيذ']['ناجح']&&r['نتائج']['تنفيذ']['مخرجات'][0].startsWith('[٢، ٣، ٥')&&r['رد']==='','run last program: '+JSON.stringify(r['نتائج']['تنفيذ']));}
   {const r=ask(vm,'اسأل','جرّبه');ok(r['نوع']==='متابعة'&&r['نتائج']['تنفيذ']['ناجح'],'جرّبه also runs');}
-  {const r=ask(vm,'اسأل','اشرح الكود');ok(r['نوع']==='شرح'&&r['نتائج']['شرح']['صحيح']&&r['رد'].includes('يعرّف دالة')&&r['رد'].includes('الناتج عند التشغيل'),'explain follow-up explains the program itself from its syntax tree: '+r['نوع']);}
+  {const r=ask(vm,'اسأل','اشرح الكود');ok(r['نوع']==='شرح'&&r['نتائج']['شرح']['صحيح']&&r['نتائج']['شرح']['أسطر'].some(x=>x['شرح'].includes('يعرّف دالة'))&&r['نتائج']['شرح']['ناتج'].length>0,'explain follow-up explains the program itself from its syntax tree: '+r['نوع']);}
   // اشرحه بعد شرح مفهوم لا يخلط بالبرنامج
   ask(vm,'صفّر_السياق');
   ask(vm,'اسأل','اشرح لي الإغلاقات في ضاد');
@@ -124,8 +124,8 @@ for(const d of ask(vm,'مستندات')['مستندات'])ask(vm,'إزالة',d[
 // ===== تحية + طلب في رسالة واحدة =====
 {
   ask(vm,'صفّر_السياق');
-  {const r=ask(vm,'اسأل','السلام عليكم، اكتب لي برنامج الأعداد الأولية بضاد');ok(r['نوع']==='كتابة_برنامج'&&r['نتائج']['توليف']['وُجد']&&r['نتائج']['توليف']['مصدر']==='example/primes'&&r['بادئة']==='','greeting does not pollute synthesis: '+r['نوع']+' '+JSON.stringify(r['بادئة']));}
-  {const r=ask(vm,'اسأل','مرحبا اشرح لي الإغلاقات في ضاد');ok(r['نوع']==='شرح_مفهوم'&&r['نتائج']['استرجاع'].some(x=>x['معرف']==='lesson/closures')&&r['بادئة']==='','greeting + explain');}
+  {const r=ask(vm,'اسأل','السلام عليكم، اكتب لي برنامج الأعداد الأولية بضاد');ok(r['نوع']==='كتابة_برنامج'&&r['نتائج']['توليف']['وُجد']&&r['نتائج']['توليف']['مصدر']==='example/primes'&&!('بادئة' in r),'greeting does not pollute synthesis: '+r['نوع']);}
+  {const r=ask(vm,'اسأل','مرحبا اشرح لي الإغلاقات في ضاد');ok(r['نوع']==='شرح_مفهوم'&&r['نتائج']['استرجاع'].some(x=>x['معرف']==='lesson/closures')&&!('بادئة' in r),'greeting + explain');}
   {const r=ask(vm,'اسأل','شغّله');ok(r['نتائج']['تنفيذ']&&r['نتائج']['تنفيذ']['ناجح'],'program from greeting-prefixed request is runnable');}
   ask(vm,'صفّر_السياق');
 }
