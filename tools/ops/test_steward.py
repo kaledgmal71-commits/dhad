@@ -43,9 +43,12 @@ q0b = copy.deepcopy(q); q1, j1, n1 = decide(q0b, [run(ago(299), 'completed', 'fa
 q2, j2, n2 = decide(q0b, [run(ago(299), 'completed', 'failure')], OK, T + dt.timedelta(minutes=11)); check(j2 and j2['id'] == 'A' and j2['tries'] == 2, 'بعد التهدئة')
 # ٩) Kaggle ERROR مع نجاح GitHub: فشل
 q, j, n = decide(q0, [run(ago(299))], 'x KernelWorkerStatus.ERROR', T); check(q['jobs'][0]['id'] == 'A' and q['fails'] == 1, 'ERROR فشل')
-# ١٠) المحاولة الثالثة تفشل: تُسجَّل failed ولا تعود، والتهدئة تتصاعد
+# ١٠) المحاولة الثالثة تفشل: انتظار ٦ ساعات والعمل يبقى في الرأس بلا إسقاط؛ وبعد استنفاد الانتظارات يُسجَّل failed
 q0c = Q(['B'], running=disp('A', 300, tries=3), fails=2); q, j, n = decide(q0c, [run(ago(299), 'completed', 'failure')], OK, T)
-check(q['done'][-1]['result'] == 'failed' and [x['id'] for x in q['jobs']] == ['B'] and q['fails'] == 3 and parse(q['hold_until']) == T + dt.timedelta(minutes=40), 'فشل نهائي وتهدئة ٤٠')
+check(j is None and q['jobs'][0]['id'] == 'A' and q['jobs'][0]['tries'] == 1 and q['jobs'][0]['waits'] == 1 and q['done'] == [] and q['fails'] == 3 and parse(q['hold_until']) == T + dt.timedelta(hours=6), 'انتظار طويل لا إسقاط')
+r = disp('A', 300, tries=3); r['waits'] = 4
+q0d = Q(['B'], running=r, fails=2); q, j, n = decide(q0d, [run(ago(299), 'completed', 'failure')], OK, T)
+check(q['done'][-1]['result'] == 'failed' and [x['id'] for x in q['jobs']] == ['B'], 'فشل نهائي بعد استنفاد الانتظارات')
 # ١١) الطابور فارغ → perpetual بنسخة جديدة؛ وبلا perpetual → لا شيء
 q, j, n = decide(Q([]), [], OK, T); check(j and j['id'] == 'continue' and q['jobs'] == [] and q['perpetual']['id'] == 'continue' and 'dispatched' not in q['perpetual'], 'perpetual')
 q, j, n = decide(Q([], perpetual=False), [], OK, T); check(j is None and 'فارغ' in n, 'طابور فارغ بلا perpetual')

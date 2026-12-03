@@ -11,6 +11,8 @@ QF = 'tools/ops/queue.json'
 ACTIVE_GH = ('in_progress', 'queued', 'pending', 'waiting', 'requested')
 ACTIVE_KG = ('RUNNING', 'QUEUED', 'CANCEL_REQUESTED')
 MAX_TRIES = 3
+MAX_WAITS = 4
+WAIT_HOURS = 6
 TICK = 180
 
 
@@ -41,7 +43,14 @@ def decide(q, runs, ks, t):
                 for k in ('dispatched', 'run_id'): r0.pop(k, None)
                 q['jobs'].insert(0, r0); note = 'فشل %s فأُعيد (محاولة %d)' % (r0['id'], r0['tries'])
             else:
-                r0['result'] = 'failed'; q['done'] = (q['done'] + [r0])[-30:]; note = 'فشل %s نهائيًّا' % r0['id']
+                r0['waits'] = r0.get('waits', 0) + 1
+                if r0['waits'] <= MAX_WAITS:   # الغالب نفاد حصة GPU الأسبوعية: انتظار طويل ثم محاولات جديدة، لا إسقاط للعمل
+                    r0['tries'] = 1
+                    for k in ('dispatched', 'run_id'): r0.pop(k, None)
+                    q['hold_until'] = iso(t + dt.timedelta(hours=WAIT_HOURS)); q['jobs'].insert(0, r0)
+                    note = 'تعذّر %s بعد %d محاولات: انتظار %d س (انتظار %d/%d)' % (r0['id'], MAX_TRIES, WAIT_HOURS, r0['waits'], MAX_WAITS)
+                else:
+                    r0['result'] = 'failed'; q['done'] = (q['done'] + [r0])[-30:]; note = 'فشل %s نهائيًّا' % r0['id']
         else:
             q['fails'] = 0; q.pop('hold_until', None); r0['result'] = 'ok'; q['done'] = (q['done'] + [r0])[-30:]; note = 'نجح ' + r0['id']
         q['running'] = None
