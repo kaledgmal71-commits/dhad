@@ -566,7 +566,27 @@
    "station": "train"
   }
  },
- "running": null,
+ "running": {
+  "id": "L1-train",
+  "workflow": "train.yml",
+  "inputs": {
+   "preset": "base",
+   "hours": "4.5",
+   "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH",
+   "wiki_docs": "100000",
+   "muon": "1",
+   "steps": "200000",
+   "lib": "ilal",
+   "init_repo": "kaledgmal/nawa-lm-base-muon",
+   "hf_repo": "kaledgmal/nawa-L1"
+  },
+  "ladder": {
+   "level": 1,
+   "station": "train"
+  },
+  "dispatched": "2026-12-03T01:31:13Z",
+  "tries": 1
+ },
  "fails": 12,
  "ladder": {
   "level": 1,
