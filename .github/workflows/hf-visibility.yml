@@ -1,0 +1,23 @@
+name: hf-visibility
+# يغيّر رؤية مستودع على Hugging Face (عام/خاص)؛ يُستعمل لتفريغ حدّ التخزين الخاص بنقل النصوص العامة إلى مستودع عام.
+on:
+  workflow_dispatch:
+    inputs:
+      repo: { description: 'المستودع (owner/name)', default: 'kaledgmal/nawa-data' }
+      type: { description: 'dataset أو model', default: 'dataset' }
+      private: { description: 'true أو false', default: 'false' }
+jobs:
+  set:
+    runs-on: ubuntu-latest
+    env: { HF_TOKEN: '${{ secrets.HF_TOKEN }}' }
+    steps:
+      - run: |
+          pip install -q huggingface_hub
+          python3 - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          a = HfApi(token=os.environ['HF_TOKEN'])
+          r, t, p = '${{ inputs.repo }}', '${{ inputs.type }}', '${{ inputs.private }}' == 'true'
+          a.update_repo_settings(repo_id=r, repo_type=t, private=p)
+          print(r, 'private =', a.repo_info(r, repo_type=t).private)
+          PY
