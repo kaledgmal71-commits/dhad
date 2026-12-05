@@ -184,11 +184,12 @@ tick();setInterval(tick,60000);
 const LIVE = shell('نواة مباشرة', 'ما تفعله نواة الآن: التدريب الجاري والسلّم ومحطة البيانات وآخر التشغيلات، يتجدد وحده.',
   '/nawa/live/', 'حالة العمل الدائم كما هي الآن.',
   `${LIVE_CSS}<div class="lv">
+<div class="card"><div id="factory"></div></div>
 <div class="card"><div class="st" id="state">…</div><div class="k" id="stateSub"></div><div class="k" id="upd"></div></div>
 <div class="row"><div class="card"><h3>التدريب الجاري</h3><div id="train"></div></div><div class="card"><h3>السلّم</h3><div id="ladder"></div></div></div>
 <div class="row"><div class="card"><h3>محطة البيانات</h3><div id="data"></div><div id="dlog"></div></div><div class="card"><h3>آخر تدريبات الطابور</h3><div id="done"></div></div></div>
 <div class="row"><div class="card"><h3>المستويات</h3><div id="levels"></div></div><div class="card"><h3>العُقد</h3><div id="nodes"></div></div></div>
 <div class="row"><div class="card"><h3>آخر التشغيلات</h3><table id="runs"></table></div><div class="card"><h3>سجل التدريب</h3><pre id="log"></pre></div></div>
-</div>${LIVE_JS}`);
+</div>${LIVE_JS}<script src="/assets/nawa.factory.js"></script>`);
 
 module.exports = { header, pages: { 'nawa/live/index.html': LIVE, 'nawa/learn/index.html': LEARN, 'nawa/guide/index.html': GUIDE, 'nawa/explain/index.html': EXPLAIN }, urls: ['/nawa/live/', '/nawa/learn/', '/nawa/guide/', '/nawa/explain/'] };

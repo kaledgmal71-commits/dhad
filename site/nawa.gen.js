@@ -127,7 +127,7 @@ function build(G) {
   fs.mkdirSync(path.join(DIST, 'assets', 'vfs'), { recursive: true }); for (const f of ['nawa.vfs.js', 'sqlite.worker.js', 'sql-wasm.wasm']) fs.copyFileSync(path.join(__dirname, 'assets', 'vfs', f), path.join(DIST, 'assets', 'vfs', f));
   fs.mkdirSync(path.join(DIST, 'assets', 'quran'), { recursive: true }); for (const f of ['quran.json', 'ATTRIBUTION.txt']) fs.copyFileSync(path.join(__dirname, 'assets', 'quran', f), path.join(DIST, 'assets', 'quran', f));
   fs.mkdirSync(path.join(DIST, 'assets', 'dia'), { recursive: true }); for (const f of ['dia.json', 'dia.bin']) fs.copyFileSync(path.join(__dirname, 'assets', 'dia', f), path.join(DIST, 'assets', 'dia', f));
-  for (const f of ['nawa.css', 'nawa.js', 'nawa.files.js', 'nawa.morph.js', 'nawa.dia.js', 'nawa.fiqh.js', 'nawa.llm.js', 'nawa.retrieve.js', 'nawa.worker.js', 'nawa.app.js', 'nawa.templates.json']) fs.copyFileSync(path.join(__dirname, 'assets', f), path.join(DIST, 'assets', f));
+  for (const f of ['nawa.css', 'nawa.js', 'nawa.files.js', 'nawa.morph.js', 'nawa.dia.js', 'nawa.fiqh.js', 'nawa.llm.js', 'nawa.retrieve.js', 'nawa.factory.js', 'nawa.worker.js', 'nawa.app.js', 'nawa.templates.json']) fs.copyFileSync(path.join(__dirname, 'assets', f), path.join(DIST, 'assets', f));
   const png = fs.existsSync(path.join(__dirname, 'assets', 'nawa-icon-192.png'));
   const iconsList = png
     ? [{ src: '/nawa/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/nawa/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/nawa/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }]
