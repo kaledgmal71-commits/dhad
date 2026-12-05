@@ -16,24 +16,6 @@
     "steps": "200000",
     "lib": "ilal"
    },
-   "dispatched": "2026-12-01T06:17:26Z",
-   "tries": 1,
-   "result": "ok"
-  },
-  {
-   "id": "continue",
-   "workflow": "train.yml",
-   "inputs": {
-    "preset": "base",
-    "hours": "4.5",
-    "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH",
-    "wiki_docs": "100000",
-    "hf_repo": "kaledgmal/nawa-lm-base-muon",
-    "init_repo": "kaledgmal/nawa-lm-base",
-    "muon": "1",
-    "steps": "200000",
-    "lib": "ilal"
-   },
    "dispatched": "2026-12-01T06:23:32Z",
    "tries": 1,
    "result": "ok"
@@ -543,32 +525,62 @@
    "dispatched": "2026-12-05T20:55:52Z",
    "tries": 1,
    "result": "ok"
+  },
+  {
+   "id": "L2-prep",
+   "workflow": "prepare.yml",
+   "inputs": {},
+   "ladder": {
+    "level": 2,
+    "station": "prep"
+   },
+   "dispatched": "2026-12-05T22:18:52Z",
+   "tries": 1,
+   "result": "ok"
   }
  ],
  "perpetual": {
-  "id": "L2-prep",
-  "workflow": "prepare.yml",
-  "inputs": {},
+  "id": "L2-train",
+  "workflow": "train.yml",
+  "inputs": {
+   "preset": "base",
+   "hours": "4.5",
+   "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH,0900AH,1000AH",
+   "muon": "1",
+   "steps": "250000",
+   "lib": "ilal,fiqh,hadith,tafsir,rijal,lugha",
+   "init_repo": "kaledgmal/nawa-L1",
+   "hf_repo": "kaledgmal/nawa-L2"
+  },
   "ladder": {
    "level": 2,
-   "station": "prep"
+   "station": "train"
   }
  },
  "running": {
-  "id": "L2-prep",
-  "workflow": "prepare.yml",
-  "inputs": {},
+  "id": "L2-train",
+  "workflow": "train.yml",
+  "inputs": {
+   "preset": "base",
+   "hours": "4.5",
+   "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH,0900AH,1000AH",
+   "muon": "1",
+   "steps": "250000",
+   "lib": "ilal,fiqh,hadith,tafsir,rijal,lugha",
+   "init_repo": "kaledgmal/nawa-L1",
+   "hf_repo": "kaledgmal/nawa-L2"
+  },
   "ladder": {
    "level": 2,
-   "station": "prep"
+   "station": "train"
   },
-  "dispatched": "2026-12-05T22:18:52Z",
+  "dispatched": "2026-12-05T23:38:25Z",
   "tries": 1
  },
  "fails": 0,
  "ladder": {
   "level": 2,
-  "station": "prep",
+  "station": "train",
   "features": [],
   "history": [
    {
