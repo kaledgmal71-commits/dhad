@@ -16,24 +16,6 @@
     "steps": "200000",
     "lib": "ilal"
    },
-   "dispatched": "2026-12-01T06:29:38Z",
-   "tries": 1,
-   "result": "ok"
-  },
-  {
-   "id": "continue",
-   "workflow": "train.yml",
-   "inputs": {
-    "preset": "base",
-    "hours": "4.5",
-    "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH",
-    "wiki_docs": "100000",
-    "hf_repo": "kaledgmal/nawa-lm-base-muon",
-    "init_repo": "kaledgmal/nawa-lm-base",
-    "muon": "1",
-    "steps": "200000",
-    "lib": "ilal"
-   },
    "dispatched": "2026-12-01T06:35:44Z",
    "tries": 1,
    "result": "ok"
@@ -540,46 +522,51 @@
    "dispatched": "2026-12-05T23:38:25Z",
    "tries": 1,
    "result": "ok"
+  },
+  {
+   "id": "L2-eval",
+   "workflow": "train.yml",
+   "inputs": {
+    "preset": "base",
+    "hours": "0.1",
+    "centuries": "0300AH",
+    "init_repo": "kaledgmal/nawa-L2",
+    "hf_repo": "kaledgmal/nawa-lm-lab",
+    "lab": "/kaggle/working/dhad/tools/lab/e5_nb1.py"
+   },
+   "ladder": {
+    "level": 2,
+    "station": "eval"
+   },
+   "dispatched": "2026-12-06T09:06:48Z",
+   "tries": 1,
+   "result": "ok"
   }
  ],
  "perpetual": {
-  "id": "L2-eval",
-  "workflow": "train.yml",
-  "inputs": {
-   "preset": "base",
-   "hours": "0.1",
-   "centuries": "0300AH",
-   "init_repo": "kaledgmal/nawa-L2",
-   "hf_repo": "kaledgmal/nawa-lm-lab",
-   "lab": "/kaggle/working/dhad/tools/lab/e5_nb1.py"
-  },
+  "id": "L3-data-1",
+  "workflow": "ingest-par.yml",
+  "inputs": {},
   "ladder": {
-   "level": 2,
-   "station": "eval"
+   "level": 3,
+   "station": "data"
   }
  },
  "running": {
-  "id": "L2-eval",
-  "workflow": "train.yml",
-  "inputs": {
-   "preset": "base",
-   "hours": "0.1",
-   "centuries": "0300AH",
-   "init_repo": "kaledgmal/nawa-L2",
-   "hf_repo": "kaledgmal/nawa-lm-lab",
-   "lab": "/kaggle/working/dhad/tools/lab/e5_nb1.py"
-  },
+  "id": "L3-data-1",
+  "workflow": "ingest-par.yml",
+  "inputs": {},
   "ladder": {
-   "level": 2,
-   "station": "eval"
+   "level": 3,
+   "station": "data"
   },
-  "dispatched": "2026-12-06T09:06:48Z",
+  "dispatched": "2026-12-06T23:03:01Z",
   "tries": 1
  },
  "fails": 0,
  "ladder": {
-  "level": 2,
-  "station": "eval",
+  "level": 3,
+  "station": "data",
   "features": [
    "sft_mode"
   ],
@@ -593,16 +580,26 @@
     "thresholds": {},
     "why": [],
     "t": "2026-12-05T19:39:19Z"
+   },
+   {
+    "level": 2,
+    "ok": true,
+    "metrics": {
+     "val_loss": 3.5453153038024903
+    },
+    "thresholds": {},
+    "why": [],
+    "t": "2026-12-06T23:03:01Z"
    }
   ],
   "thresholds": {},
   "attempts": {},
   "best": {
-   "val_loss": 3.816313805580139
+   "val_loss": 3.5453153038024903
   },
   "data_done": 0,
   "eval_reads": 0,
-  "last_repo": "kaledgmal/nawa-L1"
+  "last_repo": "kaledgmal/nawa-L2"
  },
  "fallback": {
   "id": "continue",
