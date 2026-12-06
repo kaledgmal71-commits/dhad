@@ -48,5 +48,9 @@ srv.listen(0,async()=>{const port=srv.address().port;const b=await chromium.laun
   await p.evaluate(()=>{window.__reply=null;});
   t=await ask(p,'شكّل: ذهب الولد إلى المدرسة',20000);
   ok(/الْوَلَدِ|[\u064B-\u0652]/.test(t.split('شكّل')[1]||''),'المحركات تبقى أدوات: التشكيل لا يمرّ بالنموذج');
+  await p.route(/huggingface\.co\/datasets\/kaledgmal\/nawa-corpus/,()=>{});   // مصدر المكتبة لا يردّ أبدًا
+  await p.evaluate(()=>{window.__reply=['جواب رغم تعذّر المكتبة.'];});
+  t=await ask(p,'ما حكم الوضوء بماء البحر',30000);
+  ok(/جواب رغم تعذّر المكتبة/.test(t),'مكتبة معلّقة لا تعلّق الجواب: تنتهي المهلة ويُجاب: '+t.slice(-200));
  }catch(e){fail++;console.log('ERR',e.message)}
  await b.close();srv.close();console.log('نجح',pass,'فشل',fail);process.exit(fail?1:0);});

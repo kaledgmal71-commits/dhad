@@ -814,7 +814,7 @@
   async function library(r0, t, pending) {
     var R = window.NawaRetrieve, ps = [];
     if (R && R.keyTokens(t).length >= 1) {
-      try { pending.querySelector('.tx').replaceChildren(el('p', '', 'يُبحث في المكتبة…')); ps = await R.search(t); } catch (e) { ps = []; }
+      try { pending.querySelector('.tx').replaceChildren(el('p', '', 'يُبحث في المكتبة…')); ps = await Promise.race([R.search(t), new Promise(function (res) { setTimeout(function () { res([]); }, 15000); })]); } catch (e) { ps = []; }
     }
     if (!ps.length) return isGeneral(r0) ? generate(r0, t, pending) : r0;
     lastSources = ps.map(function (p) { return { name: R.cite(p), url: '', text: p.text.slice(0, 1500) }; });

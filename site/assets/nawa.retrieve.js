@@ -13,10 +13,14 @@
   }
   var enc = new TextEncoder(), dec = new TextDecoder();
   function fnv(b) { var h = 2166136261; for (var i = 0; i < b.length; i++) h = Math.imul(h ^ b[i], 16777619) >>> 0; return h >>> 0; }
-  function rng(sh, ext, a, b) { return fetch(BASE + sh + '.' + ext, { headers: { Range: 'bytes=' + a + '-' + (b - 1) } }).then(function (r) { if (!r.ok && r.status !== 206) throw new Error('http' + r.status); return r.arrayBuffer(); }); }
+  function rng(sh, ext, a, b) { return tfetch(BASE + sh + '.' + ext, { headers: { Range: 'bytes=' + a + '-' + (b - 1) } }).then(function (r) { if (!r.ok && r.status !== 206) throw new Error('http' + r.status); return r.arrayBuffer(); }); }
+  // كل طلب شبكة له مهلة: شبكة بطيئة أو مصدر محجوب لا يعلّق الجواب بلا نهاية
+  var NET_MS = 9000;
+  function tfetch(url, opt) { var c = new AbortController(), t = setTimeout(function () { c.abort(); }, NET_MS); opt = opt || {}; opt.signal = c.signal; return fetch(url, opt).finally(function () { clearTimeout(t); }); }
   var dirs = {};
   function dir(sh) {
-    if (!dirs[sh]) dirs[sh] = fetch(BASE + sh + '.dir').then(function (r) { if (!r.ok) throw new Error('http' + r.status); return r.arrayBuffer(); }).then(function (ab) { var h = new Uint32Array(ab, 0, 4); return { B: h[1], N: h[2], tab: new Uint32Array(ab, 16) }; }).catch(function (e) { delete dirs[sh]; throw e; });
+    if (!dirs[sh]) dirs[sh] = tfetch(BASE + sh + '.dir').then(function (r) { if (!r.ok) throw new Error('http' + r.status); return r.arrayBuffer(); }).then(function (ab) { var h = new Uint32Array(ab, 0, 4); return { B: h[1], N: h[2], tab: new Uint32Array(ab, 16) }; }).catch(function (e) { delete dirs[sh]; throw e; });
+    dirs[sh].catch(function () { delete dirs[sh]; });
     return dirs[sh];
   }
   async function lookup(sh, d, t) {
