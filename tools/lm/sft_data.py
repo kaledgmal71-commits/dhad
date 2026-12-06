@@ -83,3 +83,11 @@ def from_distill(rows, rnd, max_dist_words=50):
         k = rnd.randrange(len(items)); items[0], items[k] = items[k], items[0]
         out.append(('synth', render(items, q), '%s [%d]' % (a, k + 1)))
     return out
+
+def mask_example(p_ids, a_ids, eos, T):
+    """رموز السياق والجواب → (x، y) للتدريب: الهدف على الجواب وعلامة النهاية فقط (−100 فيما سواهما). يعيد None إن زاد الطول عن T+1."""
+    ids = list(p_ids) + list(a_ids) + [eos]
+    if len(ids) > T + 1 or not a_ids or not p_ids: return None
+    x, y = ids[:-1], ids[1:]
+    for i in range(len(p_ids) - 1): y[i] = -100
+    return x, y

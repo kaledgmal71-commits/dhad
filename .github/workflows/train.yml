@@ -14,6 +14,7 @@ on:
       jami_rep: { description: 'تكرار بيانات الجامع', default: '3' }
       lib: { description: 'أجزاء مكتبة نواة تُضاف للتدريب (مثل ilal,rijal)', default: '' }
       muon: { description: 'Muon بدل AdamW لمصفوفات الطبقات (0|1)', default: '0' }
+      sft: { description: 'وضع الضبط على الجواب المسنود من nawa-sft (0|1 أو grounded)', default: '' }
       lab: { description: 'سكربت تجربة مختبر (مثل /kaggle/working/dhad/tools/lab/e1_fidelity.py)', default: '' }
 concurrency: lm
 permissions:
@@ -39,6 +40,7 @@ jobs:
       LAB: ${{ inputs.lab }}
       MUON: ${{ inputs.muon }}
       LIB: ${{ inputs.lib }}
+      SFT: ${{ inputs.sft }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -47,7 +49,7 @@ jobs:
         run: |
           pip -q install kaggle six python-slugify requests tqdm
           mkdir kd && cp tools/lm/kernel/nawa-lm.py kd/ && sed "s/__USER__/${KAGGLE_USERNAME}/" tools/lm/kernel/kernel-metadata.json > kd/kernel-metadata.json
-          sed -i "s#__PRESET__#${PRESET}#; s#__HOURS__#${HOURS}#; s#__HF__#${HF_TOKEN}#; s#__CENT__#${CENT}#; s#__WIKI__#${WIKI}#; s#__STEPS__#${STEPS}#; s#__REPO__#${HFREPO}#; s#__JAMI__#${JAMI}#; s#__INIT__#${INIT}#; s#__JREP__#${JREP}#; s#__LAB__#${LAB}#; s#__MUON__#${MUON}#; s#__LIB__#${LIB}#" kd/nawa-lm.py
+          sed -i "s#__PRESET__#${PRESET}#; s#__HOURS__#${HOURS}#; s#__HF__#${HF_TOKEN}#; s#__CENT__#${CENT}#; s#__WIKI__#${WIKI}#; s#__STEPS__#${STEPS}#; s#__REPO__#${HFREPO}#; s#__JAMI__#${JAMI}#; s#__INIT__#${INIT}#; s#__JREP__#${JREP}#; s#__LAB__#${LAB}#; s#__MUON__#${MUON}#; s#__LIB__#${LIB}#; s#__SFT__#${SFT}#" kd/nawa-lm.py
           kaggle kernels push -p kd 2>&1 | tee push.log
           if grep -qiE "error|quota" push.log; then echo "فشل دفع الكيرنل (حصة/خطأ): $(tail -c 300 push.log)"; echo PUSHFAIL > pushfail; exit 1; fi
           N=$(python3 -c "print(min(165, int(float('${HOURS}')*30)+120))")   # ≤ ٥ س ٣٠ د من المراقبة؛ إن بقي الكيرنل يعمل يعرفه المناوب من حالته على Kaggle

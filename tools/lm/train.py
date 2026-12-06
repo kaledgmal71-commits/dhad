@@ -23,7 +23,8 @@ def hf_put(path, name=None):
         try: api.upload_file(path_or_fileobj=path, path_in_repo=name or os.path.basename(path), repo_id=HF_REPO); print('رُفع', name or path, flush=True)
         except Exception as e: print('تعذّر الرفع', e, flush=True)
 # ١) المجزّئ: يُستأنف من المستودع إن وُجد وإلا يُدرَّب من متننا (BPE بايتي)
-manifest = json.load(open(DATA + '/manifest.json', encoding='utf8'))
+SFT = os.environ.get('SFT') == '1'   # وضع الضبط: الخسارة على الجواب فقط من بيانات nawa-sft، بدءًا من أوزان INIT_REPO ومجزّئه
+manifest = {} if SFT else json.load(open(DATA + '/manifest.json', encoding='utf8'))
 def docs(name):
     buf = []
     for ln in open(f'{DATA}/{name}.txt', encoding='utf8'):
@@ -46,29 +47,53 @@ else:
     tok.train_from_iterator(sample(), trainers.BpeTrainer(vocab_size=CFG['vocab'], special_tokens=['<pad>', '<eos>'], initial_alphabet=pre_tokenizers.ByteLevel.alphabet(), show_progress=False))
     tok.save(OUT + '/tokenizer.json'); hf_put(OUT + '/tokenizer.json')
 V = tok.get_vocab_size(); EOS = tok.token_to_id('<eos>'); print('المفردات', V, 'زمن', int(time.time() - T0), flush=True)
-# ٢) ترميز المتن إلى مصفوفة uint16 (الحديث/القرآن يُكرَّران وفق rep)
-import zlib
-tr, va = [], []
-for name, meta in manifest.items():
-    loc = []; batch = []; chars = 0; n_tok = 0
-    def flush_batch():
-        global n_tok
-        for j, ids in enumerate(tok.encode_batch(batch)):
-            a = np.array(ids.ids + [EOS], dtype=np.uint16); n_tok += len(a)
-            (va if (zlib.crc32(batch[j][:60].encode()) % 200 == 0) else loc).append(a)
-    for d in docs(name):
-        for i in range(0, len(d), 200000):   # يحدّ الذاكرة: لا وثيقة ترمَّز دفعة واحدة فوق ٢٠٠ ألف حرف
-            batch.append(d[i:i + 200000]); chars += len(batch[-1])
-        if chars > 8_000_000: flush_batch(); batch = []; chars = 0
-    if batch: flush_batch()
-    meta['tokens'] = n_tok; tr.extend(loc * max(1, int(meta.get('rep', 1)))); print(f"{name}: {n_tok/1e6:.1f}M رمز × {meta.get('rep', 1)}", flush=True)
-train = np.concatenate(tr); val = np.concatenate(va) if va else train[:100000]
-print('رموز التدريب', len(train), 'تحقق', len(val), flush=True)
-del tr, va
-json.dump(manifest, open(OUT + '/manifest.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+# ٢) وضع الضبط: أمثلة (سياق + جواب) من nawa-sft؛ الخسارة على الجواب فقط، والمحجوز للتحقق بالتجزئة
+if SFT:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from sft_data import split_text, mask_example
+    assert tp, 'الضبط يحتاج مجزّئًا من INIT_REPO'
+    sp = hf_hub_download(os.environ.get('SFT_REPO', 'kaledgmal/nawa-sft'), 'sft.jsonl', repo_type='dataset', token=HF_TOKEN, local_dir=OUT + '/sft')
+    train, val, kept, drop = [], [], 0, 0
+    import zlib
+    for ln in open(sp, encoding='utf8'):
+        try: pr, an = split_text(json.loads(ln)['text'])
+        except Exception: continue
+        ex = mask_example(tok.encode(pr).ids, tok.encode(an).ids, EOS, CFG['T'])
+        if ex is None: drop += 1; continue
+        (val if zlib.crc32(pr[-80:].encode()) % 100 == 0 else train).append(ex); kept += 1
+        if kept >= int(os.environ.get('SFT_MAX') or 400000): break
+    val = val or train[:64]
+    print('أمثلة الضبط', len(train), 'تحقق', len(val), 'مُسقَط لطوله', drop, flush=True)
+else:
+    # ٢) ترميز المتن إلى مصفوفة uint16 (الحديث/القرآن يُكرَّران وفق rep)
+    import zlib
+    tr, va = [], []
+    for name, meta in manifest.items():
+        loc = []; batch = []; chars = 0; n_tok = 0
+        def flush_batch():
+            global n_tok
+            for j, ids in enumerate(tok.encode_batch(batch)):
+                a = np.array(ids.ids + [EOS], dtype=np.uint16); n_tok += len(a)
+                (va if (zlib.crc32(batch[j][:60].encode()) % 200 == 0) else loc).append(a)
+        for d in docs(name):
+            for i in range(0, len(d), 200000):   # يحدّ الذاكرة: لا وثيقة ترمَّز دفعة واحدة فوق ٢٠٠ ألف حرف
+                batch.append(d[i:i + 200000]); chars += len(batch[-1])
+            if chars > 8_000_000: flush_batch(); batch = []; chars = 0
+        if batch: flush_batch()
+        meta['tokens'] = n_tok; tr.extend(loc * max(1, int(meta.get('rep', 1)))); print(f"{name}: {n_tok/1e6:.1f}M رمز × {meta.get('rep', 1)}", flush=True)
+    train = np.concatenate(tr); val = np.concatenate(va) if va else train[:100000]
+    print('رموز التدريب', len(train), 'تحقق', len(val), flush=True)
+    del tr, va
+    json.dump(manifest, open(OUT + '/manifest.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 # المصادر الأعلى وزنًا (الحديث، القرآن) مكرَّرة في المتن وفق rep
 rng = np.random.default_rng(0)
+def sft_batch(exs, B, T):
+    sel = [exs[i] for i in rng.integers(0, len(exs), size=B)]; m = max(len(e[0]) for e in sel)
+    x = np.zeros((B, m), dtype=np.int64); y = np.full((B, m), -100, dtype=np.int64)
+    for i, (xi, yi) in enumerate(sel): x[i, :len(xi)] = xi; y[i, :len(yi)] = yi
+    return torch.from_numpy(x).to(dev), torch.from_numpy(y).to(dev)
 def batch_of(arr, B, T):
+    if SFT: return sft_batch(arr, B, T)
     ix = rng.integers(0, len(arr) - T - 1, size=B)
     x = np.stack([arr[i:i + T] for i in ix]).astype(np.int64); y = np.stack([arr[i + 1:i + T + 1] for i in ix]).astype(np.int64)
     return torch.from_numpy(x).to(dev), torch.from_numpy(y).to(dev)
@@ -102,7 +127,7 @@ class GPT(nn.Module):
         h = s.emb(x)
         for b in s.blocks: h = b(h, s.cos, s.sin)
         lg = F.linear(s.nf(h), s.emb.weight)
-        return lg, (F.cross_entropy(lg.float().view(-1, V), y.view(-1)) if y is not None else None)
+        return lg, (F.cross_entropy(lg.float().view(-1, V), y.view(-1), ignore_index=-100) if y is not None else None)
 model = GPT(CFG).to(dev); npar = sum(p.numel() for p in model.parameters()); print(f"المعاملات {npar/1e6:.1f}M", flush=True)
 dec = [p for n, p in model.named_parameters() if p.dim() >= 2]; nod = [p for n, p in model.named_parameters() if p.dim() < 2]
 opt = torch.optim.AdamW([{'params': dec, 'weight_decay': 0.1}, {'params': nod, 'weight_decay': 0.0}], lr=CFG['lr'], betas=(0.9, 0.95), fused=(dev == 'cuda'))
