@@ -16,24 +16,6 @@
     "steps": "200000",
     "lib": "ilal"
    },
-   "dispatched": "2026-12-01T06:23:32Z",
-   "tries": 1,
-   "result": "ok"
-  },
-  {
-   "id": "continue",
-   "workflow": "train.yml",
-   "inputs": {
-    "preset": "base",
-    "hours": "4.5",
-    "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH",
-    "wiki_docs": "100000",
-    "hf_repo": "kaledgmal/nawa-lm-base-muon",
-    "init_repo": "kaledgmal/nawa-lm-base",
-    "muon": "1",
-    "steps": "200000",
-    "lib": "ilal"
-   },
    "dispatched": "2026-12-01T06:29:38Z",
    "tries": 1,
    "result": "ok"
@@ -537,50 +519,67 @@
    "dispatched": "2026-12-05T22:18:52Z",
    "tries": 1,
    "result": "ok"
+  },
+  {
+   "id": "L2-train",
+   "workflow": "train.yml",
+   "inputs": {
+    "preset": "base",
+    "hours": "4.5",
+    "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH,0900AH,1000AH",
+    "muon": "1",
+    "steps": "250000",
+    "lib": "ilal,fiqh,hadith,tafsir,rijal,lugha",
+    "init_repo": "kaledgmal/nawa-L1",
+    "hf_repo": "kaledgmal/nawa-L2"
+   },
+   "ladder": {
+    "level": 2,
+    "station": "train"
+   },
+   "dispatched": "2026-12-05T23:38:25Z",
+   "tries": 1,
+   "result": "ok"
   }
  ],
  "perpetual": {
-  "id": "L2-train",
+  "id": "L2-eval",
   "workflow": "train.yml",
   "inputs": {
    "preset": "base",
-   "hours": "4.5",
-   "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH,0900AH,1000AH",
-   "muon": "1",
-   "steps": "250000",
-   "lib": "ilal,fiqh,hadith,tafsir,rijal,lugha",
-   "init_repo": "kaledgmal/nawa-L1",
-   "hf_repo": "kaledgmal/nawa-L2"
+   "hours": "0.1",
+   "centuries": "0300AH",
+   "init_repo": "kaledgmal/nawa-L2",
+   "hf_repo": "kaledgmal/nawa-lm-lab",
+   "lab": "/kaggle/working/dhad/tools/lab/e5_nb1.py"
   },
   "ladder": {
    "level": 2,
-   "station": "train"
+   "station": "eval"
   }
  },
  "running": {
-  "id": "L2-train",
+  "id": "L2-eval",
   "workflow": "train.yml",
   "inputs": {
    "preset": "base",
-   "hours": "4.5",
-   "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH,0900AH,1000AH",
-   "muon": "1",
-   "steps": "250000",
-   "lib": "ilal,fiqh,hadith,tafsir,rijal,lugha",
-   "init_repo": "kaledgmal/nawa-L1",
-   "hf_repo": "kaledgmal/nawa-L2"
+   "hours": "0.1",
+   "centuries": "0300AH",
+   "init_repo": "kaledgmal/nawa-L2",
+   "hf_repo": "kaledgmal/nawa-lm-lab",
+   "lab": "/kaggle/working/dhad/tools/lab/e5_nb1.py"
   },
   "ladder": {
    "level": 2,
-   "station": "train"
+   "station": "eval"
   },
-  "dispatched": "2026-12-05T23:38:25Z",
+  "dispatched": "2026-12-06T09:06:48Z",
   "tries": 1
  },
  "fails": 0,
  "ladder": {
   "level": 2,
-  "station": "train",
+  "station": "eval",
   "features": [
    "sft_mode"
   ],
