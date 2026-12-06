@@ -581,7 +581,9 @@
  "ladder": {
   "level": 2,
   "station": "train",
-  "features": [],
+  "features": [
+   "sft_mode"
+  ],
   "history": [
    {
     "level": 1,
