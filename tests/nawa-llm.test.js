@@ -18,22 +18,10 @@ srv.listen(0,async()=>{const port=srv.address().port;const b=await chromium.laun
   await p.route(/wikipedia\.org|wikisource\.org|archive\.org|api\.github\.com/,r=>r.abort());
   await p.goto('http://localhost:'+port+'/nawa/');await p.waitForSelector('#in');
   let t=await ask(p,'كيف حالك اليوم؟',9000);
-  ok(/مرحبًا بك من النموذج\./.test(t)&&!/think|<think>/.test(t)&&!/llmcard/.test(await p.content()),'التوليد يعمل تلقائيًّا بلا زر ولا بطاقة، ويُحذف وسم التفكير: '+t.slice(-200));
-  {const c2=await b.newContext();await c2.addInitScript(()=>{Object.defineProperty(navigator,'gpu',{value:{}});Object.defineProperty(navigator,'connection',{value:{saveData:true}});});
-   const p2=await c2.newPage();await p2.route(/cdn\.jsdelivr\.net\/npm\/@mlc-ai/,r=>r.fulfill({headers:{'content-type':'text/javascript','access-control-allow-origin':'*'},body:stub}));
-   await p2.route(/wikipedia\.org|wikisource\.org|archive\.org|api\.github\.com/,r=>r.abort());
-   await p2.goto('http://localhost:'+port+'/nawa/');await p2.waitForSelector('#in');
-   const t2=await ask(p2,'كيف حالك اليوم؟',9000);
-   ok(/نموذج مفتوح الأوزان على جهازك/.test(t2),'توفير البيانات: بطاقة موافقة لا تنزيل صامت: '+t2.slice(-200));
-   await p2.click('.llmcard button');await p2.waitForTimeout(9000);
-   ok(/مرحبًا بك من النموذج\./.test(await p2.innerText('#col')),'الموافقة تشغّل النموذج');await c2.close();}
-  {const c3=await b.newContext();const p3=await c3.newPage();
-   const tstub="export class TextStreamer{constructor(t,o){this.o=o}}export async function pipeline(task,id,o){window.__tid=id;window.__dev=o.device;o.progress_callback({file:'m',loaded:5,total:10});const g=async(ms,opt)=>{window.__tm=ms;for(const x of['مرحبًا ','من ','المعالج.'])opt.streamer.o.callback_function(x);return[{generated_text:[]}]};g.tokenizer={};return g;}";
-   await p3.route(/cdn\.jsdelivr\.net\/npm\/@huggingface/,r=>r.fulfill({headers:{'content-type':'text/javascript','access-control-allow-origin':'*'},body:tstub}));
-   await p3.route(/wikipedia\.org|wikisource\.org|archive\.org|api\.github\.com/,r=>r.abort());
-   await p3.goto('http://localhost:'+port+'/nawa/');await p3.waitForSelector('#in');
-   const t3=await ask(p3,'كيف حالك اليوم؟',9000);
-   ok(/مرحبًا من المعالج\./.test(t3)&&await p3.evaluate(()=>window.__dev)==='wasm'&&/Qwen3-0.6B/.test(await p3.evaluate(()=>window.__tid)),'بلا WebGPU: مسار المعالج WASM بنموذج 0.6B: '+t3.slice(-200));await c3.close();}
+  ok(/نموذج مفتوح الأوزان على جهازك/.test(t)&&!/لم أجد ما يجيب/.test(t),'بلا نموذج: بطاقة إعداد لا ردّ قالبي: '+t.slice(-200));
+  await p.click('.llmcard button');await p.waitForTimeout(9000);
+  t=await p.innerText('#col');
+  ok(/مرحبًا بك من النموذج\./.test(t)&&!/think|<think>/.test(t),'التوليد يُبثّ ويُحذف وسم التفكير: '+t.slice(-200));
   const msgs=await p.evaluate(()=>window.__msgs);
   ok(msgs&&msgs[0].role==='system'&&/نواة/.test(msgs[0].content)&&msgs[msgs.length-1].role==='user','يصل النموذج نظام وسجلّ وسؤال');
   t=await ask(p,'وما رأيك في القراءة؟',9000);

@@ -375,7 +375,6 @@
   function saveConvs() { try { ls('nawa.convs', JSON.stringify(convs.filter(function (c) { return !c.temp; }).slice(0, 30))); } catch (e) {} }
   function grow() { inp.style.height = 'auto'; inp.style.height = Math.min(inp.scrollHeight, 200) + 'px'; send.disabled = !busyAsk && !inp.value.trim(); if (send.classList.contains('stop') !== busyAsk) { send.classList.toggle('stop', busyAsk); send.innerHTML = busyAsk ? IC.stop : sendIc; send.setAttribute('aria-label', busyAsk ? 'إيقاف' : 'إرسال'); } }
   inp.addEventListener('input', grow);
-  inp.addEventListener('input', function () { if (window.NawaLLM && inp.value.trim().length > 2) window.NawaLLM.warm(); });
   inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); go(); } });
   send.onclick = function () { if (busyAsk) stopAsk(); else go(); };
   document.querySelectorAll('.chip').forEach(function (c) { c.onclick = function () { inp.value = c.dataset.q || c.textContent; grow(); inp.focus(); }; });
@@ -721,9 +720,8 @@
     var box = el('div', 'llmcard'), L = window.NawaLLM;
     box.appendChild(el('p', '', 'للمحادثة العامة يعمل نموذج مفتوح الأوزان على جهازك، دون مفاتيح ودون إرسال رسائلك إلى أحد:'));
     var row = el('div', 'fr');
-    var can = L.hasGPU() || L.hasWasm(), sz = L.hasGPU() ? L.local.light.size : L.local.cpu.size;
-    var b1 = el('button', 'ibtn', can ? 'نموذج على جهازي (تنزيل ' + sz + ' مرة واحدة، يُنصح بالواي فاي)' : 'متصفحك لا يدعم تشغيل النموذج على الجهاز');
-    b1.type = 'button'; if (!can) b1.disabled = true;
+    var b1 = el('button', 'ibtn', L.hasGPU() ? 'نموذج على جهازي (تنزيل ' + L.local.light.size + ' مرة واحدة، يُنصح بالواي فاي)' : 'نموذج على جهازي (يحتاج متصفحًا يدعم WebGPU: كروم أو إيدج على الحاسوب)');
+    b1.type = 'button'; if (!L.hasGPU()) b1.disabled = true;
     b1.onclick = function () { L.useLocal(); inp.value = t; go(); };
     row.appendChild(b1); box.appendChild(row);
     return box;
