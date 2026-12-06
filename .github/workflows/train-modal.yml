@@ -1,0 +1,51 @@
+name: train-modal
+# تدريب نواة على Modal (بديل Kaggle أو رديفه). يحتاج سرّي المستودع MODAL_TOKEN_ID وMODAL_TOKEN_SECRET؛ بدونهما يفشل بوضوح ولا يمسّ شيئًا.
+on:
+  workflow_dispatch:
+    inputs:
+      preset: { description: 'smoke | small | base', default: 'smoke' }
+      hours: { description: 'مدة التدريب بالساعات (تُحسب من الرصيد الشهري)', default: '2' }
+      centuries: { description: 'مستودعات OpenITI', default: '0300AH,0400AH,0500AH' }
+      wiki_docs: { description: 'وثائق ويكيبيديا العربية', default: '0' }
+      steps: { description: 'أفق الجدول بالخطوات', default: '' }
+      hf_repo: { description: 'مستودع الأوزان على HF', default: 'kaledgmal/nawa-lm' }
+      init_repo: { description: 'بدء من أوزان مستودع آخر', default: '' }
+      lib: { description: 'أجزاء مكتبة نواة', default: '' }
+      muon: { description: 'Muon (0|1)', default: '0' }
+      sft: { description: 'وضع الضبط (0|1)', default: '' }
+      gpu: { description: 'T4 | L4 | A10G | A100', default: 'A10G' }
+concurrency: lm-modal
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      NAWA_MODAL_GPU: ${{ inputs.gpu }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: فحص الأسرار
+        run: |
+          if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$MODAL_TOKEN_SECRET" ]; then echo "لا أسرار Modal في المستودع (MODAL_TOKEN_ID/MODAL_TOKEN_SECRET)"; exit 1; fi
+      - run: pip -q install modal
+      - name: تدريب على Modal
+        env:
+          PRESET: ${{ inputs.preset }}
+          HOURS: ${{ inputs.hours }}
+          CENT: ${{ inputs.centuries }}
+          WIKI: ${{ inputs.wiki_docs }}
+          STEPS: ${{ inputs.steps }}
+          HFREPO: ${{ inputs.hf_repo }}
+          INIT: ${{ inputs.init_repo }}
+          LIB: ${{ inputs.lib }}
+          MUON: ${{ inputs.muon }}
+          SFT: ${{ inputs.sft }}
+        run: |
+          ENVJSON=$(python3 -c "import json,os;e=os.environ;print(json.dumps(dict(PRESET=e['PRESET'],HOURS=e['HOURS'],CENTURIES=e['CENT'],WIKI_DOCS=e['WIKI'],MAX_STEPS=e['STEPS'],HF_REPO=e['HFREPO'],INIT_REPO=e['INIT'],LIB=e['LIB'],MUON=e['MUON'],SFT=e['SFT'],HF_TOKEN=e['HF_TOKEN'])))")
+          modal run tools/lm/modal_train.py --env-json "$ENVJSON" 2>&1 | sed -E 's/hf_[A-Za-z0-9]{20,}/***/g'
