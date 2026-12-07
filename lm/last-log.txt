@@ -1,45 +1,45 @@
 $ nvidia-smi -L 
-,{"stream_name":"stdout","time":1.333350947,"data":"GPU 0: Tesla T4 (UUID: GPU-0a0e2115-ded7-d15b-29c3-a9a8c239165c)\n"}
-,{"stream_name":"stdout","time":1.333374864,"data":"GPU 1: Tesla T4 (UUID: GPU-e0df5509-151d-90dc-7c50-34070e29276b)\n"}
-,{"stream_name":"stdout","time":1.339884522,"data":"$ pip -q install tokenizers datasets huggingface_hub 2\u003e\u00261 \n"}
-,{"stream_name":"stdout","time":5.837691285,"data":"$ rm -rf /kaggle/working/dhad \u0026\u0026 git clone -q --depth 1 https://github.com/kaledgmal71-commits/dhad.gi\n"}
-,{"stream_name":"stdout","time":9.095010458,"data":"$ python3 /kaggle/working/dhad/tools/lm/train.py\n"}
-,{"stream_name":"stdout","time":16.872529272,"data":"الجهاز cuda Tesla T4\n"}
-,{"stream_name":"stdout","time":18.219734874,"data":"مجزّئ مستأنف 258\n"}
-,{"stream_name":"stdout","time":18.219760033,"data":"المفردات 258 زمن 1\n"}
-,{"stream_name":"stdout","time":23.244200494,"data":"أمثلة الضبط 0 تحقق 0 مُسقَط لطوله 0\n"}
-,{"stream_name":"stdout","time":25.004769041,"data":"المعاملات 85.2M\n"}
-,{"stream_name":"stdout","time":30.503431753,"data":"المحسّن: Muon + AdamW\n"}
-,{"stream_name":"stdout","time":40.670913493,"data":"تعذّر تحميل أوزان البداية Error(s) in loading state_dict for GPT:\n"}
-,{"stream_name":"stdout","time":40.670955355,"data":"\tsize mismatch for emb.weight: copying a param with shape torch.Size([32000, 768]) from checkpoint, the shape in current model is torch.Size([258, 768]).\n"}
-,{"stream_name":"stderr","time":40.674811435,"data":"Traceback (most recent call last):\n"}
-,{"stream_name":"stderr","time":40.675456188,"data":"  File \"/kaggle/working/dhad/tools/lm/train.py\", line 187, in \u003cmodule\u003e\n"}
-,{"stream_name":"stderr","time":40.675478837,"data":"    x, y = batch_of(train, CFG['mb'], CFG['T'])\n"}
-,{"stream_name":"stderr","time":40.675483975,"data":"           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":40.675488463,"data":"  File \"/kaggle/working/dhad/tools/lm/train.py\", line 97, in batch_of\n"}
-,{"stream_name":"stderr","time":40.675492367,"data":"    if SFT: return sft_batch(arr, B, T)\n"}
-,{"stream_name":"stderr","time":40.675496211,"data":"                   ~~~~~~~~~^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":40.675499998,"data":"  File \"/kaggle/working/dhad/tools/lm/train.py\", line 92, in sft_batch\n"}
-,{"stream_name":"stderr","time":40.675504207,"data":"    sel = [exs[i] for i in rng.integers(0, len(exs), size=B)]; m = max(len(e[0]) for e in sel)\n"}
-,{"stream_name":"stderr","time":40.67550833,"data":"                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":40.675512326,"data":"  File \"numpy/random/_generator.pyx\", line 678, in numpy.random._generator.Generator.integers\n"}
-,{"stream_name":"stderr","time":40.675516458,"data":"  File \"numpy/random/_bounded_integers.pyx\", line 1334, in numpy.random._bounded_integers._rand_int64\n"}
-,{"stream_name":"stderr","time":40.675520913,"data":"ValueError: high \u003c= 0\n"}
-,{"stream_name":"stderr","time":44.405012472,"data":"Traceback (most recent call last):\n"}
-,{"stream_name":"stderr","time":44.405796115,"data":"  File \"/kaggle/src/script.py\", line 12, in \u003cmodule\u003e\n"}
-,{"stream_name":"stderr","time":44.405814449,"data":"    sh('python3 /kaggle/working/dhad/tools/lm/train.py')\n"}
-,{"stream_name":"stderr","time":44.405819801,"data":"    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":44.405824607,"data":"  File \"/kaggle/src/script.py\", line 3, in sh\n"}
-,{"stream_name":"stderr","time":44.405842423,"data":"    def sh(c): print('$', c.split('|')[0][:100], flush=True); subprocess.run(c, shell=True, check=True)\n"}
-,{"stream_name":"stderr","time":44.405846943,"data":"                                                              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":44.405850555,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 578, in run\n"}
-,{"stream_name":"stderr","time":44.405854269,"data":"    raise CalledProcessError(retcode, process.args,\n"}
-,{"stream_name":"stderr","time":44.405857822,"data":"                             output=stdout, stderr=stderr)\n"}
-,{"stream_name":"stderr","time":44.405861621,"data":"subprocess.CalledProcessError: Command 'python3 /kaggle/working/dhad/tools/lm/train.py' returned non-zero exit status 1.\n"}
-,{"stream_name":"stderr","time":46.659108714,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":46.659156346,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":46.91966003,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":46.919684303,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":47.74233362,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
-,{"stream_name":"stderr","time":48.790970822,"data":"[NbConvertApp] Writing 277455 bytes to __results__.html\n"}
+,{"stream_name":"stdout","time":1.347327141,"data":"GPU 0: Tesla T4 (UUID: GPU-fbf26367-86a9-43e3-ed49-795a9256ea37)\n"}
+,{"stream_name":"stdout","time":1.347354141,"data":"GPU 1: Tesla T4 (UUID: GPU-c2324d19-63e5-20e8-e6f9-3f08a71b654e)\n"}
+,{"stream_name":"stdout","time":1.354197424,"data":"$ pip -q install tokenizers datasets huggingface_hub 2\u003e\u00261 \n"}
+,{"stream_name":"stdout","time":5.811922985,"data":"$ rm -rf /kaggle/working/dhad \u0026\u0026 git clone -q --depth 1 https://github.com/kaledgmal71-commits/dhad.gi\n"}
+,{"stream_name":"stdout","time":9.082000255,"data":"$ python3 /kaggle/working/dhad/tools/lm/train.py\n"}
+,{"stream_name":"stdout","time":16.848753381999998,"data":"الجهاز cuda Tesla T4\n"}
+,{"stream_name":"stdout","time":18.145841878,"data":"مجزّئ مستأنف 258\n"}
+,{"stream_name":"stdout","time":18.145872578,"data":"المفردات 258 زمن 1\n"}
+,{"stream_name":"stdout","time":22.18284455,"data":"أمثلة الضبط 0 تحقق 0 مُسقَط لطوله 0\n"}
+,{"stream_name":"stdout","time":23.925817087,"data":"المعاملات 85.2M\n"}
+,{"stream_name":"stdout","time":29.192443722,"data":"المحسّن: Muon + AdamW\n"}
+,{"stream_name":"stdout","time":37.967270068,"data":"تعذّر تحميل أوزان البداية Error(s) in loading state_dict for GPT:\n"}
+,{"stream_name":"stdout","time":37.967323089,"data":"\tsize mismatch for emb.weight: copying a param with shape torch.Size([32000, 768]) from checkpoint, the shape in current model is torch.Size([258, 768]).\n"}
+,{"stream_name":"stderr","time":37.971097119,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":37.971780106,"data":"  File \"/kaggle/working/dhad/tools/lm/train.py\", line 187, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":37.971794357,"data":"    x, y = batch_of(train, CFG['mb'], CFG['T'])\n"}
+,{"stream_name":"stderr","time":37.971799955,"data":"           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":37.971804888,"data":"  File \"/kaggle/working/dhad/tools/lm/train.py\", line 97, in batch_of\n"}
+,{"stream_name":"stderr","time":37.971809644,"data":"    if SFT: return sft_batch(arr, B, T)\n"}
+,{"stream_name":"stderr","time":37.971814241,"data":"                   ~~~~~~~~~^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":37.971819127,"data":"  File \"/kaggle/working/dhad/tools/lm/train.py\", line 92, in sft_batch\n"}
+,{"stream_name":"stderr","time":37.97182994,"data":"    sel = [exs[i] for i in rng.integers(0, len(exs), size=B)]; m = max(len(e[0]) for e in sel)\n"}
+,{"stream_name":"stderr","time":37.971833422,"data":"                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":37.971836578,"data":"  File \"numpy/random/_generator.pyx\", line 678, in numpy.random._generator.Generator.integers\n"}
+,{"stream_name":"stderr","time":37.971839875,"data":"  File \"numpy/random/_bounded_integers.pyx\", line 1334, in numpy.random._bounded_integers._rand_int64\n"}
+,{"stream_name":"stderr","time":37.97184326,"data":"ValueError: high \u003c= 0\n"}
+,{"stream_name":"stderr","time":41.465646958,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":41.466398262,"data":"  File \"/kaggle/src/script.py\", line 12, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":41.46641705,"data":"    sh('python3 /kaggle/working/dhad/tools/lm/train.py')\n"}
+,{"stream_name":"stderr","time":41.466421967,"data":"    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":41.466426012,"data":"  File \"/kaggle/src/script.py\", line 3, in sh\n"}
+,{"stream_name":"stderr","time":41.466442999,"data":"    def sh(c): print('$', c.split('|')[0][:100], flush=True); subprocess.run(c, shell=True, check=True)\n"}
+,{"stream_name":"stderr","time":41.466447174,"data":"                                                              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":41.466450932,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 578, in run\n"}
+,{"stream_name":"stderr","time":41.466454535,"data":"    raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":41.466457833,"data":"                             output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":41.466461616,"data":"subprocess.CalledProcessError: Command 'python3 /kaggle/working/dhad/tools/lm/train.py' returned non-zero exit status 1.\n"}
+,{"stream_name":"stderr","time":43.687820462,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":43.687847912,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":43.958185483,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":43.958208478,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":44.754401983,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":45.798672868,"data":"[NbConvertApp] Writing 277455 bytes to __results__.html\n"}
 
