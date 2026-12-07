@@ -16,24 +16,6 @@
     "steps": "200000",
     "lib": "ilal"
    },
-   "dispatched": "2026-12-01T06:47:57Z",
-   "tries": 1,
-   "result": "ok"
-  },
-  {
-   "id": "continue",
-   "workflow": "train.yml",
-   "inputs": {
-    "preset": "base",
-    "hours": "4.5",
-    "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH",
-    "wiki_docs": "100000",
-    "hf_repo": "kaledgmal/nawa-lm-base-muon",
-    "init_repo": "kaledgmal/nawa-lm-base",
-    "muon": "1",
-    "steps": "200000",
-    "lib": "ilal"
-   },
    "dispatched": "2026-12-01T06:54:04Z",
    "tries": 1,
    "result": "ok"
@@ -529,32 +511,58 @@
    "dispatched": "2026-12-07T00:22:23Z",
    "tries": 1,
    "result": "ok"
+  },
+  {
+   "id": "L3-prep",
+   "workflow": "prepare.yml",
+   "inputs": {},
+   "ladder": {
+    "level": 3,
+    "station": "prep"
+   },
+   "dispatched": "2026-12-07T01:42:11Z",
+   "tries": 1,
+   "result": "ok"
   }
  ],
  "perpetual": {
-  "id": "L3-prep",
-  "workflow": "prepare.yml",
-  "inputs": {},
+  "id": "L3-train",
+  "workflow": "train.yml",
+  "inputs": {
+   "preset": "base",
+   "hours": "3",
+   "muon": "1",
+   "sft": "grounded",
+   "init_repo": "kaledgmal/nawa-L2",
+   "hf_repo": "kaledgmal/nawa-L3"
+  },
   "ladder": {
    "level": 3,
-   "station": "prep"
+   "station": "train"
   }
  },
  "running": {
-  "id": "L3-prep",
-  "workflow": "prepare.yml",
-  "inputs": {},
+  "id": "L3-train",
+  "workflow": "train.yml",
+  "inputs": {
+   "preset": "base",
+   "hours": "3",
+   "muon": "1",
+   "sft": "grounded",
+   "init_repo": "kaledgmal/nawa-L2",
+   "hf_repo": "kaledgmal/nawa-L3"
+  },
   "ladder": {
    "level": 3,
-   "station": "prep"
+   "station": "train"
   },
-  "dispatched": "2026-12-07T01:42:11Z",
+  "dispatched": "2026-12-07T03:04:55Z",
   "tries": 1
  },
  "fails": 0,
  "ladder": {
   "level": 3,
-  "station": "prep",
+  "station": "train",
   "features": [
    "sft_mode"
   ],
