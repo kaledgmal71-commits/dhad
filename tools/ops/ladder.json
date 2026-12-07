@@ -6,7 +6,7 @@
  "levels": [
   {"id": 1, "name": "قاعدة ١٠٠M بـMuon على القرون ٣–٨هـ", "needs": [], "train": {"preset": "base", "hours": "4.5", "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH", "wiki_docs": "100000", "muon": "1", "steps": "200000", "lib": "ilal", "init_repo": "kaledgmal/nawa-lm-base-muon"}},
   {"id": 2, "name": "توسيع المكتبة: فقه وحديث وتفسير ورجال ولغة", "needs": [], "train": {"preset": "base", "hours": "4.5", "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH,0900AH,1000AH", "muon": "1", "steps": "250000", "lib": "ilal,fiqh,hadith,tafsir,rijal,lugha"}},
-  {"id": 3, "name": "ضبط مؤسَّس على الاقتباس الحرفي والامتناع (SFT)", "needs": ["sft_mode"], "train": {"preset": "base", "hours": "3", "muon": "1", "sft": "grounded"}},
+  {"id": 3, "name": "ضبط مؤسَّس على الاقتباس الحرفي والامتناع (SFT)", "needs": ["sft_mode"], "train": {"preset": "base", "hours": "3", "muon": "1", "sft": "grounded"}, "eval_sft": {"sft_faithful_min": 0.9, "sft_responded_min": 0.8}},
   {"id": 4, "name": "تغذية المحلّلات الصرفية والمشكِّل في بيانات التدريب", "needs": ["analyzer_feed"], "train": {"preset": "base", "hours": "4.5", "muon": "1", "analyzers": "1"}},
   {"id": 5, "name": "تكبير النموذج (preset large)", "needs": ["preset_large"], "train": {"preset": "large", "hours": "5", "muon": "1"}},
   {"id": 6, "name": "تقطير مُحقَّق من Qwen (المعلّم الوحيد) على مجال ضيّق", "needs": ["distill_mode"], "train": {"preset": "base", "hours": "4", "muon": "1", "distill": "qwen"}},

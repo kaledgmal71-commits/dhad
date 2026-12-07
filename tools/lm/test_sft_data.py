@@ -1,7 +1,7 @@
 # اختبار محلي بلا torch: باني الضبط المسنود + الحَكَم + تحويل مخرجات التقطير. يفشل (خروج ≠ ٠) عند أي خلل.
 import os, sys, json, struct, zlib, random, subprocess, tempfile, re
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from sft_data import render, split_text, sources_of, judge, summarize, from_distill, ABSTAIN, OPEN, QTAG, ATAG
+from sft_data import eval_heldout, is_heldout, render, split_text, sources_of, judge, summarize, from_distill, ABSTAIN, OPEN, QTAG, ATAG
 fail = []
 def check(c, m):
     if not c: fail.append(m); print('✗', m)
@@ -66,4 +66,10 @@ for t, pr, a in cv:
     ss = sources_of(pr); n = int(re.search(r'\[(\d+)\]\s*$', a).group(1)); check(n in ss, 'إحالة التقطير خارج المصادر')
     items.append((t, judge(t, pr, a, a)))
 check(summarize(items)['all']['faithful'] == 1 and summarize(items)['all']['source_ok'] == 1, 'حَكَم التقطير')
+# ٩) التقييم على المحجوز: مولِّد يعيد المرجع يجتاز، ومولِّد فارغ يفشل، ولا يُحكم إلا على المحجوز
+gold = {split_text(r['text'])[0]: split_text(r['text'])[1] for r in rows}
+E1 = eval_heldout(lambda p: gold[p], rows, 300); E0 = eval_heldout(lambda p: '', rows, 300)
+nh = sum(1 for r in rows if is_heldout(split_text(r['text'])[0])); print('محجوز', nh, E1['all']['n'])
+check(nh >= 3 and E1['all']['n'] == min(nh, 300) and E1['all']['faithful'] == 1 and E1['all']['responded'] == 1, 'مولِّد المرجع على المحجوز')
+print(E0); check(E0['all']['responded'] < E1['all']['responded'] or E0['all']['faithful'] < 1 or all(k == 'abstain' for k in E0 if k != 'all'), 'مولِّد فارغ يفشل')
 print('نجح' if not fail else 'فشل %d' % len(fail)); sys.exit(1 if fail else 0)

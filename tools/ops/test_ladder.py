@@ -48,4 +48,15 @@ st, n = L.on_done(S, st, {'ladder': {'level': 8, 'station': 'eval'}}, {'val_loss
 # المستوى المتخطَّى لا يُستعمل مستودعه: م٩ بعد نجاح م٢ يبدأ من أوزان م٢
 st = NS(); st['level'] = 2; st['station'] = 'eval'; st, _ = L.on_done(S, st, {'ladder': {'level': 2, 'station': 'eval'}}, {'pair_acc_Q': 1.0}, 't')
 L.next_job(S, st); st['station'] = 'train'; j = L.next_job(S, st); check(j['id'] == 'L9-train' and j['inputs']['init_repo'] == 'kaledgmal/nawa-L2', 'بداية من آخر مستوى ناجح')
+# المستوى ٣: تقييم الضبط المسنود على المحجوز (e9)
+lv3 = [x for x in S['levels'] if x['id'] == 3][0]
+check(L.register_thresholds(S, {'val_loss': 3.0}, lv3) == lv3['eval_sft'] and lv3['eval_sft']['sft_faithful_min'] >= 0.9, 'عتبات الضبط ثابتة من التعريف')
+st = NS(); st['level'] = 3; st['station'] = 'eval'; st['features'] = ['sft_mode']; j = L.next_job(S, st)
+check(j['id'] == 'L3-eval' and j['inputs']['sft'] == '1' and j['inputs']['lab'].endswith('e9_sft_eval.py') and j['inputs']['init_repo'] == 'kaledgmal/nawa-L3', 'مهمة التقييم تشغّل e9 على أوزان م٣')
+l9 = '\u0646\u062a\u064a\u062c\u0629 \u0627\u0644\u062a\u062c\u0631\u0628\u0629 \u0669 ' + json.dumps({'all': {'n': 40, 'faithful': 0.95, 'responded': 0.9, 'source_ok': 0.7, 'abstained': 0.2}})
+m9 = L.parse_metrics('x', 'a\n' + l9 + '\n')
+check(m9 == {'sft_faithful': 0.95, 'sft_responded': 0.9, 'sft_source_ok': 0.7, 'sft_abstained': 0.2}, 'استخراج مقاييس ٩')
+check(L.judge(lv3['eval_sft'], m9)[0] and not L.judge(lv3['eval_sft'], dict(m9, sft_faithful=0.5))[0] and not L.judge(lv3['eval_sft'], {})[0], 'الحكم: ينجح/يفشل/غياب القياس يفشل')
+st = NS(); st['level'] = 3; st['station'] = 'eval'; st['features'] = ['sft_mode']; st['thresholds'] = {}
+st2, n = L.on_done(S, st, {'ladder': {'level': 3, 'station': 'eval'}}, {}, 't'); check(st2['level'] == 3 and not st2['history'][-1]['ok'], 'بوابة م٣ لا تمرّ بلا قياس ٩')
 print('نجح' if not fail else 'فشل %d' % len(fail)); sys.exit(1 if fail else 0)

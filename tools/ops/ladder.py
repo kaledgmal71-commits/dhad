@@ -48,11 +48,14 @@ def next_job(spec, st):
         if not ins.get('init_repo'): ins.pop('init_repo', None)
         ins['hf_repo'] = repo
         return {'id': 'L%d-train' % l['id'], 'workflow': 'train.yml', 'inputs': ins, 'ladder': {'level': l['id'], 'station': 'train'}}
+    if l.get('eval_sft'):   # تقييم الضبط المسنود على المحجوز (e9): أوزان المستوى نفسه، بلا تدريب ولا حفظ
+        return {'id': 'L%d-eval' % l['id'], 'workflow': 'train.yml', 'inputs': {'preset': ins.get('preset', 'base'), 'hours': '0.3', 'init_repo': repo, 'hf_repo': 'kaledgmal/nawa-eval', 'sft': '1', 'lab': '/kaggle/working/dhad/tools/lab/e9_sft_eval.py'}, 'ladder': {'level': l['id'], 'station': 'eval'}}
     return {'id': 'L%d-eval' % l['id'], 'workflow': 'train.yml', 'inputs': {'preset': ins.get('preset', 'base'), 'hours': '0.1', 'centuries': '0300AH', 'init_repo': repo, 'hf_repo': 'kaledgmal/nawa-lm-lab', 'lab': '/kaggle/working/dhad/tools/lab/e5_nb1.py'}, 'ladder': {'level': l['id'], 'station': 'eval'}}
 
 
 def register_thresholds(spec, prev_metrics, nxt=None):
     """عتبات المستوى التالي من مقاييس سابقه: الخسارة تتحسن بنسبة delta على الأقل، ودقة التمييز لا تنزل أكثر من الهامش."""
+    if nxt and nxt.get('eval_sft'): return dict(nxt['eval_sft'])   # عتبات الضبط ثابتة في تعريف المستوى (مسجَّلة قبل التشغيل)
     if not prev_metrics: return {}
     t = {}
     # الخسارة لا تُقارَن إلا إن بقيت بيانات التحقق نفسها (comparable_val في تعريف المستوى)؛ وإلا يُكتفى بالمقاييس المجمَّدة
@@ -81,6 +84,14 @@ def parse_metrics(meta_json, log_text):
         if isinstance(v, (int, float)): m['val_loss'] = float(v)
     except Exception: pass
     for ln in (log_text or '').splitlines():
+        k9 = ln.find('نتيجة التجربة ٩')
+        if k9 >= 0:
+            try:
+                a = json.loads(ln[k9 + len('نتيجة التجربة ٩'):].strip()).get('all', {})
+                for k in ('faithful', 'responded', 'source_ok', 'abstained'):
+                    if k in a: m['sft_' + k] = a[k]
+            except Exception: pass
+            continue
         i = ln.find('نتيجة التجربة ٥')
         if i < 0: continue
         try: d = json.loads(ln[i + len('نتيجة التجربة ٥'):].strip())
@@ -106,6 +117,9 @@ def on_done(spec, st, item, metrics, t):
         st['station'] = 'train'; return st, 'اكتمل تجهيز بيانات المستوى %d' % lv
     if sta == 'train':
         st['station'] = 'eval'; return st, 'انتهى تدريب المستوى %d؛ إلى التقييم' % lv
+    cur = [x for x in spec['levels'] if x['id'] == lv]
+    if cur and cur[0].get('eval_sft') and not any(k.startswith('sft_') for k in st['thresholds']):
+        st['thresholds'] = dict(st['thresholds'], **cur[0]['eval_sft'])   # عتبات الضبط من تعريف المستوى المثبَّت قبل التشغيل، فلا بوابة فارغة
     ok, why = judge(st['thresholds'], metrics)
     st['history'].append({'level': lv, 'ok': ok, 'metrics': metrics, 'thresholds': st['thresholds'], 'why': why, 't': t})
     if ok:

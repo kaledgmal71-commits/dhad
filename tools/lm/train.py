@@ -23,6 +23,7 @@ def hf_put(path, name=None):
         try: api.upload_file(path_or_fileobj=path, path_in_repo=name or os.path.basename(path), repo_id=HF_REPO); print('رُفع', name or path, flush=True)
         except Exception as e: print('تعذّر الرفع', e, flush=True)
 # ١) المجزّئ: يُستأنف من المستودع إن وُجد وإلا يُدرَّب من متننا (BPE بايتي)
+EVAL_ONLY = os.path.basename(os.environ.get('LAB', '')) == 'e9_sft_eval.py'   # تقييم بلا تدريب ولا حفظ
 SFT = os.environ.get('SFT') == '1'   # وضع الضبط: الخسارة على الجواب فقط من بيانات nawa-sft، بدءًا من أوزان INIT_REPO ومجزّئه
 manifest = {} if SFT else json.load(open(DATA + '/manifest.json', encoding='utf8'))
 def docs(name):
@@ -61,7 +62,7 @@ if SFT:
         ex = mask_example(tok.encode(pr).ids, tok.encode(an).ids, EOS, CFG['T'])
         if ex is None: drop += 1; continue
         (val if zlib.crc32(pr[-80:].encode()) % 100 == 0 else train).append(ex); kept += 1
-        if kept >= int(os.environ.get('SFT_MAX') or 400000): break
+        if kept >= (3000 if EVAL_ONLY else int(os.environ.get('SFT_MAX') or 400000)): break
     val = val or train[:64]
     print('أمثلة الضبط', len(train), 'تحقق', len(val), 'مُسقَط لطوله', drop, flush=True)
 else:
@@ -178,7 +179,7 @@ def save(tag):
     p = OUT + '/last.pt'; torch.save({'model': model.state_dict(), 'opt': opt.state_dict(), 'step': step, 'cfg': CFG}, p)
     hf_put(p, 'last.pt'); json.dump({'step': step, 'cfg': CFG, 'params': npar, 'vocab': V}, open(OUT + '/status.json', 'w')); hf_put(OUT + '/status.json')
 # ٤) حلقة التدريب بمهلة زمنية
-budget = HOURS * 3600 - 420; model.train(); t_last = time.time(); t_ck = time.time(); tokens_seen = 0; ema = None
+budget = 0 if EVAL_ONLY else HOURS * 3600 - 420; model.train(); t_last = time.time(); t_ck = time.time(); tokens_seen = 0; ema = None
 while step < CFG['steps'] and (time.time() - T0) < budget:
     for g in opt.param_groups: g['lr'] = lr_at(step) * g.get('scale', 1.0)
     tot = 0.0
@@ -191,6 +192,8 @@ while step < CFG['steps'] and (time.time() - T0) < budget:
     if step % 25 == 0: print(f"خطوة {step} خسارة {ema:.3f} lr {lr_at(step):.2e} رمز/ث {tokens_seen/(time.time()-t_last+1e-9):.0f}", flush=True)
     if step % 250 == 0: print(f"تحقق {step}: خسارة {evaluate():.3f}", flush=True)
     if time.time() - t_ck > 2700: save('mid'); t_ck = time.time()
+if EVAL_ONLY:
+    exec(open(os.environ['LAB'], encoding='utf8').read()); sys.exit(0)
 vl = evaluate(50); print(f"نهاية التشغيل: خطوة {step} خسارة تحقق {vl:.3f} حيرة {math.exp(vl):.1f}", flush=True)
 save('end')
 # ٥) تصدير الأوزان بصيغة npz (fp32) لتحميلها بمحركنا المستقل لاحقًا + عيّنات توليد

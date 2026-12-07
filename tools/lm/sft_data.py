@@ -2,7 +2,7 @@
 # المقاطع المسترجعة من المكتبة تُوضع في السياق، والجواب ينقل منها حرفيًا ويحيل برقم [ن]، أو يمتنع إن لم يجد.
 # (القياس NB-1 أثبت أن الأوزان الصغيرة لا تحفظ النصوص المنسوبة؛ فالتعلُّم المطلوب هو النقل من السياق لا الاستحضار.)
 # الملف بلا اعتماد على torch ولا tokenizers ليُختبر محليًّا.
-import json, re, random
+import json, re, random, zlib
 OPEN, QTAG, ATAG = '<|مصادر|>', '<|سؤال|>', '<|جواب|>'
 ABSTAIN = 'لم أجد هذا النص في المصادر المعروضة.'
 _WS = re.compile(r'\s+')
@@ -91,3 +91,17 @@ def mask_example(p_ids, a_ids, eos, T):
     x, y = ids[:-1], ids[1:]
     for i in range(len(p_ids) - 1): y[i] = -100
     return x, y
+
+def is_heldout(prompt):
+    """المحجوز للتقييم: التجزئة نفسها التي يستعملها train.py لعزل أمثلة التحقق عن التدريب."""
+    return zlib.crc32(prompt[-80:].encode()) % 100 == 0
+
+def eval_heldout(gen, rows, n=300):
+    """rows: [{task,text}]؛ gen(prompt)→جواب مولَّد. يحكم على المحجوز فقط ويعيد summarize (مقاييس إجمالية وبحسب المهمة)."""
+    items = []
+    for r in rows:
+        pr, an = split_text(r['text'])
+        if not is_heldout(pr): continue
+        items.append((r['task'], judge(r['task'], pr, an, gen(pr))))
+        if len(items) >= n: break
+    return summarize(items)
