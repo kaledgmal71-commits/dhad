@@ -1,17 +1,29 @@
-كلمات التدريب 1185356 مفرداتها 138356 كلمات الاختبار 54176
+كلمات التدريب 4432194 مفرداتها 292525 كلمات الاختبار 207322
 
 
 
-bpe 8000 {'tokens_per_word': 1.749, 'bpc': 2.64, 'oov': 0, 'vocab': 8000}
+bpe 8000 {'tokens_per_word': 1.722, 'bpc': 2.5285, 'oov': 0, 'vocab': 8000}
 
 
 
-bpe 16000 {'tokens_per_word': 1.574, 'bpc': 2.5776, 'oov': 1, 'vocab': 16000}
+bpe 16000 {'tokens_per_word': 1.546, 'bpc': 2.439, 'oov': 0, 'vocab': 16000}
 
 
 
-bpe 32000 {'tokens_per_word': 1.428, 'bpc': 2.5443, 'oov': 1, 'vocab': 32000}
-morph 8000 {'tokens_per_word': 2.508, 'bpc': 2.7866, 'oov': 0, 'vocab': 8000}
-morph 16000 {'tokens_per_word': 2.246, 'bpc': 2.7092, 'oov': 0, 'vocab': 16000}
-morph 32000 {'tokens_per_word': 2.015, 'bpc': 2.6434, 'oov': 0, 'vocab': 32000}
-نتيجة التجربة ١٠ {"bpe8000": {"tokens_per_word": 1.749, "bpc": 2.64, "oov": 0, "vocab": 8000}, "bpe16000": {"tokens_per_word": 1.574, "bpc": 2.5776, "oov": 1, "vocab": 16000}, "bpe32000": {"tokens_per_word": 1.428, "bpc": 2.5443, "oov": 1, "vocab": 32000}, "morph8000": {"tokens_per_word": 2.508, "bpc": 2.7866, "oov": 0, "vocab": 8000}, "morph16000": {"tokens_per_word": 2.246, "bpc": 2.7092, "oov": 0, "vocab": 16000}, "morph32000": {"tokens_per_word": 2.015, "bpc": 2.6434, "oov": 0, "vocab": 32000}}
+bpe 32000 {'tokens_per_word': 1.4, 'bpc': 2.3803, 'oov': 21, 'vocab': 32000}
+morph 8000 {'tokens_per_word': 2.242, 'bpc': 2.6318, 'oov': 0, 'vocab': 8000}
+morph 16000 {'tokens_per_word': 2.041, 'bpc': 2.5572, 'oov': 1, 'vocab': 16000}
+morph 32000 {'tokens_per_word': 1.872, 'bpc': 2.499, 'oov': 26, 'vocab': 32000}
+
+
+
+hybrid 8000 {'tokens_per_word': 1.983, 'bpc': 2.6101, 'oov': 0, 'vocab': 8000}
+
+
+
+hybrid 16000 {'tokens_per_word': 1.831, 'bpc': 2.5317, 'oov': 0, 'vocab': 16000}
+
+
+
+hybrid 32000 {'tokens_per_word': 1.697, 'bpc': 2.4763, 'oov': 51, 'vocab': 32000}
+نتيجة التجربة ١٠ {"bpe8000": {"tokens_per_word": 1.722, "bpc": 2.5285, "oov": 0, "vocab": 8000}, "bpe16000": {"tokens_per_word": 1.546, "bpc": 2.439, "oov": 0, "vocab": 16000}, "bpe32000": {"tokens_per_word": 1.4, "bpc": 2.3803, "oov": 21, "vocab": 32000}, "morph8000": {"tokens_per_word": 2.242, "bpc": 2.6318, "oov": 0, "vocab": 8000}, "morph16000": {"tokens_per_word": 2.041, "bpc": 2.5572, "oov": 1, "vocab": 16000}, "morph32000": {"tokens_per_word": 1.872, "bpc": 2.499, "oov": 26, "vocab": 32000}, "hybrid8000": {"tokens_per_word": 1.983, "bpc": 2.6101, "oov": 0, "vocab": 8000}, "hybrid16000": {"tokens_per_word": 1.831, "bpc": 2.5317, "oov": 0, "vocab": 16000}, "hybrid32000": {"tokens_per_word": 1.697, "bpc": 2.4763, "oov": 51, "vocab": 32000}}
