@@ -15,7 +15,7 @@
   function modelName() { return isLocal() ? LOCAL.light.label : 'Gemini'; }
   async function chatCloud(messages, onTok) {
     var r = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: messages.map(function (x) { return { role: x.role, content: x.content }; }) }) });
-    if (!r.ok) { var e = ''; try { e = (await r.json()).error; } catch (x) { e = ''; } if (e === 'nokey' || e === 'quota') cloud = 'dead'; throw new Error('cloud:' + (e || r.status)); }
+    if (!r.ok) { var e = ''; try { e = (await r.json()).error; } catch (x) { e = ''; } if (r.status === 404) e = 'nokey'; if (e === 'nokey' || e === 'quota') cloud = 'dead'; throw new Error('cloud:' + (e || r.status)); }
     var rd = r.body.getReader(), dec = new TextDecoder(), acc = '';
     for (;;) { var c = await rd.read(); if (c.done) break; acc += dec.decode(c.value, { stream: true }); onTok(acc); }
     if (!acc.trim()) throw new Error('cloud:empty');
