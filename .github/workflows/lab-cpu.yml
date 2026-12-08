@@ -1,0 +1,27 @@
+name: lab-cpu
+# تجارب مخبرية على المعالج (بلا GPU): تشغّل سكربتًا من tools/lab على عيّنة من nawa-data وتنشر النتيجة في builder-results/lm.
+on:
+  workflow_dispatch:
+    inputs:
+      script: { description: 'سكربت في tools/lab', default: 'morph_tok_exp.py' }
+      chars: { description: 'أحرف العيّنة', default: '30000000' }
+permissions:
+  contents: write
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env: { HF_TOKEN: '${{ secrets.HF_TOKEN }}', CHARS: '${{ inputs.chars }}', PYTHONIOENCODING: utf-8 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip -q install huggingface_hub tokenizers
+      - run: python3 tools/lab/${{ inputs.script }} 2>&1 | tee /tmp/lab.log
+      - if: always()
+        run: |
+          git config user.name nawa-builder; git config user.email builder@nawa.local
+          git fetch origin builder-results && git checkout -B builder-results origin/builder-results
+          mkdir -p lm; cp /tmp/lab.log lm/lab-${{ inputs.script }}.log; ls /tmp/morph-tok.json >/dev/null 2>&1 && cp /tmp/morph-tok.json lm/morph-tok.json
+          git add lm; git commit -qm "نتيجة مخبرية: ${{ inputs.script }}" || echo none
+          git pull -q --rebase origin builder-results || true; git push origin builder-results
