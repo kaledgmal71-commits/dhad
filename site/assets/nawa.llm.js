@@ -8,8 +8,19 @@
   function load() { try { cfg = JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) { cfg = null; } }
   load();
   function hasGPU() { return !!(root.navigator && root.navigator.gpu); }
-  function enabled() { return !!(cfg && cfg.mode === 'local'); }
-  function modelName() { return !cfg ? '' : LOCAL.light.label; }
+  // الأصل: وسيط الخادم (/api/chat) يخدم الحوار العام فورًا بلا تنزيل؛ النموذج المحلي خيار يختاره المستخدم صراحةً
+  var cloud = 'ok';
+  function enabled() { return !!(cfg && cfg.mode === 'local') || cloud !== 'dead'; }
+  function isLocal() { return !!(cfg && cfg.mode === 'local'); }
+  function modelName() { return isLocal() ? LOCAL.light.label : 'Gemini'; }
+  async function chatCloud(messages, onTok) {
+    var r = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: messages.map(function (x) { return { role: x.role, content: x.content }; }) }) });
+    if (!r.ok) { var e = ''; try { e = (await r.json()).error; } catch (x) { e = ''; } if (e === 'nokey' || e === 'quota') cloud = 'dead'; throw new Error('cloud:' + (e || r.status)); }
+    var rd = r.body.getReader(), dec = new TextDecoder(), acc = '';
+    for (;;) { var c = await rd.read(); if (c.done) break; acc += dec.decode(c.value, { stream: true }); onTok(acc); }
+    if (!acc.trim()) throw new Error('cloud:empty');
+    return acc.trim();
+  }
   // يحذف وسم التفكير: كتلًا مكتملة، وما بعد وسم لم يُغلق بعد
   function clean(t) { t = String(t).replace(/<think>[\s\S]*?<\/think>/g, ''); var i = t.indexOf('<think>'); if (i >= 0) t = t.slice(0, i); return t.replace(/^\s+/, ''); }
   async function ensureLocal(onP) {
@@ -32,6 +43,7 @@
   async function chat(messages, onTok, onP) {
     if (!enabled()) throw new Error('disabled');
     var acc = '';
+    if (!isLocal()) return chatCloud(messages, onTok);
     if (cfg.mode === 'local') {
       var en = await ensureLocal(onP), ms = messages.map(function (x) { return { role: x.role, content: x.content }; });
       var last = ms[ms.length - 1]; if (last && last.role === 'user') last.content += ' /no_think';
@@ -51,6 +63,6 @@
   root.NawaLLM = {
     enabled: enabled, hasGPU: hasGPU, modelName: modelName, chat: chat, system: system, clean: clean, state: function () { return state; }, local: LOCAL,
     useLocal: function () { cfg = { mode: 'local' }; save(); },
-    off: function () { cfg = null; engine = null; save(); }
+    off: function () { cfg = null; engine = null; save(); }, cloudDead: function () { return cloud === 'dead'; }, retryCloud: function () { cloud = 'ok'; }
   };
 })(window);

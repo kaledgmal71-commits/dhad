@@ -830,7 +830,8 @@
       out = await L.chat(llmMessages(t), function (txt) { var n = Date.now(); if (n - last > 120) { last = n; tx.replaceChildren(rich(txt)); scroll.scrollTop = scroll.scrollHeight; } }, function (st) { tx.replaceChildren(el('p', '', 'يُهيَّأ النموذج على جهازك…' + (st.progress != null ? ' ' + Math.round(st.progress * 100).toLocaleString('ar-EG') + '٪' : ''))); });
     } catch (e) {
       var m = String(e && e.message);
-      return { 'نوع': 'توليد', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'نموذج_توليد', 'حالة': 'فشل', 'تفصيل': m }], 'نتائج': {}, 'ذكريات': [], 'رد': '', 'حالة_نظام': m === 'nogpu' ? 'لا_webgpu' : 'فشل_التوليد', 'إعداد_نموذج': m === 'nogpu' ? t : '' };
+      var wall = m === 'nogpu' || /^cloud:(nokey|quota)$/.test(m);
+      return { 'نوع': 'توليد', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'نموذج_توليد', 'حالة': 'فشل', 'تفصيل': m }], 'نتائج': {}, 'ذكريات': [], 'رد': '', 'حالة_نظام': m === 'nogpu' ? 'لا_webgpu' : wall ? 'نموذج_غير_مفعّل' : 'فشل_التوليد', 'إعداد_نموذج': wall ? t : '' };
     }
     var chk = null;
     var srcs = lastSources.map(function (x) { return { 'مصدر': x.name, 'نص': x.text }; });

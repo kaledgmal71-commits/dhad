@@ -1,0 +1,68 @@
+// وسيط الدردشة العامة: يستقبل سجلّ المحادثة من واجهة نواة ويبثّ ردّ نموذج توليد خارجي (جيميناي، الخطة المجانية).
+// المفتاح في متغيرات البيئة فقط ولا يصل المتصفح. سلسلة تحويل تلقائي: مفاتيح متعددة × نماذج متعددة عند نفاد الحصة.
+const MODELS = (process.env.CHAT_MODELS || "gemini-2.5-flash,gemini-2.5-flash-lite,gemini-2.0-flash").split(",");
+const MAX_CHARS = 24000, MAX_MSGS = 30, PER_MIN = 20, PER_DAY = 200;
+const mins = new Map(), days = new Map();
+function limited(ip) {
+  const now = Date.now(), m = (mins.get(ip) || []).filter(t => now - t < 60000); m.push(now); mins.set(ip, m);
+  const d = (days.get(ip) || []).filter(t => now - t < 86400000); d.push(now); days.set(ip, d);
+  if (mins.size > 2000) mins.clear(); if (days.size > 2000) days.clear();
+  return m.length > PER_MIN ? "minute" : d.length > PER_DAY ? "day" : null;
+}
+function keys() { return [process.env.GEMINI_API_KEY, process.env.GEMINI_API_KEY_2, process.env.GEMINI_API_KEY_3].filter(Boolean); }
+function toGemini(messages) {
+  const sys = messages.filter(m => m.role === "system").map(m => m.content).join("\n\n");
+  const contents = [];
+  for (const m of messages) {
+    if (m.role === "system") continue;
+    const role = m.role === "assistant" ? "model" : "user";
+    if (contents.length && contents[contents.length - 1].role === role) contents[contents.length - 1].parts[0].text += "\n" + m.content;
+    else contents.push({ role, parts: [{ text: m.content }] });
+  }
+  while (contents.length && contents[0].role !== "user") contents.shift();
+  const body = { contents, generationConfig: { temperature: 0.6, maxOutputTokens: 1400, thinkingConfig: { thinkingBudget: 0 } } };
+  if (sys) body.systemInstruction = { parts: [{ text: sys }] };
+  return body;
+}
+function valid(b) {
+  if (!b || !Array.isArray(b.messages) || !b.messages.length || b.messages.length > MAX_MSGS) return false;
+  let n = 0;
+  for (const m of b.messages) { if (!m || !["system", "user", "assistant"].includes(m.role) || typeof m.content !== "string") return false; n += m.content.length; }
+  return n <= MAX_CHARS && b.messages[b.messages.length - 1].role === "user";
+}
+// يجرّب كل (مفتاح × نموذج) حتى ينجح الاتصال؛ يعيد استجابة البث أو سبب الفشل
+async function open(body, fetchFn) {
+  const ks = keys(); if (!ks.length) return { err: "nokey" };
+  let last = "quota";
+  for (const model of MODELS) for (const k of ks) {
+    let r; try { r = await fetchFn("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":streamGenerateContent?alt=sse", { method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": k }, body: JSON.stringify(body) }); } catch (e) { last = "net"; continue; }
+    if (r.ok && r.body) return { r };
+    last = r.status === 429 ? "quota" : "upstream";
+    if (r.status === 400) return { err: "bad" };
+  }
+  return { err: last };
+}
+module.exports = async (req, res, fetchFn) => {
+  fetchFn = fetchFn || fetch;
+  if (req.method !== "POST") return res.status(405).json({ ok: false, error: "POST" });
+  const ip = String((req.headers["x-forwarded-for"] || "").split(",")[0] || "x").trim();
+  const lim = limited(ip); if (lim) return res.status(429).json({ ok: false, error: lim });
+  const body = typeof req.body === "string" ? (() => { try { return JSON.parse(req.body); } catch (e) { return null; } })() : req.body;
+  if (!valid(body)) return res.status(400).json({ ok: false, error: "bad" });
+  const o = await open(toGemini(body.messages), fetchFn);
+  if (o.err) return res.status(o.err === "nokey" || o.err === "quota" ? 503 : o.err === "bad" ? 400 : 502).json({ ok: false, error: o.err });
+  res.status(200); res.setHeader("content-type", "text/plain; charset=utf-8"); res.setHeader("cache-control", "no-store");
+  const dec = new TextDecoder(); let buf = "";
+  try {
+    for await (const chunk of o.r.body) {
+      buf += dec.decode(chunk, { stream: true });
+      let i; while ((i = buf.indexOf("\n")) >= 0) {
+        const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+        if (!line.startsWith("data:")) continue;
+        try { const j = JSON.parse(line.slice(5)); const t = (((j.candidates || [])[0] || {}).content || {}).parts; if (t) for (const p of t) if (p.text) res.write(p.text); } catch (e) { /* سطر ناقص */ }
+      }
+    }
+  } catch (e) { /* انقطع البث: يُنهى بما وصل */ }
+  res.end();
+};
+module.exports.toGemini = toGemini; module.exports.valid = valid;
