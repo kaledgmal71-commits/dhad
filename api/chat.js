@@ -1,6 +1,6 @@
 // وسيط الدردشة العامة: يستقبل سجلّ المحادثة من واجهة نواة ويبثّ ردّ نموذج توليد خارجي (جيميناي، الخطة المجانية).
 // المفتاح في متغيرات البيئة فقط ولا يصل المتصفح. سلسلة تحويل تلقائي: مفاتيح متعددة × نماذج متعددة عند نفاد الحصة.
-const MODELS = (process.env.CHAT_MODELS || "gemini-2.5-flash,gemini-2.5-flash-lite,gemini-2.0-flash").split(",");
+const MODELS = (process.env.CHAT_MODELS || "gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite").split(",");
 const MAX_CHARS = 24000, MAX_MSGS = 30, PER_MIN = 20, PER_DAY = 200;
 const mins = new Map(), days = new Map();
 function limited(ip) {

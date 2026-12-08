@@ -14,7 +14,7 @@ const msgs = [{ role: "system", content: "س" }, { role: "user", content: "مر�
   const seen = []; r = R();
   await h({ method: "POST", headers: { "x-forwarded-for": "1.1.1.1" }, body: { messages: msgs } }, r, async (u, o) => { seen.push(u.split("models/")[1].split(":")[0] + "|" + o.headers["x-goog-api-key"]); return seen.length < 3 ? new Response("{}", { status: 429 }) : sse(["مر", "حبا"]); });
   ck(r.code === 200 && r.out === "مرحبا" && r.ended, "بث النص عبر التحويل");
-  ck(seen.length === 3 && seen[0].startsWith("gemini-2.5-flash|SECRET-KEY") && seen[1].endsWith("SECRET-2") && !JSON.stringify(r.hd).includes("SECRET"), "تحويل المفتاح ثم النموذج وعدم التسريب");
+  ck(seen.length === 3 && seen[0].startsWith("gemini-3.8-flash|SECRET-KEY") && seen[1].endsWith("SECRET-2") && !JSON.stringify(r.hd).includes("SECRET"), "تحويل المفتاح ثم النموذج وعدم التسريب");
   r = R(); await h({ method: "POST", headers: { "x-forwarded-for": "2.2.2.2" }, body: { messages: msgs } }, r, async () => new Response("{}", { status: 429 }));
   ck(r.code === 503 && /quota/.test(r.out), "نفاد كل الحصص: 503 quota");
   let last; for (let i = 0; i < 22; i++) { last = R(); await h({ method: "POST", headers: { "x-forwarded-for": "3.3.3.3" }, body: { messages: msgs } }, last, async () => sse(["a"])); }
