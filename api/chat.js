@@ -31,22 +31,23 @@ function valid(b) {
   return n <= MAX_CHARS && b.messages[b.messages.length - 1].role === "user";
 }
 // يجرّب كل (مفتاح × نموذج) حتى ينجح الاتصال؛ يعيد استجابة البث أو سبب الفشل
-// مفاتيح AQ. هي مفاتيح Vertex AI (الوضع السريع) وتُخاطب نقطة aiplatform؛ ومفاتيح AIza هي مفاتيح استوديو جيميناي
-function endpoint(model, k) {
-  return /^AQ\./.test(k) ? "https://aiplatform.googleapis.com/v1/publishers/google/models/" + model + ":streamGenerateContent?alt=sse&key=" + encodeURIComponent(k)
-    : "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":streamGenerateContent?alt=sse";
+// نقاط الاتصال لكل مفتاح: واجهة جيميناي (استوديو) أولًا، ثم Vertex للمفاتيح التي تبدأ بـ AQ.
+function endpoints(model, k) {
+  const g = { u: "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":streamGenerateContent?alt=sse", h: { "x-goog-api-key": k } };
+  if (!/^AQ\./.test(k)) return [g];
+  return [g, { u: "https://aiplatform.googleapis.com/v1/publishers/google/models/" + model + ":streamGenerateContent?alt=sse&key=" + encodeURIComponent(k), h: {} }];
 }
 async function open(body, fetchFn) {
   const ks = keys(); if (!ks.length) return { err: "nokey" };
-  let last = "quota", why = "";
-  for (const model of MODELS) for (const k of ks) {
-    let r; try { r = await fetchFn(endpoint(model, k), { method: "POST", headers: Object.assign({ "content-type": "application/json" }, /^AQ\./.test(k) ? {} : { "x-goog-api-key": k }), body: JSON.stringify(body) }); } catch (e) { last = "net"; continue; }
+  let last = "quota", why = [];
+  for (const model of MODELS) for (const k of ks) for (const ep of endpoints(model, k)) {
+    let r; try { r = await fetchFn(ep.u, { method: "POST", headers: Object.assign({ "content-type": "application/json" }, ep.h), body: JSON.stringify(body) }); } catch (e) { last = "net"; continue; }
     if (r.ok && r.body) return { r };
     last = r.status === 429 ? "quota" : "upstream";
-    try { why = r.status + " " + String((await r.text()).replace(/AQ\.[\w-]+|AIza[\w-]+/g, "***")).slice(0, 160); } catch (e) { why = String(r.status); }
+    try { why.push(model.slice(-8) + "@" + ep.u.slice(8, 14) + " " + r.status + " " + String((await r.text()).replace(/AQ\.[\w-]+|AIza[\w-]+/g, "***").replace(/\s+/g, " ")).slice(0, 110)); } catch (e) { why.push(String(r.status)); }
     if (r.status === 400) return { err: "bad", why };
   }
-  return { err: last, why };
+  return { err: last, why: why.slice(0, 4) };
 }
 module.exports = async (req, res, fetchFn) => {
   fetchFn = fetchFn || fetch;
