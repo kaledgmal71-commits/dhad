@@ -20,13 +20,13 @@ function buildBase() {
 
 const DOCS = require('./nawa.docs.js');
 const ICON = (c) => `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='96' fill='${c}'/><text x='256' y='372' font-family='Cairo,Tahoma,sans-serif' font-size='320' font-weight='800' text-anchor='middle' fill='white'>ن</text></svg>`;
-const FAV = "data:image/svg+xml," + encodeURIComponent(ICON('#9a6b12'));
+const FAV = "data:image/svg+xml," + encodeURIComponent(ICON('#c0593a'));
 const PLUS = '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
 
 function page() {
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>نواة NAWA — الذكاء الاصطناعي المبني بضاد</title><meta name="description" content="نواة: مساعد ذكي أجزاؤه كلها مكتوبة بلغة ضاد؛ يكتب البرامج ويتحقق منها بالتشغيل، ويشخّص الأخطاء، ويبحث في معرفة الموقع وفي ملفاتك.">
-<link rel="canonical" href="${SITE}/nawa/"><link rel="icon" href="${FAV}"><link rel="manifest" href="/nawa/manifest.webmanifest"><meta name="theme-color" content="#9a6b12">
+<link rel="canonical" href="${SITE}/nawa/"><link rel="icon" href="${FAV}"><link rel="manifest" href="/nawa/manifest.webmanifest"><meta name="theme-color" content="#c0593a">
 <meta property="og:title" content="نواة NAWA"><meta property="og:description" content="مساعد ذكي مبني بالكامل بلغة ضاد."><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -133,8 +133,8 @@ function build(G) {
     ? [{ src: '/nawa/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/nawa/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/nawa/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }]
     : [{ src: '/nawa/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }];
   if (png) { fs.copyFileSync(path.join(__dirname, 'assets', 'nawa-icon-192.png'), path.join(DIST, 'nawa', 'icon-192.png')); fs.copyFileSync(path.join(__dirname, 'assets', 'nawa-icon-512.png'), path.join(DIST, 'nawa', 'icon-512.png')); }
-  wr('nawa/icon.svg', ICON('#9a6b12'));
-  wr('nawa/manifest.webmanifest', JSON.stringify({ name: 'نواة NAWA', short_name: 'نواة', description: 'مساعد ذكي مبني بلغة ضاد', start_url: '/nawa/', scope: '/nawa/', display: 'standalone', dir: 'rtl', lang: 'ar', background_color: '#ffffff', theme_color: '#9a6b12', icons: iconsList }));
+  wr('nawa/icon.svg', ICON('#c0593a'));
+  wr('nawa/manifest.webmanifest', JSON.stringify({ name: 'نواة NAWA', short_name: 'نواة', description: 'مساعد ذكي مبني بلغة ضاد', start_url: '/nawa/', scope: '/nawa/', display: 'standalone', dir: 'rtl', lang: 'ar', background_color: '#ffffff', theme_color: '#c0593a', icons: iconsList }));
   // عامل الخدمة: أصول التطبيق تُحفظ لتعمل الصفحة بلا اتصال بعد أول زيارة؛ الطلبات الأخرى من الشبكة
   wr('nawa/sw.js', `const C='nawa-v13',A=['/nawa/','/nawa/learn/','/nawa/guide/','/nawa/explain/','/assets/nawa.css','/assets/nawa.js','/assets/nawa.files.js','/assets/nawa.morph.js','/assets/nawa.dia.js','/assets/nawa.fiqh.js','/assets/nawa.llm.js','/assets/nawa.retrieve.js','/assets/nawa.app.js','/assets/nawa.templates.json','/assets/nawa.worker.js','/assets/engine.api.js','/nawa/base.json','/nawa/guide.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting()))});
