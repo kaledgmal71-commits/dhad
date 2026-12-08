@@ -49,7 +49,8 @@ def task_digest(out, day):
     t, why = ask(p, SYS, json_out=True, tokens=2500)
     if not t: return {'task': 'digest', 'ok': False, 'why': why}
     try:
-        a, b = t.index('{'), t.rindex('}'); items = json.loads(t[a:b + 1])['items']
+        a = min(i for i in (t.find('['), t.find('{')) if i >= 0); j = json.loads(t[a:t.rindex(']' if t[a] == '[' else '}') + 1])
+        items = j if isinstance(j, list) else j['items']
     except Exception: return {'task': 'digest', 'ok': False, 'why': 'json', 'raw': t[:300]}
     allowed = {c['url'] for c in cand}
     items = [i for i in items if i.get('url') in allowed]
