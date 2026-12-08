@@ -71,5 +71,21 @@ for V in (8000, 16000, 32000):
     bp, oov = bigram_bpc([a], [b], chars_te, V)
     res['morph%d' % V] = dict(tokens_per_word=round(len(b) / len(tew), 3), bpc=round(bp, 4), oov=oov, vocab=V)
     print('morph', V, res['morph%d' % V], flush=True)
+# هجين: لواصق مسنودة بالمتن ثم BPE على الجذوع (احتياط الجذع النادر BPE لا حروفًا)
+for V in (8000, 16000, 32000):
+    stems = collections.Counter()
+    for w, c in wc.items():
+        sp = morph_split(w, wc)
+        for x in sp:
+            if not x.startswith('+') and not x.endswith('+'): stems[x] += c
+    tk = bpe_vocab(stems, V - 40); aff = set(x for w in wc for x in morph_split(w, wc) if x.startswith('+') or x.endswith('+'))
+    def enc(w):
+        out = []
+        for x in morph_split(w, wc): out += [x] if (x.startswith('+') or x.endswith('+')) else tk.encode(x).tokens
+        return out
+    a = [t for w in trw[:3_000_000] for t in enc(w)]; b = [t for w in tew for t in enc(w)]
+    bp, oov = bigram_bpc([a], [b], chars_te, V)
+    res['hybrid%d' % V] = dict(tokens_per_word=round(len(b) / len(tew), 3), bpc=round(bp, 4), oov=oov, vocab=V)
+    print('hybrid', V, res['hybrid%d' % V], flush=True)
 out = '/tmp/morph-tok.json'; json.dump(res, open(out, 'w'), ensure_ascii=False, indent=1)
 print('نتيجة التجربة ١٠', json.dumps(res, ensure_ascii=False))
