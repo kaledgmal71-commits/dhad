@@ -26,4 +26,6 @@ const a=M.analyze('ما جذر كلمة كتاب');t(a&&a[0]['مشكولة']===f
 const fs=require('fs'),path=require('path');global.window={};require(path.join(__dirname,'..','site','assets','nawa.morph.js'));
 for(const q of ['ما جذر كلمة يَكْتُبُونَهَا','حلل صرفيا وَالْكَاتِبُ','ما وزن «مَكْتُوبٌ»','حلل كلمة قِيلَ','ما جذر كتاب'])t(JSON.stringify(window.NawaMorph.analyze(q))===JSON.stringify(M.analyze(q)),'الحزمة = الأصل: '+q);
 t(window.NawaMorph.analyze('اكتب برنامجا')===null,'الحزمة: لا تلتقط غير الصرف');
+{ const M2 = require('../tools/morph_all.js'); const eq = (a, b, m) => { if (JSON.stringify(M2.analyzeWord(a)) !== JSON.stringify(M2.analyzeWord(b)) || !M2.analyzeWord(a).length) { console.log('✗ ' + m); bad++; } else ok++; };
+  eq('إِلاَّ', 'إِلَّا', 'لاّ ← لَّا'); eq('كَفَرُواْ', 'كَفَرُوا', 'سكون ألف الجماعة'); eq('كِتَابَاً', 'كِتَابًا', 'فتحة مع تنوين'); eq('كِتَاباً', 'كِتَابًا', 'موضع تنوين الألف'); eq('ٱلْكِتَابُ', 'الْكِتَابُ', 'ألف الوصل'); }
 console.log('نجح',ok,'فشل',bad);process.exit(bad?1:0);
