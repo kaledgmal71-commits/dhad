@@ -31,23 +31,29 @@ function valid(b) {
   return n <= MAX_CHARS && b.messages[b.messages.length - 1].role === "user";
 }
 // يجرّب كل (مفتاح × نموذج) حتى ينجح الاتصال؛ يعيد استجابة البث أو سبب الفشل
+// مفاتيح AQ. هي مفاتيح Vertex AI (الوضع السريع) وتُخاطب نقطة aiplatform؛ ومفاتيح AIza هي مفاتيح استوديو جيميناي
+function endpoint(model, k) {
+  return /^AQ\./.test(k) ? "https://aiplatform.googleapis.com/v1/publishers/google/models/" + model + ":streamGenerateContent?alt=sse&key=" + encodeURIComponent(k)
+    : "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":streamGenerateContent?alt=sse";
+}
 async function open(body, fetchFn) {
   const ks = keys(); if (!ks.length) return { err: "nokey" };
-  let last = "quota";
+  let last = "quota", why = "";
   for (const model of MODELS) for (const k of ks) {
-    let r; try { r = await fetchFn("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":streamGenerateContent?alt=sse", { method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": k }, body: JSON.stringify(body) }); } catch (e) { last = "net"; continue; }
+    let r; try { r = await fetchFn(endpoint(model, k), { method: "POST", headers: Object.assign({ "content-type": "application/json" }, /^AQ\./.test(k) ? {} : { "x-goog-api-key": k }), body: JSON.stringify(body) }); } catch (e) { last = "net"; continue; }
     if (r.ok && r.body) return { r };
     last = r.status === 429 ? "quota" : "upstream";
-    if (r.status === 400) return { err: "bad" };
+    try { why = r.status + " " + String((await r.text()).replace(/AQ\.[\w-]+|AIza[\w-]+/g, "***")).slice(0, 160); } catch (e) { why = String(r.status); }
+    if (r.status === 400) return { err: "bad", why };
   }
-  return { err: last };
+  return { err: last, why };
 }
 module.exports = async (req, res, fetchFn) => {
   fetchFn = fetchFn || fetch;
   if (req.method === "GET" && /(^|[?&])check(=|&|$)/.test(String(req.url || ""))) { // فحص صحة: نداء صغير حقيقي بلا كشف للمفتاح
     const o = await open(toGemini([{ role: "user", content: "قل: تم" }]), fetchFn);
     if (o.r && o.r.body && o.r.body.cancel) o.r.body.cancel().catch(() => {});
-    return res.status(o.err ? 503 : 200).json({ ok: !o.err, error: o.err || null, keys: keys().length, models: MODELS.length });
+    return res.status(o.err ? 503 : 200).json({ ok: !o.err, error: o.err || null, why: o.why || null, keys: keys().length, models: MODELS.length });
   }
   if (req.method !== "POST") return res.status(405).json({ ok: false, error: "POST" });
   const ip = String((req.headers["x-forwarded-for"] || "").split(",")[0] || "x").trim();
