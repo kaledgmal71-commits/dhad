@@ -1,0 +1,7 @@
+{
+  "base_model": "meta-llama/Meta-Llama-3.1-8B",
+  "nawa_data": ["miyar/dataset_ilal.jsonl", "shamela_index.json"],
+  "lora": {"r": 32, "alpha": 64, "target": ["q_proj","k_proj","v_proj","o_proj","gate_proj","up_proj","down_proj"]},
+  "branch": "feat/miyar-merged",
+  "no_merge_to_main": true
+}
