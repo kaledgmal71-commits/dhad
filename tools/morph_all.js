@@ -5,7 +5,19 @@ const V = require('./morph_clitic.js'), N = require('./morph_noun_clitic.js'), P
 const HAR = /[ً-ْٰ]/;
 const norm = s => s.replace(/[ً-ْٰـ]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
 const AR = /[ء-ي]/;
-function analyzeWord(w) {
+// توحيد الإملاء المشكول قبل التحليل (الترتيب القانوني للعلامات): الشدة قبل الحركة، تنوين الفتح قبل الألف، نزع سكون ألف الجماعة،
+// الألف الخنجرية وألف الوصل، وتمطيط الكشيدة. لا يغيّر المعنى؛ يوحّد الصور الإملائية المختلفة لكلمة واحدة.
+const MK = '[ً-ْٰ]';
+function canon(w) {
+  w = String(w).replace(/ـ/g, '').replace(/ٱ/g, 'ا').replace(/([ى])ٰ/g, '$1').replace(/ٰ/g, 'ا');
+  w = w.replace(/\u0651([\u064b-\u0650])/g, '$1\u0651');            // الحركة ثم الشدة (ترتيب المحرك)
+  w = w.replace(/\u0644\u0627([\u064b-\u0650]?\u0651[\u064b-\u0650]?)/g, (m, k) => '\u0644' + (k.replace(/\u0651/, '') + '\u0651') + '\u0627');   // لاّ ← لَّا
+  w = w.replace(/(ا)(ً)/g, '$2$1').replace(/(\u064e)(\u064b)/g, '$2');   // اً ← ًا ، وفتحة مزدوجة ← تنوين
+  w = w.replace(/([وي]ا)\u0652/g, '$1').replace(/(ا)\u0652(?![ء-ي])/g, '$1');
+  return w;
+}
+function analyzeWord(w0) {
+  const w = canon(w0);
   const out = [], seen = new Set();
   const push = (a) => { const k = JSON.stringify([a.kind, a.root, a.pattern, a.type, a.pre, a.enc, a.info]); if (!seen.has(k)) { seen.add(k); out.push(a); } };
   const parts = [...P.analyze(w), ...PC.analyze(w)];
@@ -57,4 +69,4 @@ function analyze(text) {
   const words = parseRequest(text); if (!words) return null;
   return words.map(w => ({ 'كلمة': w, 'مشكولة': HAR.test(w), 'تحليلات': analyzeWord(w).slice(0, 4).map(a => ({ 'حقول': fields(a) })) }));
 }
-module.exports = { analyzeWord, parseRequest, analyze, fields };
+module.exports = { canon, analyzeWord, parseRequest, analyze, fields };
