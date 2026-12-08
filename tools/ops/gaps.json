@@ -1,0 +1,755 @@
+{
+ "ملاحظة": "طابور فجوات نواة الآلي، مولَّد من docs/جرد-النواقص-الكامل.md (المرجع الوحيد). lane: engine=وحدة ضاد تُبنى وتُختبر؛ gpu=سلم الترقي؛ ui=واجهة بمعاينة؛ claude=ما لا تستطيعه نواة بعد (يُسجَّل وتُعلَّم بناءه). الكتيّبات في runbooks/.",
+ "items": [
+  {
+   "section": "أ. النواة العصبية",
+   "title": "أ١ المجزِّئ",
+   "status": "◐ BPE + إزاحات + حشو؛ احتياط البايتات غير محقَّق",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G001",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "أ. النواة العصبية",
+   "title": "أ٨ ذاكرة المفاتيح والقيم",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G002",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "أ. النواة العصبية",
+   "title": "أ٩ السياق الطويل",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G003",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "أ. النواة العصبية",
+   "title": "أ١٠ مشفّر الرؤية العصبي",
+   "status": "⬜ (الرؤية الكلاسيكية: ◐ `نواة_رؤية`)",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G004",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "ب. التدريب",
+   "title": "ب٣ تدريب مسبق",
+   "status": "◐ نموذج ٢٥ ألف وسيط على شيفرة ضاد؛ بلا قدرة مفيدة",
+   "lane": "gpu",
+   "runbook": "train-eval-promote",
+   "id": "G005",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "ب. التدريب",
+   "title": "ب٤ تنظيف البيانات العربية",
+   "status": "◐",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G006",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "ب. التدريب",
+   "title": "ب٥ الضبط الموجَّه SFT",
+   "status": "⬜",
+   "lane": "gpu",
+   "runbook": "train-eval-promote",
+   "id": "G007",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "ب. التدريب",
+   "title": "ب٦ تعلّم بمكافأة التنفيذ",
+   "status": "◐ دالة المكافأة ✅؛ حلقة التعلّم ⬜",
+   "lane": "gpu",
+   "runbook": "train-eval-promote",
+   "id": "G008",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "ب. التدريب",
+   "title": "ب٧ الشخصية والسلامة",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G009",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "ب. التدريب",
+   "title": "ب٨ تقطير/تكميم/LoRA",
+   "status": "⬜",
+   "lane": "gpu",
+   "runbook": "train-eval-promote",
+   "id": "G010",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "ب. التدريب",
+   "title": "ب٩ التقييم",
+   "status": "◐ DhadBench وH وH٢ لشيفرة ضاد فقط؛ تقييم عام ⬜",
+   "lane": "gpu",
+   "runbook": "train-eval-promote",
+   "id": "G011",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "ج. التوليد",
+   "title": "ج٢ فك مقيَّد بنحو",
+   "status": "✅ مبني؛ ⚠ على نموذج صغير فشلت أربع تجارب (١٧-٢ إلى ١٧-٢د)",
+   "lane": "gpu",
+   "runbook": "train-eval-promote",
+   "id": "G012",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "ج. التوليد",
+   "title": "ج٣ تفكير ممتد",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G013",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "ج. التوليد",
+   "title": "ج٤ تحقق ذاتي",
+   "status": "◐ بتنفيذ الشيفرة",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G014",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "ج. التوليد",
+   "title": "ج٥ بثّ الرموز",
+   "status": "◐",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G015",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "د. المحلِّلات والمترجِمات",
+   "title": "د١ محلّل الطلب",
+   "status": "◐ مصنِّف نصوص متعلَّم ٨٤٫٧٪ (العتبة ٨٥٪ فاتت بعنصر)",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G016",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "د. المحلِّلات والمترجِمات",
+   "title": "د٢ فهم الحوار",
+   "status": "◐ مطابقة عبارات",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G017",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "د. المحلِّلات والمترجِمات",
+   "title": "د٤ ترجمة بين لغات البرمجة",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G018",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "د. المحلِّلات والمترجِمات",
+   "title": "د٥ **ترجمة بين اللغات الطبيعية**",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G019",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "د. المحلِّلات والمترجِمات",
+   "title": "د٦ تلخيص",
+   "status": "◐ استخراجي؛ توليدي ⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G020",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "د. المحلِّلات والمترجِمات",
+   "title": "د٧أ تحليل صرفي عربي",
+   "status": "◐ محرك قديم + محلّل الأوزان الذري (الماضي) انظر ٣",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G021",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "د. المحلِّلات والمترجِمات",
+   "title": "د٧ب **تشكيل آلي (مشكِّل)**",
+   "status": "✅ نموذج Transformer ١٠٫٧م معامل: DER ٥٫٥٩٪ على اختبار مستقل ",
+   "lane": "gpu",
+   "runbook": "train-eval-promote",
+   "id": "G022",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "د. المحلِّلات والمترجِمات",
+   "title": "د٧ج **تحليل نحوي وإعراب**",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G023",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "د. المحلِّلات والمترجِمات",
+   "title": "د٧د **اللهجات (المصرية وغيرها)**",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G024",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "د. المحلِّلات والمترجِمات",
+   "title": "د٧هـ **ترجمة/تحويل بين الفصحى واللهجات**",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G025",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "د. المحلِّلات والمترجِمات",
+   "title": "د٨ محلّلات الملفات",
+   "status": "◐ PDF و.bok ⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G026",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "د. المحلِّلات والمترجِمات",
+   "title": "د٩ مدقِّق مخطط وسائط الأدوات",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G027",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "هـ. الاسترجاع والذاكرة",
+   "title": "هـ٢ بحث دلالي",
+   "status": "◐ مبني؛ غير موصول بالموقع؛ يحتاج أسئلة بشرية طبيعية",
+   "lane": "ui",
+   "runbook": "ui-change",
+   "id": "G028",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "هـ. الاسترجاع والذاكرة",
+   "title": "هـ٤ ضغط السياق",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G029",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "هـ. الاسترجاع والذاكرة",
+   "title": "هـ٥ استشهاد",
+   "status": "◐",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G030",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "و. الأدوات والوكالة",
+   "title": "و١ الملفات",
+   "status": "◐",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G031",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "و. الأدوات والوكالة",
+   "title": "و٣ الويب",
+   "status": "◐ ويكيبيديا وويكي مصدر وأرشيف وGitHub؛ مُختبَر بشبكة محاكاة ",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G032",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "و. الأدوات والوكالة",
+   "title": "و٤ موصّلات",
+   "status": "◐ Vercel/Zapier/Supabase «قريبًا»",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G033",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "و. الأدوات والوكالة",
+   "title": "و٥ وكلاء فرعيون",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G034",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "و. الأدوات والوكالة",
+   "title": "و٦ تخطيط وتحقق",
+   "status": "◐ خطط مركّبة + إعادة تخطيط",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G035",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "و. الأدوات والوكالة",
+   "title": "و٧ متصفح/حاسوب",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G036",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "و. الأدوات والوكالة",
+   "title": "و٨ أعمال مجدولة",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G037",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "و. الأدوات والوكالة",
+   "title": "و٩ مهارات",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G038",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "و. الأدوات والوكالة",
+   "title": "و١٠ مخرجات جاهزة",
+   "status": "◐ تطبيق من القوالب؛ عروض/مستندات ⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G039",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "ز. السلامة والسلوك",
+   "title": "ز١ سياسة الرفض",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G040",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "٢. ما طلبتَه بكلماتك (من الميثاق والذاكرة)",
+   "title": "نواة نموذج مستقل عن ضاد لا تستورد شيئًا",
+   "status": "◐ مبدأ ملزم؛ تُتحقَّق بقياس عدم التسرّب (✅ ٥٧ فحصًا)",
+   "lane": "gpu",
+   "runbook": "train-eval-promote",
+   "id": "G041",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "٢. ما طلبتَه بكلماتك (من الميثاق والذاكرة)",
+   "title": "**تدريب نواة على ضاد لتكتب دروسًا وتطبيقات به وتكشف نواقصه**",
+   "status": "◐ ت١: كتابة H ٣٠٪ (العتبة ٤٠٪ ✗)، إصلاح ٧٠٪ ✓؛ H٢ لم تُشغَّل",
+   "lane": "gpu",
+   "runbook": "train-eval-promote",
+   "id": "G042",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "٢. ما طلبتَه بكلماتك (من الميثاق والذاكرة)",
+   "title": "نموذج توليدي حقيقي (ت٢)",
+   "status": "⬜",
+   "lane": "gpu",
+   "runbook": "train-eval-promote",
+   "id": "G043",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "٢. ما طلبتَه بكلماتك (من الميثاق والذاكرة)",
+   "title": "**محرر ضاد الذكي بوضعين**",
+   "status": "⬜",
+   "lane": "ui",
+   "runbook": "ui-change",
+   "id": "G044",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "٢. ما طلبتَه بكلماتك (من الميثاق والذاكرة)",
+   "title": "أن **تكتب نواة دروسًا**",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G045",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "٢. ما طلبتَه بكلماتك (من الميثاق والذاكرة)",
+   "title": "أن **تبني تطبيقات** (بيئة بسفينة فوق محيط الذكاء)",
+   "status": "◐ تطبيق من الدردشة بقالب",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G046",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "٢. ما طلبتَه بكلماتك (من الميثاق والذاكرة)",
+   "title": "خط الإنتاج البحثي (مسودة ← تفكيك ← بحث ويب ← إعادة صياغة مقالًا/ورقة تحكيم)",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G047",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "٢. ما طلبتَه بكلماتك (من الميثاق والذاكرة)",
+   "title": "بحث أكاديمي بدور (أستاذ في …)",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G048",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "٢. ما طلبتَه بكلماتك (من الميثاق والذاكرة)",
+   "title": "الويب والشبكات والأرشيف شريانًا رئيسيًّا",
+   "status": "◐",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G049",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "٢. ما طلبتَه بكلماتك (من الميثاق والذاكرة)",
+   "title": "تثبيت التطبيق وواجهة المحادثة بمعايير الواجهات العالمية (مشاريع، لوحة جانبية، رابط مشاركة، أوضاع، صوت، صور، تفرّع)",
+   "status": "◐ بنود ١٦-١٨",
+   "lane": "ui",
+   "runbook": "ui-change",
+   "id": "G050",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "٢. ما طلبتَه بكلماتك (من الميثاق والذاكرة)",
+   "title": "فكرة «توليد الأوزان وقت المهمة» (لا أوزان مجمّدة)",
+   "status": "⚠ لم تثبت في خمس تجارب مسجَّلة (١٧-٤، ١٧-٥، ٥ب، ٥ج): المثبَت",
+   "lane": "gpu",
+   "runbook": "train-eval-promote",
+   "id": "G051",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "٢. ما طلبتَه بكلماتك (من الميثاق والذاكرة)",
+   "title": "تقييم نموذج خارجي لخانة التوليد (١٨-٣)",
+   "status": "⬜ مسجَّل العتبات؛ لم يُشغَّل",
+   "lane": "gpu",
+   "runbook": "train-eval-promote",
+   "id": "G052",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "٢. ما طلبتَه بكلماتك (من الميثاق والذاكرة)",
+   "title": "وصف صفحة نواة (العنوان/الوصف)",
+   "status": "⬜ ينتظر قرارك",
+   "lane": "claude",
+   "runbook": "decision",
+   "id": "G053",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "ت١ — المولّد المركَّب",
+   "title": "تشغيل H٢ المحجوزة (مرة واحدة) بعد إصلاح الفئات",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G054",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "ت١ — المولّد المركَّب",
+   "title": "توسيع المجال: ثاني أكبر، نطاق، عدّ الأرقام والقواسم، جدول مضاعفات، فهرسة، فحص ترتيب، قائمة حتى ن، تقاطع/ضمّ قوائم، دالة بثلاث حالات",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G055",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "ت١ — المولّد المركَّب",
+   "title": "ثوابت نصية مقتبسة",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G056",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "ت١ — المولّد المركَّب",
+   "title": "سلبيات «خارج المجال» أغنى",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G057",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "ت١ — المولّد المركَّب",
+   "title": "إصلاح بتتبّع الخطأ لا بإعادة البناء من الوصف",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G058",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "الترميز الذري",
+   "title": "الألف الخنجرية وعلامات المصحف",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G059",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "الترميز الذري",
+   "title": "خط يرسم الحروف الذرية ويصلها (GSUB) واختباره في Chromium",
+   "status": "🟡 تجربة ناجحة: وصل ٩٩٫٤٪ في Chromium (DejaVu). باقٍ: لام-ألف",
+   "lane": "ui",
+   "runbook": "ui-change",
+   "id": "G060",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "الترميز الذري",
+   "title": "لوحة مفاتيح ذرية في المحرر",
+   "status": "⬜ (واجهة: تُعرض عليك أولًا)",
+   "lane": "ui",
+   "runbook": "ui-change",
+   "id": "G061",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "الترميز الذري",
+   "title": "قياس خصوبة الرموز في مجزّئ نواة (بايت/نقطة/ذري)",
+   "status": "⚠ قِيس (١١-١٩): لا ميزة للذري على نقاط يونيكود (−٠٫٧٪ عند ٤٠",
+   "lane": "gpu",
+   "runbook": "train-eval-promote",
+   "id": "G062",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "الترميز الذري",
+   "title": "تعريف ترميز ذري لغير العربية",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G063",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "الصرف على الحروف الذرية (مرجع التحقق: Arramooz، GPL، لا يدخل المنتج)",
+   "title": "المضارع والأمر والمصدر والمشتقات للمعتل والمضعّف (الغائب المفرد)",
+   "status": "◐ أهم الصيغ مولَّدة ومحلَّلة (إغلاق ١٥٩٬٧٥٥ كلمة بلا غائب)؛ ",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G064",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "الصرف على الحروف الذرية (مرجع التحقق: Arramooz، GPL، لا يدخل المنتج)",
+   "title": "الإسناد للضمائر (أنا، أنتَ، هم …)",
+   "status": "◐ الماضي الصحيح (١٢ صيغة) ✅ إغلاق ٦٢٬٩٢٨؛ والمضارع (١٠ صيغ +",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G065",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "الصرف على الحروف الذرية (مرجع التحقق: Arramooz، GPL، لا يدخل المنتج)",
+   "title": "السوابق واللواحق (ال، و، ف، ب، ك، ل، س، الضمائر المتصلة)",
+   "status": "◐ للأسماء: وَ فَ بِ لِ كَ + ال (شمسية وقمرية ولِلْ) + ضمائر ",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G066",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "الصرف على الحروف الذرية (مرجع التحقق: Arramooz، GPL، لا يدخل المنتج)",
+   "title": "الأسماء والصفات، الجمع المكسّر، المصادر السماعية",
+   "status": "◐ ٤٨٧ قالبًا (مصادر، مشتقات، صفات، جموع تكسير، أجوف/ناقص/مثا",
+   "lane": "gpu",
+   "runbook": "train-eval-promote",
+   "id": "G067",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "الصرف على الحروف الذرية (مرجع التحقق: Arramooz، GPL، لا يدخل المنتج)",
+   "title": "الجوامد وحروف المعاني",
+   "status": "🟡 tools/morph_particles.js: ٢٦٠ مدخلًا في ٢٢ فئة (جر، عطف، ن",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G068",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "الصرف على الحروف الذرية (مرجع التحقق: Arramooz، GPL، لا يدخل المنتج)",
+   "title": "**خزانة الجذور الخاصة بنا** (من مصادر بلا ترخيص تقييدي)",
+   "status": "⬜",
+   "lane": "claude",
+   "runbook": "decision",
+   "id": "G069",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "الصرف على الحروف الذرية (مرجع التحقق: Arramooz، GPL، لا يدخل المنتج)",
+   "title": "شواهد الاستعمال (صيغة ممكنة مقابل مستعملة)",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G070",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "الصرف على الحروف الذرية (مرجع التحقق: Arramooz، GPL، لا يدخل المنتج)",
+   "title": "حسم الغموض: السابع/الثامن، الاشتقاق من اسم، و/ي",
+   "status": "⬜ يحسمها معجم الجذور",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G071",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "الصرف على الحروف الذرية (مرجع التحقق: Arramooz، GPL، لا يدخل المنتج)",
+   "title": "مجموعة محجوزة مستقلة لصرف الأسماء والنص الحقيقي",
+   "status": "⬜",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G072",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "الصرف على الحروف الذرية (مرجع التحقق: Arramooz، GPL، لا يدخل المنتج)",
+   "title": "تحويل الخزانة إلى جداول ثابتة وتدريب نواة عليها",
+   "status": "⬜",
+   "lane": "gpu",
+   "runbook": "train-eval-promote",
+   "id": "G073",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "تنظيف",
+   "title": "نقل بقية الأسماء الداخلية إلى المصطلحات العلمية",
+   "status": "⬜ (أُنجز: `نواة_مصنف`)",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G074",
+   "done": false,
+   "note": ""
+  },
+  {
+   "section": "٤. المجال الشرعي: نظام الاستدلال الموثَّق (أُضيف ٢٠٢٦-١١-٢٢)",
+   "title": "ش٥",
+   "status": "استرجاع فوق المتن الجديد (BM25 ✅ + دلالي ◐)",
+   "lane": "engine",
+   "runbook": "engine-module",
+   "id": "G075",
+   "done": false,
+   "note": ""
+  }
+ ]
+}
