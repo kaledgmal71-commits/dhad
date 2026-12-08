@@ -16,24 +16,6 @@
     "steps": "200000",
     "lib": "ilal"
    },
-   "dispatched": "2026-12-01T07:00:10Z",
-   "tries": 1,
-   "result": "ok"
-  },
-  {
-   "id": "continue",
-   "workflow": "train.yml",
-   "inputs": {
-    "preset": "base",
-    "hours": "4.5",
-    "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH",
-    "wiki_docs": "100000",
-    "hf_repo": "kaledgmal/nawa-lm-base-muon",
-    "init_repo": "kaledgmal/nawa-lm-base",
-    "muon": "1",
-    "steps": "200000",
-    "lib": "ilal"
-   },
    "dispatched": "2026-12-01T07:06:17Z",
    "tries": 1,
    "result": "ok"
@@ -525,46 +507,65 @@
    "waits": 2,
    "dispatched": "2026-12-08T11:04:54Z",
    "result": "ok"
+  },
+  {
+   "id": "L3-eval",
+   "workflow": "train.yml",
+   "inputs": {
+    "preset": "base",
+    "hours": "0.3",
+    "init_repo": "kaledgmal/nawa-L3",
+    "hf_repo": "kaledgmal/nawa-eval",
+    "sft": "1",
+    "lab": "/kaggle/working/dhad/tools/lab/e9_sft_eval.py"
+   },
+   "ladder": {
+    "level": 3,
+    "station": "eval"
+   },
+   "dispatched": "2026-12-08T14:05:08Z",
+   "tries": 1,
+   "result": "ok"
   }
  ],
  "perpetual": {
-  "id": "L3-eval",
+  "id": "L3-train",
   "workflow": "train.yml",
   "inputs": {
    "preset": "base",
-   "hours": "0.3",
-   "init_repo": "kaledgmal/nawa-L3",
-   "hf_repo": "kaledgmal/nawa-eval",
-   "sft": "1",
-   "lab": "/kaggle/working/dhad/tools/lab/e9_sft_eval.py"
+   "hours": "3",
+   "muon": "1",
+   "sft": "grounded",
+   "init_repo": "kaledgmal/nawa-L2",
+   "hf_repo": "kaledgmal/nawa-L3"
   },
   "ladder": {
    "level": 3,
-   "station": "eval"
+   "station": "train"
   }
  },
  "running": {
-  "id": "L3-eval",
+  "id": "L3-train",
   "workflow": "train.yml",
   "inputs": {
    "preset": "base",
-   "hours": "0.3",
-   "init_repo": "kaledgmal/nawa-L3",
-   "hf_repo": "kaledgmal/nawa-eval",
-   "sft": "1",
-   "lab": "/kaggle/working/dhad/tools/lab/e9_sft_eval.py"
+   "hours": "3",
+   "muon": "1",
+   "sft": "grounded",
+   "init_repo": "kaledgmal/nawa-L2",
+   "hf_repo": "kaledgmal/nawa-L3"
   },
   "ladder": {
    "level": 3,
-   "station": "eval"
+   "station": "train"
   },
-  "dispatched": "2026-12-08T14:05:08Z",
+  "dispatched": "2026-12-08T20:37:57Z",
   "tries": 1
  },
  "fails": 0,
  "ladder": {
   "level": 3,
-  "station": "eval",
+  "station": "train",
   "features": [
    "sft_mode"
   ],
@@ -588,10 +589,31 @@
     "thresholds": {},
     "why": [],
     "t": "2026-12-06T23:03:01Z"
+   },
+   {
+    "level": 3,
+    "ok": false,
+    "metrics": {
+     "val_loss": 8.88637146090332e-07
+    },
+    "thresholds": {
+     "sft_faithful_min": 0.9,
+     "sft_responded_min": 0.8
+    },
+    "why": [
+     "غاب sft_faithful",
+     "غاب sft_responded"
+    ],
+    "t": "2026-12-08T20:37:57Z"
    }
   ],
-  "thresholds": {},
-  "attempts": {},
+  "thresholds": {
+   "sft_faithful_min": 0.9,
+   "sft_responded_min": 0.8
+  },
+  "attempts": {
+   "3": 1
+  },
   "best": {
    "val_loss": 3.5453153038024903
   },
