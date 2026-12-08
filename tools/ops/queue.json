@@ -16,24 +16,6 @@
     "steps": "200000",
     "lib": "ilal"
    },
-   "dispatched": "2026-12-01T06:54:04Z",
-   "tries": 1,
-   "result": "ok"
-  },
-  {
-   "id": "continue",
-   "workflow": "train.yml",
-   "inputs": {
-    "preset": "base",
-    "hours": "4.5",
-    "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH",
-    "wiki_docs": "100000",
-    "hf_repo": "kaledgmal/nawa-lm-base-muon",
-    "init_repo": "kaledgmal/nawa-lm-base",
-    "muon": "1",
-    "steps": "200000",
-    "lib": "ilal"
-   },
    "dispatched": "2026-12-01T07:00:10Z",
    "tries": 1,
    "result": "ok"
@@ -523,47 +505,66 @@
    "dispatched": "2026-12-07T01:42:11Z",
    "tries": 1,
    "result": "ok"
+  },
+  {
+   "id": "L3-train",
+   "workflow": "train.yml",
+   "inputs": {
+    "preset": "base",
+    "hours": "3",
+    "muon": "1",
+    "sft": "grounded",
+    "init_repo": "kaledgmal/nawa-L2",
+    "hf_repo": "kaledgmal/nawa-L3"
+   },
+   "ladder": {
+    "level": 3,
+    "station": "train"
+   },
+   "tries": 1,
+   "waits": 2,
+   "dispatched": "2026-12-08T11:04:54Z",
+   "result": "ok"
   }
  ],
  "perpetual": {
-  "id": "L3-train",
+  "id": "L3-eval",
   "workflow": "train.yml",
   "inputs": {
    "preset": "base",
-   "hours": "3",
-   "muon": "1",
-   "sft": "grounded",
-   "init_repo": "kaledgmal/nawa-L2",
-   "hf_repo": "kaledgmal/nawa-L3"
+   "hours": "0.3",
+   "init_repo": "kaledgmal/nawa-L3",
+   "hf_repo": "kaledgmal/nawa-eval",
+   "sft": "1",
+   "lab": "/kaggle/working/dhad/tools/lab/e9_sft_eval.py"
   },
   "ladder": {
    "level": 3,
-   "station": "train"
+   "station": "eval"
   }
  },
  "running": {
-  "id": "L3-train",
+  "id": "L3-eval",
   "workflow": "train.yml",
   "inputs": {
    "preset": "base",
-   "hours": "3",
-   "muon": "1",
-   "sft": "grounded",
-   "init_repo": "kaledgmal/nawa-L2",
-   "hf_repo": "kaledgmal/nawa-L3"
+   "hours": "0.3",
+   "init_repo": "kaledgmal/nawa-L3",
+   "hf_repo": "kaledgmal/nawa-eval",
+   "sft": "1",
+   "lab": "/kaggle/working/dhad/tools/lab/e9_sft_eval.py"
   },
   "ladder": {
    "level": 3,
-   "station": "train"
+   "station": "eval"
   },
-  "tries": 1,
-  "waits": 2,
-  "dispatched": "2026-12-08T11:04:54Z"
+  "dispatched": "2026-12-08T14:05:08Z",
+  "tries": 1
  },
- "fails": 6,
+ "fails": 0,
  "ladder": {
   "level": 3,
-  "station": "train",
+  "station": "eval",
   "features": [
    "sft_mode"
   ],
@@ -612,6 +613,5 @@
    "steps": "200000",
    "lib": "ilal"
   }
- },
- "hold_until": "2026-12-08T10:28:38Z"
+ }
 }
