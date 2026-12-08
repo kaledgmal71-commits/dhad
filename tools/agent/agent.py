@@ -14,6 +14,7 @@ def ask(prompt, system='', json_out=False, search=False, tokens=4000):
     if calls >= MAX_CALLS: return None, 'cap'
     calls += 1
     body = json.dumps({'prompt': prompt, 'system': system, 'json': json_out, 'search': search, 'maxTokens': tokens}).encode()
+    last = 'net'
     for attempt in range(2):
         try:
             r = urllib.request.Request(BASE + '/api/agent', data=body, headers={'Authorization': 'Bearer ' + oidc(), 'content-type': 'application/json'})
@@ -21,9 +22,10 @@ def ask(prompt, system='', json_out=False, search=False, tokens=4000):
         except urllib.error.HTTPError as e:
             if e.code in (503, 429): return None, 'quota'
             if e.code in (401, 400): return None, 'http%d' % e.code
-        except Exception: pass
+            last = 'http%d' % e.code
+        except Exception as e: last = type(e).__name__
         time.sleep(5)
-    return None, 'net'
+    return None, last
 def log(out, rec):
     os.makedirs(os.path.join(out, 'agent'), exist_ok=True)
     rec['at'] = datetime.datetime.utcnow().isoformat() + 'Z'
@@ -33,9 +35,10 @@ def task_digest(out, day):
     p = ('ابحث في الشبكة عمّا استجدّ خلال الأسابيع الأخيرة في الذكاء الاصطناعي مما ينفع مشروعًا يبني نموذجًا عربيًّا متخصصًا في الشريعة والحديث ويدرّبه بموارد مجانية: '
          'نماذج مفتوحة الأوزان تدعم العربية، طرق تدريب وضبط أرخص، أدوات وكلاء ومهارات، تقييم الهلوسة والإسناد. '
          'أعد JSON فقط بصيغة {"items":[{"title":"","what":"","why_for_us":"","action":"","source":"رابط"}]} بحد أقصى ٨ عناصر، كل عنصر بمصدر حقيقي.')
-    t, why = ask(p, SYS, json_out=True, search=True, tokens=5000)
+    t, why = ask(p, SYS, json_out=False, search=True, tokens=5000)  # البحث المسنَد لا يجمع مع وضع JSON، فيُستخرج من النص
     if not t: return {'task': 'digest', 'ok': False, 'why': why}
-    try: items = json.loads(t)['items']
+    try:
+        a, b = t.index('{'), t.rindex('}'); items = json.loads(t[a:b + 1])['items']
     except Exception: return {'task': 'digest', 'ok': False, 'why': 'json'}
     items = [i for i in items if str(i.get('source', '')).startswith('http')]
     with open(os.path.join(out, 'agent', 'digest-%s.json' % day), 'w', encoding='utf-8') as f: json.dump(items, f, ensure_ascii=False, indent=1)
