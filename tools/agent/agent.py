@@ -46,10 +46,11 @@ def task_digest(out, day):
     p = ('مشروع نواة يبني نموذجًا عربيًّا متخصصًا في الشريعة والحديث ويدرّبه بموارد مجانية. هذه مستجدات حقيقية (عناوين وروابط):\n%s\n\n'
          'اختر منها ما ينفع المشروع فعلًا (نماذج مفتوحة تدعم العربية، تدريب وضبط أرخص، وكلاء ومهارات، تقييم الإسناد والهلوسة). '
          'أعد JSON فقط: {"items":[{"title":"","why_for_us":"","action":"","url":"من القائمة حرفيًّا"}]} بحد أقصى ٥ عناصر، ولا تذكر رابطًا ليس في القائمة.') % '\n'.join('- [%s] %s | %s | %s' % (c['kind'], c['title'], c['abstract'][:110], c['url']) for c in cand[:28])
-    t, why = ask(p, SYS, json_out=True, tokens=1800)
+    t, why = ask(p, SYS, json_out=True, tokens=2500)
     if not t: return {'task': 'digest', 'ok': False, 'why': why}
-    try: items = json.loads(t)['items']
-    except Exception: return {'task': 'digest', 'ok': False, 'why': 'json'}
+    try:
+        a, b = t.index('{'), t.rindex('}'); items = json.loads(t[a:b + 1])['items']
+    except Exception: return {'task': 'digest', 'ok': False, 'why': 'json', 'raw': t[:300]}
     allowed = {c['url'] for c in cand}
     items = [i for i in items if i.get('url') in allowed]
     with open(os.path.join(out, 'agent', 'digest-%s.json' % day), 'w', encoding='utf-8') as f: json.dump(items, f, ensure_ascii=False, indent=1)
