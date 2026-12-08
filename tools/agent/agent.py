@@ -31,16 +31,27 @@ def log(out, rec):
     rec['at'] = datetime.datetime.utcnow().isoformat() + 'Z'
     with open(os.path.join(out, 'agent', 'log.jsonl'), 'a', encoding='utf-8') as f: f.write(json.dumps(rec, ensure_ascii=False) + '\n')
 SYS = 'أنت عامل في مشروع نواة (ضاد): مساعد عربي متخصص في العلوم الشرعية واللغة العربية يُبنى بلغة ضاد. اكتب بالعربية الفصيحة، موجزًا، وبلا اختلاق: كل معلومة خارجية لها مصدر برابط، وما لا تعرفه تقوله.'
+def fetch_json(u):
+    try: return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'nawa-agent'}), timeout=30))
+    except Exception: return None
 def task_digest(out, day):
-    p = ('ابحث في الشبكة عمّا استجدّ خلال الأسابيع الأخيرة في الذكاء الاصطناعي مما ينفع مشروعًا يبني نموذجًا عربيًّا متخصصًا في الشريعة والحديث ويدرّبه بموارد مجانية: '
-         'نماذج مفتوحة الأوزان تدعم العربية، طرق تدريب وضبط أرخص، أدوات وكلاء ومهارات، تقييم الهلوسة والإسناد. '
-         'أعد JSON فقط بصيغة {"items":[{"title":"","what":"","why_for_us":"","action":"","source":"رابط"}]} بحد أقصى ٨ عناصر، كل عنصر بمصدر حقيقي.')
-    t, why = ask(p, SYS, json_out=False, search=True, tokens=5000)  # البحث المسنَد لا يجمع مع وضع JSON، فيُستخرج من النص
+    """مستجدات حقيقية من واجهات Hugging Face العامة (أوراق اليوم + نماذج عربية رائجة)، ثم يختار النموذج منها ما ينفعنا؛ كل رابط من البيانات لا من توليد النموذج."""
+    cand = []
+    for x in (fetch_json('https://huggingface.co/api/daily_papers?limit=30') or []):
+        pp = x.get('paper', {}); cand.append({'kind': 'paper', 'title': pp.get('title', ''), 'abstract': (pp.get('summary') or '')[:400], 'url': 'https://huggingface.co/papers/' + str(pp.get('id', ''))})
+    for q in ('arabic', 'qwen', 'llama'):
+        for m in (fetch_json('https://huggingface.co/api/models?search=%s&sort=trendingScore&limit=8' % q) or []):
+            cand.append({'kind': 'model', 'title': m.get('id', ''), 'abstract': 'تنزيلات %s، إعجابات %s' % (m.get('downloads'), m.get('likes')), 'url': 'https://huggingface.co/' + m.get('id', '')})
+    if not cand: return {'task': 'digest', 'ok': False, 'why': 'nodata'}
+    p = ('مشروع نواة يبني نموذجًا عربيًّا متخصصًا في الشريعة والحديث ويدرّبه بموارد مجانية. هذه مستجدات حقيقية (عناوين وروابط):\n%s\n\n'
+         'اختر منها ما ينفع المشروع فعلًا (نماذج مفتوحة تدعم العربية، تدريب وضبط أرخص، وكلاء ومهارات، تقييم الإسناد والهلوسة). '
+         'أعد JSON فقط: {"items":[{"title":"","why_for_us":"","action":"","url":"من القائمة حرفيًّا"}]} بحد أقصى ٨ عناصر، ولا تذكر رابطًا ليس في القائمة.') % '\n'.join('- [%s] %s | %s | %s' % (c['kind'], c['title'], c['abstract'][:200], c['url']) for c in cand[:70])
+    t, why = ask(p, SYS, json_out=True, tokens=3500)
     if not t: return {'task': 'digest', 'ok': False, 'why': why}
-    try:
-        a, b = t.index('{'), t.rindex('}'); items = json.loads(t[a:b + 1])['items']
+    try: items = json.loads(t)['items']
     except Exception: return {'task': 'digest', 'ok': False, 'why': 'json'}
-    items = [i for i in items if str(i.get('source', '')).startswith('http')]
+    allowed = {c['url'] for c in cand}
+    items = [i for i in items if i.get('url') in allowed]
     with open(os.path.join(out, 'agent', 'digest-%s.json' % day), 'w', encoding='utf-8') as f: json.dump(items, f, ensure_ascii=False, indent=1)
     return {'task': 'digest', 'ok': True, 'n': len(items)}
 def task_corpus(out, day):
