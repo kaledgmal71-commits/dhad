@@ -14,7 +14,9 @@ for f in fs[:12]:
     if n > 6_000_000: break
 W = re.compile('[ء-يٱ][ً-ْٰ]*[ء-يٱً-ْٰ]*'); D = re.compile('[ً-ْ]')
 allw = [w for t in texts for w in re.findall('[ء-يٱً-ْٰ]+', t)]
-voc = [w for w in allw if len(D.findall(w)) >= max(1, len(re.sub('[ً-ْٰ]', '', w)) // 3)]
+def full(w):   # مشكولة تامًّا: لكل حرف غير مدّ علامة (الألف والواو والياء قد تكون مدًّا بلا علامة)
+    b = D.sub('', w); need = len([c for c in b if c not in 'اوىيٱ']); return len(D.findall(w)) >= max(1, need - 1)
+voc = [w for w in allw if len(D.findall(w)) >= 2 and full(w)]
 print('كلمات', len(allw), 'مشكولة (≥ثلث الحروف)', len(voc), round(len(voc) / max(1, len(allw)), 3), flush=True)
 c = collections.Counter(voc); top = c.most_common(40000)
 json.dump([w for w, _ in top], open('/tmp/words.json', 'w'), ensure_ascii=False)
