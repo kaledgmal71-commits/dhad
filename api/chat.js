@@ -10,7 +10,8 @@ function limited(ip) {
   return m.length > PER_MIN ? "minute" : d.length > PER_DAY ? "day" : null;
 }
 function keys() { return [process.env.GEMINI_API_KEY, process.env.GEMINI_API_KEY_2, process.env.GEMINI_API_KEY_3].filter(Boolean); }
-function toGemini(messages) {
+function toGemini(messages, opt) {
+  opt = opt || {};
   const sys = messages.filter(m => m.role === "system").map(m => m.content).join("\n\n");
   const contents = [];
   for (const m of messages) {
@@ -20,7 +21,9 @@ function toGemini(messages) {
     else contents.push({ role, parts: [{ text: m.content }] });
   }
   while (contents.length && contents[0].role !== "user") contents.shift();
-  const body = { contents, generationConfig: { temperature: 0.6, maxOutputTokens: 1400, thinkingConfig: { thinkingBudget: 0 } } };
+  const body = { contents, generationConfig: { temperature: opt.temperature == null ? 0.6 : opt.temperature, maxOutputTokens: opt.maxOutputTokens || 1400, thinkingConfig: { thinkingBudget: 0 } } };
+  if (opt.json) body.generationConfig.responseMimeType = "application/json";
+  if (opt.search) body.tools = [{ google_search: {} }];
   if (sys) body.systemInstruction = { parts: [{ text: sys }] };
   return body;
 }
@@ -77,4 +80,4 @@ module.exports = async (req, res, fetchFn) => {
   } catch (e) { /* انقطع البث: يُنهى بما وصل */ }
   res.end();
 };
-module.exports.toGemini = toGemini; module.exports.valid = valid;
+module.exports.toGemini = toGemini; module.exports.valid = valid; module.exports.open = open;

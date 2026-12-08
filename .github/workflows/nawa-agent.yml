@@ -1,0 +1,30 @@
+name: nawa-agent
+# عامل نواة الدائم: كل ٣ ساعات يشغّل مهامه (متابعة مستجدات الذكاء الاصطناعي، توسيع مجموعة الاختبار) عبر وسيط الموقع بتوثيق OIDC،
+# ويكتب مخرجاته في builder-results/agent للمراجعة. لا يكتب في main.
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  id-token: write
+concurrency:
+  group: nawa-agent
+  cancel-in-progress: false
+jobs:
+  agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/checkout@v4
+        with: { ref: builder-results, path: out }
+      - name: مهام العامل
+        run: python3 tools/agent/agent.py out 2>&1 | tee /tmp/agent.log
+        env: { PYTHONIOENCODING: utf-8 }
+      - name: حفظ المخرجات
+        run: |
+          cd out
+          git config user.name nawa-agent; git config user.email nawa-agent@users.noreply.github.com
+          git add agent && (git diff --cached --quiet || git commit -qm "agent: مخرجات دورية" && git pull -q --rebase origin builder-results && git push -q origin HEAD:builder-results) || true
