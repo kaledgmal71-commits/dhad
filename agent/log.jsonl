@@ -1,2 +1,4 @@
 {"task": "digest", "ok": false, "why": "net", "at": "2026-12-08T20:37:15.978898Z"}
 {"task": "corpus", "ok": true, "class": "ضاد_وبرمجة", "n": 20, "at": "2026-12-08T20:39:09.386401Z"}
+{"task": "digest", "ok": false, "why": "http502", "at": "2026-12-08T20:40:21.289094Z"}
+{"task": "corpus", "ok": false, "why": "TimeoutError", "class": "ضاد_وبرمجة", "at": "2026-12-08T20:44:31.713754Z"}
