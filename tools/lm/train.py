@@ -63,6 +63,7 @@ if SFT:
         if ex is None: drop += 1; continue
         (val if zlib.crc32(pr[-80:].encode()) % 100 == 0 else train).append(ex); kept += 1
         if kept >= (3000 if EVAL_ONLY else int(os.environ.get('SFT_MAX') or 400000)): break
+    assert train, 'لا أمثلة ضبط: صيغة sft.jsonl لا تطابق sft_data (المطلوب {task, shard, text} من sft_build.py؛ أعد تشغيل sft-build.yml)'
     val = val or train[:64]
     print('أمثلة الضبط', len(train), 'تحقق', len(val), 'مُسقَط لطوله', drop, flush=True)
 else:
