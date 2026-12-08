@@ -1,0 +1,38 @@
+{
+ "bpe8000": {
+  "tokens_per_word": 1.749,
+  "bpc": 2.64,
+  "oov": 0,
+  "vocab": 8000
+ },
+ "bpe16000": {
+  "tokens_per_word": 1.574,
+  "bpc": 2.5776,
+  "oov": 1,
+  "vocab": 16000
+ },
+ "bpe32000": {
+  "tokens_per_word": 1.428,
+  "bpc": 2.5443,
+  "oov": 1,
+  "vocab": 32000
+ },
+ "morph8000": {
+  "tokens_per_word": 2.508,
+  "bpc": 2.7866,
+  "oov": 0,
+  "vocab": 8000
+ },
+ "morph16000": {
+  "tokens_per_word": 2.246,
+  "bpc": 2.7092,
+  "oov": 0,
+  "vocab": 16000
+ },
+ "morph32000": {
+  "tokens_per_word": 2.015,
+  "bpc": 2.6434,
+  "oov": 0,
+  "vocab": 32000
+ }
+}
