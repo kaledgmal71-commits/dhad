@@ -4,3 +4,5 @@
 {"task": "corpus", "ok": false, "why": "TimeoutError", "class": "ضاد_وبرمجة", "at": "2026-12-08T20:44:31.713754Z"}
 {"task": "digest", "ok": false, "why": "TimeoutError", "at": "2026-12-08T20:50:00.441152Z"}
 {"task": "corpus", "ok": true, "class": "ضاد_وبرمجة", "n": 20, "at": "2026-12-08T20:50:03.717180Z"}
+{"task": "digest", "ok": false, "why": "json", "at": "2026-12-08T20:52:20.482977Z"}
+{"task": "corpus", "ok": true, "class": "ضاد_وبرمجة", "n": 20, "at": "2026-12-08T20:52:24.750460Z"}
