@@ -44,6 +44,11 @@ async function open(body, fetchFn) {
 }
 module.exports = async (req, res, fetchFn) => {
   fetchFn = fetchFn || fetch;
+  if (req.method === "GET" && /(^|[?&])check(=|&|$)/.test(String(req.url || ""))) { // فحص صحة: نداء صغير حقيقي بلا كشف للمفتاح
+    const o = await open(toGemini([{ role: "user", content: "قل: تم" }]), fetchFn);
+    if (o.r && o.r.body && o.r.body.cancel) o.r.body.cancel().catch(() => {});
+    return res.status(o.err ? 503 : 200).json({ ok: !o.err, error: o.err || null, keys: keys().length, models: MODELS.length });
+  }
   if (req.method !== "POST") return res.status(405).json({ ok: false, error: "POST" });
   const ip = String((req.headers["x-forwarded-for"] || "").split(",")[0] || "x").trim();
   const lim = limited(ip); if (lim) return res.status(429).json({ ok: false, error: lim });
