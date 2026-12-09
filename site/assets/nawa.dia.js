@@ -84,7 +84,7 @@
     loading = Promise.all([fetch(base + 'dia.json').then(function (r) { return r.json(); }), fetch(base + 'dia.bin').then(function (r) { return r.arrayBuffer(); })]).then(function (a) { M = build(a[0], a[1]); return M; });
     return loading;
   }
-  var CMD = /^\s*(?:من فضلك\s+)?(?:شكّل|شَكِّل|شكل|تشكيل|اضبط التشكيل|ضع التشكيل على|ضع التشكيل في|اضبط تشكيل|شكّلها|شكلها)\s*(?:هذا النص|النص التالي|الجملة|الآتي|التالي)?\s*[:：\-–—]?\s*([\s\S]*)$/;
+  var CMD = /^\s*(?:من فضلك\s+)?(?:شكّل|شَكِّل|شكل|تشكيل|اضبط التشكيل|ضع التشكيل على|ضع التشكيل في|اضبط تشكيل|شكّلها|شكلها)(?:\s+(?:لي|لنا))?\s*(?:هذا النص|النص التالي|الجملة|الآتي|التالي)?\s*[:：\-–—]?\s*([\s\S]*)$/;
   function wants(t) { var m = CMD.exec(t || ''); return !!(m && /[ء-ي]{2,}/.test(m[1]) && m[1].replace(/\s/g, '').length >= 3); }
   function run(t, onProgress) {
     var m = CMD.exec(t), body = (m ? m[1] : t).trim();

@@ -393,6 +393,8 @@
   }
   function startEdit(idx, text) { editIdx = idx; inp.value = text; inp.placeholder = 'عدّل رسالتك ثم أرسلها'; grow(); inp.focus(); }
   function cancelEdit() { editIdx = null; inp.placeholder = 'اكتب طلبك هنا'; }
+  // اقتراحات الانطلاق: تملأ مربع الكتابة ببداية طلب وتترك الإرسال للمستخدم (لا ردود جاهزة)
+  if ($('#chips')) $('#chips').addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-fill]'); if (!b) return; inp.value = b.getAttribute('data-fill'); grow(); inp.focus(); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (x) {} });
   function hideHero() { if (hero) { hero.remove(); hero = null; if ($('#chips')) $('#chips').style.display = 'none'; } }
   function urlFor(id) {
     var p = String(id).split('/');
@@ -703,9 +705,13 @@
   // ===== خانة التوليد: الكلام العام يمرّ على نموذج توليد بسجلّ حواري كامل، والمحركات أدوات تُستدعى عند الحاجة =====
   // هل في الردّ بيانات منظمة غير وسم النية والحالة؟
   function hasData(r) { var n = (r && r['نتائج']) || {}; return Object.keys(n).some(function (k) { return k !== 'نية' && k !== 'حالة'; }); }
+  function hasAttached() { try { return Object.keys(docs).length > 0 || Object.keys(linked).length > 0; } catch (e) { return false; } }
   function isGeneral(r) {
     if (!r) return false;
     if (r['نوع'] === 'حوار' || r['نوع'] === 'خارج_النطاق' || r['نوع'] === 'إحالة' || r['نوع'] === 'دراسة_نص' || r['نوع'] === '') return true;
+    // مهام لغوية عامة يؤديها نموذج التوليد أفضل مما تؤديه المحركات: تلخيص واختصار وتحليل لنص مكتوب في الرسالة (لا ملف مرفق)، وخطة مركبة لا تحمل جوابًا، وسؤال تعلّم عام
+    if (r['نوع'] === 'خطة_مركبة' || r['نوع'] === 'سؤال_لغة') return true;
+    if ((r['نوع'] === 'تلخيص' || r['نوع'] === 'اختصار' || r['نوع'] === 'تحليل_ملف') && !hasAttached()) return true;
     // لا محرك أنتج شيئًا (ردّ فارغ ولا نتائج بنيوية ولا حالة): السؤال للتوليد
     var n = r['نتائج'] || {};
     return !String(r['رد'] || '').trim() && !n['حالة'] && !hasData(r);
