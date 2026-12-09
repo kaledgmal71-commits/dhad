@@ -4,3 +4,4 @@ font/measure.html
 __pycache__/
 *.pyc
 .claude/worktrees/
+tools/skills/status.json
