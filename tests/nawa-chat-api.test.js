@@ -20,5 +20,21 @@ const msgs = [{ role: "system", content: "س" }, { role: "user", content: "مر�
   let last; for (let i = 0; i < 22; i++) { last = R(); await h({ method: "POST", headers: { "x-forwarded-for": "3.3.3.3" }, body: { messages: msgs } }, last, async () => sse(["a"])); }
   ck(last.code === 429, "حدّ الدقيقة");
   r = R(); await h({ method: "GET", headers: {} }, r); ck(r.code === 405, "GET مرفوض");
+  // استدعاء الأدوات: تعريفات في الطلب، وطلب أداة ونتيجتها في السجل، وإرجاع طلبات الأداة بعد الفاصل
+  const tl = [{ name: "wikipedia", description: "بحث", parameters: { type: "object", properties: { query: { type: "string" } }, required: ["query"] } }];
+  const tm = [{ role: "user", content: "من هو الخوارزمي؟" }, { role: "assistant", content: "", calls: [{ name: "wikipedia", args: { query: "الخوارزمي" }, sig: "SIG" }] }, { role: "tool", name: "wikipedia", content: "عالم رياضيات" }];
+  ck(h.valid({ messages: tm, tools: tl }), "تحقق: طلب أداة ونتيجتها");
+  ck(!h.valid({ messages: tm.slice(0, 2), tools: tl }) && !h.valid({ messages: msgs, tools: [{ name: "Bad Name", description: "x" }] }) && !h.valid({ messages: [{ role: "user", content: "x", calls: [] }] }) && !h.valid({ messages: [{ role: "tool", name: "x y", content: "z" }, { role: "user", content: "u" }] }), "تحقق: يرفض سجلًّا ينتهي بطلب أداة، واسم أداة سيئًا، وطلبًا على دور المستخدم");
+  const gt = h.toGemini(tm, { tools: tl });
+  ck(gt.tools[0].functionDeclarations[0].name === "wikipedia" && gt.contents.length === 3 && gt.contents[1].parts[0].functionCall.args.query === "الخوارزمي" && gt.contents[1].parts[0].thoughtSignature === "SIG" && gt.contents[2].role === "user" && gt.contents[2].parts[0].functionResponse.response.result === "عالم رياضيات", "تحويل الأدوار: functionCall مع التوقيع وfunctionResponse");
+  const sseCall = () => new Response(new ReadableStream({ start(c) { const e = new TextEncoder(); c.enqueue(e.encode("data: " + JSON.stringify({ candidates: [{ content: { parts: [{ text: "سأبحث." }, { functionCall: { name: "wikipedia", args: { query: "ابن سينا" } }, thoughtSignature: "S2" }] } }] }) + "\n\n")); c.close(); } }));
+  r = R(); await h({ method: "POST", headers: { "x-forwarded-for": "4.4.4.4" }, body: { messages: [{ role: "user", content: "من ابن سينا؟" }], tools: tl } }, r, async () => sseCall());
+  const cut = r.out.split("\u0001");
+  ck(r.code === 200 && cut[0].trim() === "سأبحث." && cut.length === 2 && JSON.parse(cut[1])[0].name === "wikipedia" && JSON.parse(cut[1])[0].sig === "S2", "البث يعيد النص ثم طلبات الأدوات بعد الفاصل");
+  let sentBody = null; r = R();
+  await h({ method: "POST", headers: { "x-forwarded-for": "5.5.5.5" }, body: { messages: msgs, tools: tl } }, r, async (u, o) => { sentBody = JSON.parse(o.body); return sse(["ok"]); });
+  ck(sentBody && sentBody.tools && sentBody.tools[0].functionDeclarations.length === 1, "تعريفات الأدوات تصل إلى جيميناي");
+  r = R(); await h({ method: "POST", headers: { "x-forwarded-for": "6.6.6.6" }, body: { messages: msgs } }, r, async (u, o) => { sentBody = JSON.parse(o.body); return sse(["ok"]); });
+  ck(sentBody && !sentBody.tools, "بلا أدوات: لا تُرسل تعريفات");
   console.log(f ? "فشل " + f : "نجح"); process.exit(f ? 1 : 0);
 })();

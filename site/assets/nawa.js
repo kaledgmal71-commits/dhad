@@ -716,11 +716,12 @@
     var n = r['نتائج'] || {};
     return !String(r['رد'] || '').trim() && !n['حالة'] && !hasData(r);
   }
-  function llmMessages(t) {
+  function llmMessages(t, withTools) {
     var h = [], ms = curConv ? curConv.msgs : [];
     ms.slice(-12).forEach(function (m) { if (m.notice) return; if (m.role === 'u') h.push({ role: 'user', content: m.text }); else { var a = m.txt || (m.res && m.res['رد']) || m.text; if (a) h.push({ role: 'assistant', content: String(a).slice(0, 1800) }); } });
     if (!h.length || h[h.length - 1].role !== 'user') h.push({ role: 'user', content: t });
-    return [{ role: 'system', content: window.NawaLLM.system(lastSources, window.NawaLLM.modelName()) }].concat(h);
+    var sys = window.NawaLLM.system(lastSources, window.NawaLLM.modelName()) + (withTools ? '\n\nلديك أدوات للموصّلات المفعّلة. استعملها حين يحتاج الجواب إلى معلومة محدّثة أو إلى ما في ملفات المستخدم ومستودعاته، واعتمد على نتائجها واذكر مصدرها، ولا تستدعها فيما تعرفه أو في الحوار العادي.' : '');
+    return [{ role: 'system', content: sys }].concat(h);
   }
   function llmCard(t) {
     var box = el('div', 'llmcard'), L = window.NawaLLM;
@@ -817,22 +818,80 @@
     if (n['مستندات'] && n['مستندات'].length && !ks.length) return true;
     return !!(n['مستندات'] && n['مستندات'].some(function (p) { return /^(ويب|github)\//.test(String(p['معرف'] || '')); }));
   }
+  function webOnly(r) { var d = r && r['نتائج'] && r['نتائج']['مستندات']; return !!(d && d.length && d.every(function (p) { return /^(ويب|github)\//.test(String(p['معرف'] || '')); })); }
   async function library(r0, t, pending) {
     var R = window.NawaRetrieve, ps = [];
     if (R && R.keyTokens(t).length >= 1) {
       try { pending.querySelector('.tx').replaceChildren(el('p', '', 'يُبحث في المكتبة…')); ps = await Promise.race([R.search(t), new Promise(function (res) { setTimeout(function () { res([]); }, 15000); })]); } catch (e) { ps = []; }
     }
-    if (!ps.length) return isGeneral(r0) ? generate(r0, t, pending) : r0;
+    // لا نتائج من المكتبة: السؤال العام، وما لم يجد المحرك له إلا مقتطفات ويب خام، يجيب عنه النموذج حوارًا مستندًا إلى المصادر المجلوبة؛ وشروح ضاد الموثّقة تبقى من المحرك
+    if (!ps.length) return (isGeneral(r0) || (window.NawaLLM && window.NawaLLM.enabled() && webOnly(r0))) ? generate(r0, t, pending) : r0;
     lastSources = ps.map(function (p) { return { name: R.cite(p), url: '', text: p.text.slice(0, 1500) }; });
     if (window.NawaLLM && window.NawaLLM.enabled()) return generate(r0, t, pending);
     var k = R.keyTokens(t), out = ps.slice(0, 3).map(function (p) { return '«' + snippet(p, k) + '»\n— ' + R.cite(p); }).join('\n\n');
     return { 'نوع': 'استرجاع', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'استرجاع_حرفي', 'حالة': 'نُفّذ', 'تفصيل': 'مكتبة النصوص' }], 'نتائج': {}, 'ذكريات': [], 'رد': out };
   }
+  // ===== أدوات الموصّلات: النموذج يطلبها أثناء الحوار فينفّذها المتصفح ويعيد نتائجها إليه =====
+  var TOOL_LABEL = { wikipedia: 'ويكيبيديا', github_files: 'مستودع GitHub', github_read: 'مستودع GitHub', files_list: 'ملفاتك', files_read: 'ملفاتك' };
+  function connectorTools() {
+    var T = [], on = navigator.onLine !== false;
+    if (SRC.wiki && on) T.push({ name: 'wikipedia', description: 'بحث في ويكيبيديا (العربية ثم الإنجليزية) يعيد مقدمات المقالات المطابقة؛ للمعلومات العامة والأعلام والتواريخ والمفاهيم.', parameters: { type: 'object', properties: { query: { type: 'string', description: 'عبارة البحث' } }, required: ['query'] } });
+    if (SRC.github && repos.length && on) {
+      T.push({ name: 'github_files', description: 'يعرض مسارات الملفات التي يطابق مسارها عبارة البحث داخل مستودع مربوط. المستودعات المربوطة: ' + repos.join('، '), parameters: { type: 'object', properties: { repo: { type: 'string', description: 'المالك/المستودع' }, query: { type: 'string', description: 'جزء من اسم الملف أو مساره' } }, required: ['repo', 'query'] } });
+      T.push({ name: 'github_read', description: 'يقرأ نص ملف من مستودع مربوط بمساره الكامل.', parameters: { type: 'object', properties: { repo: { type: 'string', description: 'المالك/المستودع' }, path: { type: 'string', description: 'المسار داخل المستودع' } }, required: ['repo', 'path'] } });
+    }
+    if (SRC.files && Object.keys(linked).length) {
+      T.push({ name: 'files_list', description: 'يعرض أسماء الملفات التي ربطها المستخدم بالتطبيق.' });
+      T.push({ name: 'files_read', description: 'يقرأ نص ملف ربطه المستخدم باسمه (كما يعرضه files_list)، ويمكن طلب جزء منه بالموضع.', parameters: { type: 'object', properties: { name: { type: 'string', description: 'اسم الملف' }, from: { type: 'number', description: 'موضع البداية بالحروف (اختياري)' } }, required: ['name'] } });
+    }
+    return T;
+  }
+  function noteSource(name, text) { if (!lastSources.some(function (x) { return x.name === name; })) lastSources.push({ name: name, url: '', text: String(text).slice(0, 1500) }); }
+  async function runTool(name, a) {
+    a = a || {};
+    if (name === 'wikipedia') {
+      var q = String(a.query || '').trim(); if (!q) return 'لا عبارة بحث.';
+      var docsW = await wikiDocs(q.split(/\s+/).filter(Boolean).slice(0, 8), q);
+      if (!docsW.length) return 'لا نتائج في ويكيبيديا لهذه العبارة.';
+      return docsW.slice(0, 4).map(function (d) { var c = String(d.r.content || ''); noteSource(d.p.replace(/^ويب\//, ''), c); return '[' + d.p.replace(/^ويب\//, '') + ']\n' + c.slice(0, 1800); }).join('\n\n');
+    }
+    if (name === 'github_files' || name === 'github_read') {
+      var rp = String(a.repo || '').trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '');
+      if (repos.indexOf(rp) < 0) return 'هذا المستودع غير مربوط. المربوطة: ' + (repos.join('، ') || 'لا شيء');
+      if (name === 'github_files') {
+        if (!treeCache[rp]) { var tr = await jget('https://api.github.com/repos/' + rp + '/git/trees/HEAD?recursive=1'); treeCache[rp] = (tr.tree || []).filter(function (x) { return x.type === 'blob' && supportedName(x.path) && (x.size || 0) < 400000; }).map(function (x) { return x.path; }); }
+        var qs = normQ(a.query || '').split(/\s+/).filter(Boolean), hit = treeCache[rp].filter(function (pth) { var np = normQ(pth); return !qs.length || qs.every(function (t) { return np.indexOf(t) >= 0; }); }).slice(0, 30);
+        return hit.length ? hit.join('\n') : 'لا ملفات مطابقة (عدد ملفات المستودع المقروءة ' + treeCache[rp].length + ').';
+      }
+      var pth2 = String(a.path || '').replace(/^\/+/, ''); if (!pth2 || /\.\./.test(pth2)) return 'مسار غير صالح.';
+      var txt = await tget('https://raw.githubusercontent.com/' + rp + '/HEAD/' + pth2.split('/').map(encodeURIComponent).join('/'));
+      noteSource('github/' + rp + '/' + pth2, txt); return txt.slice(0, 6000) + (txt.length > 6000 ? '\n… (اقتُطع؛ الطول ' + txt.length + ' حرفًا)' : '');
+    }
+    if (name === 'files_list') { var ns = Object.keys(linked); return ns.length ? ns.slice(0, 80).join('\n') + (ns.length > 80 ? '\n… و' + (ns.length - 80) + ' آخر' : '') : 'لا ملفات مربوطة.'; }
+    if (name === 'files_read') {
+      var nm = String(a.name || ''), key = linked[nm] ? nm : Object.keys(linked).filter(function (k) { return k.split('/').pop() === nm || k.indexOf(nm) >= 0; })[0];
+      if (!key) return 'لا ملف بهذا الاسم. استعمل files_list لرؤية الأسماء.';
+      var rr = await readLinked(key); if (!rr) return 'تعذّرت قراءة الملف (قد يلزم إعادة اختيار المجلد).';
+      var from = Math.max(0, +a.from || 0), body = String(rr.content || ''); noteSource(key, body.slice(from));
+      return body.slice(from, from + 6000) + (body.length > from + 6000 ? '\n… (يتبع؛ الطول ' + body.length + ' حرفًا، استعمل from=' + (from + 6000) + ')' : '');
+    }
+    return 'أداة غير معروفة.';
+  }
+  // نتائج المحرك تُنقل إلى ردّ التوليد إلا مقتطفات الويب الخام: وجودها يجعل الواجهة تعرض بطاقة المصدر بدل نصّ الجواب
+  function genResults(r) { var n = Object.assign({}, (r && r['نتائج']) || {}); if (webOnly(r)) delete n['مستندات']; return n; }
   async function generate(r, t, pending) {
     var L = window.NawaLLM;
     if (!L.enabled()) return { 'نوع': 'توليد', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'نموذج_توليد', 'حالة': 'غير_متاح', 'تفصيل': 'لم يُفعَّل' }], 'نتائج': {}, 'ذكريات': [], 'رد': '', 'حالة_نظام': 'نموذج_غير_مفعّل', 'إعداد_نموذج': t };
     var tx = pending.querySelector('.tx'), last = 0, out;
     try {
+      var tl = L.isLocal() ? [] : connectorTools(), steps = null;
+      if (tl.length) {
+        // خطوات الأدوات تظهر فوق الردّ بسطر قصير لكل أداة استُعملت
+        out = await L.chatTools(llmMessages(t, true), tl, runTool, function (txt) { var n = Date.now(); if (n - last > 120) { last = n; tx.replaceChildren(rich(txt)); scroll.scrollTop = scroll.scrollHeight; } }, function (c) {
+          if (!steps) { steps = el('div', 'toolsteps'); tx.parentNode.insertBefore(steps, tx); }
+          var arg = c.args && (c.args.query || c.args.path || c.args.name || c.args.repo || ''); steps.appendChild(el('div', '', (TOOL_LABEL[c.name] || c.name) + (arg ? ' — «' + String(arg).slice(0, 60) + '»' : '')));
+        });
+      } else
       out = await L.chat(llmMessages(t), function (txt) { var n = Date.now(); if (n - last > 120) { last = n; tx.replaceChildren(rich(txt)); scroll.scrollTop = scroll.scrollHeight; } }, function (st) { tx.replaceChildren(el('p', '', 'يُهيَّأ النموذج على جهازك…' + (st.progress != null ? ' ' + Math.round(st.progress * 100).toLocaleString('ar-EG') + '٪' : ''))); });
     } catch (e) {
       var m = String(e && e.message);
@@ -844,7 +903,7 @@
     if (/(قال الله|قال تعالى|قوله تعالى|﴿|\{)/.test(out)) { try { srcs = srcs.concat(await quranSources(out)); } catch (e) { /* بلا ملف الآيات يبقى الحكم على المصادر المعروضة فقط */ } }
     try { chk = await call('نقّح_منسوب', out, JSON.stringify(srcs)); } catch (e) { chk = null; }
     if (chk && chk['نص'] !== undefined) out = chk['نص']; else if (/(قال رسول الله|قال الله|قال تعالى|حدثنا|أخبرنا|«|\{)/.test(out)) out = out.replace(/[^.؟!\n]*(قال رسول الله|قال الله|قال تعالى|حدثنا|أخبرنا|«|\{)[^.؟!\n]*[.؟!]?/g, '[حُذف نص منسوب لم يثبت في المصادر]');
-    var res = { 'نوع': 'توليد', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'نموذج_توليد', 'حالة': 'نُفّذ', 'تفصيل': L.modelName() }], 'نتائج': (r && r['نتائج']) || {}, 'ذكريات': [], 'رد': out };
+    var res = { 'نوع': 'توليد', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'نموذج_توليد', 'حالة': 'نُفّذ', 'تفصيل': L.modelName() }], 'نتائج': genResults(r), 'ذكريات': [], 'رد': out };
     return res;
   }
   var hq = '', hlist = null;

@@ -330,3 +330,5 @@ svg.fx .nd.late rect{stroke:#d64545;fill:rgba(214,69,69,.2);animation:fxb 1s inf
 .fxd h4{margin:0 0 4px}.fxd em{font-style:normal;font-size:13px;opacity:.75}.fxd p{margin:2px 0}.fxd table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}.fxd td{padding:4px 6px;border-bottom:1px solid var(--line)}.fxd td.done{color:#2e9e5b}.fxd td.running{color:#f39c12}.fxd td.late{color:#d64545}.fxhint{opacity:.6;font-size:14px}
 @keyframes fxb{50%{opacity:.35}}@keyframes fxd{to{stroke-dashoffset:-26}}
 @media (prefers-reduced-motion:reduce){.fxo.late,.fxl .late:before,svg.fx .nd.late rect,.fxs .late,svg.fx .e.flow{animation:none}}
+
+.toolsteps{font-size:12.5px;opacity:.7;margin:0 0 8px;display:flex;flex-direction:column;gap:2px}

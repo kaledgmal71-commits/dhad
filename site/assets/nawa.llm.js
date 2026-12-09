@@ -13,13 +13,38 @@
   function enabled() { return !!(cfg && cfg.mode === 'local') || cloud !== 'dead'; }
   function isLocal() { return !!(cfg && cfg.mode === 'local'); }
   function modelName() { return isLocal() ? LOCAL.light.label : 'Gemini'; }
-  async function chatCloud(messages, onTok) {
-    var r = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: messages.map(function (x) { return { role: x.role, content: x.content }; }) }) });
+  // يعيد {text, calls}: النص المبثوث، وطلبات الأدوات إن أرسلها الوسيط بعد الفاصل \u0001 في آخر البث
+  async function chatCloud(messages, onTok, tools) {
+    var body = { messages: messages.map(function (x) { var o = { role: x.role, content: x.content }; if (x.calls) o.calls = x.calls; if (x.name) o.name = x.name; return o; }) };
+    if (tools && tools.length) body.tools = tools;
+    var r = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
     if (!r.ok) { var e = ''; try { e = (await r.json()).error; } catch (x) { e = ''; } if (r.status === 404) e = 'nokey'; if (e === 'nokey' || e === 'quota') cloud = 'dead'; throw new Error('cloud:' + (e || r.status)); }
     var rd = r.body.getReader(), dec = new TextDecoder(), acc = '';
-    for (;;) { var c = await rd.read(); if (c.done) break; acc += dec.decode(c.value, { stream: true }); onTok(acc); }
-    if (!acc.trim()) throw new Error('cloud:empty');
-    return acc.trim();
+    for (;;) { var c = await rd.read(); if (c.done) break; acc += dec.decode(c.value, { stream: true }); onTok(acc.split('\u0001')[0]); }
+    var parts = acc.split('\u0001'), calls = [];
+    if (parts.length > 1) { try { calls = JSON.parse(parts[1]) || []; } catch (x) { calls = []; } }
+    var text = parts[0].trim();
+    if (!text && !calls.length) throw new Error('cloud:empty');
+    return { text: text, calls: calls };
+  }
+  // حلقة الأدوات: النموذج يطلب أداة، ينفّذها المتصفح (exec)، وتعود النتيجة إليه ليكمل؛ أربع جولات كحد أقصى، والأخيرة بلا أدوات فيُجيب نصًّا
+  async function chatTools(messages, tools, exec, onTok, onStep) {
+    var ms = messages.slice(), STEPS = 4;
+    for (var step = 0; step < STEPS; step++) {
+      var o;
+      // رفض الأدوات من الخدمة (400 أو عطل) لا يعطّل الحوار: تُعاد المحاولة مرة بلا أدوات
+      try { o = await chatCloud(ms, onTok, step < STEPS - 1 ? tools : null); } catch (e) { if (step === 0 && /^cloud:(bad|upstream|400|502)$/.test(String(e && e.message))) o = await chatCloud(ms, onTok, null); else throw e; }
+      if (!o.calls.length) return o.text;
+      ms.push({ role: 'assistant', content: o.text || '', calls: o.calls });
+      for (var i = 0; i < o.calls.length; i++) {
+        var c = o.calls[i], res;
+        try { res = await exec(c.name, c.args || {}); } catch (e) { res = 'تعذّر تنفيذ الأداة: ' + (e && e.message || e); }
+        res = String(res == null ? '' : res).slice(0, 7000);
+        if (onStep) onStep(c, res);
+        ms.push({ role: 'tool', name: c.name, content: res });
+      }
+    }
+    throw new Error('cloud:empty');
   }
   // يحذف وسم التفكير: كتلًا مكتملة، وما بعد وسم لم يُغلق بعد
   function clean(t) { t = String(t).replace(/<think>[\s\S]*?<\/think>/g, ''); var i = t.indexOf('<think>'); if (i >= 0) t = t.slice(0, i); return t.replace(/^\s+/, ''); }
@@ -43,7 +68,7 @@
   async function chat(messages, onTok, onP) {
     if (!enabled()) throw new Error('disabled');
     var acc = '';
-    if (!isLocal()) return chatCloud(messages, onTok);
+    if (!isLocal()) return (await chatCloud(messages, onTok, null)).text;
     if (cfg.mode === 'local') {
       var en = await ensureLocal(onP), ms = messages.map(function (x) { return { role: x.role, content: x.content }; });
       var last = ms[ms.length - 1]; if (last && last.role === 'user') last.content += ' /no_think';
@@ -61,7 +86,7 @@
     return s;
   }
   root.NawaLLM = {
-    enabled: enabled, hasGPU: hasGPU, modelName: modelName, chat: chat, system: system, clean: clean, state: function () { return state; }, local: LOCAL,
+    enabled: enabled, hasGPU: hasGPU, modelName: modelName, chat: chat, chatTools: chatTools, isLocal: isLocal, system: system, clean: clean, state: function () { return state; }, local: LOCAL,
     useLocal: function () { cfg = { mode: 'local' }; save(); },
     off: function () { cfg = null; engine = null; save(); }, cloudDead: function () { return cloud === 'dead'; }, retryCloud: function () { cloud = 'ok'; }
   };

@@ -41,7 +41,7 @@ srv.listen(0,async()=>{const port=srv.address().port;const b=await chromium.laun
   await p.route(/^(?!http:\/\/localhost)/,r=>r.abort());
   await p.route('**/api/chat',r=>{hit++;r.fulfill({status:200,contentType:'text/plain;charset=utf-8',body:'‹LLM›'})});
   await p.goto('http://localhost:'+port+'/nawa/',{waitUntil:'load'});await p.waitForTimeout(700);
-  await p.fill('textarea',t);await p.keyboard.press('Enter');await p.waitForTimeout(3500);
+  await p.fill('textarea',t);await p.keyboard.press('Enter');await p.waitForTimeout(6500);
   const tx=await p.evaluate(()=>{const a=[...document.querySelectorAll('.tx')];return a.length?a[a.length-1].innerText:''});
   const want=!LOCAL.has(n);let good=want?hit>0:hit===0;
   if(n==='تشكيل')good=good&&!/^\s*لَ?ي\s*:/.test(tx)&&/الْوَلَدِ|الْوَلَدُ/.test(tx);

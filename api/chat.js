@@ -14,24 +14,58 @@ function toGemini(messages, opt) {
   opt = opt || {};
   const sys = messages.filter(m => m.role === "system").map(m => m.content).join("\n\n");
   const contents = [];
+  // يضيف جزءًا إلى آخر دور مطابق (الأجزاء النصية المتجاورة تُدمج، وطلبات الأدوات ونتائجها تبقى أجزاءً مستقلة)
+  const push = (role, part) => {
+    const last = contents[contents.length - 1];
+    if (last && last.role === role) {
+      const lp = last.parts, t = lp[lp.length - 1];
+      if (part.text !== undefined && t && t.text !== undefined) t.text += "\n" + part.text; else lp.push(part);
+    } else contents.push({ role, parts: [part] });
+  };
   for (const m of messages) {
     if (m.role === "system") continue;
-    const role = m.role === "assistant" ? "model" : "user";
-    if (contents.length && contents[contents.length - 1].role === role) contents[contents.length - 1].parts[0].text += "\n" + m.content;
-    else contents.push({ role, parts: [{ text: m.content }] });
+    if (m.role === "tool") { push("user", { functionResponse: { name: m.name, response: { result: m.content } } }); continue; }
+    if (m.role === "assistant" && Array.isArray(m.calls) && m.calls.length) {
+      if (m.content) push("model", { text: m.content });
+      for (const c of m.calls) { const p = { functionCall: { name: c.name, args: c.args || {} } }; if (c.sig) p.thoughtSignature = c.sig; push("model", p); }
+      continue;
+    }
+    push(m.role === "assistant" ? "model" : "user", { text: m.content });
   }
   while (contents.length && contents[0].role !== "user") contents.shift();
   const body = { contents, generationConfig: { temperature: opt.temperature == null ? 0.6 : opt.temperature, maxOutputTokens: opt.maxOutputTokens || 1400, thinkingConfig: { thinkingBudget: 0 } } };
   if (opt.json) body.generationConfig.responseMimeType = "application/json";
   if (opt.search) body.tools = [{ google_search: {} }];
+  else if (opt.tools && opt.tools.length) body.tools = [{ functionDeclarations: opt.tools }];
   if (sys) body.systemInstruction = { parts: [{ text: sys }] };
   return body;
 }
-function valid(b) {
-  if (!b || !Array.isArray(b.messages) || !b.messages.length || b.messages.length > MAX_MSGS) return false;
+const TOOL_NAME = /^[a-z][a-z0-9_]{0,39}$/;
+function validTools(t) {
+  if (t === undefined) return true;
+  if (!Array.isArray(t) || t.length > 6) return false;
   let n = 0;
-  for (const m of b.messages) { if (!m || !["system", "user", "assistant"].includes(m.role) || typeof m.content !== "string") return false; n += m.content.length; }
-  return n <= MAX_CHARS && b.messages[b.messages.length - 1].role === "user";
+  for (const x of t) {
+    if (!x || typeof x.name !== "string" || !TOOL_NAME.test(x.name) || typeof x.description !== "string" || x.description.length > 400) return false;
+    if (x.parameters !== undefined && (typeof x.parameters !== "object" || x.parameters === null)) return false;
+    n += JSON.stringify(x).length;
+  }
+  return n <= 5000;
+}
+function valid(b) {
+  if (!b || !Array.isArray(b.messages) || !b.messages.length || b.messages.length > MAX_MSGS || !validTools(b.tools)) return false;
+  let n = 0;
+  for (const m of b.messages) {
+    if (!m || !["system", "user", "assistant", "tool"].includes(m.role) || typeof m.content !== "string") return false;
+    if (m.role === "tool" && (typeof m.name !== "string" || !TOOL_NAME.test(m.name))) return false;
+    if (m.calls !== undefined) {
+      if (m.role !== "assistant" || !Array.isArray(m.calls) || m.calls.length > 4 || m.calls.some(c => !c || typeof c.name !== "string" || !TOOL_NAME.test(c.name))) return false;
+      n += JSON.stringify(m.calls).length;
+    }
+    n += m.content.length;
+  }
+  const last = b.messages[b.messages.length - 1].role;
+  return n <= MAX_CHARS && (last === "user" || last === "tool");
 }
 // يجرّب كل (مفتاح × نموذج) حتى ينجح الاتصال؛ يعيد استجابة البث أو سبب الفشل
 // نقاط الاتصال لكل مفتاح: واجهة جيميناي (استوديو) أولًا، ثم Vertex للمفاتيح التي تبدأ بـ AQ.
@@ -88,20 +122,22 @@ module.exports = async (req, res, fetchFn) => {
   const lim = limited(ip); if (lim) return res.status(429).json({ ok: false, error: lim });
   const body = typeof req.body === "string" ? (() => { try { return JSON.parse(req.body); } catch (e) { return null; } })() : req.body;
   if (!valid(body)) return res.status(400).json({ ok: false, error: "bad" });
-  const o = await open(toGemini(body.messages), fetchFn);
+  const o = await open(toGemini(body.messages, { tools: body.tools }), fetchFn);
   if (o.err) return res.status(o.err === "nokey" || o.err === "quota" ? 503 : o.err === "bad" ? 400 : 502).json({ ok: false, error: o.err });
   res.status(200); res.setHeader("content-type", "text/plain; charset=utf-8"); res.setHeader("cache-control", "no-store");
-  const dec = new TextDecoder(); let buf = "";
+  const dec = new TextDecoder(); let buf = ""; const calls = [];
   try {
     for await (const chunk of o.r.body) {
       buf += dec.decode(chunk, { stream: true });
       let i; while ((i = buf.indexOf("\n")) >= 0) {
         const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
         if (!line.startsWith("data:")) continue;
-        try { const j = JSON.parse(line.slice(5)); const t = (((j.candidates || [])[0] || {}).content || {}).parts; if (t) for (const p of t) if (p.text) res.write(p.text); } catch (e) { /* سطر ناقص */ }
+        try { const j = JSON.parse(line.slice(5)); const t = (((j.candidates || [])[0] || {}).content || {}).parts; if (t) for (const p of t) { if (p.text) res.write(p.text); else if (p.functionCall && calls.length < 4) calls.push({ name: p.functionCall.name, args: p.functionCall.args || {}, sig: p.thoughtSignature }); } } catch (e) { /* سطر ناقص */ }
       }
     }
   } catch (e) { /* انقطع البث: يُنهى بما وصل */ }
+  // طلبات الأدوات في آخر البث بعد فاصل \u0001: ينفّذها المتصفح ويعيد النتائج في طلب لاحق
+  if (calls.length) res.write("\n\u0001" + JSON.stringify(calls));
   res.end();
 };
-module.exports.toGemini = toGemini; module.exports.valid = valid; module.exports.open = open;
+module.exports.toGemini = toGemini; module.exports.valid = valid; module.exports.validTools = validTools; module.exports.open = open;
