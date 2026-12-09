@@ -1,0 +1,32 @@
+[
+ {
+  "title": "Armil: Verifiable Recursive Self-Improvement of AI Infrastructure",
+  "why_for_us": "يساعد في تحسين كفاءة البنية التحتية البرمجية لمشروع نواة عبر تطوير أدوات التحسين الذاتي.",
+  "action": "دراسة منهجية التحسين الذاتي الموثق لتطبيقها على نماذج ضاد.",
+  "url": "https://huggingface.co/papers/2612.11567"
+ },
+ {
+  "title": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research",
+  "why_for_us": "يوفر إطارًا لتقييم قدرة الوكلاء على البحث والتحقق الذاتي، وهو أمر حيوي لضبط دقة المعلومات الشرعية.",
+  "action": "استخدام المعيار لتقييم قدرة وكلاء نواة على مراجعة النصوص الشرعية.",
+  "url": "https://huggingface.co/papers/2612.12838"
+ },
+ {
+  "title": "First-to-Repeat Sampling (F2R): Adaptive Majority Voting at a Fraction of the Cost",
+  "why_for_us": "يقلل تكلفة الاستدلال والتحقق من صحة الإجابات عبر خوارزمية تصويت تكيفية، مما يدعم تقليل الهلوسة.",
+  "action": "تجربة الخوارزمية في تقليل تكلفة التحقق من صحة الفتاوى والنصوص الحديثية.",
+  "url": "https://huggingface.co/papers/2612.08857"
+ },
+ {
+  "title": "ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training",
+  "why_for_us": "دراسة مفتوحة حول حدود التقييم والضبط اللاحق، مما يساعد في فهم كيفية تحسين أداء نماذج ضاد.",
+  "action": "تحليل منهجية الضبط اللاحق المتبعة في النموذج لتطوير استراتيجية تدريب مشروع نواة.",
+  "url": "https://huggingface.co/papers/2612.09708"
+ },
+ {
+  "title": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
+  "why_for_us": "يوضح أهمية بيئة التشغيل للوكلاء البرمجيين، وهو أمر ضروري لضمان دقة تنفيذ المهام البرمجية في مشروع نواة.",
+  "action": "تقييم بيئات التشغيل المستخدمة في مشروع نواة لضمان استقرار الوكلاء.",
+  "url": "https://huggingface.co/papers/2612.05657"
+ }
+]

@@ -8,3 +8,5 @@
 {"task": "corpus", "ok": true, "class": "ضاد_وبرمجة", "n": 20, "at": "2026-12-08T20:52:24.750460Z"}
 {"task": "digest", "ok": false, "why": "json", "raw": "[\n  {\n    \"title\": \"MiniMax-M4: Scaling Model Intelligence Under Compute Constraints\",\n    \"why_for_us\": \"تقديم نموذج متعدد الوسائط متخفي الأوزان مفتوح المصدر (MoE) بحجم 2.74T معلمة، يساعد في دراسة كفاءة النماذج المفتوحة وتوفير الحوسبة لنموذج نواة.\",\n    \"action\": \"استكشاف الهندسة المعمارية للأوزان ", "at": "2026-12-08T20:55:38.955382Z"}
 {"task": "corpus", "ok": true, "class": "ضاد_وبرمجة", "n": 20, "at": "2026-12-08T20:57:33.220724Z"}
+{"task": "digest", "ok": true, "n": 5, "at": "2026-12-09T05:48:48.361950Z"}
+{"task": "corpus", "ok": true, "class": "فقه", "n": 20, "at": "2026-12-09T05:48:50.194977Z"}
