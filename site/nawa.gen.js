@@ -57,6 +57,7 @@ ${DOCS.header("/nawa/", true)}
           <button class="cbtn send" id="send" disabled aria-label="إرسال"><svg viewBox="0 0 24 24" style="transform:scaleX(-1)"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
         </div>
       </div>
+      <div class="chipsrow" id="chips"><button class="chip" type="button" data-fill="اكتب لي ">كتابة</button><button class="chip" type="button" data-fill="اشرح لي ">تعلّم</button><button class="chip" type="button" data-fill="اكتب برنامجًا بلغة ضاد ">برمجة</button><button class="chip" type="button" data-fill="شكّل: ">تشكيل</button><button class="chip" type="button" data-fill="أكمل الآية: ">قرآن</button></div>
     </div>
   </main>
 </div>
