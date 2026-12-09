@@ -43,17 +43,26 @@ function endpoints(model, k) {
 async function open(body, fetchFn) {
   const ks = keys(); if (!ks.length) return { err: "nokey" };
   let last = "quota", why = [];
-  for (const model of MODELS) for (const k of ks) for (const ep of endpoints(model, k)) {
-    // مهلة لوصول أول رد فقط (لا تقطع البث بعد بدئه): نموذج بطيء ينتقل منه إلى التالي بدل أن ينتظر المستخدم نصف دقيقة
+  // محاولة واحدة بمهلة لوصول أول رد فقط (لا تقطع البث بعد بدئه): نموذج بطيء ينتقل منه إلى التالي بدل أن ينتظر المستخدم نصف دقيقة
+  async function once(ep, b) {
     const ac = new AbortController(), tm = setTimeout(() => ac.abort(), +process.env.CHAT_TIMEOUT_MS || 9000);
-    let r; try { r = await fetchFn(ep.u, { method: "POST", signal: ac.signal, headers: Object.assign({ "content-type": "application/json" }, ep.h), body: JSON.stringify(body) }); } catch (e) { clearTimeout(tm); last = "net"; continue; }
-    clearTimeout(tm);
+    try { return await fetchFn(ep.u, { method: "POST", signal: ac.signal, headers: Object.assign({ "content-type": "application/json" }, ep.h), body: JSON.stringify(b) }); } catch (e) { return null; } finally { clearTimeout(tm); }
+  }
+  for (const model of MODELS) for (const k of ks) for (const ep of endpoints(model, k)) {
+    let r = await once(ep, body);
+    // بعض النماذج الخفيفة ترفض thinkingConfig (400): تُعاد المحاولة مرة بدونه قبل الانتقال إلى التالي
+    if (r && r.status === 400 && body.generationConfig && body.generationConfig.thinkingConfig) {
+      try { why.push(model.slice(-8) + " 400→بلا thinking"); await r.text(); } catch (e) { /* */ }
+      const g = Object.assign({}, body.generationConfig); delete g.thinkingConfig;
+      r = await once(ep, Object.assign({}, body, { generationConfig: g }));
+    }
+    if (!r) { last = "net"; continue; }
     if (r.ok && r.body) return { r };
     last = r.status === 429 ? "quota" : "upstream";
     try { why.push(model.slice(-8) + "@" + ep.u.slice(8, 14) + " " + r.status + " " + String((await r.text()).replace(/AQ\.[\w-]+|AIza[\w-]+/g, "***").replace(/\s+/g, " ")).slice(0, 110)); } catch (e) { why.push(String(r.status)); }
-    if (r.status === 400) return { err: "bad", why };
+    if (r.status === 400) last = "bad"; // مرفوض لهذا النموذج: يُجرَّب التالي، ويُعاد "bad" فقط إن فشلت كلها بـ 400
   }
-  return { err: last, why: why.slice(0, 4) };
+  return { err: last, why: why.slice(0, 6) };
 }
 module.exports = async (req, res, fetchFn) => {
   fetchFn = fetchFn || fetch;
