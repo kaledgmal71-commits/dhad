@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-09T11:58:52Z",
+ "updated": "2026-12-09T13:21:19Z",
  "totals": {
-  "docs": 28219187,
-  "chars": 84072987902,
+  "docs": 29165664,
+  "chars": 86802312655,
   "sources": 7
  },
  "sources": {
   "wikipedia_ar": {
    "docs_out": 1040634,
    "chars_out": 1585798506,
-   "runs": 52,
+   "runs": 53,
    "offset": 1219201,
    "license": "CC-BY-SA-3.0/GFDL",
    "commercial_ok": true
@@ -17,31 +17,31 @@
   "wikisource_ar": {
    "docs_out": 37169,
    "chars_out": 548588813,
-   "runs": 52,
+   "runs": 53,
    "offset": 38235,
    "license": "CC-BY-SA-3.0/GFDL",
    "commercial_ok": true
   },
   "fineweb2_arb": {
-   "docs_out": 13163338,
-   "chars_out": 39133341764,
-   "runs": 27,
-   "offset": 13200000,
+   "docs_out": 13661910,
+   "chars_out": 40529592066,
+   "runs": 28,
+   "offset": 13700000,
    "license": "ODC-By-1.0",
    "commercial_ok": true
   },
   "c4_ar": {
-   "docs_out": 11913384,
-   "chars_out": 35501464965,
-   "runs": 27,
-   "offset": 13300000,
+   "docs_out": 12361289,
+   "chars_out": 36834539416,
+   "runs": 28,
+   "offset": 13800000,
    "license": "ODC-By-1.0",
    "commercial_ok": true
   },
   "fineweb2_arz": {
    "docs_out": 845694,
    "chars_out": 1735562302,
-   "runs": 51,
+   "runs": 52,
    "offset": 853290,
    "license": "ODC-By-1.0",
    "commercial_ok": true
@@ -49,7 +49,7 @@
   "openiti": {
    "docs_out": 5986,
    "chars_out": 4994294788,
-   "runs": 51,
+   "runs": 52,
    "offset": 6422,
    "license": "CC-BY-NC-SA-4.0",
    "commercial_ok": false
@@ -57,103 +57,13 @@
   "wikipedia_arz": {
    "docs_out": 1212982,
    "chars_out": 573936764,
-   "runs": 51,
+   "runs": 52,
    "offset": 1620194,
    "license": "CC-BY-SA-3.0/GFDL",
    "commercial_ok": true
   }
  },
  "log": [
-  {
-   "t": "2026-12-08T06:29:09Z",
-   "source": "wikisource_ar",
-   "read": 0,
-   "kept": 0,
-   "chars": 0,
-   "rejected": {},
-   "exact_dup": 0,
-   "near_dup": 0,
-   "minutes": 0.2
-  },
-  {
-   "t": "2026-12-08T06:29:20Z",
-   "source": "wikipedia_arz",
-   "read": 0,
-   "kept": 0,
-   "chars": 0,
-   "rejected": {},
-   "exact_dup": 0,
-   "near_dup": 0,
-   "minutes": 0.3
-  },
-  {
-   "t": "2026-12-08T06:29:27Z",
-   "source": "wikipedia_ar",
-   "read": 0,
-   "kept": 0,
-   "chars": 0,
-   "rejected": {},
-   "exact_dup": 0,
-   "near_dup": 0,
-   "minutes": 0.4
-  },
-  {
-   "t": "2026-12-08T06:29:52Z",
-   "source": "fineweb2_arz",
-   "read": 0,
-   "kept": 0,
-   "chars": 0,
-   "rejected": {},
-   "exact_dup": 0,
-   "near_dup": 0,
-   "minutes": 0.7
-  },
-  {
-   "t": "2026-12-08T07:25:14Z",
-   "source": "fineweb2_arb",
-   "read": 500000,
-   "kept": 498578,
-   "chars": 1475029942,
-   "rejected": {
-    "غير عربي": 1156,
-    "تكرار أسطر": 189,
-    "درجة": 20,
-    "مكرر": 57
-   },
-   "exact_dup": 36,
-   "near_dup": 21,
-   "minutes": 56.2
-  },
-  {
-   "t": "2026-12-08T08:13:02Z",
-   "source": "c4_ar",
-   "read": 500000,
-   "kept": 447222,
-   "chars": 1332076294,
-   "rejected": {
-    "قصير": 40540,
-    "غير عربي": 11001,
-    "تكرار أسطر": 118,
-    "طول كلمة شاذ": 233,
-    "رموز": 143,
-    "درجة": 4,
-    "مكرر": 739
-   },
-   "exact_dup": 40,
-   "near_dup": 699,
-   "minutes": 103.9
-  },
-  {
-   "t": "2026-12-08T08:16:11Z",
-   "source": "openiti",
-   "read": 0,
-   "kept": 0,
-   "chars": 0,
-   "rejected": {},
-   "exact_dup": 0,
-   "near_dup": 0,
-   "minutes": 0.0
-  },
   {
    "t": "2026-12-08T08:16:20Z",
    "source": "wikipedia_arz",
@@ -323,20 +233,111 @@
    "exact_dup": 29,
    "near_dup": 733,
    "minutes": 93.2
+  },
+  {
+   "t": "2026-12-09T12:01:52Z",
+   "source": "openiti",
+   "read": 0,
+   "kept": 0,
+   "chars": 0,
+   "rejected": {},
+   "exact_dup": 0,
+   "near_dup": 0,
+   "minutes": 0.0
+  },
+  {
+   "t": "2026-12-09T12:02:03Z",
+   "source": "wikipedia_arz",
+   "read": 0,
+   "kept": 0,
+   "chars": 0,
+   "rejected": {},
+   "exact_dup": 0,
+   "near_dup": 0,
+   "minutes": 0.2
+  },
+  {
+   "t": "2026-12-09T12:02:14Z",
+   "source": "wikisource_ar",
+   "read": 0,
+   "kept": 0,
+   "chars": 0,
+   "rejected": {},
+   "exact_dup": 0,
+   "near_dup": 0,
+   "minutes": 0.3
+  },
+  {
+   "t": "2026-12-09T12:02:25Z",
+   "source": "fineweb2_arz",
+   "read": 0,
+   "kept": 0,
+   "chars": 0,
+   "rejected": {},
+   "exact_dup": 0,
+   "near_dup": 0,
+   "minutes": 0.6
+  },
+  {
+   "t": "2026-12-09T12:02:38Z",
+   "source": "wikipedia_ar",
+   "read": 0,
+   "kept": 0,
+   "chars": 0,
+   "rejected": {},
+   "exact_dup": 0,
+   "near_dup": 0,
+   "minutes": 0.8
+  },
+  {
+   "t": "2026-12-09T13:10:15Z",
+   "source": "fineweb2_arb",
+   "read": 500000,
+   "kept": 498572,
+   "chars": 1396250302,
+   "rejected": {
+    "غير عربي": 1088,
+    "تكرار أسطر": 242,
+    "مكرر": 67,
+    "درجة": 30,
+    "رموز": 1
+   },
+   "exact_dup": 51,
+   "near_dup": 16,
+   "minutes": 68.4
+  },
+  {
+   "t": "2026-12-09T13:19:44Z",
+   "source": "c4_ar",
+   "read": 500000,
+   "kept": 447905,
+   "chars": 1333074451,
+   "rejected": {
+    "قصير": 40045,
+    "غير عربي": 10810,
+    "طول كلمة شاذ": 225,
+    "رموز": 132,
+    "تكرار أسطر": 124,
+    "مكرر": 755,
+    "درجة": 4
+   },
+   "exact_dup": 34,
+   "near_dup": 721,
+   "minutes": 77.9
   }
  ],
  "prep": {
-  "wikisource_ar": {
-   "raw": 1,
-   "prepared": 1
-  },
   "fineweb2_arb": {
-   "raw": 27,
+   "raw": 28,
    "prepared": 27,
    "docs": 7479099,
    "chars": 22104312039,
    "morph_cov": 0.1774,
    "diacritic_ratio": 0.0056
+  },
+  "wikipedia_arz": {
+   "raw": 4,
+   "prepared": 4
   },
   "openiti": {
    "raw": 9,
@@ -346,19 +347,19 @@
    "raw": 2,
    "prepared": 2
   },
-  "wikipedia_ar": {
-   "raw": 4,
-   "prepared": 4
-  },
   "c4_ar": {
-   "raw": 27,
+   "raw": 28,
    "prepared": 27,
    "docs": 6718713,
    "chars": 20024632348,
    "morph_cov": 0.1609,
    "diacritic_ratio": 0.0063
   },
-  "wikipedia_arz": {
+  "wikisource_ar": {
+   "raw": 1,
+   "prepared": 1
+  },
+  "wikipedia_ar": {
    "raw": 4,
    "prepared": 4
   }
