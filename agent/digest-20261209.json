@@ -1,32 +1,32 @@
 [
  {
-  "title": "Armil: Verifiable Recursive Self-Improvement of AI Infrastructure",
-  "why_for_us": "يساعد في تحسين كفاءة البنية التحتية البرمجية لمشروع نواة عبر تطوير أدوات التحسين الذاتي.",
-  "action": "دراسة منهجية التحسين الذاتي الموثق لتطبيقها على نماذج ضاد.",
-  "url": "https://huggingface.co/papers/2612.11567"
+  "title": "Quantization Scientist: Agent-Driven Discovery of Optimized Quantization Recipes for LLM Serving",
+  "why_for_us": "يساعد في تقليل متطلبات الذاكرة والحوسبة لنماذج مشروع نواة، مما يسهل تشغيلها على موارد محدودة.",
+  "action": "استخدام تقنيات التكميم الآلي لضغط النموذج العربي المتخصص.",
+  "url": "https://huggingface.co/papers/2612.12957"
  },
  {
-  "title": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research",
-  "why_for_us": "يوفر إطارًا لتقييم قدرة الوكلاء على البحث والتحقق الذاتي، وهو أمر حيوي لضبط دقة المعلومات الشرعية.",
-  "action": "استخدام المعيار لتقييم قدرة وكلاء نواة على مراجعة النصوص الشرعية.",
-  "url": "https://huggingface.co/papers/2612.12838"
+  "title": "Task Vector Reuse Along Pre-Training Trajectories: Predicting and Accelerating Post-Training Evaluation",
+  "why_for_us": "يسمح بتقييم كفاءة نقاط التحقق أثناء التدريب المسبق، مما يوفر الوقت والموارد في تطوير النموذج.",
+  "action": "تطبيق منهجية إعادة استخدام متجهات المهام لتسريع تقييم مراحل التدريب.",
+  "url": "https://huggingface.co/papers/2612.11879"
  },
  {
-  "title": "First-to-Repeat Sampling (F2R): Adaptive Majority Voting at a Fraction of the Cost",
-  "why_for_us": "يقلل تكلفة الاستدلال والتحقق من صحة الإجابات عبر خوارزمية تصويت تكيفية، مما يدعم تقليل الهلوسة.",
-  "action": "تجربة الخوارزمية في تقليل تكلفة التحقق من صحة الفتاوى والنصوص الحديثية.",
-  "url": "https://huggingface.co/papers/2612.08857"
+  "title": "GroundTeX: From Tagged PDF Compilation to Faithful Training Data for Document Parsing",
+  "why_for_us": "يوفر طريقة موثوقة لتحويل وثائق PDF (مثل كتب التراث والعلوم الشرعية) إلى بيانات تدريب دقيقة.",
+  "action": "استخدام الأداة لاستخراج نصوص تراثية نظيفة وموثقة لبناء مجموعة بيانات المشروع.",
+  "url": "https://huggingface.co/papers/2612.07483"
  },
  {
-  "title": "ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training",
-  "why_for_us": "دراسة مفتوحة حول حدود التقييم والضبط اللاحق، مما يساعد في فهم كيفية تحسين أداء نماذج ضاد.",
-  "action": "تحليل منهجية الضبط اللاحق المتبعة في النموذج لتطوير استراتيجية تدريب مشروع نواة.",
-  "url": "https://huggingface.co/papers/2612.09708"
+  "title": "Q-Filtered Decoding: Tuning LLMs While Retaining Their Strengths",
+  "why_for_us": "يساعد في ضبط النموذج الشرعي مع الحفاظ على قدراته الأساسية ومنع تدهور جودة الاستدلال.",
+  "action": "اعتماد آلية فك التشفير المفلتر لضمان دقة الإجابات الشرعية أثناء الضبط الدقيق.",
+  "url": "https://huggingface.co/papers/2612.11172"
  },
  {
-  "title": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
-  "why_for_us": "يوضح أهمية بيئة التشغيل للوكلاء البرمجيين، وهو أمر ضروري لضمان دقة تنفيذ المهام البرمجية في مشروع نواة.",
-  "action": "تقييم بيئات التشغيل المستخدمة في مشروع نواة لضمان استقرار الوكلاء.",
-  "url": "https://huggingface.co/papers/2612.05657"
+  "title": "SindhiLLM: Continued Pretraining, Supervised Fine-Tuning, and Vocabulary Compatibility in Adapting TinyLlama to Sindhi",
+  "why_for_us": "نموذج مشابه في المنهجية (استخدام نماذج صغيرة وتكييفها للغات محدودة الموارد)، وهو ما يطمح إليه مشروع نواة.",
+  "action": "دراسة منهجية التكييف اللغوي وتوسيع المفردات المطبقة في هذا النموذج.",
+  "url": "https://huggingface.co/papers/2612.11651"
  }
 ]
