@@ -1,6 +1,6 @@
 // وسيط الدردشة العامة: يستقبل سجلّ المحادثة من واجهة نواة ويبثّ ردّ نموذج توليد خارجي (جيميناي، الخطة المجانية).
 // المفتاح في متغيرات البيئة فقط ولا يصل المتصفح. سلسلة تحويل تلقائي: مفاتيح متعددة × نماذج متعددة عند نفاد الحصة.
-const MODELS = (process.env.CHAT_MODELS || "gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite,gemini-3.1-flash-lite").split(",");
+const MODELS = (process.env.CHAT_MODELS || "gemini-3.5-flash-lite,gemini-3.1-flash-lite,gemini-3.8-flash,gemini-3.6-flash").split(",");
 const MAX_CHARS = 24000, MAX_MSGS = 30, PER_MIN = 20, PER_DAY = 200;
 const mins = new Map(), days = new Map();
 function limited(ip) {
@@ -44,7 +44,10 @@ async function open(body, fetchFn) {
   const ks = keys(); if (!ks.length) return { err: "nokey" };
   let last = "quota", why = [];
   for (const model of MODELS) for (const k of ks) for (const ep of endpoints(model, k)) {
-    let r; try { r = await fetchFn(ep.u, { method: "POST", headers: Object.assign({ "content-type": "application/json" }, ep.h), body: JSON.stringify(body) }); } catch (e) { last = "net"; continue; }
+    // مهلة لوصول أول رد فقط (لا تقطع البث بعد بدئه): نموذج بطيء ينتقل منه إلى التالي بدل أن ينتظر المستخدم نصف دقيقة
+    const ac = new AbortController(), tm = setTimeout(() => ac.abort(), +process.env.CHAT_TIMEOUT_MS || 9000);
+    let r; try { r = await fetchFn(ep.u, { method: "POST", signal: ac.signal, headers: Object.assign({ "content-type": "application/json" }, ep.h), body: JSON.stringify(body) }); } catch (e) { clearTimeout(tm); last = "net"; continue; }
+    clearTimeout(tm);
     if (r.ok && r.body) return { r };
     last = r.status === 429 ? "quota" : "upstream";
     try { why.push(model.slice(-8) + "@" + ep.u.slice(8, 14) + " " + r.status + " " + String((await r.text()).replace(/AQ\.[\w-]+|AIza[\w-]+/g, "***").replace(/\s+/g, " ")).slice(0, 110)); } catch (e) { why.push(String(r.status)); }
