@@ -71,6 +71,18 @@ module.exports = async (req, res, fetchFn) => {
     if (o.r && o.r.body && o.r.body.cancel) o.r.body.cancel().catch(() => {});
     return res.status(o.err ? 503 : 200).json({ ok: !o.err, error: o.err || null, why: o.why || null, keys: keys().length, models: MODELS.length });
   }
+  if (req.method === "GET" && /(^|[?&])bench(=|&|$)/.test(String(req.url || ""))) { // قياس زمن أول بايت لكل نموذج (يستهلك نداءً صغيرًا لكل نموذج)
+    const out = [], k = keys()[0]; if (!k) return res.status(503).json({ ok: false, error: "nokey" });
+    for (const model of MODELS) {
+      const t0 = Date.now(), ac = new AbortController(), tm = setTimeout(() => ac.abort(), 25000);
+      try {
+        const r = await fetchFn(endpoints(model, k)[0].u, { method: "POST", signal: ac.signal, headers: Object.assign({ "content-type": "application/json" }, endpoints(model, k)[0].h), body: JSON.stringify(toGemini([{ role: "user", content: "مرحبا" }])) });
+        const t1 = Date.now() - t0; let n = 0; try { for await (const c of r.body) { n += c.length; } } catch (e) { /* */ }
+        out.push({ model, status: r.status, first_ms: t1, total_ms: Date.now() - t0, bytes: n });
+      } catch (e) { out.push({ model, error: String(e && e.name || e), ms: Date.now() - t0 }); } finally { clearTimeout(tm); }
+    }
+    return res.status(200).json({ ok: true, bench: out });
+  }
   if (req.method !== "POST") return res.status(405).json({ ok: false, error: "POST" });
   const ip = String((req.headers["x-forwarded-for"] || "").split(",")[0] || "x").trim();
   const lim = limited(ip); if (lim) return res.status(429).json({ ok: false, error: lim });
