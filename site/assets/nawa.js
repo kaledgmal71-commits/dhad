@@ -741,7 +741,7 @@
     var h = [], ms = curConv ? curConv.msgs : [];
     ms.slice(-12).forEach(function (m) { if (m.notice) return; if (m.role === 'u') h.push({ role: 'user', content: m.text }); else { var a = m.txt || (m.res && m.res['رد']) || m.text; if (a) h.push({ role: 'assistant', content: String(a).slice(0, 1800) }); } });
     if (!h.length || h[h.length - 1].role !== 'user') h.push({ role: 'user', content: t });
-    var sys = window.NawaLLM.system(lastSources, window.NawaLLM.modelName()) + (withTools ? '\n\nلديك أدوات للموصّلات المفعّلة. استعملها حين يحتاج الجواب إلى معلومة محدّثة أو إلى ما في ملفات المستخدم ومستودعاته، واعتمد على نتائجها واذكر مصدرها، ولا تستدعها فيما تعرفه أو في الحوار العادي. ويكيبيديا للاستئناس وتحديد الاتجاه فقط وليست مرجعًا: لا تجزم بما أخذته منها وحدها، وعند الحاجة إلى توثيق ابحث في المكتبة (library_search) ثم اذكر المصدر الموثّق، وقل صراحة إن لم تجد له توثيقًا.' : '');
+    var sys = window.NawaLLM.system(lastSources, window.NawaLLM.modelName()) + (withTools ? '\n\nلديك أدوات للموصّلات المفعّلة. استعملها حين يحتاج الجواب إلى معلومة محدّثة أو إلى ما في ملفات المستخدم ومستودعاته، واعتمد على نتائجها واذكر مصدرها، ولا تستدعها فيما تعرفه أو في الحوار العادي. للتشكيل والفقه والصرف والمصحف أدوات متخصصة هي المرجع: استعملها ولا تجب من ذاكرتك، وانقل نصوصها كما هي مع نسبتها. ويكيبيديا للاستئناس وتحديد الاتجاه فقط وليست مرجعًا: لا تجزم بما أخذته منها وحدها، وعند الحاجة إلى توثيق ابحث في المكتبة (library_search) ثم اذكر المصدر الموثّق، وقل صراحة إن لم تجد له توثيقًا.' : '');
     return [{ role: 'system', content: sys }].concat(h);
   }
   function llmCard(t) {
@@ -853,9 +853,13 @@
     return { 'نوع': 'استرجاع', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'استرجاع_حرفي', 'حالة': 'نُفّذ', 'تفصيل': 'مكتبة النصوص' }], 'نتائج': {}, 'ذكريات': [], 'رد': out };
   }
   // ===== أدوات الموصّلات: النموذج يطلبها أثناء الحوار فينفّذها المتصفح ويعيد نتائجها إليه =====
-  var TOOL_LABEL = { library_search: 'المكتبة', wikipedia: 'ويكيبيديا', github_files: 'مستودع GitHub', github_read: 'مستودع GitHub', files_list: 'ملفاتك', files_read: 'ملفاتك' };
+  var TOOL_LABEL = { library_search: 'المكتبة', diacritize: 'المشكّل', fiqh_search: 'الفقه', morph_analyze: 'الصرف', quran_lookup: 'المصحف', wikipedia: 'ويكيبيديا', github_files: 'مستودع GitHub', github_read: 'مستودع GitHub', files_list: 'ملفاتك', files_read: 'ملفاتك' };
   function connectorTools() {
     var T = [], on = navigator.onLine !== false;
+    if (window.NawaDia) T.push({ name: 'diacritize', description: 'تشكيل نص عربي بالمشكّل العصبي المدرَّب لدينا (الحد ٦٠٠ حرف). استعمله حين يطلب المستخدم تشكيل نص ولا تشكّل من عندك.', parameters: { type: 'object', properties: { text: { type: 'string', description: 'النص العربي المراد تشكيله' } }, required: ['text'] } });
+    if (window.NawaFiqh) T.push({ name: 'fiqh_search', description: 'بحث في نصوص كتب الفقه الشافعي (الحاوي، المهذب، التنبيه وغيرها) يعيد نصوصًا حرفية بكتابها وجزئها وصفحتها. لا تفتِ من عندك؛ انقل النص ونسبته.', parameters: { type: 'object', properties: { query: { type: 'string', description: 'المسألة أو عباراتها' } }, required: ['query'] } });
+    if (window.NawaMorph) T.push({ name: 'morph_analyze', description: 'تحليل صرفي لكلمة عربية بالمحلل الذري: الجذر والوزن والنوع والباب ؛ يشترط كلمة مشكولة فشكّلها قبل الاستدعاء.', parameters: { type: 'object', properties: { word: { type: 'string', description: 'كلمة عربية واحدة' } }, required: ['word'] } });
+    T.push({ name: 'quran_lookup', description: 'نص آية من المصحف حرفيًا بمرجعها: بالاسم والرقم (سورة البقرة آية 255) أو بإكمال بداية آية. لا تنقل آية من الذاكرة.', parameters: { type: 'object', properties: { query: { type: 'string', description: 'مرجع الآية أو بدايتها' } }, required: ['query'] } });
     if (window.NawaRetrieve) T.push({ name: 'library_search', description: 'بحث حرفي في مكتبة النصوص الموثّقة (كتب وأحاديث وعلل ونحوها) يعيد مقاطع مقتبسة بنصها مع اسم الكتاب والموضع. هو المصدر المقدَّم للتوثيق.', parameters: { type: 'object', properties: { query: { type: 'string', description: 'عبارة البحث بالعربية' } }, required: ['query'] } });
     if (SRC.wiki && on) T.push({ name: 'wikipedia', description: 'بحث في ويكيبيديا (العربية ثم الإنجليزية) للاستئناس وتحديد الاتجاه فقط، وليست مرجعًا موثّقًا؛ ما يخرج منه يُتحقَّق منه ببحث أعمق قبل الجزم.', parameters: { type: 'object', properties: { query: { type: 'string', description: 'عبارة البحث' } }, required: ['query'] } });
     if (SRC.github && repos.length && on) {
@@ -871,6 +875,19 @@
   function noteSource(name, text) { if (!lastSources.some(function (x) { return x.name === name; })) lastSources.push({ name: name, url: '', text: String(text).slice(0, 1500) }); }
   async function runTool(name, a) {
     a = a || {};
+    if (name === 'diacritize') { var dt = String(a.text || '').trim(); if (!dt || !window.NawaDia) return 'لا نص.'; try { noteSource('المشكّل العصبي', ''); return String(await window.NawaDia.run(dt)); } catch (e) { return 'تعذّر التشكيل.'; } }
+    if (name === 'fiqh_search') { var fq2 = String(a.query || '').trim(); if (!fq2 || !window.NawaFiqh) return 'لا عبارة بحث.'; try { var rw = await window.NawaFiqh.run(fq2); if (!rw.length) return 'لا نصوص مطابقة في كتب الفقه المفهرسة.'; rw.forEach(function (x) { noteSource(x['كتاب'] + ' ج' + x['جزء'] + ' ص' + x['صفحة'], x['نص']); }); return rw.map(function (x) { return '«' + x['نص'] + '»\n— ' + x['كتاب'] + ' ج' + x['جزء'] + ' ص' + x['صفحة']; }).join('\n\n'); } catch (e) { return 'تعذّر البحث في الفقه.'; } }
+    if (name === 'morph_analyze') {
+      var w = String(a.word || '').trim().split(/\s+/)[0]; if (!w || !window.NawaMorph) return 'لا كلمة.';
+      try {
+        var hasH = /[\u064B-\u0652]/.test(w);
+        if (!hasH) return 'المحلل الصرفي يشترط كلمة مشكولة؛ أعد الاستدعاء بها مشكولة (مثل: مَكْتُوبٌ).';
+        var an = window.NawaMorph.analyzeWord(w);
+        if (!an || !an.length) return 'لا تحليل لهذه الكلمة (' + w + ').';
+        return 'الكلمة بعد الضبط: ' + w + '\n' + an.slice(0, 5).map(function (x) { return '- ' + x.kind + ' | جذر: ' + x.root + ' | وزن: ' + x.pattern + ' | ' + x.type + (x.bab ? ' | باب: ' + x.bab : ''); }).join('\n');
+      } catch (e) { return 'تعذّر التحليل.'; }
+    }
+    if (name === 'quran_lookup') { var qq = String(a.query || '').trim(); if (!qq) return 'لا مرجع.'; try { var vv = await completeVerse(qq); return vv ? String(vv) : 'لم أجد آية مطابقة.'; } catch (e) { return 'تعذّر البحث في المصحف.'; } }
     if (name === 'library_search') {
       var R2 = window.NawaRetrieve, q2 = String(a.query || '').trim(); if (!q2 || !R2) return 'لا عبارة بحث.';
       var ps2 = await Promise.race([R2.search(q2), new Promise(function (res) { setTimeout(function () { res([]); }, 12000); })]).catch(function () { return []; });

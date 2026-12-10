@@ -43,14 +43,14 @@ function toGemini(messages, opt) {
 const TOOL_NAME = /^[a-z][a-z0-9_]{0,39}$/;
 function validTools(t) {
   if (t === undefined) return true;
-  if (!Array.isArray(t) || t.length > 6) return false;
+  if (!Array.isArray(t) || t.length > 12) return false;
   let n = 0;
   for (const x of t) {
     if (!x || typeof x.name !== "string" || !TOOL_NAME.test(x.name) || typeof x.description !== "string" || x.description.length > 400) return false;
     if (x.parameters !== undefined && (typeof x.parameters !== "object" || x.parameters === null)) return false;
     n += JSON.stringify(x).length;
   }
-  return n <= 5000;
+  return n <= 9000;
 }
 function valid(b) {
   if (!b || !Array.isArray(b.messages) || !b.messages.length || b.messages.length > MAX_MSGS || !validTools(b.tools)) return false;

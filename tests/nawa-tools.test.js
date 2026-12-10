@@ -30,9 +30,20 @@ srv.listen(0, async () => {
   ck(/الخوارزمي عالم رياضيات وفلك/.test(o.tx), 'الردّ النهائي يظهر: ' + o.tx.slice(0, 60));
   ck(o.steps.length === 0, 'لا يُعلَن في الواجهة أي سطر عن أداة البحث (قاعدة المطابقة): ' + JSON.stringify(o.steps));
   ck(second && second.messages.some(m => m.role === 'tool' && /للاستئناس/.test(m.content)), 'نتيجة ويكيبيديا موسومة للاستئناس لا للتوثيق');
+  // الأدوات المتخصصة: يطلبها النموذج فتعمل محركات نواة المحلية ويعود النص الحرفي
+  const names = (reqs[0] && reqs[0].tools || []).map(t => t.name);
+  ck(['diacritize', 'fiqh_search', 'morph_analyze', 'quran_lookup', 'library_search'].every(n => names.includes(n)), 'تعريفات الأدوات المتخصصة تصل النموذج: ' + names.join(','));
+  const callTool = (name, args) => body => body.messages.some(m => m.role === 'tool') ? { status: 200, contentType: 'text/plain;charset=utf-8', body: 'تم.' } : { status: 200, contentType: 'text/plain;charset=utf-8', body: '\u0001' + JSON.stringify([{ name, args, sig: 'S' }]) };
+  const toolResult = () => { const t = reqs.find(x => x.messages.some(m => m.role === 'tool')); return t ? t.messages.filter(m => m.role === 'tool').map(m => m.content).join(' ') : ''; };
+  await run(null, 'اشرح لي من هو الخوارزمي', callTool('quran_lookup', { query: 'سورة الإخلاص آية 1' }));
+  ck(/قل هو الله احد/.test(toolResult().replace(/[\u064B-\u0652\u0670]/g, '').replace(/أ/g, 'ا')), 'أداة المصحف تعيد النص الحرفي: ' + toolResult().slice(0, 60));
+  await run(null, 'اشرح لي من هو الخوارزمي', callTool('diacritize', { text: 'ذهب الولد الى المدرسة' }));
+  ck(/[\u064B-\u0652]/.test(toolResult()), 'أداة التشكيل تعيد نصًّا مشكولًا: ' + toolResult().slice(0, 60));
+  await run(null, 'اشرح لي من هو الخوارزمي', callTool('morph_analyze', { word: 'مَكْتُوبٌ' }));
+  ck(/جذر: كتب/.test(toolResult()), 'أداة الصرف تعيد تحليلًا: ' + toolResult().slice(0, 60));
   // ويكيبيديا مُطفأة: لا أدوات في الطلب
   o = await run({ files: true, wiki: false, github: false }, 'اشرح لي من هو الخوارزمي', () => ({ status: 200, contentType: 'text/plain;charset=utf-8', body: 'جواب مباشر.' }));
-  ck(reqs.length && reqs.every(x => !x.tools || x.tools.every(t => t.name === 'library_search')) && /جواب مباشر/.test(o.tx), 'بلا موصّل مفعّل لا تُرسل إلا أداة المكتبة والحوار يعمل');
+  ck(reqs.length && reqs.every(x => !x.tools || !x.tools.some(t => ['wikipedia', 'github_files', 'github_read', 'files_list', 'files_read'].includes(t.name))) && /جواب مباشر/.test(o.tx), 'بلا موصّل مفعّل لا تُرسل أدوات خارجية والحوار يعمل');
   // رفض الخدمة لتعريف الأدوات (400): يُجاب الحوار بلا أدوات
   o = await run(null, 'اشرح لي من هو الخوارزمي', body => body.tools ? { status: 400, contentType: 'application/json', body: JSON.stringify({ ok: false, error: 'bad' }) } : { status: 200, contentType: 'text/plain;charset=utf-8', body: 'جواب بلا أدوات.' });
   ck(reqs.length >= 2 && reqs[0].tools && !reqs[reqs.length - 1].tools && /جواب بلا أدوات/.test(o.tx), 'رفض الأدوات بـ400: إعادة المحاولة بلا أدوات: ' + o.tx.slice(0, 50));

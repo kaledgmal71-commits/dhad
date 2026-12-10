@@ -20,6 +20,7 @@ const msgs = [{ role: "system", content: "س" }, { role: "user", content: "مر�
   let last; for (let i = 0; i < 22; i++) { last = R(); await h({ method: "POST", headers: { "x-forwarded-for": "3.3.3.3" }, body: { messages: msgs } }, last, async () => sse(["a"])); }
   ck(last.code === 429, "حدّ الدقيقة");
   r = R(); await h({ method: "GET", headers: {} }, r); ck(r.code === 405, "GET مرفوض");
+  ck(h.validTools(Array.from({ length: 12 }, (_, i) => ({ name: "t" + i, description: "x" }))) && !h.validTools(Array.from({ length: 13 }, (_, i) => ({ name: "t" + i, description: "x" }))), "حدّ الأدوات ١٢");
   // استدعاء الأدوات: تعريفات في الطلب، وطلب أداة ونتيجتها في السجل، وإرجاع طلبات الأداة بعد الفاصل
   const tl = [{ name: "wikipedia", description: "بحث", parameters: { type: "object", properties: { query: { type: "string" } }, required: ["query"] } }];
   const tm = [{ role: "user", content: "من هو الخوارزمي؟" }, { role: "assistant", content: "", calls: [{ name: "wikipedia", args: { query: "الخوارزمي" }, sig: "SIG" }] }, { role: "tool", name: "wikipedia", content: "عالم رياضيات" }];

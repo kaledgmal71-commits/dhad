@@ -2,7 +2,7 @@
 # ويكتب مخرجاته في فرع builder-results تحت agent/ للمراجعة؛ لا يلمس main ولا يطبّق شيئًا بنفسه.
 import json, os, sys, time, datetime, urllib.request, urllib.error
 BASE = os.environ.get('NAWA_AGENT_URL', 'https://dhad-lang-beta.vercel.app')
-MAX_CALLS = int(os.environ.get('MAX_CALLS', '6'))
+MAX_CALLS = int(os.environ.get('MAX_CALLS', '7'))
 calls = 0
 def oidc():
     u = os.environ['ACTIONS_ID_TOKEN_REQUEST_URL'] + '&audience=nawa-agent'
@@ -68,7 +68,56 @@ def task_corpus(out, day):
     except Exception: return {'task': 'corpus', 'ok': False, 'why': 'json', 'class': cls}
     with open(os.path.join(out, 'agent', 'corpus-%s-%s.json' % (day, cls)), 'w', encoding='utf-8') as f: json.dump({'class': cls, 'questions': qs}, f, ensure_ascii=False, indent=1)
     return {'task': 'corpus', 'ok': True, 'class': cls, 'n': len(qs)}
-TASKS = [task_digest, task_corpus]
+def head_ok(u):
+    """الرابط يُقبل إن أجاب فعلًا (لا نثق بروابط النموذج)."""
+    for m in ('HEAD', 'GET'):
+        try:
+            r = urllib.request.Request(u, method=m, headers={'User-Agent': 'nawa-agent'})
+            return urllib.request.urlopen(r, timeout=20).status < 400
+        except Exception: pass
+    return False
+def open_gaps():
+    """بنود الجرد غير المنجزة (⬜ أو ◐) من docs/جرد-النواقص-الكامل.md؛ المصدر الواحد للنواقص."""
+    out = []
+    try:
+        for ln in open('docs/جرد-النواقص-الكامل.md', encoding='utf-8'):
+            if ln.startswith('|') and ('⬜' in ln or '◐' in ln):
+                c = [x.strip() for x in ln.strip().strip('|').split('|')]
+                if len(c) >= 2: out.append((c[0], c[1]))
+    except Exception: pass
+    return out
+def task_research(out, day):
+    """بحث موثَّق لبند من الجرد: ما الجديد المفيد (نماذج مفتوحة، أوراق، طرق، بيانات) بروابط يتحقق العامل من حياتها قبل الحفظ."""
+    gaps = open_gaps()
+    if not gaps: return {'task': 'research', 'ok': False, 'why': 'nogaps'}
+    item, status = gaps[int(time.time() // 10800) % len(gaps)]
+    p = ('بند ناقص في مشروع نواة: «%s» — حالته: %s.\n'
+         'ابحث في الويب عن أحدث ما يفيد في سدّه بموارد مجانية: مكتبات أو نماذج مفتوحة أو أوراق أو بيانات عربية أو طرق تنفيذ. '
+         'ويكيبيديا للاستئناس فقط وليست مرجعًا. اذكر لكل نتيجة رابطها الأصلي وما يفعله لنا خطوة بخطوة وما قد يعيقه. '
+         'ولا تذكر شيئًا لم تجده في بحثك. أعد نصًّا موجزًا بنقاط.') % (item, status)
+    t, why = ask(p, SYS, search=True, tokens=3500)
+    if not t: return {'task': 'research', 'ok': False, 'why': why, 'item': item}
+    import re
+    urls = list(dict.fromkeys(re.findall(r'https?://[^\s)\]>\'"،]+', t)))[:12]
+    live = [u for u in urls if head_ok(u)]
+    dead = [u for u in urls if u not in live]
+    os.makedirs(os.path.join(out, 'agent'), exist_ok=True)
+    with open(os.path.join(out, 'agent', 'research-%s-%d.md' % (day, int(time.time() // 10800) % 1000)), 'w', encoding='utf-8') as f:
+        f.write('# %s\n\nالحالة: %s\n\n%s\n\n## روابط تحقّق العامل من حياتها\n%s\n\n## روابط لم تُفتح (لا يُعتمد عليها)\n%s\n' % (item, status, t, '\n'.join('- ' + u for u in live) or '- لا شيء', '\n'.join('- ' + u for u in dead) or '- لا شيء'))
+    return {'task': 'research', 'ok': True, 'item': item, 'live': len(live), 'dead': len(dead)}
+def task_inbox(out, day):
+    """صندوق وارد المشرف: أحدث مخرجات العامل في ملف واحد يقرؤه المشرف أول كل جلسة ويقرّر ما يُضمّ إلى المشروع."""
+    d = os.path.join(out, 'agent'); os.makedirs(d, exist_ok=True)
+    fs = sorted(os.listdir(d), reverse=True)
+    lines = ['# صندوق وارد المشرف — %s' % day, '']
+    for pre, title in (('research-', 'بحث موثَّق لبنود الجرد'), ('digest-', 'مستجدات'), ('corpus-', 'أسئلة اختبار مقترحة')):
+        sel = [f for f in fs if f.startswith(pre)][:4]
+        lines.append('## ' + title)
+        lines += ['- agent/' + f for f in sel] or ['- لا شيء بعد']
+        lines.append('')
+    with open(os.path.join(d, 'INBOX.md'), 'w', encoding='utf-8') as f: f.write('\n'.join(lines))
+    return {'task': 'inbox', 'ok': True}
+TASKS = [task_digest, task_research, task_corpus, task_inbox]
 if __name__ == '__main__':
     out = sys.argv[1] if len(sys.argv) > 1 else 'out'
     day = datetime.datetime.utcnow().strftime('%Y%m%d')
