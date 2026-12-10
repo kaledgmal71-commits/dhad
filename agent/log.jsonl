@@ -14,3 +14,7 @@
 {"task": "corpus", "ok": true, "class": "تراجم_ورجال", "n": 20, "at": "2026-12-09T21:02:29.712119Z"}
 {"task": "digest", "ok": false, "why": "json", "raw": "[\n  {\n    \"title\": \"ProofKV: Compiling Complete Evidence Chains into Reusable KV Memory for Structured-Evidence QA\",\n    \"why_for_us\": \"يساعد في تحسين قدرة النموذج على تتبع سلاسل الأدلة والاستدلال الفقهي والحديثي الطويل في الذاكرة دون فقدان الأدلة الشرعية.\",\n    \"action\": \"دراسة تقنية ضغط وتخزين سلا", "at": "2026-12-10T09:41:01.209581Z"}
 {"task": "corpus", "ok": true, "class": "ضاد_وبرمجة", "n": 20, "at": "2026-12-10T09:41:06.562725Z"}
+{"task": "digest", "ok": false, "why": "http502", "at": "2026-12-10T09:50:42.936122Z"}
+{"task": "research", "ok": false, "why": "http502", "item": "المضارع والأمر والمصدر والمشتقات للمعتل والمضعّف (الغائب المفرد)", "at": "2026-12-10T09:50:54.648313Z"}
+{"task": "corpus", "ok": true, "class": "ضاد_وبرمجة", "n": 20, "at": "2026-12-10T09:51:45.181961Z"}
+{"task": "inbox", "ok": true, "at": "2026-12-10T09:51:45.182232Z"}
