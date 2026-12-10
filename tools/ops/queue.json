@@ -1,6 +1,25 @@
 {
  "ملاحظة": "طابور المناوب: يُرسَل أول عنصر حين لا يعمل تدريب (GitHub ولا Kaggle)، فيُحكم على نتيجته في الجولة التالية (running → done، أو يُعاد حتى ٣ محاولات). الترتيب = أولوية. إذا فرغ الطابور أُرسل perpetual: استئناف تدريب نموذجنا من آخر نقطة حفظ (last.pt) في مستودعه الخاص، بلا توقف، والأوزان لا تُحذف. مدة العنصر ≤ ٥ ساعات لأن GitHub يقطع المهمة المستضافة عند ٦ ساعات. البداية الدافئة: muon يبدأ من أوزان الأساس (init_repo) فلا تضيع ساعاته التسع.",
- "jobs": [],
+ "jobs": [
+  {
+   "id": "L3-train",
+   "workflow": "train.yml",
+   "inputs": {
+    "preset": "base",
+    "hours": "3",
+    "muon": "1",
+    "sft": "grounded",
+    "init_repo": "kaledgmal/nawa-L2",
+    "hf_repo": "kaledgmal/nawa-L3"
+   },
+   "ladder": {
+    "level": 3,
+    "station": "train"
+   },
+   "tries": 1,
+   "waits": 3
+  }
+ ],
  "done": [
   {
    "id": "continue",
@@ -544,26 +563,8 @@
    "station": "train"
   }
  },
- "running": {
-  "id": "L3-train",
-  "workflow": "train.yml",
-  "inputs": {
-   "preset": "base",
-   "hours": "3",
-   "muon": "1",
-   "sft": "grounded",
-   "init_repo": "kaledgmal/nawa-L2",
-   "hf_repo": "kaledgmal/nawa-L3"
-  },
-  "ladder": {
-   "level": 3,
-   "station": "train"
-  },
-  "tries": 3,
-  "waits": 2,
-  "dispatched": "2026-12-10T13:08:18Z"
- },
- "fails": 8,
+ "running": null,
+ "fails": 9,
  "ladder": {
   "level": 3,
   "station": "train",
@@ -637,5 +638,5 @@
    "lib": "ilal"
   }
  },
- "hold_until": "2026-12-10T11:56:35Z"
+ "hold_until": "2026-12-10T19:11:27Z"
 }
