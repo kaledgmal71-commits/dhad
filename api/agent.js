@@ -28,7 +28,7 @@ module.exports = async (req, res, fetchFn) => {
   const b = typeof req.body === "string" ? (() => { try { return JSON.parse(req.body); } catch (e) { return null; } })() : req.body;
   if (!b || typeof b.prompt !== "string" || !b.prompt || b.prompt.length > 60000) return res.status(400).json({ ok: false, error: "bad" });
   const msgs = (b.system ? [{ role: "system", content: String(b.system).slice(0, 20000) }] : []).concat([{ role: "user", content: b.prompt }]);
-  const o = await chat.open(chat.toGemini(msgs, { maxOutputTokens: Math.min(+b.maxTokens || 4000, 8000), json: !!b.json, search: !!b.search, temperature: b.temperature }), fetchFn);
+  const o = await chat.open(chat.toGemini(msgs, { maxOutputTokens: Math.min(+b.maxTokens || 4000, 8000), json: !!b.json, search: !!b.search, temperature: b.temperature }), fetchFn, 60000);
   if (o.err) return res.status(o.err === "quota" || o.err === "nokey" ? 503 : 502).json({ ok: false, error: o.err });
   const dec = new TextDecoder(); let buf = "", text = "";
   for await (const chunk of o.r.body) {

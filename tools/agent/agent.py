@@ -21,8 +21,10 @@ def ask(prompt, system='', json_out=False, search=False, tokens=4000):
             return json.load(urllib.request.urlopen(r, timeout=120))['text'], 'ok'
         except urllib.error.HTTPError as e:
             if e.code in (503, 429): return None, 'quota'
+            try: last = 'http%d:%s' % (e.code, e.read()[:120].decode('utf-8', 'replace'))
+            except Exception: pass
             if e.code in (401, 400): return None, 'http%d' % e.code
-            last = 'http%d' % e.code
+            if not last.startswith('http'): last = 'http%d' % e.code
         except Exception as e: last = type(e).__name__
         time.sleep(5)
     return None, last

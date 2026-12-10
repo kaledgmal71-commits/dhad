@@ -74,12 +74,12 @@ function endpoints(model, k) {
   if (!/^AQ\./.test(k)) return [g];
   return [g, { u: "https://aiplatform.googleapis.com/v1/publishers/google/models/" + model + ":streamGenerateContent?alt=sse&key=" + encodeURIComponent(k), h: {} }];
 }
-async function open(body, fetchFn) {
+async function open(body, fetchFn, tmo) {
   const ks = keys(); if (!ks.length) return { err: "nokey" };
   let last = "quota", why = [];
   // محاولة واحدة بمهلة لوصول أول رد فقط (لا تقطع البث بعد بدئه): نموذج بطيء ينتقل منه إلى التالي بدل أن ينتظر المستخدم نصف دقيقة
   async function once(ep, b) {
-    const ac = new AbortController(), tm = setTimeout(() => ac.abort(), +process.env.CHAT_TIMEOUT_MS || 9000);
+    const ac = new AbortController(), tm = setTimeout(() => ac.abort(), tmo || +process.env.CHAT_TIMEOUT_MS || 9000);
     try { return await fetchFn(ep.u, { method: "POST", signal: ac.signal, headers: Object.assign({ "content-type": "application/json" }, ep.h), body: JSON.stringify(b) }); } catch (e) { return null; } finally { clearTimeout(tm); }
   }
   for (const model of MODELS) for (const k of ks) for (const ep of endpoints(model, k)) {
