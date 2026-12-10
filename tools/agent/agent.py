@@ -1,8 +1,8 @@
 # عامل نواة: مهام دورية تعمل في GitHub Actions بلا تدخّل، يستدعي نموذج التوليد عبر /api/agent (توثيق OIDC بلا أسرار منسوخة)،
 # ويكتب مخرجاته في فرع builder-results تحت agent/ للمراجعة؛ لا يلمس main ولا يطبّق شيئًا بنفسه.
-import json, os, sys, time, datetime, urllib.request, urllib.error
+import json, os, sys, time, datetime, urllib.request, urllib.error, urllib.parse
 BASE = os.environ.get('NAWA_AGENT_URL', 'https://dhad-lang-beta.vercel.app')
-MAX_CALLS = int(os.environ.get('MAX_CALLS', '7'))
+MAX_CALLS = int(os.environ.get('MAX_CALLS', '8'))
 calls = 0
 def oidc():
     u = os.environ['ACTIONS_ID_TOKEN_REQUEST_URL'] + '&audience=nawa-agent'
@@ -15,18 +15,19 @@ def ask(prompt, system='', json_out=False, search=False, tokens=4000):
     calls += 1
     body = json.dumps({'prompt': prompt, 'system': system, 'json': json_out, 'search': search, 'maxTokens': tokens}).encode()
     last = 'net'
-    for attempt in range(2):
+    for attempt in range(3):
         try:
             r = urllib.request.Request(BASE + '/api/agent', data=body, headers={'Authorization': 'Bearer ' + oidc(), 'content-type': 'application/json'})
-            return json.load(urllib.request.urlopen(r, timeout=120))['text'], 'ok'
+            return json.load(urllib.request.urlopen(r, timeout=150))['text'], 'ok'
         except urllib.error.HTTPError as e:
-            if e.code in (503, 429): return None, 'quota'
-            try: last = 'http%d:%s' % (e.code, e.read()[:400].decode('utf-8', 'replace'))
+            det = ''
+            try: det = e.read()[:300].decode('utf-8', 'replace')
             except Exception: pass
             if e.code in (401, 400): return None, 'http%d' % e.code
-            if not last.startswith('http'): last = 'http%d' % e.code
-        except Exception as e: last = type(e).__name__
-        time.sleep(5)
+            last = 'http%d:%s' % (e.code, det)
+            if e.code == 503 and 'nokey' in det: return None, 'quota'
+        except Exception as ex: last = type(ex).__name__
+        time.sleep(25 * (attempt + 1))
     return None, last
 def log(out, rec):
     os.makedirs(os.path.join(out, 'agent'), exist_ok=True)
@@ -88,25 +89,47 @@ def open_gaps():
                 if len(c) >= 2: out.append((c[0], c[1]))
     except Exception: pass
     return out
+def arxiv(q, n=5):
+    import re
+    try:
+        x = urllib.request.urlopen(urllib.request.Request('http://export.arxiv.org/api/query?search_query=all:%s&max_results=%d&sortBy=submittedDate&sortOrder=descending' % (urllib.parse.quote(q), n), headers={'User-Agent': 'nawa-agent'}), timeout=30).read().decode('utf-8', 'replace')
+    except Exception: return []
+    out = []
+    for e in re.findall(r'<entry>(.*?)</entry>', x, re.S):
+        t = re.search(r'<title>(.*?)</title>', e, re.S); i = re.search(r'<id>(.*?)</id>', e); sm = re.search(r'<summary>(.*?)</summary>', e, re.S)
+        if t and i: out.append({'kind': 'paper', 'title': ' '.join(t.group(1).split()), 'abstract': ' '.join((sm.group(1) if sm else '').split())[:300], 'url': i.group(1).strip().replace('http://', 'https://')})
+    return out
 def task_research(out, day):
-    """بحث موثَّق لبند من الجرد: ما الجديد المفيد (نماذج مفتوحة، أوراق، طرق، بيانات) بروابط يتحقق العامل من حياتها قبل الحفظ."""
+    """بحث لبند من الجرد في مصادر حقيقية (HF نماذج/بيانات/أوراق، arXiv، GitHub)؛ الروابط كلها من واجهات المصادر نفسها فلا يُختلق رابط."""
+    import urllib.parse
     gaps = open_gaps()
     if not gaps: return {'task': 'research', 'ok': False, 'why': 'nogaps'}
     item, status = gaps[int(time.time() // 10800) % len(gaps)]
-    p = ('بند ناقص في مشروع نواة: «%s» — حالته: %s.\n'
-         'ابحث في الويب عن أحدث ما يفيد في سدّه بموارد مجانية: مكتبات أو نماذج مفتوحة أو أوراق أو بيانات عربية أو طرق تنفيذ. '
-         'ويكيبيديا للاستئناس فقط وليست مرجعًا. اذكر لكل نتيجة رابطها الأصلي وما يفعله لنا خطوة بخطوة وما قد يعيقه. '
-         'ولا تذكر شيئًا لم تجده في بحثك. أعد نصًّا موجزًا بنقاط.') % (item, status)
-    t, why = ask(p, SYS, search=True, tokens=3500)
+    t, why = ask('بند ناقص في مشروع لغوي شرعي عربي: «%s» (%s). اكتب ٣ عبارات بحث إنجليزية قصيرة (٢–٤ كلمات) تلتقط ما يلزم لسدّه من نماذج وبيانات وأوراق. أعد JSON فقط: {"queries":["..."]}' % (item, status), SYS, json_out=True, tokens=300)
     if not t: return {'task': 'research', 'ok': False, 'why': why, 'item': item}
-    import re
-    urls = list(dict.fromkeys(re.findall(r'https?://[^\s)\]>\'"،]+', t)))[:12]
-    live = [u for u in urls if head_ok(u)]
-    dead = [u for u in urls if u not in live]
+    try: qs = [q for q in json.loads(t)['queries'] if isinstance(q, str)][:3]
+    except Exception: return {'task': 'research', 'ok': False, 'why': 'json', 'item': item}
+    cand = []
+    for q in qs:
+        qq = urllib.parse.quote(q)
+        for m in (fetch_json('https://huggingface.co/api/models?search=%s&sort=downloads&limit=4' % qq) or []): cand.append({'kind': 'model', 'title': m.get('id', ''), 'abstract': 'تنزيلات %s' % m.get('downloads'), 'url': 'https://huggingface.co/' + m.get('id', '')})
+        for m in (fetch_json('https://huggingface.co/api/datasets?search=%s&sort=downloads&limit=4' % qq) or []): cand.append({'kind': 'dataset', 'title': m.get('id', ''), 'abstract': 'تنزيلات %s' % m.get('downloads'), 'url': 'https://huggingface.co/datasets/' + m.get('id', '')})
+        g = fetch_json('https://api.github.com/search/repositories?q=%s&sort=stars&per_page=4' % qq) or {}
+        for r in g.get('items', []): cand.append({'kind': 'repo', 'title': r.get('full_name', ''), 'abstract': (r.get('description') or '')[:200], 'url': r.get('html_url', '')})
+        cand += arxiv(q, 3)
+    seen = set(); cand = [c for c in cand if c['url'] and not (c['url'] in seen or seen.add(c['url']))]
+    if not cand: return {'task': 'research', 'ok': False, 'why': 'nodata', 'item': item}
+    p = ('البند الناقص: «%s» (%s). هذه نتائج حقيقية من مصادر مفتوحة:\n%s\n\nاختر ما ينفع سدّه فعلًا بموارد مجانية، وبيّن لكل منها: ما يفعله لنا، خطوة التنفيذ الأولى، وما قد يعيقه. '
+         'أعد JSON فقط: {"items":[{"title":"","why_for_us":"","first_step":"","risk":"","url":"من القائمة حرفيًّا"}]} بحد أقصى ٥ ولا تذكر رابطًا ليس في القائمة.') % (item, status, '\n'.join('- [%s] %s — %s — %s' % (c['kind'], c['title'], c['abstract'], c['url']) for c in cand[:40]))
+    t2, why2 = ask(p, SYS, json_out=True, tokens=2500)
+    if not t2: return {'task': 'research', 'ok': False, 'why': why2, 'item': item}
+    try:
+        j = json.loads(t2); items = j if isinstance(j, list) else j['items']
+    except Exception: return {'task': 'research', 'ok': False, 'why': 'json', 'item': item}
+    allowed = {c['url'] for c in cand}; items = [i for i in items if i.get('url') in allowed]
     os.makedirs(os.path.join(out, 'agent'), exist_ok=True)
-    with open(os.path.join(out, 'agent', 'research-%s-%d.md' % (day, int(time.time() // 10800) % 1000)), 'w', encoding='utf-8') as f:
-        f.write('# %s\n\nالحالة: %s\n\n%s\n\n## روابط تحقّق العامل من حياتها\n%s\n\n## روابط لم تُفتح (لا يُعتمد عليها)\n%s\n' % (item, status, t, '\n'.join('- ' + u for u in live) or '- لا شيء', '\n'.join('- ' + u for u in dead) or '- لا شيء'))
-    return {'task': 'research', 'ok': True, 'item': item, 'live': len(live), 'dead': len(dead)}
+    with open(os.path.join(out, 'agent', 'research-%s-%d.json' % (day, int(time.time() // 10800) % 1000)), 'w', encoding='utf-8') as f: json.dump({'item': item, 'status': status, 'queries': qs, 'items': items}, f, ensure_ascii=False, indent=1)
+    return {'task': 'research', 'ok': True, 'item': item, 'n': len(items), 'cands': len(cand)}
 def task_inbox(out, day):
     """صندوق وارد المشرف: أحدث مخرجات العامل في ملف واحد يقرؤه المشرف أول كل جلسة ويقرّر ما يُضمّ إلى المشروع."""
     d = os.path.join(out, 'agent'); os.makedirs(d, exist_ok=True)
@@ -125,4 +148,4 @@ if __name__ == '__main__':
     day = datetime.datetime.utcnow().strftime('%Y%m%d')
     for t in TASKS:
         r = t(out, day); log(out, r); print(json.dumps(r, ensure_ascii=False))
-        if r.get('why') in ('quota', 'cap', 'http401'): break
+        if r.get('why') in ('cap', 'http401', 'quota'): break
