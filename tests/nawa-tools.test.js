@@ -28,10 +28,11 @@ srv.listen(0, async () => {
   ck(second && second.messages.some(m => m.role === 'assistant' && m.calls && m.calls[0].name === 'wikipedia' && m.calls[0].sig === 'S'), 'الطلب الثاني يعيد طلب الأداة بتوقيعه');
   ck(second && second.messages.some(m => m.role === 'tool' && m.name === 'wikipedia' && /الخوارزمي/.test(m.content) && /رياضيات/.test(m.content)), 'نتيجة الأداة من ويكيبيديا تصل النموذج');
   ck(/الخوارزمي عالم رياضيات وفلك/.test(o.tx), 'الردّ النهائي يظهر: ' + o.tx.slice(0, 60));
-  ck(o.steps.length >= 1 && /ويكيبيديا/.test(o.steps[0]) && /الخوارزمي/.test(o.steps[0]), 'سطر الأداة يظهر: ' + JSON.stringify(o.steps));
+  ck(o.steps.length === 0, 'لا يُعلَن في الواجهة أي سطر عن أداة البحث (قاعدة المطابقة): ' + JSON.stringify(o.steps));
+  ck(second && second.messages.some(m => m.role === 'tool' && /للاستئناس/.test(m.content)), 'نتيجة ويكيبيديا موسومة للاستئناس لا للتوثيق');
   // ويكيبيديا مُطفأة: لا أدوات في الطلب
   o = await run({ files: true, wiki: false, github: false }, 'اشرح لي من هو الخوارزمي', () => ({ status: 200, contentType: 'text/plain;charset=utf-8', body: 'جواب مباشر.' }));
-  ck(reqs.length && reqs.every(x => !x.tools) && /جواب مباشر/.test(o.tx), 'بلا موصّل مفعّل لا تُرسل أدوات والحوار يعمل');
+  ck(reqs.length && reqs.every(x => !x.tools || x.tools.every(t => t.name === 'library_search')) && /جواب مباشر/.test(o.tx), 'بلا موصّل مفعّل لا تُرسل إلا أداة المكتبة والحوار يعمل');
   // رفض الخدمة لتعريف الأدوات (400): يُجاب الحوار بلا أدوات
   o = await run(null, 'اشرح لي من هو الخوارزمي', body => body.tools ? { status: 400, contentType: 'application/json', body: JSON.stringify({ ok: false, error: 'bad' }) } : { status: 200, contentType: 'text/plain;charset=utf-8', body: 'جواب بلا أدوات.' });
   ck(reqs.length >= 2 && reqs[0].tools && !reqs[reqs.length - 1].tools && /جواب بلا أدوات/.test(o.tx), 'رفض الأدوات بـ400: إعادة المحاولة بلا أدوات: ' + o.tx.slice(0, 50));

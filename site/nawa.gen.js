@@ -30,7 +30,7 @@ function page() {
 <meta property="og:title" content="نواة NAWA"><meta property="og:description" content="مساعد ذكي مبني بالكامل بلغة ضاد."><meta property="og:type" content="website"><meta property="og:locale" content="ar_AR">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/nawa.css"></head><body>
+<link rel="stylesheet" href="/assets/nawa.css"></head><body class="chat">
 ${DOCS.header("/nawa/", true)}
 <div class="app">
   <aside class="side">

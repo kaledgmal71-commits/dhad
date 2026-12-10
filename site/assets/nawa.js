@@ -336,32 +336,52 @@
   function copyText(t) { try { return navigator.clipboard.writeText(t); } catch (e) { return Promise.reject(e); } }
   // نص بسيط منسَّق: قوائم «- » و«• »، **غامق**، `شيفرة`، وأسوار ```
   function inline(parent, txt) {
-    var re = /(\*\*[^*]+\*\*|`[^`]+`)/g, last = 0, m;
+    var re = /(\*\*[^*\n]+\*\*|__[^_\n]+__|`[^`\n]+`|\[[^\]\n]+\]\(https?:\/\/[^\s)]+\)|\*[^*\s][^*\n]*\*|(?:^|[\s(])_[^_\s][^_\n]*_)/g, last = 0, m;
     while ((m = re.exec(txt))) {
-      if (m.index > last) parent.appendChild(document.createTextNode(txt.slice(last, m.index)));
-      var tok = m[0];
-      if (tok.charAt(0) === '*') { var b = el('b', '', tok.slice(2, -2)); parent.appendChild(b); } else { parent.appendChild(el('code', '', tok.slice(1, -1))); }
-      last = m.index + tok.length;
+      var tok = m[0], lead = '';
+      if (/^[\s(]/.test(tok)) { lead = tok.charAt(0); tok = tok.slice(1); }
+      if (m.index + (lead ? 0 : 0) > last) parent.appendChild(document.createTextNode(txt.slice(last, m.index)));
+      if (lead) parent.appendChild(document.createTextNode(lead));
+      if (tok.slice(0, 2) === '**' || tok.slice(0, 2) === '__') parent.appendChild(el('b', '', tok.slice(2, -2)));
+      else if (tok.charAt(0) === '`') parent.appendChild(el('code', '', tok.slice(1, -1)));
+      else if (tok.charAt(0) === '[') { var lm = /^\[([^\]]+)\]\((.+)\)$/.exec(tok), a = el('a', '', lm[1]); a.href = lm[2]; a.target = '_blank'; a.rel = 'noopener noreferrer'; parent.appendChild(a); }
+      else parent.appendChild(el('i', '', tok.slice(1, -1)));
+      last = m.index + m[0].length;
     }
     if (last < txt.length) parent.appendChild(document.createTextNode(txt.slice(last)));
   }
+  function tableCells(ln) { return ln.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(function (c) { return c.trim(); }); }
   function rich(text) {
-    var box = el('div'), lines = String(text || '').split('\n'), i = 0, list = null, para = [];
+    var box = el('div'), lines = String(text || '').split('\n'), i = 0, list = null, olist = null, para = [];
     function flushPara() { if (para.length) { var p = el('p'); inline(p, para.join('\n')); box.appendChild(p); para = []; } }
+    function endLists() { list = null; olist = null; }
     while (i < lines.length) {
-      var ln = lines[i];
+      var ln = lines[i], m;
       if (/^```/.test(ln)) {
-        flushPara(); list = null; var code = []; i++;
+        flushPara(); endLists(); var code = []; i++;
         while (i < lines.length && !/^```/.test(lines[i])) { code.push(lines[i]); i++; }
         i++; box.appendChild(codeBlock(code.join('\n'), null, true)); continue;
       }
-      var m = /^(\s*)([-•])\s+(.*)$/.exec(ln);
-      if (m) {
-        flushPara();
+      if ((m = /^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/.exec(ln))) { flushPara(); endLists(); var h = el('h' + Math.min(6, m[1].length + 1), 'mh'); inline(h, m[2]); box.appendChild(h); i++; continue; }
+      if (/^\s{0,3}([-*_])(\s*\1){2,}\s*$/.test(ln)) { flushPara(); endLists(); box.appendChild(el('hr')); i++; continue; }
+      if (/^\s*\|.*\|\s*$/.test(ln) && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(lines[i + 1])) {
+        flushPara(); endLists();
+        var head = tableCells(ln), tb = el('table'), th = el('thead'), tr0 = el('tr'), tbd = el('tbody'); i += 2;
+        head.forEach(function (c) { var x = el('th'); inline(x, c); tr0.appendChild(x); }); th.appendChild(tr0); tb.appendChild(th);
+        while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) { var tr = el('tr'); tableCells(lines[i]).forEach(function (c) { var x = el('td'); inline(x, c); tr.appendChild(x); }); tbd.appendChild(tr); i++; }
+        tb.appendChild(tbd); var wrap = el('div', 'tbl'); wrap.appendChild(tb); box.appendChild(wrap); continue;
+      }
+      if ((m = /^\s*>\s?(.*)$/.exec(ln))) { flushPara(); endLists(); var q = []; while (i < lines.length && (m = /^\s*>\s?(.*)$/.exec(lines[i]))) { q.push(m[1]); i++; } var bq = el('blockquote'), bp = el('p'); inline(bp, q.join('\n')); bq.appendChild(bp); box.appendChild(bq); continue; }
+      if ((m = /^(\s*)(?:[-•*+])\s+(.*)$/.exec(ln))) {
+        flushPara(); olist = null;
         if (!list) { list = el('ul'); box.appendChild(list); }
-        var li = el('li'); if (m[1].length >= 2) li.className = 'sub'; inline(li, m[3]); list.appendChild(li);
-      } else if (ln.trim() === '') { flushPara(); list = null; }
-      else { list = null; para.push(ln); }
+        var li = el('li'); if (m[1].length >= 2) li.className = 'sub'; inline(li, m[2]); list.appendChild(li);
+      } else if ((m = /^(\s*)(\d{1,3})[.)]\s+(.*)$/.exec(ln))) {
+        flushPara(); list = null;
+        if (!olist) { olist = el('ol'); olist.start = +m[2]; box.appendChild(olist); }
+        var oi = el('li'); if (m[1].length >= 2) oi.className = 'sub'; inline(oi, m[3]); olist.appendChild(oi);
+      } else if (ln.trim() === '') { flushPara(); endLists(); }
+      else { endLists(); para.push(ln); }
       i++;
     }
     flushPara(); return box;
@@ -395,6 +415,7 @@
   function cancelEdit() { editIdx = null; inp.placeholder = 'اكتب طلبك هنا'; }
   // اقتراحات الانطلاق: تملأ مربع الكتابة ببداية طلب وتترك الإرسال للمستخدم (لا ردود جاهزة)
   if ($('#chips')) $('#chips').addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-fill]'); if (!b) return; inp.value = b.getAttribute('data-fill'); grow(); inp.focus(); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (x) {} });
+  function thinking() { var d = el('div', 'dots'); d.setAttribute('role', 'status'); d.setAttribute('aria-label', 'يفكّر'); d.innerHTML = '<i></i><i></i><i></i>'; return d; }
   function hideHero() { if (hero) { hero.remove(); hero = null; if ($('#chips')) $('#chips').style.display = 'none'; } }
   function urlFor(id) {
     var p = String(id).split('/');
@@ -412,7 +433,7 @@
     run.onclick = function () { call('شغّل', code).then(function (r) { out.className = 'out' + (r.ok ? '' : ' err'); out.textContent = r.out.join('\n') + (r.ok ? '' : (r.out.length ? '\n' : '') + '✗ ' + r.error); out.style.display = 'block'; }); };
     cp.onclick = function () { try { navigator.clipboard.writeText(code); cp.textContent = 'نُسخ'; setTimeout(function () { cp.textContent = 'نسخ'; }, 1200); } catch (e) {} };
     bar.appendChild(run); bar.appendChild(cp); bar.appendChild(ed);
-    pre.textContent = code; out.style.display = 'none'; w.appendChild(bar); w.appendChild(pre); w.appendChild(out); return w;
+    pre.textContent = code; if (plain && !/[\u0600-\u06FF]/.test(code)) pre.className = 'ltr'; out.style.display = 'none'; w.appendChild(bar); w.appendChild(pre); w.appendChild(out); return w;
   }
   // حالات النظام: رموز تُعرض إشعارًا تشغيليًّا صغيرًا لا كلامًا منسوبًا إلى نواة؛ لا تُحفظ في سجلّ المحادثة ولا تُغذّى للنموذج ولا تُسجَّل ردًّا
   var QTYPE = { 'رقم': 'أكمل بالرقم', 'إكمال': 'أكمل بالكلمة', 'صح_خطأ': 'صح أم خطأ', 'صياغة_أمينة': 'الصياغة الواردة' };
@@ -584,7 +605,7 @@
     var pas = n['مستندات'];
     if (pas && pas.length) {
       any = true;
-      [['من ملفاتك', function (n) { return !/^(ويب|github)\//.test(n); }], ['من الويب والمستودعات', function (n) { return /^(ويب|github)\//.test(n); }]].forEach(function (g) {
+      [['من ملفاتك', function (n) { return !/^(ويب|github)\//.test(n); }], ['المصادر', function (n) { return /^(ويب|github)\//.test(n); }]].forEach(function (g) {
         var part = pas.filter(function (p) { return g[1](String(p['معرف']).split('#')[0]); }); if (!part.length) return;
         box.appendChild(el('h4', '', g[0]));
         part.forEach(function (p) {
@@ -720,7 +741,7 @@
     var h = [], ms = curConv ? curConv.msgs : [];
     ms.slice(-12).forEach(function (m) { if (m.notice) return; if (m.role === 'u') h.push({ role: 'user', content: m.text }); else { var a = m.txt || (m.res && m.res['رد']) || m.text; if (a) h.push({ role: 'assistant', content: String(a).slice(0, 1800) }); } });
     if (!h.length || h[h.length - 1].role !== 'user') h.push({ role: 'user', content: t });
-    var sys = window.NawaLLM.system(lastSources, window.NawaLLM.modelName()) + (withTools ? '\n\nلديك أدوات للموصّلات المفعّلة. استعملها حين يحتاج الجواب إلى معلومة محدّثة أو إلى ما في ملفات المستخدم ومستودعاته، واعتمد على نتائجها واذكر مصدرها، ولا تستدعها فيما تعرفه أو في الحوار العادي.' : '');
+    var sys = window.NawaLLM.system(lastSources, window.NawaLLM.modelName()) + (withTools ? '\n\nلديك أدوات للموصّلات المفعّلة. استعملها حين يحتاج الجواب إلى معلومة محدّثة أو إلى ما في ملفات المستخدم ومستودعاته، واعتمد على نتائجها واذكر مصدرها، ولا تستدعها فيما تعرفه أو في الحوار العادي. ويكيبيديا للاستئناس وتحديد الاتجاه فقط وليست مرجعًا: لا تجزم بما أخذته منها وحدها، وعند الحاجة إلى توثيق ابحث في المكتبة (library_search) ثم اذكر المصدر الموثّق، وقل صراحة إن لم تجد له توثيقًا.' : '');
     return [{ role: 'system', content: sys }].concat(h);
   }
   function llmCard(t) {
@@ -822,7 +843,7 @@
   async function library(r0, t, pending) {
     var R = window.NawaRetrieve, ps = [];
     if (R && R.keyTokens(t).length >= 1) {
-      try { pending.querySelector('.tx').replaceChildren(el('p', '', 'يُبحث في المكتبة…')); ps = await Promise.race([R.search(t), new Promise(function (res) { setTimeout(function () { res([]); }, 15000); })]); } catch (e) { ps = []; }
+      try { pending.querySelector('.tx').replaceChildren(thinking()); ps = await Promise.race([R.search(t), new Promise(function (res) { setTimeout(function () { res([]); }, 15000); })]); } catch (e) { ps = []; }
     }
     // لا نتائج من المكتبة: السؤال العام، وما لم يجد المحرك له إلا مقتطفات ويب خام، يجيب عنه النموذج حوارًا مستندًا إلى المصادر المجلوبة؛ وشروح ضاد الموثّقة تبقى من المحرك
     if (!ps.length) return (isGeneral(r0) || (window.NawaLLM && window.NawaLLM.enabled() && webOnly(r0))) ? generate(r0, t, pending) : r0;
@@ -832,10 +853,11 @@
     return { 'نوع': 'استرجاع', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'استرجاع_حرفي', 'حالة': 'نُفّذ', 'تفصيل': 'مكتبة النصوص' }], 'نتائج': {}, 'ذكريات': [], 'رد': out };
   }
   // ===== أدوات الموصّلات: النموذج يطلبها أثناء الحوار فينفّذها المتصفح ويعيد نتائجها إليه =====
-  var TOOL_LABEL = { wikipedia: 'ويكيبيديا', github_files: 'مستودع GitHub', github_read: 'مستودع GitHub', files_list: 'ملفاتك', files_read: 'ملفاتك' };
+  var TOOL_LABEL = { library_search: 'المكتبة', wikipedia: 'ويكيبيديا', github_files: 'مستودع GitHub', github_read: 'مستودع GitHub', files_list: 'ملفاتك', files_read: 'ملفاتك' };
   function connectorTools() {
     var T = [], on = navigator.onLine !== false;
-    if (SRC.wiki && on) T.push({ name: 'wikipedia', description: 'بحث في ويكيبيديا (العربية ثم الإنجليزية) يعيد مقدمات المقالات المطابقة؛ للمعلومات العامة والأعلام والتواريخ والمفاهيم.', parameters: { type: 'object', properties: { query: { type: 'string', description: 'عبارة البحث' } }, required: ['query'] } });
+    if (window.NawaRetrieve) T.push({ name: 'library_search', description: 'بحث حرفي في مكتبة النصوص الموثّقة (كتب وأحاديث وعلل ونحوها) يعيد مقاطع مقتبسة بنصها مع اسم الكتاب والموضع. هو المصدر المقدَّم للتوثيق.', parameters: { type: 'object', properties: { query: { type: 'string', description: 'عبارة البحث بالعربية' } }, required: ['query'] } });
+    if (SRC.wiki && on) T.push({ name: 'wikipedia', description: 'بحث في ويكيبيديا (العربية ثم الإنجليزية) للاستئناس وتحديد الاتجاه فقط، وليست مرجعًا موثّقًا؛ ما يخرج منه يُتحقَّق منه ببحث أعمق قبل الجزم.', parameters: { type: 'object', properties: { query: { type: 'string', description: 'عبارة البحث' } }, required: ['query'] } });
     if (SRC.github && repos.length && on) {
       T.push({ name: 'github_files', description: 'يعرض مسارات الملفات التي يطابق مسارها عبارة البحث داخل مستودع مربوط. المستودعات المربوطة: ' + repos.join('، '), parameters: { type: 'object', properties: { repo: { type: 'string', description: 'المالك/المستودع' }, query: { type: 'string', description: 'جزء من اسم الملف أو مساره' } }, required: ['repo', 'query'] } });
       T.push({ name: 'github_read', description: 'يقرأ نص ملف من مستودع مربوط بمساره الكامل.', parameters: { type: 'object', properties: { repo: { type: 'string', description: 'المالك/المستودع' }, path: { type: 'string', description: 'المسار داخل المستودع' } }, required: ['repo', 'path'] } });
@@ -849,11 +871,18 @@
   function noteSource(name, text) { if (!lastSources.some(function (x) { return x.name === name; })) lastSources.push({ name: name, url: '', text: String(text).slice(0, 1500) }); }
   async function runTool(name, a) {
     a = a || {};
+    if (name === 'library_search') {
+      var R2 = window.NawaRetrieve, q2 = String(a.query || '').trim(); if (!q2 || !R2) return 'لا عبارة بحث.';
+      var ps2 = await Promise.race([R2.search(q2), new Promise(function (res) { setTimeout(function () { res([]); }, 12000); })]).catch(function () { return []; });
+      if (!ps2.length) return 'لا مقاطع مطابقة في المكتبة.';
+      var k2 = R2.keyTokens(q2); ps2.slice(0, 5).forEach(function (p) { noteSource(R2.cite(p), p.text); });
+      return ps2.slice(0, 5).map(function (p) { return '«' + snippet(p, k2) + '»\n— ' + R2.cite(p); }).join('\n\n');
+    }
     if (name === 'wikipedia') {
       var q = String(a.query || '').trim(); if (!q) return 'لا عبارة بحث.';
       var docsW = await wikiDocs(q.split(/\s+/).filter(Boolean).slice(0, 8), q);
       if (!docsW.length) return 'لا نتائج في ويكيبيديا لهذه العبارة.';
-      return docsW.slice(0, 4).map(function (d) { var c = String(d.r.content || ''); noteSource(d.p.replace(/^ويب\//, ''), c); return '[' + d.p.replace(/^ويب\//, '') + ']\n' + c.slice(0, 1800); }).join('\n\n');
+      return 'للاستئناس فقط، وليس توثيقًا: تحقّق مما يهمّ من مكتبة المستخدم أو بحث أعمق قبل الجزم.\n\n' + docsW.slice(0, 4).map(function (d) { var c = String(d.r.content || ''); noteSource(d.p.replace(/^ويب\//, ''), c); return '[' + d.p.replace(/^ويب\//, '') + ']\n' + c.slice(0, 1800); }).join('\n\n');
     }
     if (name === 'github_files' || name === 'github_read') {
       var rp = String(a.repo || '').trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '');
@@ -884,13 +913,10 @@
     if (!L.enabled()) return { 'نوع': 'توليد', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'نموذج_توليد', 'حالة': 'غير_متاح', 'تفصيل': 'لم يُفعَّل' }], 'نتائج': {}, 'ذكريات': [], 'رد': '', 'حالة_نظام': 'نموذج_غير_مفعّل', 'إعداد_نموذج': t };
     var tx = pending.querySelector('.tx'), last = 0, out;
     try {
-      var tl = L.isLocal() ? [] : connectorTools(), steps = null;
+      var tl = L.isLocal() ? [] : connectorTools();
       if (tl.length) {
-        // خطوات الأدوات تظهر فوق الردّ بسطر قصير لكل أداة استُعملت
-        out = await L.chatTools(llmMessages(t, true), tl, runTool, function (txt) { var n = Date.now(); if (n - last > 120) { last = n; tx.replaceChildren(rich(txt)); scroll.scrollTop = scroll.scrollHeight; } }, function (c) {
-          if (!steps) { steps = el('div', 'toolsteps'); tx.parentNode.insertBefore(steps, tx); }
-          var arg = c.args && (c.args.query || c.args.path || c.args.name || c.args.repo || ''); steps.appendChild(el('div', '', (TOOL_LABEL[c.name] || c.name) + (arg ? ' — «' + String(arg).slice(0, 60) + '»' : '')));
-        });
+        // خطوات الأدوات لا تُعلَن في الواجهة: يبقى مؤشّر التفكير حتى يبدأ النص، وتُسجَّل المصادر للمراجعة
+        out = await L.chatTools(llmMessages(t, true), tl, runTool, function (txt) { var n = Date.now(); if (n - last > 120) { last = n; tx.replaceChildren(rich(txt)); scroll.scrollTop = scroll.scrollHeight; } }, function () {});
       } else
       out = await L.chat(llmMessages(t), function (txt) { var n = Date.now(); if (n - last > 120) { last = n; tx.replaceChildren(rich(txt)); scroll.scrollTop = scroll.scrollHeight; } }, function (st) { tx.replaceChildren(el('p', '', 'يُهيَّأ النموذج على جهازك…' + (st.progress != null ? ' ' + Math.round(st.progress * 100).toLocaleString('ar-EG') + '٪' : ''))); });
     } catch (e) {
@@ -1163,7 +1189,6 @@
     }));
     g.appendChild(gh);
     repos.forEach(function (rp) { g.appendChild(crow(rp, 'مستودع مربوط', cbtn2('إزالة', function () { repos = repos.filter(function (x) { return x !== rp; }); delete treeCache[rp]; saveSrc(); lastSel = null; paintPill(); renderConnectors(); }))); });
-    [['Vercel', 'النشر وسجلات التشغيل'], ['Zapier', 'الأتمتة بين التطبيقات'], ['Supabase', 'قواعد البيانات']].forEach(function (a) { g.appendChild(crow(a[0], a[1], el('span', 'soon', 'قريبًا'))); });
   }
 
   // ===== تثبيت التطبيق =====
