@@ -58,7 +58,7 @@
   ready.then(restoreDocs, function () {});
 
   // ===== ملفات المستخدم (تُحفظ في المتصفح فقط) =====
-  var docs = {}, idb = null, queue = Promise.resolve();
+  var docs = {}, attached = {}, idb = null, queue = Promise.resolve();
   function openDB() {
     return new Promise(function (res) {
       try { var r = indexedDB.open('nawa', 2); r.onupgradeneeded = function () { var d = r.result; if (!d.objectStoreNames.contains('docs')) d.createObjectStore('docs', { keyPath: 'name' }); if (!d.objectStoreNames.contains('handles')) d.createObjectStore('handles', { keyPath: 'name' }); }; r.onsuccess = function () { res(r.result); }; r.onerror = function () { res(null); }; } catch (e) { res(null); }
@@ -271,6 +271,7 @@
     docs[k] = { name: name, mode: mode, state: 'busy', size: file.size }; renderDocs();
     queue = queue.then(function () {
       return window.NawaFiles.read(file).then(function (r) {
+        if (mode === 'attach' && r && typeof r.content === 'string') attached[name] = r.content.slice(0, 600000);
         return sendDoc(name, r, mode);
       }).then(function (res) { docs[k] = { name: name, mode: mode, state: 'ok', chunks: res['مقاطع'], size: file.size }; },
         function (err) {
@@ -281,6 +282,7 @@
   }
   function removeDoc(k) {
     var d = docs[k]; if (!d) return;
+    if (d.mode === 'attach') delete attached[d.name];
     delete docs[k]; renderDocs();
     if (d.mode === 'link') { delete linked[d.name]; delete rcache[d.name]; syncLinked(); return; }
     queue = queue.then(function () { return call('إزالة_مرفق', d.name).catch(function () {}); });
@@ -732,7 +734,7 @@
     if (r['نوع'] === 'حوار' || r['نوع'] === 'خارج_النطاق' || r['نوع'] === 'إحالة' || r['نوع'] === 'دراسة_نص' || r['نوع'] === '') return true;
     // مهام لغوية عامة يؤديها نموذج التوليد أفضل مما تؤديه المحركات: تلخيص واختصار وتحليل لنص مكتوب في الرسالة (لا ملف مرفق)، وخطة مركبة لا تحمل جوابًا، وسؤال تعلّم عام
     if (r['نوع'] === 'خطة_مركبة' || r['نوع'] === 'سؤال_لغة') return true;
-    if ((r['نوع'] === 'تلخيص' || r['نوع'] === 'اختصار' || r['نوع'] === 'تحليل_ملف') && !hasAttached()) return true;
+    if ((r['نوع'] === 'تلخيص' || r['نوع'] === 'اختصار' || r['نوع'] === 'تحليل_ملف') && (!hasAttached() || (window.NawaLLM && window.NawaLLM.enabled() && !window.NawaLLM.isLocal() && Object.keys(attached).length))) return true;
     // لا محرك أنتج شيئًا (ردّ فارغ ولا نتائج بنيوية ولا حالة): السؤال للتوليد
     var n = r['نتائج'] || {};
     return !String(r['رد'] || '').trim() && !n['حالة'] && !hasData(r);
@@ -741,7 +743,7 @@
     var h = [], ms = curConv ? curConv.msgs : [];
     ms.slice(-12).forEach(function (m) { if (m.notice) return; if (m.role === 'u') h.push({ role: 'user', content: m.text }); else { var a = m.txt || (m.res && m.res['رد']) || m.text; if (a) h.push({ role: 'assistant', content: String(a).slice(0, 1800) }); } });
     if (!h.length || h[h.length - 1].role !== 'user') h.push({ role: 'user', content: t });
-    var sys = window.NawaLLM.system(lastSources, window.NawaLLM.modelName()) + (withTools ? '\n\nلديك أدوات للموصّلات المفعّلة. استعملها حين يحتاج الجواب إلى معلومة محدّثة أو إلى ما في ملفات المستخدم ومستودعاته، واعتمد على نتائجها واذكر مصدرها، ولا تستدعها فيما تعرفه أو في الحوار العادي. للتشكيل والفقه والصرف والمصحف أدوات متخصصة هي المرجع: استعملها ولا تجب من ذاكرتك، وانقل نصوصها كما هي مع نسبتها. ويكيبيديا للاستئناس وتحديد الاتجاه فقط وليست مرجعًا: لا تجزم بما أخذته منها وحدها، وعند الحاجة إلى توثيق ابحث في المكتبة (library_search) ثم اذكر المصدر الموثّق، وقل صراحة إن لم تجد له توثيقًا.' : '');
+    var sys = window.NawaLLM.system(lastSources, window.NawaLLM.modelName()) + (withTools && Object.keys(attached).length ? '\n\nأرفق المستخدم الملفات: ' + Object.keys(attached).slice(0, 10).join('، ') + '. للعمل عليها (تلخيص، تحليل، ترجمة، تدقيق) اقرأها بـ attachments_read أولًا ثم أجب من نصها.' : '') + (withTools ? '\n\nلديك أدوات للموصّلات المفعّلة. استعملها حين يحتاج الجواب إلى معلومة محدّثة أو إلى ما في ملفات المستخدم ومستودعاته، واعتمد على نتائجها واذكر مصدرها، ولا تستدعها فيما تعرفه أو في الحوار العادي. للتشكيل والفقه والصرف والمصحف أدوات متخصصة هي المرجع: استعملها ولا تجب من ذاكرتك، وانقل نصوصها كما هي مع نسبتها. ويكيبيديا للاستئناس وتحديد الاتجاه فقط وليست مرجعًا: لا تجزم بما أخذته منها وحدها، وعند الحاجة إلى توثيق ابحث في المكتبة (library_search) ثم اذكر المصدر الموثّق، وقل صراحة إن لم تجد له توثيقًا.' : '');
     return [{ role: 'system', content: sys }].concat(h);
   }
   function llmCard(t) {
@@ -853,7 +855,7 @@
     return { 'نوع': 'استرجاع', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'استرجاع_حرفي', 'حالة': 'نُفّذ', 'تفصيل': 'مكتبة النصوص' }], 'نتائج': {}, 'ذكريات': [], 'رد': out };
   }
   // ===== أدوات الموصّلات: النموذج يطلبها أثناء الحوار فينفّذها المتصفح ويعيد نتائجها إليه =====
-  var TOOL_LABEL = { library_search: 'المكتبة', diacritize: 'المشكّل', fiqh_search: 'الفقه', morph_analyze: 'الصرف', quran_lookup: 'المصحف', wikipedia: 'ويكيبيديا', github_files: 'مستودع GitHub', github_read: 'مستودع GitHub', files_list: 'ملفاتك', files_read: 'ملفاتك' };
+  var TOOL_LABEL = { attachments_list: 'المرفقات', attachments_read: 'المرفقات', library_search: 'المكتبة', diacritize: 'المشكّل', fiqh_search: 'الفقه', morph_analyze: 'الصرف', quran_lookup: 'المصحف', wikipedia: 'ويكيبيديا', github_files: 'مستودع GitHub', github_read: 'مستودع GitHub', files_list: 'ملفاتك', files_read: 'ملفاتك' };
   function connectorTools() {
     var T = [], on = navigator.onLine !== false;
     if (window.NawaDia) T.push({ name: 'diacritize', description: 'تشكيل نص عربي بالمشكّل العصبي المدرَّب لدينا (الحد ٦٠٠ حرف). استعمله حين يطلب المستخدم تشكيل نص ولا تشكّل من عندك.', parameters: { type: 'object', properties: { text: { type: 'string', description: 'النص العربي المراد تشكيله' } }, required: ['text'] } });
@@ -865,6 +867,10 @@
     if (SRC.github && repos.length && on) {
       T.push({ name: 'github_files', description: 'يعرض مسارات الملفات التي يطابق مسارها عبارة البحث داخل مستودع مربوط. المستودعات المربوطة: ' + repos.join('، '), parameters: { type: 'object', properties: { repo: { type: 'string', description: 'المالك/المستودع' }, query: { type: 'string', description: 'جزء من اسم الملف أو مساره' } }, required: ['repo', 'query'] } });
       T.push({ name: 'github_read', description: 'يقرأ نص ملف من مستودع مربوط بمساره الكامل.', parameters: { type: 'object', properties: { repo: { type: 'string', description: 'المالك/المستودع' }, path: { type: 'string', description: 'المسار داخل المستودع' } }, required: ['repo', 'path'] } });
+    }
+    if (Object.keys(attached).length) {
+      T.push({ name: 'attachments_list', description: 'يعرض أسماء الملفات التي أرفقها المستخدم في هذه المحادثة وأطوالها.' });
+      T.push({ name: 'attachments_read', description: 'يقرأ نص ملف أرفقه المستخدم باسمه، ويمكن طلب جزء منه بالموضع. للتلخيص والتحليل والترجمة والتدقيق على الملف.', parameters: { type: 'object', properties: { name: { type: 'string', description: 'اسم الملف كما يعرضه attachments_list' }, from: { type: 'integer', description: 'موضع البداية بالحرف (اختياري)' } }, required: ['name'] } });
     }
     if (SRC.files && Object.keys(linked).length) {
       T.push({ name: 'files_list', description: 'يعرض أسماء الملفات التي ربطها المستخدم بالتطبيق.' });
@@ -913,6 +919,13 @@
       var txt = await tget('https://raw.githubusercontent.com/' + rp + '/HEAD/' + pth2.split('/').map(encodeURIComponent).join('/'));
       noteSource('github/' + rp + '/' + pth2, txt); return txt.slice(0, 6000) + (txt.length > 6000 ? '\n… (اقتُطع؛ الطول ' + txt.length + ' حرفًا)' : '');
     }
+    if (name === 'attachments_list') { var an = Object.keys(attached); return an.length ? an.map(function (k) { return k + ' (' + attached[k].length + ' حرفًا)'; }).join('\n') : 'لا مرفقات.'; }
+    if (name === 'attachments_read') {
+      var q3 = String(a.name || ''), k3 = attached[q3] !== undefined ? q3 : Object.keys(attached).filter(function (k) { return k.split('/').pop() === q3 || k.indexOf(q3) >= 0; })[0];
+      if (k3 === undefined) return 'لا مرفق بهذا الاسم. استعمل attachments_list.';
+      var f3 = Math.max(0, +a.from || 0), b3 = attached[k3];
+      return b3.slice(f3, f3 + 8000) + (b3.length > f3 + 8000 ? '\n… (يتبع؛ الطول ' + b3.length + ' حرفًا، استعمل from=' + (f3 + 8000) + ')' : '');
+    }
     if (name === 'files_list') { var ns = Object.keys(linked); return ns.length ? ns.slice(0, 80).join('\n') + (ns.length > 80 ? '\n… و' + (ns.length - 80) + ' آخر' : '') : 'لا ملفات مربوطة.'; }
     if (name === 'files_read') {
       var nm = String(a.name || ''), key = linked[nm] ? nm : Object.keys(linked).filter(function (k) { return k.split('/').pop() === nm || k.indexOf(nm) >= 0; })[0];
@@ -924,7 +937,7 @@
     return 'أداة غير معروفة.';
   }
   // نتائج المحرك تُنقل إلى ردّ التوليد إلا مقتطفات الويب الخام: وجودها يجعل الواجهة تعرض بطاقة المصدر بدل نصّ الجواب
-  function genResults(r) { var n = Object.assign({}, (r && r['نتائج']) || {}); if (webOnly(r)) delete n['مستندات']; return n; }
+  function genResults(r) { if (r && (r['نوع'] === 'تحليل_ملف' || r['نوع'] === 'تلخيص' || r['نوع'] === 'اختصار')) return {}; var n = Object.assign({}, (r && r['نتائج']) || {}); if (webOnly(r)) delete n['مستندات']; return n; }
   async function generate(r, t, pending) {
     var L = window.NawaLLM;
     if (!L.enabled()) return { 'نوع': 'توليد', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'نموذج_توليد', 'حالة': 'غير_متاح', 'تفصيل': 'لم يُفعَّل' }], 'نتائج': {}, 'ذكريات': [], 'رد': '', 'حالة_نظام': 'نموذج_غير_مفعّل', 'إعداد_نموذج': t };

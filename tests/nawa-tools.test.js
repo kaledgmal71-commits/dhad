@@ -47,5 +47,16 @@ srv.listen(0, async () => {
   // رفض الخدمة لتعريف الأدوات (400): يُجاب الحوار بلا أدوات
   o = await run(null, 'اشرح لي من هو الخوارزمي', body => body.tools ? { status: 400, contentType: 'application/json', body: JSON.stringify({ ok: false, error: 'bad' }) } : { status: 200, contentType: 'text/plain;charset=utf-8', body: 'جواب بلا أدوات.' });
   ck(reqs.length >= 2 && reqs[0].tools && !reqs[reqs.length - 1].tools && /جواب بلا أدوات/.test(o.tx), 'رفض الأدوات بـ400: إعادة المحاولة بلا أدوات: ' + o.tx.slice(0, 50));
+  // الملف المرفق: يقرؤه النموذج بأداته ويلخّصه (لا المحرك المحلي)
+  { const p = await b.newPage(); reqs.length = 0;
+    await p.route(/^(?!http:\/\/localhost)/, r => r.abort());
+    await p.route('**/api/chat', r => { const body = JSON.parse(r.request().postData()); reqs.push(body); r.fulfill(body.messages.some(m => m.role === 'tool') ? { status: 200, contentType: 'text/plain;charset=utf-8', body: 'ملخص: الملف عن الخوارزمي.' } : { status: 200, contentType: 'text/plain;charset=utf-8', body: '\u0001' + JSON.stringify([{ name: 'attachments_read', args: { name: 'ملاحظات.txt' }, sig: 'S' }]) }); });
+    await p.goto('http://localhost:' + port + '/nawa/', { waitUntil: 'load' }); await p.waitForTimeout(700);
+    await p.setInputFiles('#fileIn', { name: 'ملاحظات.txt', mimeType: 'text/plain', buffer: Buffer.from('نص تجريبي فريد ٧٧١ عن الخوارزمي وكتاب الجبر') }); await p.waitForTimeout(2500);
+    await p.fill('textarea', 'لخّص الملف المرفق'); await p.keyboard.press('Enter'); await p.waitForTimeout(5000);
+    const tx = await p.evaluate(() => [...document.querySelectorAll('.tx')].map(x => x.innerText).join(' ¦ '));
+    ck(reqs[0] && reqs[0].tools && reqs[0].tools.some(t => t.name === 'attachments_read'), 'أداة المرفقات تصل النموذج');
+    ck(reqs.some(x => x.messages.some(m => m.role === 'tool' && m.name === 'attachments_read' && /٧٧١/.test(m.content))), 'نص الملف المرفق يصل النموذج عبر الأداة');
+    ck(/ملخص: الملف عن الخوارزمي/.test(tx), 'الملخّص من النموذج يظهر: ' + tx.slice(0, 80) + ' reqs=' + reqs.length + ' body=' + (await p.evaluate(() => /ملخص: الملف/.test(document.body.innerText)))); await p.close(); }
   console.log(fail ? 'فشل ' + fail : 'نجح'); await b.close(); srv.close(); process.exit(fail ? 1 : 0);
 });
