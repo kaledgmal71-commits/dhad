@@ -14,11 +14,24 @@
   function isLocal() { return !!(cfg && cfg.mode === 'local'); }
   function modelName() { return isLocal() ? LOCAL.light.label : 'Gemini'; }
   // يعيد {text, calls}: النص المبثوث، وطلبات الأدوات إن أرسلها الوسيط بعد الفاصل \u0001 في آخر البث
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   async function chatCloud(messages, onTok, tools) {
     var body = { messages: messages.map(function (x) { var o = { role: x.role, content: x.content }; if (x.calls) o.calls = x.calls; if (x.name) o.name = x.name; return o; }) };
     if (tools && tools.length) body.tools = tools;
-    var r = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
-    if (!r.ok) { var e = ''; try { e = (await r.json()).error; } catch (x) { e = ''; } if (r.status === 404) e = 'nokey'; if (e === 'nokey' || e === 'quota') cloud = 'dead'; throw new Error('cloud:' + (e || r.status)); }
+    // أعطال الخدمة المجانية عابرة وتأتي دفعات (ازدحام، حصة لحظية): تُعاد المحاولة مرتين بفاصل قبل أن يُعدّ الطلب فاشلًا؛ والرفض النهائي (لا مفتاح، طلب مرفوض، حدّ الاستخدام) لا يُعاد
+    var r = null, err = 'net', waits = [0, 1500, 4000];
+    for (var a = 0; a < waits.length; a++) {
+      if (waits[a]) await wait(waits[a]);
+      try { r = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); } catch (x) { r = null; err = 'net'; continue; }
+      if (r.ok) break;
+      var e = ''; try { e = (await r.json()).error; } catch (x) { e = ''; }
+      if (r.status === 404) e = 'nokey';
+      if (e === 'nokey') cloud = 'dead';
+      err = e || String(r.status);
+      if (!/^(upstream|quota|net|5\d\d)$/.test(err)) break;
+      r = null;
+    }
+    if (!r || !r.ok) throw new Error('cloud:' + err);
     var rd = r.body.getReader(), dec = new TextDecoder(), acc = '';
     for (;;) { var c = await rd.read(); if (c.done) break; acc += dec.decode(c.value, { stream: true }); onTok(acc.split('\u0001')[0]); }
     var parts = acc.split('\u0001'), calls = [];

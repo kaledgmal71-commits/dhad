@@ -71,8 +71,7 @@ function valid(b) {
 // نقاط الاتصال لكل مفتاح: واجهة جيميناي (استوديو) أولًا، ثم Vertex للمفاتيح التي تبدأ بـ AQ.
 function endpoints(model, k) {
   const g = { u: "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":streamGenerateContent?alt=sse", h: { "x-goog-api-key": k } };
-  if (!/^AQ\./.test(k)) return [g];
-  return [g, { u: "https://aiplatform.googleapis.com/v1/publishers/google/models/" + model + ":streamGenerateContent?alt=sse&key=" + encodeURIComponent(k), h: {} }];
+  return [g]; // نقطة Vertex ترفض هذه المفاتيح بـ 403: حُذفت لأنها تضيّع محاولة لكل نموذج
 }
 async function open(body, fetchFn, tmo) {
   const ks = keys(); if (!ks.length) return { err: "nokey" };
@@ -82,7 +81,10 @@ async function open(body, fetchFn, tmo) {
     const ac = new AbortController(), tm = setTimeout(() => ac.abort(), tmo || +process.env.CHAT_TIMEOUT_MS || 9000);
     try { return await fetchFn(ep.u, { method: "POST", signal: ac.signal, headers: Object.assign({ "content-type": "application/json" }, ep.h), body: JSON.stringify(b) }); } catch (e) { return null; } finally { clearTimeout(tm); }
   }
+  // سقف زمني للمحاولات كلها: بعده يعيد الوسيط الفشل سريعًا ليعيد المتصفح المحاولة، بدل أن ينتظر الزائر عشرين ثانية ثم يرى الخطأ
+  const t0 = Date.now(), CAP = +process.env.CHAT_CAP_MS || 12000;
   for (const model of MODELS) for (const k of ks) for (const ep of endpoints(model, k)) {
+    if (Date.now() - t0 > CAP) { why.push("سقف الزمن"); return { err: last, why: why.slice(0, 6) }; }
     let r = await once(ep, body);
     // بعض النماذج الخفيفة ترفض thinkingConfig (400): تُعاد المحاولة مرة بدونه قبل الانتقال إلى التالي
     if (r && r.status === 400 && body.generationConfig && body.generationConfig.thinkingConfig) {
@@ -123,7 +125,7 @@ module.exports = async (req, res, fetchFn) => {
   const body = typeof req.body === "string" ? (() => { try { return JSON.parse(req.body); } catch (e) { return null; } })() : req.body;
   if (!valid(body)) return res.status(400).json({ ok: false, error: "bad" });
   const o = await open(toGemini(body.messages, { tools: body.tools }), fetchFn);
-  if (o.err) return res.status(o.err === "nokey" || o.err === "quota" ? 503 : o.err === "bad" ? 400 : 502).json({ ok: false, error: o.err });
+  if (o.err) return res.status(o.err === "nokey" || o.err === "quota" ? 503 : o.err === "bad" ? 400 : 502).json({ ok: false, error: o.err, why: o.why || null });
   res.status(200); res.setHeader("content-type", "text/plain; charset=utf-8"); res.setHeader("cache-control", "no-store");
   const dec = new TextDecoder(); let buf = ""; const calls = [];
   try {
