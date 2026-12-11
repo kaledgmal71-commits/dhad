@@ -46,7 +46,7 @@
     for (var step = 0; step < STEPS; step++) {
       var o;
       // رفض الأدوات من الخدمة (400 أو عطل) لا يعطّل الحوار: تُعاد المحاولة مرة بلا أدوات
-      try { o = await chatCloud(ms, onTok, step < STEPS - 1 ? tools : null); } catch (e) { if (step === 0 && /^cloud:(bad|upstream|400|502)$/.test(String(e && e.message))) o = await chatCloud(ms, onTok, null); else throw e; }
+      try { o = await chatCloud(ms, onTok, step < STEPS - 1 ? tools : null); } catch (e) { if (step === 0 && /^cloud:(bad|400)$/.test(String(e && e.message))) o = await chatCloud(ms, onTok, null); else throw e; }
       if (!o.calls.length) return o.text;
       ms.push({ role: 'assistant', content: o.text || '', calls: o.calls });
       for (var i = 0; i < o.calls.length; i++) {

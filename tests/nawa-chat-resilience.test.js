@@ -27,7 +27,7 @@ srv.listen(0, async () => {
   await p.close();
   ({ p, seen } = await open([{ status: 503, err: 'quota' }, { status: 503, err: 'quota' }, { status: 503, err: 'quota' }, { status: 200, body: 'عاد الشات.' }]));
   t = await say(p, 'مرحبا', 9000);
-  ck(/فشل/.test(t), 'بعد استنفاد المحاولات يظهر الفشل القابل للإعادة: ' + t.slice(0, 80));
+  ck(/تعذّر إكمال الرد/.test(t), 'بعد استنفاد المحاولات يظهر الفشل القابل للإعادة: ' + t.slice(0, 80));
   t = await say(p, 'كيف حالك؟', 5000);
   ck(/عاد الشات/.test(t) && !/نموذج مفتوح الأوزان على جهازك/.test(t), 'الحصة اللحظية لا تعطّل الشات في الصفحة: ' + t.slice(0, 120));
   await p.close();
