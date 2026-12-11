@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T11:21:41Z",
+ "updated": "2026-12-11T11:24:43Z",
  "totals": {
   "docs": 45251495,
   "chars": 133104756513,
@@ -327,29 +327,9 @@
   }
  ],
  "prep": {
-  "fineweb2_arb": {
-   "raw": 45,
-   "prepared": 45,
-   "docs": 16450734,
-   "chars": 47124989767,
-   "morph_cov": 0.1768,
-   "diacritic_ratio": 0.0055
-  },
   "openiti": {
    "raw": 9,
    "prepared": 9
-  },
-  "c4_ar": {
-   "raw": 45,
-   "prepared": 45,
-   "docs": 14779386,
-   "chars": 44035723231,
-   "morph_cov": 0.1609,
-   "diacritic_ratio": 0.0063
-  },
-  "wikipedia_ar": {
-   "raw": 4,
-   "prepared": 4
   },
   "wikisource_ar": {
    "raw": 1,
@@ -359,9 +339,29 @@
    "raw": 4,
    "prepared": 4
   },
+  "wikipedia_ar": {
+   "raw": 4,
+   "prepared": 4
+  },
+  "fineweb2_arb": {
+   "raw": 45,
+   "prepared": 45,
+   "docs": 16450734,
+   "chars": 47124989767,
+   "morph_cov": 0.1768,
+   "diacritic_ratio": 0.0055
+  },
   "fineweb2_arz": {
    "raw": 2,
    "prepared": 2
+  },
+  "c4_ar": {
+   "raw": 45,
+   "prepared": 45,
+   "docs": 14779386,
+   "chars": 44035723231,
+   "morph_cov": 0.1609,
+   "diacritic_ratio": 0.0063
   }
  },
  "workers": []
