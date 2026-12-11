@@ -1,0 +1,32 @@
+[
+ {
+  "title": "CAFE: Cost-efficient Agentic Explanation of SAE Features via Stagnation-aware Early Stopping",
+  "why_for_us": "يساعد في تحسين قابلية تفسير النماذج اللغوية الكبيرة عبر فهم ميزاتها، مما يقلل تكلفة التدريب والضبط.",
+  "action": "استخدام تقنيات التفسير لضبط أداء النموذج في فهم النصوص الشرعية المعقدة.",
+  "url": "https://huggingface.co/papers/2612.17119"
+ },
+ {
+  "title": "Multi-LoRA Training: Synchronization Is All Devices Don't Need",
+  "why_for_us": "يوفر وسيلة فعالة لضبط النماذج (Fine-tuning) باستخدام موارد حوسبية أقل عبر تزامن أكثر كفاءة.",
+  "action": "تطبيق تقنية Multi-LoRA لتدريب نماذج فرعية متخصصة في علوم الحديث والشريعة على موارد محدودة.",
+  "url": "https://huggingface.co/papers/2612.15016"
+ },
+ {
+  "title": "Perdura: The Model Decides, the Runtime Keeps State",
+  "why_for_us": "يعزز من قدرة الوكلاء (Agents) على إدارة الحالة والسياق، وهو أمر حيوي للإجابة على المسائل الشرعية المتسلسلة.",
+  "action": "دمج إطار عمل Perdura لتحسين ذاكرة الوكيل في تتبع الأدلة الشرعية عبر المحادثات الطويلة.",
+  "url": "https://huggingface.co/papers/2612.05288"
+ },
+ {
+  "title": "Proof or Hack? Hacks are Contagious, Intelligence is Less So",
+  "why_for_us": "دراسة هامة حول قدرات الذكاء الاصطناعي ومخاطر الهلوسة أو الثغرات، مما يهم في دقة النقل الشرعي.",
+  "action": "تحليل النتائج لتعزيز آليات التحقق من الإسناد وتقليل الهلوسة في مخرجات المشروع.",
+  "url": "https://huggingface.co/papers/2612.15466"
+ },
+ {
+  "title": "Can Coding Agents Build Search Engines?",
+  "why_for_us": "يستعرض قدرة الوكلاء على بناء أنظمة استرجاع المعلومات، وهو ما يحتاجه المشروع للبحث في قواعد بيانات الحديث.",
+  "action": "دراسة منهجية الوكلاء البرمجية لتطوير محرك بحث متخصص في أمهات الكتب الشرعية.",
+  "url": "https://huggingface.co/papers/2612.16984"
+ }
+]

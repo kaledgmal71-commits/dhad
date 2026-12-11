@@ -1,0 +1,46 @@
+{
+ "item": "حسم الغموض: السابع/الثامن، الاشتقاق من اسم، و/ي",
+ "status": "⬜ يحسمها معجم الجذور",
+ "queries": [
+  "Arabic root extraction morphology",
+  "derivation from nouns Arabic",
+  "computational morphology Arabic roots"
+ ],
+ "items": [
+  {
+   "title": "Rashidbm/pysarf",
+   "why_for_us": "يوفر محركاً برمجياً لتحليل الصرف العربي، مما يساعد في استخراج الجذور وتحديد الأوزان بدقة تقنية.",
+   "first_step": "تثبيت المكتبة عبر pip واستخدام وظيفة الاستخراج (root extraction) على عينة من النصوص الشرعية.",
+   "risk": "قد تواجه المكتبة صعوبة في التعامل مع المفردات التراثية النادرة أو السياقات النحوية المعقدة.",
+   "url": "https://github.com/Rashidbm/pysarf"
+  },
+  {
+   "title": "arabic-digital-humanities/root-extraction-validation-data",
+   "why_for_us": "بيانات مرجعية أساسية لتقييم دقة خوارزميات استخراج الجذور، مما يضمن موثوقية النتائج في مشروع ضاد.",
+   "first_step": "تحميل مجموعة البيانات ومقارنة مخرجات نموذجنا الحالي بالنتائج الموثقة فيها.",
+   "risk": "حجم البيانات قد لا يغطي كافة الظواهر الصرفية الفريدة في النصوص اللغوية المتقدمة.",
+   "url": "https://github.com/arabic-digital-humanities/root-extraction-validation-data"
+  },
+  {
+   "title": "forzagreen/ar-conjugation",
+   "why_for_us": "قاعدة بيانات ضخمة وموثقة لتصريف الأفعال، تخدم بناء نظام دقيق للتحويل الصرفي.",
+   "first_step": "تحويل ملفات JSON الخاصة بالجداول إلى هيكل بيانات متوافق مع محرك ضاد.",
+   "risk": "الاكتفاء بـ 462 نموذجاً قد لا يستوعب الأفعال الشاذة أو اللهجات الملحقة بالنصوص.",
+   "url": "https://github.com/forzagreen/ar-conjugation"
+  },
+  {
+   "title": "xZiAd01/arabic-morphology-wordnet-linkage",
+   "why_for_us": "يربط بين الصرف العربي والشبكة الدلالية (WordNet)، مما يسهل فهم المعاني المرتبطة بالجذور.",
+   "first_step": "دراسة آلية الربط بين الصيغ الصرفية والمفاهيم الإنجليزية المقابلة.",
+   "risk": "الاعتماد على WordNet الإنجليزية قد يؤدي إلى فقدان الفروق الدلالية الدقيقة في اللغة العربية.",
+   "url": "https://github.com/xZiAd01/arabic-morphology-wordnet-linkage"
+  },
+  {
+   "title": "ahmadmdabit/Linguistics",
+   "why_for_us": "مكتبة متخصصة للأداء العالي، ضرورية لمعالجة النصوص الشرعية الضخمة وفهرستها.",
+   "first_step": "دمج المكتبة في خط المعالجة (pipeline) الخاص بمشروع ضاد لاختبار سرعة استخراج الجذور.",
+   "risk": "تتطلب بيئة تشغيل .NET، مما قد يخلق تعارضاً مع البنية التحتية البرمجية الحالية.",
+   "url": "https://github.com/ahmadmdabit/Linguistics"
+  }
+ ]
+}
