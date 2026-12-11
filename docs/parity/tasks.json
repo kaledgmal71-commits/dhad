@@ -63,7 +63,7 @@
     "site/assets/nawa.js",
     "site/assets/nawa.llm.js"
    ],
-   "how": "نص خطأ بشري («تعذّر إكمال الرد») وزر «حاول مجددًا» داخل الرسالة؛ والرجوع بلا أدوات يقتصر على الرفض 400 لا الأعطال العابرة (يوفّر ١١ ثانية)",
+   "how": "ملاحظة الخطأ تقول «تعذّر إكمال الرد» وتحوي بداخلها زرًّا نصّه «حاول مجددًا» يعيد آخر طلب (بمنطق زر الإعادة ذاته rt: editIdx = uidx; inp.value = t; go())؛ والرجوع بلا أدوات في nawa.llm.js يقتصر على cloud:400",
    "anchors": [
     [
      "site/assets/nawa.llm.js",
@@ -72,6 +72,14 @@
     [
      "site/assets/nawa.js",
      "'فشل_التوليد'"
+    ],
+    [
+     "site/assets/nawa.js",
+     "function noteEl"
+    ],
+    [
+     "site/assets/nawa.js",
+     "ibtn\\(IC.retry"
     ]
    ]
   },

@@ -28,8 +28,5 @@ jobs:
       - name: المهمة
         run: python3 tools/agent/selfdev.py out 2>&1 | tee /tmp/selfdev.log
         env: { PYTHONIOENCODING: utf-8, PARITY_OUT: /tmp/after.json, TASK: '${{ github.event.inputs.task }}', MAX_CALLS: '3' }
-      - name: حفظ السجل
-        run: |
-          cd out
-          git config user.name nawa-agent; git config user.email nawa-agent@users.noreply.github.com
-          git add agent && (git diff --cached --quiet || git commit -qm "selfdev: سجل" && git pull -q --rebase origin builder-results && git push -q origin HEAD:builder-results) || true
+      - name: حفظ المخرجات
+        run: bash tools/agent/save_results.sh "selfdev: سجل"
