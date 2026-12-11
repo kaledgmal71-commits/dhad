@@ -29,4 +29,5 @@ jobs:
         run: python3 tools/agent/selfdev.py out 2>&1 | tee /tmp/selfdev.log
         env: { PYTHONIOENCODING: utf-8, PARITY_OUT: /tmp/after.json, TASK: '${{ github.event.inputs.task }}', MAX_CALLS: '3' }
       - name: حفظ المخرجات
-        run: bash tools/agent/save_results.sh "selfdev: سجل"
+        run: |
+          bash tools/agent/save_results.sh "selfdev: سجل"

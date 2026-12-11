@@ -24,4 +24,5 @@ jobs:
         run: python3 tools/agent/agent.py out 2>&1 | tee /tmp/agent.log
         env: { PYTHONIOENCODING: utf-8 }
       - name: حفظ المخرجات
-        run: bash tools/agent/save_results.sh "agent: مخرجات دورية"
+        run: |
+          bash tools/agent/save_results.sh "agent: مخرجات دورية"
