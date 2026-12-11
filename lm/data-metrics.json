@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T11:52:29Z",
+ "updated": "2026-12-11T11:55:37Z",
  "totals": {
   "docs": 45251495,
   "chars": 133104756513,
@@ -339,6 +339,10 @@
    "morph_cov": 0.1609,
    "diacritic_ratio": 0.0063
   },
+  "wikipedia_arz": {
+   "raw": 4,
+   "prepared": 4
+  },
   "fineweb2_arb": {
    "raw": 45,
    "prepared": 45,
@@ -352,10 +356,6 @@
    "prepared": 2
   },
   "wikipedia_ar": {
-   "raw": 4,
-   "prepared": 4
-  },
-  "wikipedia_arz": {
    "raw": 4,
    "prepared": 4
   },
