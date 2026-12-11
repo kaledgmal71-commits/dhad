@@ -1,0 +1,517 @@
+{
+ "sourceNote": "بنود مستخلصة من معرفتي بواجهة Claude (لا من لقطة حيّة لها في هذه البيئة)؛ كل بند فعلٌ قابل للفحص لا وصف انطباعي. تتقدّم عليها قواعد المستخدم: لا إعلان بحث، وأضافات نواة تبقى.",
+ "tokens": {
+  "light": {
+   "bg": "#FAF9F5",
+   "text": "#141413",
+   "surface": "#F0EEE6",
+   "border": "#E8E6DC",
+   "accent": "#C15F3C"
+  },
+  "dark": {
+   "bg": "#262624",
+   "text": "#FAF9F5",
+   "surface": "#30302E",
+   "border": "#3D3D3A",
+   "accent": "#D97757"
+  },
+  "radius": {
+   "composer": "≥16px",
+   "bubble": "≥12px"
+  },
+  "columns": {
+   "conversation": "600–860px"
+  },
+  "fonts": {
+   "answer": "حجم ≥16px وارتفاع سطر ≥1.6",
+   "ui": "sans"
+  }
+ },
+ "distinctive": [
+  "مبدّل الطبقتين نواة/ضاد",
+  "نطاق البحث (الاثنان)",
+  "شيفرة: تشغيل وفتح في المحرر",
+  "المسار (محركات نواة)",
+  "تشكيل وفقه ومصحف ومكتبة موثّقة كأدوات",
+  "وسم الاستئناس لنتائج الويب"
+ ],
+ "items": [
+  {
+   "id": "L01",
+   "area": "تخطيط",
+   "prio": "P0",
+   "kind": "function",
+   "claude": "شريط جانبي قابل للطي: محادثة جديدة، بحث، الأخيرة، المشاريع، الآثار، قائمة المستخدم أسفله؛ زر إخفاء/إظهاره ظاهر",
+   "probe": "sidebar_toggle",
+   "group": "G1"
+  },
+  {
+   "id": "L02",
+   "area": "تخطيط",
+   "prio": "P0",
+   "kind": "visual",
+   "claude": "على الهاتف يصير الشريط درجًا يُفتح بزر القائمة ويُغلق بالنقر خارجه",
+   "probe": "sidebar_mobile",
+   "group": "G1"
+  },
+  {
+   "id": "L03",
+   "area": "تخطيط",
+   "prio": "P0",
+   "kind": "visual",
+   "claude": "عمود المحادثة في الوسط بعرض بين ٦٠٠ و٨٦٠ بكسل لا يمتد على كل الشاشة",
+   "probe": "column_width",
+   "group": "G1"
+  },
+  {
+   "id": "L04",
+   "area": "تخطيط",
+   "prio": "P0",
+   "kind": "visual",
+   "claude": "الشاشة الفارغة: تحية متغيرة بالوقت، ومربع الكتابة في وسط الشاشة رأسيًا لا أسفلها",
+   "probe": "empty_center",
+   "group": "G1"
+  },
+  {
+   "id": "L05",
+   "area": "تخطيط",
+   "prio": "P2",
+   "kind": "visual",
+   "claude": "التحية تتغير بالوقت (صباح/مساء) وتحمل اسم المستخدم إن عُرف",
+   "probe": "greeting_time",
+   "group": "G1"
+  },
+  {
+   "id": "L06",
+   "area": "تخطيط",
+   "prio": "P0",
+   "kind": "visual",
+   "claude": "ألوان دافئة: خلفية #FAF9F5 ونص #141413 وتمييز طوبي؛ ووضع داكن #262624",
+   "probe": "palette",
+   "group": "G1"
+  },
+  {
+   "id": "L07",
+   "area": "تخطيط",
+   "prio": "P1",
+   "kind": "visual",
+   "claude": "نص الإجابة بحجم ١٦+ وارتفاع سطر ≥١٫٦ ويُقرأ بلا ازدحام",
+   "probe": "answer_type",
+   "group": "G2"
+  },
+  {
+   "id": "L08",
+   "area": "تخطيط",
+   "prio": "P1",
+   "kind": "visual",
+   "claude": "رأس المحادثة: عنوانها بقائمة (إعادة تسمية، تمييز بنجمة، حذف، نقل لمشروع) وزر مشاركة",
+   "probe": "conv_title",
+   "group": "G6"
+  },
+  {
+   "id": "C01",
+   "area": "مربع الكتابة",
+   "prio": "P0",
+   "kind": "visual",
+   "claude": "بطاقة مستديرة (نصف قطر ≥١٦) تنمو بالكتابة، أسفلها شريط أدوات",
+   "probe": "composer_radius",
+   "group": "G1"
+  },
+  {
+   "id": "C02",
+   "area": "مربع الكتابة",
+   "prio": "P0",
+   "kind": "function",
+   "claude": "يتمدد بحسب الأسطر حتى حدّ ثم يمرّر",
+   "probe": "composer_autogrow",
+   "group": "G1"
+  },
+  {
+   "id": "C03",
+   "area": "مربع الكتابة",
+   "prio": "P0",
+   "kind": "function",
+   "claude": "زر الإرسال معطّل والمربع فارغ، ومفعّل بلون التمييز عند الكتابة",
+   "probe": "send_disabled",
+   "group": "G1"
+  },
+  {
+   "id": "C04",
+   "area": "مربع الكتابة",
+   "prio": "P0",
+   "kind": "function",
+   "claude": "أثناء التوليد يصير زر الإرسال زر إيقاف يقطع البث",
+   "probe": "stop_button",
+   "group": "G3"
+  },
+  {
+   "id": "C05",
+   "area": "مربع الكتابة",
+   "prio": "P0",
+   "kind": "function",
+   "claude": "Enter يرسل وShift+Enter سطر جديد",
+   "probe": "enter_keys",
+   "group": "G1"
+  },
+  {
+   "id": "C06",
+   "area": "مربع الكتابة",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "قائمة + : إضافة ملفات وصور، موصّلات، بحث الويب، بحث معمّق، أسلوب الرد",
+   "probe": "plus_menu",
+   "group": "G4"
+  },
+  {
+   "id": "C07",
+   "area": "مربع الكتابة",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "منتقي النموذج داخل المربع (نموذج/سرعة)",
+   "probe": "model_selector",
+   "group": "G4"
+  },
+  {
+   "id": "C08",
+   "area": "مربع الكتابة",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "إملاء صوتي بزر ميكروفون",
+   "probe": "voice_input",
+   "group": "G9"
+  },
+  {
+   "id": "C09",
+   "area": "مربع الكتابة",
+   "prio": "P0",
+   "kind": "function",
+   "claude": "اقتراحات تحت المربع تملؤه ولا ترسل، وتختفي بعد البدء",
+   "probe": "chips",
+   "group": "G1"
+  },
+  {
+   "id": "C10",
+   "area": "مربع الكتابة",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "المرفقات رقائق فوق المربع بزر إزالة ومعاينة؛ السحب والإفلات يعرض طبقة إفلات؛ لصق الصور",
+   "probe": "attach_chip",
+   "group": "G5"
+  },
+  {
+   "id": "C11",
+   "area": "مربع الكتابة",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "سحب ملف فوق الصفحة يظهر طبقة «أفلت الملفات هنا»",
+   "probe": "dragdrop",
+   "group": "G5"
+  },
+  {
+   "id": "M01",
+   "area": "الرسائل",
+   "prio": "P0",
+   "kind": "visual",
+   "claude": "رسالة المستخدم فقاعة بخلفية خفيفة وحواف مستديرة؛ الإجابة بلا فقاعة",
+   "probe": "bubbles",
+   "group": "G2"
+  },
+  {
+   "id": "M02",
+   "area": "الرسائل",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "تحويم على رسالة المستخدم: تعديل ونسخ",
+   "probe": "user_actions",
+   "group": "G2"
+  },
+  {
+   "id": "M03",
+   "area": "الرسائل",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "تعديل رسالة يفرّع نسخة جديدة ومنقّل «‹ ٢/٢ ›» بين الإصدارات",
+   "probe": "branch_nav",
+   "group": "G6"
+  },
+  {
+   "id": "M04",
+   "area": "الرسائل",
+   "prio": "P0",
+   "kind": "function",
+   "claude": "أسفل الإجابة: نسخ، إعجاب، عدم إعجاب، إعادة المحاولة",
+   "probe": "assistant_actions",
+   "group": "G2"
+  },
+  {
+   "id": "M05",
+   "area": "الرسائل",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "زر مشاركة المحادثة برابط عام لقطة ثابتة",
+   "probe": "share_btn",
+   "group": "G6"
+  },
+  {
+   "id": "M06",
+   "area": "الرسائل",
+   "prio": "P0",
+   "kind": "function",
+   "claude": "ماركداون كامل: عناوين وقوائم وجداول واقتباس وروابط وشيفرة",
+   "probe": "markdown",
+   "group": "G2"
+  },
+  {
+   "id": "M07",
+   "area": "الرسائل",
+   "prio": "P0",
+   "kind": "function",
+   "claude": "كتلة الشيفرة: شريط باللغة وزر نسخ",
+   "probe": "code_header",
+   "group": "G2"
+  },
+  {
+   "id": "M08",
+   "area": "الرسائل",
+   "prio": "P0",
+   "kind": "function",
+   "claude": "مؤشر الكتابة أثناء الانتظار ثم بثّ تدريجي",
+   "probe": "typing_dots",
+   "group": "G3"
+  },
+  {
+   "id": "M09",
+   "area": "الرسائل",
+   "prio": "P0",
+   "kind": "function",
+   "claude": "خطأ التوليد: رسالة واضحة وزر «حاول مجددًا» داخلها، لا نص مبهم",
+   "probe": "error_retry",
+   "group": "G3"
+  },
+  {
+   "id": "M10",
+   "area": "الرسائل",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "زر «النزول للأسفل» عند الابتعاد عن آخر الرسائل",
+   "probe": "scroll_btn",
+   "group": "G3"
+  },
+  {
+   "id": "M11",
+   "area": "الرسائل",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "مصادر الإجابة قائمة قابلة للطي بعد الجواب بروابط تُفتح في تبويب جديد",
+   "probe": "sources_fold",
+   "group": null
+  },
+  {
+   "id": "M12",
+   "area": "الرسائل",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "الآثار: مستند أو تطبيق يولّده الجواب يظهر في لوحة جانبية بإصدارات ونسخ وتنزيل",
+   "probe": "artifacts_panel",
+   "group": null
+  },
+  {
+   "id": "M13",
+   "area": "الرسائل",
+   "prio": "P2",
+   "kind": "function",
+   "claude": "قائمة «إعادة المحاولة» بخيارات (أطول، أقصر، بنموذج آخر)",
+   "probe": "retry_menu",
+   "group": "G6"
+  },
+  {
+   "id": "S01",
+   "area": "الشريط الجانبي",
+   "prio": "P0",
+   "kind": "function",
+   "claude": "الأخيرة: عند التحويم زر ⋯ بقائمة (تمييز، إعادة تسمية، نقل، حذف)",
+   "probe": "recents_menu",
+   "group": "G6"
+  },
+  {
+   "id": "S02",
+   "area": "الشريط الجانبي",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "بحث في المحادثات يرشّح القائمة أثناء الكتابة",
+   "probe": "recents_search",
+   "group": "G6"
+  },
+  {
+   "id": "S03",
+   "area": "الشريط الجانبي",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "اختصارات: Ctrl+Shift+O محادثة جديدة، Ctrl+K بحث، Ctrl+Shift+S الشريط",
+   "probe": "shortcuts",
+   "group": "G7"
+  },
+  {
+   "id": "S04",
+   "area": "الشريط الجانبي",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "المشاريع: صفحة قائمة وإنشاء مشروع بتعليمات وملفات معرفة",
+   "probe": "projects_page",
+   "group": "G8"
+  },
+  {
+   "id": "S05",
+   "area": "الشريط الجانبي",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "الآثار: معرض لكل ما ولّدته",
+   "probe": "artifacts_page",
+   "group": "G8"
+  },
+  {
+   "id": "S06",
+   "area": "الشريط الجانبي",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "المهارات: قائمة تُفعَّل وتُعطَّل",
+   "probe": "skills_page",
+   "group": "G8"
+  },
+  {
+   "id": "S07",
+   "area": "الشريط الجانبي",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "محادثة مؤقتة: مؤشر ظاهر أنها لا تُحفظ",
+   "probe": "temp_chat",
+   "group": "G8"
+  },
+  {
+   "id": "S08",
+   "area": "الشريط الجانبي",
+   "prio": "P0",
+   "kind": "function",
+   "claude": "قائمة المستخدم أسفل الشريط: الحساب، الإعدادات، اللغة، المساعدة، الخروج",
+   "probe": "user_menu",
+   "group": "G9"
+  },
+  {
+   "id": "T01",
+   "area": "الإعدادات",
+   "prio": "P0",
+   "kind": "function",
+   "claude": "نافذة إعدادات بأقسام (عام، القدرات، الموصّلات، الخصوصية، الاستخدام)",
+   "probe": "settings_sections",
+   "group": "G9"
+  },
+  {
+   "id": "T02",
+   "area": "الإعدادات",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "المظهر: فاتح/داكن/تلقائي وخط القراءة",
+   "probe": "settings_appearance",
+   "group": "G9"
+  },
+  {
+   "id": "T03",
+   "area": "الإعدادات",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "تعليمات مخصصة وتفضيلات شخصية",
+   "probe": "custom_instructions",
+   "group": "G9"
+  },
+  {
+   "id": "T04",
+   "area": "الإعدادات",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "الذاكرة: عرض وتحرير وحذف ما حُفظ",
+   "probe": "memory_ui",
+   "group": "G9"
+  },
+  {
+   "id": "T05",
+   "area": "الإعدادات",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "تصدير البيانات وحذف المحادثات كلها",
+   "probe": "export_delete",
+   "group": "G9"
+  },
+  {
+   "id": "K01",
+   "area": "الموصّلات",
+   "prio": "P0",
+   "kind": "function",
+   "claude": "نافذة الموصّلات: قائمة بحالة كل موصّل وزر اتصال/فصل",
+   "probe": "connectors_dialog",
+   "group": "G10"
+  },
+  {
+   "id": "K02",
+   "area": "الموصّلات",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "صلاحية لكل أداة: دائمًا/اسأل/ارفض",
+   "probe": "connector_perms",
+   "group": "G10"
+  },
+  {
+   "id": "K03",
+   "area": "الموصّلات",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "بحث الويب كخيار يُشغَّل ويُطفأ",
+   "probe": "websearch_toggle",
+   "group": "G4"
+  },
+  {
+   "id": "K04",
+   "area": "الموصّلات",
+   "prio": "P2",
+   "kind": "function",
+   "claude": "بحث معمّق (Research) بخطة وتقرير مرجعي",
+   "probe": "research_mode",
+   "group": "G10"
+  },
+  {
+   "id": "A01",
+   "area": "إتاحة",
+   "prio": "P0",
+   "kind": "visual",
+   "claude": "كل زر له اسم يقرؤه قارئ الشاشة",
+   "probe": "aria_names",
+   "group": "G11"
+  },
+  {
+   "id": "A02",
+   "area": "إتاحة",
+   "prio": "P1",
+   "kind": "visual",
+   "claude": "منطقة حيّة aria-live للبثّ وحلقة تركيز ظاهرة",
+   "probe": "live_focus",
+   "group": "G11"
+  },
+  {
+   "id": "A03",
+   "area": "أداء",
+   "prio": "P0",
+   "kind": "function",
+   "claude": "أول رد ظاهر خلال ثانيتين من الإرسال",
+   "probe": "first_response",
+   "group": "G3"
+  },
+  {
+   "id": "A04",
+   "area": "أداء",
+   "prio": "P1",
+   "kind": "function",
+   "claude": "يعمل كتطبيق (manifest) وبلا اتصال بعد أول زيارة",
+   "probe": "pwa",
+   "group": "G11"
+  }
+ ]
+}

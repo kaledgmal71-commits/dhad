@@ -1,0 +1,35 @@
+name: nawa-selfdev
+# التطوير الذاتي: نواة تنفّذ مهام طابور المطابقة تحت إشراف المنسّق. الناتج فرع nawa-dev/* للمراجعة فقط؛ لا كتابة في main.
+on:
+  schedule:
+    - cron: '40 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      task: { description: 'مهمة بعينها (اختياري)', required: false }
+permissions:
+  contents: write
+  id-token: write
+concurrency:
+  group: nawa-selfdev
+  cancel-in-progress: false
+jobs:
+  dev:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/checkout@v4
+        with: { ref: builder-results, path: out }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: متصفح الفحص
+        run: npm i --no-save playwright >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+      - name: المهمة
+        run: python3 tools/agent/selfdev.py out 2>&1 | tee /tmp/selfdev.log
+        env: { PYTHONIOENCODING: utf-8, PARITY_OUT: /tmp/after.json, TASK: '${{ github.event.inputs.task }}', MAX_CALLS: '3' }
+      - name: حفظ السجل
+        run: |
+          cd out
+          git config user.name nawa-agent; git config user.email nawa-agent@users.noreply.github.com
+          git add agent && (git diff --cached --quiet || git commit -qm "selfdev: سجل" && git pull -q --rebase origin builder-results && git push -q origin HEAD:builder-results) || true
