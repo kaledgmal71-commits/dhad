@@ -546,7 +546,24 @@
    "station": "train"
   }
  },
- "running": null,
+ "running": {
+  "id": "L3-train",
+  "workflow": "train.yml",
+  "inputs": {
+   "preset": "base",
+   "hours": "3",
+   "muon": "1",
+   "sft": "grounded",
+   "init_repo": "kaledgmal/nawa-L2",
+   "hf_repo": "kaledgmal/nawa-L3"
+  },
+  "ladder": {
+   "level": 3,
+   "station": "train"
+  },
+  "dispatched": "2026-12-11T23:00:31Z",
+  "tries": 1
+ },
  "fails": 15,
  "ladder": {
   "level": 3,
