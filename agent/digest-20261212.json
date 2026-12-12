@@ -1,32 +1,32 @@
 [
  {
-  "title": "Preserving Task Principles in Recursive Self-Play",
-  "why_for_us": "يساعدنا في تطوير منهجية تدريب ذاتي للنموذج الشرعي لتحسين جودة الإجابات الفقهية دون الحاجة لبيانات ضخمة.",
-  "action": "استكشاف تقنية توليد المهام التكرارية لتعزيز دقة استنباط الأحكام.",
-  "url": "https://huggingface.co/papers/2612.14114"
- },
- {
   "title": "KTransformers-FineTune: Beyond Offload with Layout-Aware and Schedule-Optimized Heterogeneous MoE Fine-Tuning",
-  "why_for_us": "يوفر تقنيات لتقليل تكلفة ضبط النماذج الضخمة محليًا، مما يخدم توجهنا في استخدام موارد مجانية.",
-  "action": "استخدام خوارزميات تحسين الذاكرة والجدولة لضبط النماذج على أجهزة محدودة الموارد.",
+  "why_for_us": "يساعدنا في تقليل تكلفة ضبط النماذج الضخمة محليًّا بموارد محدودة.",
+  "action": "دراسة تقنيات توزيع الأعباء لتحسين كفاءة تدريب نموذج 'ضاد'.",
   "url": "https://huggingface.co/papers/2612.13730"
  },
  {
-  "title": "B-MEM: Belief-Grounded Procedural Knowledge Use for LLM Agents",
-  "why_for_us": "يدعم بناء وكلاء ذكاء اصطناعي قادرين على استخدام المعرفة الإجرائية (مثل قواعد الفقه والأصول) بشكل موثوق.",
-  "action": "دمج قواعد الاستدلال الفقهي ضمن ذاكرة الوكيل لتقليل الهلوسة.",
-  "url": "https://huggingface.co/papers/2612.16400"
- },
- {
   "title": "Towards Trustworthy Change Captioning: A Semantic-Guided Framework for Hallucination Suppression in Remote Sensing Images",
-  "why_for_us": "يقدم إطار عمل للحد من الهلوسة عبر التوجيه الدلالي، وهو أمر حيوي لضبط دقة الإسناد في النصوص الشرعية.",
-  "action": "دراسة آلية التوجيه الدلالي لتطبيقها في التحقق من صحة النصوص والمنقولات.",
+  "why_for_us": "يقدم منهجية للحد من الهلوسة، وهو أمر حيوي لدقة الاستنباط الشرعي.",
+  "action": "استلهام تقنيات التوجيه الدلالي لتطوير آلية تقييم الموثوقية في إجابات النموذج.",
   "url": "https://huggingface.co/papers/2612.16118"
  },
  {
+  "title": "B-MEM: Belief-Grounded Procedural Knowledge Use for LLM Agents",
+  "why_for_us": "يدعم بناء وكلاء قادرين على استخدام المعرفة الإجرائية، مما يفيد في أتمتة الخطوات المنهجية للبحث الفقهي.",
+  "action": "تجربة دمج الذاكرة الإجرائية لتعزيز قدرة الوكلاء على استرجاع المنهجيات العلمية.",
+  "url": "https://huggingface.co/papers/2612.16400"
+ },
+ {
+  "title": "Preserving Task Principles in Recursive Self-Play",
+  "why_for_us": "يوفر إطارًا لتحسين النماذج ذاتيًّا مع الحفاظ على المبادئ الأساسية، وهو ما يضمن التزام النموذج بالضوابط الشرعية.",
+  "action": "تطبيق مبدأ الحفاظ على المبادئ في عمليات التوليد الذاتي للبيانات التعليمية.",
+  "url": "https://huggingface.co/papers/2612.14114"
+ },
+ {
   "title": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
-  "why_for_us": "يساعدنا في استخراج المعارف الكامنة في النماذج اللغوية التي قد لا تظهر في الاستجابات المباشرة.",
-  "action": "تطوير أدوات لاستخراج واستغلال المعرفة الشرعية المخزنة ضمن أوزان النماذج الأساسية.",
+  "why_for_us": "يساعد في استخراج المعرفة الكامنة التي قد لا يعبر عنها النموذج بوضوح، مما يثري جودة الإجابات الشرعية.",
+  "action": "تحليل الطبقات الكامنة لاستخراج واستغلال المعارف الشرعية المخزنة في النموذج.",
   "url": "https://huggingface.co/papers/2612.17246"
  }
 ]

@@ -38,3 +38,7 @@
 {"task": "research", "ok": true, "item": "ش٧", "n": 5, "cands": 18, "at": "2026-12-12T05:53:35.203947Z"}
 {"task": "corpus", "ok": true, "class": "عام", "n": 20, "at": "2026-12-12T05:53:37.477885Z"}
 {"task": "inbox", "ok": true, "at": "2026-12-12T05:53:37.478095Z"}
+{"task": "digest", "ok": true, "n": 5, "at": "2026-12-12T22:13:49.462108Z"}
+{"task": "research", "ok": true, "item": "ش١٣", "n": 5, "cands": 10, "at": "2026-12-12T22:13:55.502286Z"}
+{"task": "corpus", "ok": true, "class": "نحو_وإعراب", "n": 20, "at": "2026-12-12T22:13:57.061915Z"}
+{"task": "inbox", "ok": true, "at": "2026-12-12T22:13:57.062172Z"}
