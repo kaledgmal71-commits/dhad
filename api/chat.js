@@ -77,20 +77,21 @@ async function open(body, fetchFn, tmo) {
   const ks = keys(); if (!ks.length) return { err: "nokey" };
   let last = "quota", why = [];
   // محاولة واحدة بمهلة لوصول أول رد فقط (لا تقطع البث بعد بدئه): نموذج بطيء ينتقل منه إلى التالي بدل أن ينتظر المستخدم نصف دقيقة
-  async function once(ep, b) {
-    const ac = new AbortController(), tm = setTimeout(() => ac.abort(), tmo || +process.env.CHAT_TIMEOUT_MS || 9000);
+  async function once(ep, b, ms) {
+    const ac = new AbortController(), tm = setTimeout(() => ac.abort(), ms || tmo || 7000);
     try { return await fetchFn(ep.u, { method: "POST", signal: ac.signal, headers: Object.assign({ "content-type": "application/json" }, ep.h), body: JSON.stringify(b) }); } catch (e) { return null; } finally { clearTimeout(tm); }
   }
   // سقف زمني للمحاولات كلها: بعده يعيد الوسيط الفشل سريعًا ليعيد المتصفح المحاولة، بدل أن ينتظر الزائر عشرين ثانية ثم يرى الخطأ
-  const t0 = Date.now(), CAP = +process.env.CHAT_CAP_MS || 12000;
+  const t0 = Date.now(), CAP = +process.env.CHAT_CAP_MS || 10000;
   for (const model of MODELS) for (const k of ks) for (const ep of endpoints(model, k)) {
-    if (Date.now() - t0 > CAP) { why.push("سقف الزمن"); return { err: last, why: why.slice(0, 6) }; }
-    let r = await once(ep, body);
+    const rem = CAP - (Date.now() - t0);
+    if (rem < 2500) { why.push("سقف الزمن"); return { err: last, why: why.slice(0, 6) }; }
+    let r = await once(ep, body, Math.min(+process.env.CHAT_TIMEOUT_MS || 7000, rem));
     // بعض النماذج الخفيفة ترفض thinkingConfig (400): تُعاد المحاولة مرة بدونه قبل الانتقال إلى التالي
     if (r && r.status === 400 && body.generationConfig && body.generationConfig.thinkingConfig) {
       try { why.push(model.slice(-8) + " 400→بلا thinking"); await r.text(); } catch (e) { /* */ }
       const g = Object.assign({}, body.generationConfig); delete g.thinkingConfig;
-      r = await once(ep, Object.assign({}, body, { generationConfig: g }));
+      r = await once(ep, Object.assign({}, body, { generationConfig: g }), Math.min(7000, Math.max(2500, CAP - (Date.now() - t0))));
     }
     if (!r) { last = "net"; continue; }
     if (r.ok && r.body) return { r };

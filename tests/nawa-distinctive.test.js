@@ -12,7 +12,7 @@ srv.listen(0, async () => {
   await p.goto('http://localhost:' + srv.address().port + '/nawa/', { waitUntil: 'load' }); await p.waitForTimeout(900);
   ck(await p.evaluate(() => document.querySelectorAll('.layers .ly,.ly').length >= 2), 'مبدّل الطبقتين نواة/ضاد');
   ck(await p.evaluate(() => !!document.querySelector('.modepill')), 'نطاق البحث (الاثنان)');
-  await p.fill('#in', 'مرحبا'); await p.keyboard.press('Enter'); await p.waitForTimeout(2500);
+  await p.fill('#in', 'مرحبا'); await p.keyboard.press('Enter'); for (let i = 0; i < 40; i++) { await p.waitForTimeout(250); if (await p.evaluate(() => /شغّل/.test(document.querySelector('#col').innerText))) break; } await p.waitForTimeout(300);
   const t = await p.evaluate(() => document.querySelector('#col').innerText);
   ck(/شغّل/.test(t) && /افتح في المحرر/.test(t), 'كتلة الشيفرة: تشغيل وفتح في المحرر');
   ck(/المسار/.test(t), 'زر المسار (محركات نواة)');
