@@ -39,7 +39,7 @@ def verify(task, guard):
         if c: return False, 'فشل اختبار %s: %s' % (t, o[-250:])
     return True, 'نجحت بنود المهمة (%d) ولا تراجع في %d بندًا، وكل الاختبارات' % (len(task['items']), len(guard))
 def main():
-    q = json.load(open('tools/agent/queue.json', encoding='utf-8')); open_ids = {t['id'] for t in q['tasks']}; tries = attempts()
+    q = json.load(open(os.environ.get('QUEUE', 'tools/agent/queue.json'), encoding='utf-8')); open_ids = {t['id'] for t in q['tasks']}; tries = attempts()
     want = os.environ.get('TASK')
     ready = [t for t in q['tasks'] if t.get('anchors') and not (set(t['deps']) & open_ids) and tries.get(t['id'], 0) < 3 and (not want or t['id'] == want)]
     if not ready: return logline({'task': None, 'result': 'لا مهمة جاهزة قابلة للتنفيذ الآلي (تبعيات مفتوحة أو بلا مراسٍ أو استُنفدت المحاولات)'})
