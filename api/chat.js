@@ -68,7 +68,7 @@ function valid(b) {
   return n <= MAX_CHARS && (last === "user" || last === "tool");
 }
 // ========== مزوّد Groq (احتياطي ومتبادل مع جيميناي؛ واجهة متوافقة مع OpenAI) ==========
-const GROQ_MODELS = (process.env.GROQ_MODELS || "llama-3.3-70b-versatile,llama-3.1-8b-instant").split(",");
+const GROQ_MODELS = (process.env.GROQ_MODELS || "openai/gpt-oss-120b,openai/gpt-oss-20b").split(",");
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 function gkeys() { return [process.env.GROQ_API_KEY, process.env.GROQ_API_KEY_2].filter(Boolean); }
 function lc(x) { if (Array.isArray(x)) return x.map(lc); if (x && typeof x === "object") { const o = {}; for (const k of Object.keys(x)) o[k] = k === "type" && typeof x[k] === "string" ? x[k].toLowerCase() : lc(x[k]); return o; } return x; }
@@ -120,7 +120,7 @@ async function open(body, fetchFn, tmo, qbody, forced) {
     const rem = CAP - (Date.now() - t0);
     if (rem < 1500) { why.push("سقف الزمن"); return { err: last, why: why.slice(0, 6) }; }
     const ep = a.p === "g" ? { u: "https://generativelanguage.googleapis.com/v1beta/models/" + a.m + ":streamGenerateContent?alt=sse", h: { "x-goog-api-key": k } } : { u: GROQ_URL, h: { authorization: "Bearer " + k } };
-    const pay = a.p === "g" ? body : Object.assign({}, qbody, { model: a.m });
+    const pay = a.p === "g" ? body : Object.assign({}, qbody, { model: a.m }, /^openai\/gpt-oss/.test(a.m) ? { reasoning_effort: "low", include_reasoning: false } : {}); // نماذج الاستدلال: جهد منخفض بلا بثّ التفكير ليصل الجواب سريعًا
     let r = await once(ep, pay, Math.min(per, rem));
     // بعض النماذج الخفيفة ترفض thinkingConfig (400): تُعاد المحاولة مرة بدونه قبل الانتقال إلى التالي
     if (a.p === "g" && r && r.status === 400 && body.generationConfig && body.generationConfig.thinkingConfig) {

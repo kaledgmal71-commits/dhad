@@ -21,6 +21,9 @@ const msgs = [{ role: "system", content: "س" }, { role: "user", content: "مر�
   let outs = []; for (let i = 0; i < 4; i++) { const r = R(); await h({ method: "POST", headers: { "x-forwarded-for": "10.0.0." + i }, body: { messages: msgs } }, r, fx); outs.push(r.out); }
   ck(hits.g === 2 && hits.q === 2, "تناوب بين المزوّدين (" + hits.g + "/" + hits.q + ")");
   ck(outs.every(o => /ردّ-/.test(o)), "الردّ يصل من أي مزوّد");
+  // نماذج Groq المجانية الحالية (gpt-oss): جهد استدلال منخفض بلا بثّ التفكير
+  let sent = null; await h({ method: "POST", headers: { "x-forwarded-for": "10.0.0.99" }, body: { messages: msgs } }, R(), async (u, o) => { if (/groq/.test(u)) { sent = JSON.parse(o.body); return sseQ("ok"); } return { ok: false, status: 503, text: async () => "x" }; });
+  ck(sent && /^openai\/gpt-oss/.test(sent.model) && sent.reasoning_effort === "low" && sent.include_reasoning === false, "طلب Groq: نموذج gpt-oss بجهد منخفض بلا تفكير مبثوث (" + (sent && sent.model) + ")");
   // سقوط أحد المزوّدين: ينتقل الطلب إلى الآخر
   let r = R(); await h({ method: "POST", headers: { "x-forwarded-for": "10.0.1.1" }, body: { messages: msgs } }, r, async u => /groq/.test(u) ? { ok: false, status: 429, text: async () => "quota gsk_TESTSECRET123" } : sseG("من-جيميناي"));
   ck(/من-جيميناي/.test(r.out), "رفض Groq بحصة: ينتقل إلى جيميناي");
