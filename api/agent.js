@@ -28,13 +28,9 @@ module.exports = async (req, res, fetchFn) => {
   const b = typeof req.body === "string" ? (() => { try { return JSON.parse(req.body); } catch (e) { return null; } })() : req.body;
   if (!b || typeof b.prompt !== "string" || !b.prompt || b.prompt.length > 60000) return res.status(400).json({ ok: false, error: "bad" });
   const msgs = (b.system ? [{ role: "system", content: String(b.system).slice(0, 20000) }] : []).concat([{ role: "user", content: b.prompt }]);
-  const o = await chat.open(chat.toGemini(msgs, { maxOutputTokens: Math.min(+b.maxTokens || 4000, 8000), json: !!b.json, search: !!b.search, temperature: b.temperature }), fetchFn, 60000);
+  const o = await chat.open2(msgs, { maxOutputTokens: Math.min(+b.maxTokens || 4000, 8000), json: !!b.json, search: !!b.search, temperature: b.temperature }, fetchFn, 60000);
   if (o.err) return res.status(o.err === "quota" || o.err === "nokey" ? 503 : 502).json({ ok: false, error: o.err, why: o.why || null });
-  const dec = new TextDecoder(); let buf = "", text = "";
-  for await (const chunk of o.r.body) {
-    buf += dec.decode(chunk, { stream: true }); let i;
-    while ((i = buf.indexOf("\n")) >= 0) { const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (!line.startsWith("data:")) continue; try { const j = JSON.parse(line.slice(5)); for (const p of ((((j.candidates || [])[0] || {}).content || {}).parts || [])) if (p.text) text += p.text; } catch (e) { /* سطر ناقص */ } }
-  }
+  let text = ""; await chat.pump(o, t => { text += t; });
   return res.status(200).json({ ok: true, text });
 };
 module.exports.verify = verify;
