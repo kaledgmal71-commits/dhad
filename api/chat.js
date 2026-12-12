@@ -83,7 +83,8 @@ async function open(body, fetchFn, tmo) {
   }
   // سقف زمني للمحاولات كلها: بعده يعيد الوسيط الفشل سريعًا ليعيد المتصفح المحاولة، بدل أن ينتظر الزائر عشرين ثانية ثم يرى الخطأ
   const t0 = Date.now(), CAP = +process.env.CHAT_CAP_MS || 10000;
-  for (const model of MODELS) for (const k of ks) for (const ep of endpoints(model, k)) {
+  // النموذج الأول هو السريع غالبًا وتعلّقه عارض: يُعاد عليه مرة قبل بديلَين بطيئين أو محدودَي الحصة
+  for (const model of [MODELS[0]].concat(MODELS)) for (const k of ks) for (const ep of endpoints(model, k)) {
     const rem = CAP - (Date.now() - t0);
     if (rem < 1500) { why.push("سقف الزمن"); return { err: last, why: why.slice(0, 6) }; }
     let r = await once(ep, body, Math.min(+process.env.CHAT_TIMEOUT_MS || 3500, rem));

@@ -16,6 +16,9 @@ srv.listen(0, async () => {
     await p.route('**/api/chat', r => { const body = JSON.parse(r.request().postData()); reqs.push(body); r.fulfill(fn(body)); });
     await p.goto('http://localhost:' + port + '/nawa/', { waitUntil: 'load' }); await p.waitForTimeout(700);
     await p.fill('textarea', prompt); await p.keyboard.press('Enter'); await p.waitForTimeout(4500);
+    // محرك التشكيل العصبي يتفاوت زمنه بحسب الجهاز: إن كان الردّ يطلب أداة فننتظر حتى يصل طلب النتيجة (حتى ١٥ث)
+    if (/\u0001/.test(fn({ messages: [] }).body)) for (let i = 0; i < 44 && !reqs.some(x => x.messages.some(m => m.role === 'tool')); i++) await p.waitForTimeout(250);
+    await p.waitForTimeout(800);
     const out = await p.evaluate(() => { const a = [...document.querySelectorAll('.tx')]; return { tx: a.map(x => x.innerText).join(' ¦ '), steps: [...document.querySelectorAll('.toolsteps div')].map(x => x.innerText) }; });
     await p.close(); return out;
   };

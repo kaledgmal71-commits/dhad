@@ -48,6 +48,10 @@ const msgs = [{ role: "system", content: "س" }, { role: "user", content: "مر�
   process.env.CHAT_CAP_MS = "10000"; process.env.CHAT_TIMEOUT_MS = "300"; let calls = 0;
   r = R(); await h({ method: "POST", headers: { "x-forwarded-for": "8.8.8.8" }, body: { messages: msgs } }, r, (u, o) => { calls++; return calls < 3 ? new Promise((res, rej) => o.signal.addEventListener("abort", () => rej(new Error("abort")))) : Promise.resolve(sse(["ok"])); });
   ck(calls === 3 && /ok/.test(r.out), "نموذجان معلّقان ثم ثالث سليم: يصل الرد (محاولات " + calls + ")");
+  // تعلّق عارض في أول نموذج: تُعاد المحاولة عليه نفسه قبل أي بديل
+  process.env.CHAT_CAP_MS = "10000"; process.env.CHAT_TIMEOUT_MS = "300"; const seenM = [];
+  r = R(); await h({ method: "POST", headers: { "x-forwarded-for": "9.9.9.9" }, body: { messages: msgs } }, r, (u, o) => { seenM.push(u.match(/models\/([^:]+)/)[1]); return seenM.length === 1 ? new Promise((res, rej) => o.signal.addEventListener("abort", () => rej(new Error("abort")))) : Promise.resolve(sse(["ok"])); });
+  ck(seenM.length === 2 && seenM[0] === seenM[1], "تعلّق عارض: تُعاد المحاولة على النموذج السريع نفسه (" + seenM.join(",") + ")");
   delete process.env.CHAT_CAP_MS; delete process.env.CHAT_TIMEOUT_MS;
   console.log(f ? "فشل " + f : "نجح"); process.exit(f ? 1 : 0);
 })();
