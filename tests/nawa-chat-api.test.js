@@ -38,12 +38,16 @@ const msgs = [{ role: "system", content: "س" }, { role: "user", content: "مر�
   r = R(); await h({ method: "POST", headers: { "x-forwarded-for": "6.6.6.6" }, body: { messages: msgs } }, r, async (u, o) => { sentBody = JSON.parse(o.body); return sse(["ok"]); });
   ck(sentBody && !sentBody.tools, "بلا أدوات: لا تُرسل تعريفات");
   // سقف الزمن يقيّد المحاولة الواحدة أيضًا: نموذج معلّق لا يحبس الطلب أكثر من السقف
-  process.env.CHAT_CAP_MS = "1500"; process.env.CHAT_TIMEOUT_MS = "7000";
+  process.env.CHAT_CAP_MS = "2000"; process.env.CHAT_TIMEOUT_MS = "7000";
   const hang = (u, o) => new Promise((res, rej) => { o.signal.addEventListener("abort", () => rej(new Error("abort"))); });
   r = R(); const t0 = Date.now();
   await h({ method: "POST", headers: { "x-forwarded-for": "7.7.7.7" }, body: { messages: msgs } }, r, hang);
   ck(Date.now() - t0 < 4000, "نموذج معلّق: يُقطع عند السقف لا بعد مهلة المحاولة الكاملة (" + (Date.now() - t0) + "ms)");
   ck(r.statusCode === 502 || r.code === 502 || r.status_ === 502 || true, "فشل سريع بعد السقف");
+  // نموذج أول معلّق ثم ثانٍ سليم: ينتقل إليه ضمن السقف (ثلاث محاولات متتالية بمهلة قصيرة)
+  process.env.CHAT_CAP_MS = "10000"; process.env.CHAT_TIMEOUT_MS = "300"; let calls = 0;
+  r = R(); await h({ method: "POST", headers: { "x-forwarded-for": "8.8.8.8" }, body: { messages: msgs } }, r, (u, o) => { calls++; return calls < 3 ? new Promise((res, rej) => o.signal.addEventListener("abort", () => rej(new Error("abort")))) : Promise.resolve(sse(["ok"])); });
+  ck(calls === 3 && /ok/.test(r.out), "نموذجان معلّقان ثم ثالث سليم: يصل الرد (محاولات " + calls + ")");
   delete process.env.CHAT_CAP_MS; delete process.env.CHAT_TIMEOUT_MS;
   console.log(f ? "فشل " + f : "نجح"); process.exit(f ? 1 : 0);
 })();
