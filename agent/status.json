@@ -1,0 +1,39 @@
+{
+ "at": "2026-12-12T10:02:49.273066Z",
+ "health": {
+  "ok": true,
+  "gemini": true,
+  "groq": true
+ },
+ "ran": [
+  {
+   "task": "G2",
+   "result": "قُبل ودُفع إلى فرع للمراجعة",
+   "branch": "nawa-dev/G2-12121010",
+   "why": "نجحت بنود المهمة (1) ولا تراجع في 26 بندًا، وكل الاختبارات"
+  },
+  {
+   "task": "G7",
+   "result": "رُفض",
+   "branch": null,
+   "why": "بنود المهمة لم تنجح: S03"
+  },
+  {
+   "task": "G11",
+   "result": "ملف خارج نطاق المهمة",
+   "branch": null,
+   "why": ""
+  }
+ ],
+ "reviews": [
+  {
+   "branch": "nawa-dev/G2-12121010",
+   "verdict": "approve"
+  }
+ ],
+ "ready": [
+  "G2",
+  "G7",
+  "G11"
+ ]
+}
