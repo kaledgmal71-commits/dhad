@@ -1,0 +1,100 @@
+rar 39030060 bytes
+extracted True
+ملفات 11 مجموع 191103330 بايت
+امتدادات {'.tsv': 1, '.js': 6, '.txt': 1, '.jsonl': 1, '.cs': 1, '.json': 1}
+
+===== full_bundle_plain/catalog.tsv 1409774
+أسطر 12702
+  | 1431	القرآن ونقض مطاعن الرهبان	128	علوم القرآن	12	1200
+  | 29	تيسير التفسير للقطان	29	التفاسير - مرقم آليا	12	1146
+  | 41	تفسير أبي محمد البغوي (معتمد)	127	التفاسير	3	4
+  | 42	تفسير السعدي = تيسير الكريم الرحمن	127	التفاسير	11	128
+  | 40	من حديث محمد بن الحسن العطار (معتمد)	16	الأجزاء الحديثية	3	1611
+  | 1497	إدارة الوقت من المنظور الإسلامي والإداري	4	بحوث ومسائل	17	1308
+
+===== full_bundle_plain/extract_corpora_shawahid.js 8620
+أسطر 181
+  | // Step 5: Build indexed Shawahid (attestation) banks from:
+  | // 1. Holy Quran (special.db: 6,236 ayahs)
+  | // 2. Prophetic Sunnah (Bukhari, Muslim, Abu Dawud, Tirmidhi, Nasai, Ibn Majah, Muwatta, Musnad Ahmad)
+  | // 3. Pre-Islamic Poetry (13 Jahili Diwans + Hamaasah/Hudhaliyyin)
+  | // Each citation is mapped by canonical root via morph_matcher.js, keeping concise clean examples.
+  | 
+
+===== full_bundle_plain/ind_1.txt 5522132
+أسطر 386878
+  | ابا
+  | ابراهيم
+  | ابن
+  | ابو
+  | ابي
+  | اتي
+
+===== full_bundle_plain/lexicon_harvest.js 23669
+أسطر 532
+  | const fs = require('fs');
+  | const path = require('path');
+  | 
+  | const BOOKS_DIR = process.argv[2] || 'C:/Users/HAMZA/.gemini/antigravity/brain/4a28142b-5850-4805-9f6d-5afa496ab280/scratch/books_dump';
+  | const OUT_DIR = process.argv[3] || 'C:/Users/HAMZA/.gemini/antigravity/brain/4a28142b-5850-4805-9f6d-5afa496ab280/scratch/harvest';
+  | fs.mkdirSync(OUT_DIR, { recursive: true });
+
+===== full_bundle_plain/lexicon_roots.jsonl 176844653
+أسطر 12545
+سجلات 12544 حقول {'r': 12544, 'srcs': 12544, 'texts': 12544}
+  | {"r":"أبأ","srcs":["تج","لس"],"texts":{"تج":"أبأ\n: ( {الأَبَاءَةُ، كَعَبَاءَةٍ: القَصَبَةُ) ، أَو هُو أَجَمَةُ الحَلْفَاءِ والقَصَبِ خاصَّةً، كَذَا قَالَه ابنُ بَرِّيَ، (ج} أَبَاءٌ) بالفتْحِ والمَدِّ.\nوقرأَتُ فِي مُشْكِل القرآنِ لابنِ قُتَيْبَةَ، فِي بابِ الاستعارةِ، قَولَ الهُذَلِيِّ، وَهُوَ أَبو المُثَلَّمِ:\nوأَكحُلْكَ بِالصَّابِ أَوْ بِالجَلاَ\nفَفَتِّحْ لِكُحْلِكَ أَوْ أَغْمِضِ\nوَأَسْعُطْكَ فِي الأَنْفِ مَاءَ
+  | {"r":"أتأ","srcs":["تج","لس","قم"],"texts":{"تج":"أتأ\n: (} أَتْأَةُ) بالمُثنَّاةِ الفَوْقِيّة (كَحَمْزَةَ) ، أَوردهُ ابْن بَرِّيَ فِي الحَوَاشي: اسمُ (امرَأَة مِنْ) بني (بَكْرِ بنِ وَائِل) بن قاسِط بن هِنْب بن أَفْصَى بن عبدِ القَيْس، وَهِي (أُمُّ قَيْسِ بن ضِرارٍ) قَاتل المِقْدامِ، وحَكاهُ أَبو عَلِيَ فِي التَّذْكِرة، عَن مُحمَّدِ بن حبيب، وَأَنشَد يَاقُوتٌ فِي أَجَأَ لِجَرير:\nأَتَبِيتُ لَيْلَكَ يَا ابْنَ أَتْأَةَ
+  | {"r":"أثأ","srcs":["تج","لس"],"texts":{"تج":"أثأ\n: (} الأُثْئِيَّةُ كَالأُثْفيَّةِ) بالضمّ، وَاحِد {الأَثَائِي (الجَماعةُ) ، يُقَال: جاءَ فلانٌ فِي أُثْئِيَّةٍ، أَي جَماعةٍ مِن قَوْمِه.\n(} وأَثَأْتُه بِسَهْمٍ) إِثاءَةً، كَقِرَاءَةٍ:","لس":"أثأ: جاءَ فُلَانٌ فِي أُثْئِيَّةٍ مِنْ قَوْمِهِ أَي جَمَاعَةٍ. قَالَ: وأَثَأْتُه إِذا رميتُه بِسَهْمٍ، عَنْ أَبي عُبَيْدٍ الأَصمعي. أَثيْتُه بِسَهْمٍ أَي رَمْيَتُهُ، وَهُوَ حَرْف
+  | {"r":"أجأ","srcs":["تج","مق","صح","مح","لس","قم","ته"],"texts":{"تج":"أجأ\n: (} أَجَأٌ) مُحرَّكةً مَهموزٌ مقصورٌ: (جَبَلٌ لِطَيِّىءٍ) القبيلةِ المشهورةِ، والنسبةُ إِليه! أَجَئيٌّ، بِوَزْنِ أَجَعِيَ، وَهُوَ عَلَمٌ مُرتَجَلٌ، أَو اسمُ رَجلٍ سُمِّيَ بِهِ الجَبَلُ، وَيجوز أَن يكون مَنقولاً.\nوَقَالَ الزَّمَخْشَرِيُّ: أَجَأٌ وسَلْمَى: جَبَلانِ عَن يَسارِ سَمِيرَاءَ وَقد رأَيتُهما شَاهِقانِ.\nوَقَالَ أَبو عُبَيْدٍ السَّكُو
+  | {"r":"أزأ","srcs":["تج","قم"],"texts":{"تج":"أزأ\n: ( {أَزَأَ الغَنَمَ، كَمَنعَ) أَهمله الجوهريُّ: (أَشْبَعَها) فِي مَرْعاها.\n(و) } أَزَأَ (عَن الحاجةِ: جَبُنَ. ونَكَص) أَي تَأَخَّرَ وقَهْقَر على عَقِبه، قَالَه الفَرَّاءُ.","قم":"• أَزَأَ الغَنَمَ، كَمَنَعَ: أشْبَعَها،\nوـ عنِ الحاجَة: جَبُنَ ونَكص.\n\n• الأشاءُ، كَسَحابٍ: صِغارُ النَّخْلِ، قال ابْنُ القَطَّاعِ: هَمْزَتُهُ أصْلِيَّةٌ عن سِيبَويْهِ، فهذا مَوْضِعُهُ، 
+  | {"r":"أشأ","srcs":["تج","لس","عي"],"texts":{"تج":"أشأ\n: ( {الأَشاءُ، كَسَحابٍ) ، كَذَا صَدَّر بِهِ القاضِي فِي المَشارِق، وأَبو عَلِيَ فِي المَمدود، والجوهريُّ والصاغانيُّ وغيرُهم، وضَبطه ابنُ التِّلِمْسَانِيِّ، وتَبِعَه الخَفَاجِي وَهُوَ مخالفٌ للرِّواية: (صِغارُ النَّخْلِ) ، كَذَا قَالَه القَزَّازُ فِي جَامع اللُّغَة، وَقيل: النَّخْلُ عامَّةً: نَقله ابْن سِيدَه فِي المُحكم، والواحدة بهاءٍ، (قَالَ) الإِمام أَبو الق
+
+===== full_bundle_plain/morph_matcher.js 17763
+أسطر 316
+  | // High-speed, linguistically accurate Arabic Morphological Root Matcher
+  | // Maps any surface Arabic word to its canonical root in `rootsSet`, handling:
+  | // - Clitics (proclitics: و ف ب ك ل س أ ال | enclitics: ه ها هم هن هما ك كم كن كما نا ي ون ين ان ات وا ت تم تن ة)
+  | // - Weak verbs (مثال واوي: ميزان->وزن, أجوف: قال/يقول/استقامة->قوم, ناقص: دعا/رمى/سماء->دعو/رمي/سمو)
+  | // - Assimilated افتعل (اتصل->وصل, اتقى->وقي, اتخذ->أخذ, اضطرب->ضرب, اصطفى->صفو, ازداد->زيد, ادعى->دعو)
+  | // - Doubled roots (مد/يمد/استمد->مدد)
+
+===== full_bundle_plain/patterns_builder.js 29619
+أسطر 298
+  | // Canonical, zero-duplication inventory of Arabic Morphological Patterns (الأوزان الصرفية)
+  | // Synthesized from classical Sarf authorities: Sibawayh's Al-Kitab, Ibn al-Hajib's Al-Shafiyah,
+  | // Ibn 'Usfur's Al-Mumti', Al-Hamalawi's Shadha al-'Arf, and Al-Huqul al-Dalaliyyah al-Sarfiyyah.
+  | 
+  | const stripDiacritics = (s) => s.replace(/[\u064B-\u065F\u0670]/g, '');
+  | 
+
+===== full_bundle_plain/scan_all_indices.js 4487
+أسطر 89
+  | const fs = require('fs');
+  | const path = require('path');
+  | const { DatabaseSync } = require('node:sqlite');
+  | const { buildRootMatcher } = require('./morph_matcher');
+  | 
+  | const BASE = 'C:/Users/HAMZA/.gemini/antigravity/brain/4a28142b-5850-4805-9f6d-5afa496ab280/scratch';
+
+===== full_bundle_plain/shamela_dump.cs 7743
+أسطر 178
+  | using System;
+  | using System.Collections.Generic;
+  | using System.Data;
+  | using System.Data.OleDb;
+  | using System.IO;
+  | using System.Text;
+
+===== full_bundle_plain/shawahid_bank.json 7215088
+أسطر 1
+نوع dict حجم 6524 مفاتيح ['أبأ', 'أجأ', 'أزأ', 'أشأ', 'أكأ', 'ألأ', 'أوأ', 'أيأ', 'بتأ', 'بدأ', 'بذأ', 'برأ', 'بسأ', 'بشأ', 'بطأ']
+  | {"أبأ":{"q":["وَإِذَا قِيلَ لَهُمُ اتَّبِعُوا مَا أَنْزَلَ اللَّهُ قَالُوا بَلْ نَتَّبِعُ مَا أَلْفَيْنَا عَلَيْهِ آبَاءَنَا أَوَلَوْ كَانَ… [البقرة:170]","فَإِذَا قَضَيْتُمْ مَنَاسِكَكُمْ فَاذْكُرُوا اللَّهَ كَذِكْرِكُمْ آبَاءَكُمْ أَوْ أَشَدَّ ذِكْرًا فَمِنَ النَّاسِ مَنْ يَقُولُ… [البقرة:200]","يُوصِيكُمُ اللَّهُ فِي أَوْلَادِكُمْ لِلذَّكَرِ مِثْلُ حَظِّ الْأُنْثَيَيْنِ فَإِنْ كُنَّ نِسَاءً فَوْقَ اثْنَتَيْنِ فَلَ
+
+===== full_bundle_plain/synthesize_lexicon.js 19782
+أسطر 445
+  | // Step 6: Synthesize unified core meaning (المعنى الجامع), source citations (مصادر التلخيص),
+  | // attested morphological weights (الأوزان الصرفية), semantic branches (المعاني المتعددة),
+  | // and attested usage examples (القرآن + السنة + الشعر الجاهلي) for every unique Arabic root.
+  | 
+  | const fs = require('fs');
+  | const path = require('path');
