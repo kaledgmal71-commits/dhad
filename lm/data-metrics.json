@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T10:28:41Z",
+ "updated": "2026-12-13T10:31:46Z",
  "totals": {
   "docs": 54715137,
   "chars": 160358422656,
@@ -325,17 +325,9 @@
   }
  ],
  "prep": {
-  "openiti": {
-   "raw": 9,
-   "prepared": 9
-  },
   "fineweb2_arz": {
    "raw": 2,
    "prepared": 2
-  },
-  "wikisource_ar": {
-   "raw": 1,
-   "prepared": 1
   },
   "fineweb2_arb": {
    "raw": 55,
@@ -345,7 +337,7 @@
    "morph_cov": 0.1767,
    "diacritic_ratio": 0.0054
   },
-  "wikipedia_ar": {
+  "wikipedia_arz": {
    "raw": 4,
    "prepared": 4
   },
@@ -357,9 +349,17 @@
    "morph_cov": 0.161,
    "diacritic_ratio": 0.0063
   },
-  "wikipedia_arz": {
+  "wikipedia_ar": {
    "raw": 4,
    "prepared": 4
+  },
+  "wikisource_ar": {
+   "raw": 1,
+   "prepared": 1
+  },
+  "openiti": {
+   "raw": 9,
+   "prepared": 9
   }
  },
  "workers": []
