@@ -259,6 +259,7 @@ require('./nawa.gen.js').build(G);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${G.urls.concat(['/editor/']).map(u => `<url><loc>${SITE}${u}</loc></url>`).join('')}</urlset>`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 write('a68eac8d535fb.html', 'google-site-verification: a68eac8d535fb.html');
+write('google37dfd81b868f4fa3.html', 'google-site-verification: google37dfd81b868f4fa3.html');
 
 // ===== المحرر: نقله إلى /editor/ مع ترقيعات =====
 { const src = path.join(DIST, 'index.html');
