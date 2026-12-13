@@ -410,6 +410,8 @@
     if (role === 'u' && idx !== undefined) {
       var eb = ibtn(IC.edit, '', 'medit'); eb.title = 'تعديل الرسالة'; eb.setAttribute('aria-label', 'تعديل الرسالة');
       eb.onclick = function () { startEdit(idx, tx.textContent); }; d.appendChild(eb);
+      var cb = ibtn(IC.copy, '', 'mcopy'); cb.title = 'نسخ الرسالة'; cb.setAttribute('aria-label', 'نسخ الرسالة');
+      cb.onclick = function () { navigator.clipboard.writeText(tx.textContent); }; d.appendChild(cb);
     }
     col.appendChild(d); scroll.scrollTop = scroll.scrollHeight; return d;
   }
