@@ -44,7 +44,19 @@ const {buildRootMatcher}=require('./morph_matcher');const fs=require('fs');
 const roots=new Set(fs.readFileSync('lexicon_roots.jsonl','utf8').split('\n').filter(Boolean).map(l=>JSON.parse(l).r));
 const m=buildRootMatcher(roots);const W=JSON.parse(fs.readFileSync('in.json','utf8'));
 fs.writeFileSync('out.json',JSON.stringify(W.map(w=>{try{return m.matchWord(w)}catch(e){return null}})));"""
-open(B + 'run.js', 'w').write(js); r = subprocess.run(['node', 'run.js'], capture_output=True, text=True, cwd=B); print(r.stderr[:500])
+open(B + 'run.js', 'w').write(js)
+src = open(B + 'morph_matcher.js', encoding='utf-8').read()
+assert 'for (const pre of PROCLITICS)' in src
+open(B + 'morph_matcher_b.js', 'w', encoding='utf-8').write(src.replace('for (const pre of PROCLITICS)', 'for (const pre of [...PROCLITICS].sort((a, b) => b.length - a.length))'))
+open(B + 'run_b.js', 'w').write(js.replace("./morph_matcher'", "./morph_matcher_b'").replace("'out.json'", "'out_b.json'"))
+subprocess.run(['node', 'run.js'], capture_output=True, text=True, cwd=B); r = subprocess.run(['node', 'run_b.js'], capture_output=True, text=True, cwd=B); print(r.stderr[:500])
+PB = json.load(open(B + 'out_b.json', encoding='utf-8'))
+cb = collections.Counter(); ab = collections.Counter()
+for g, pr in zip(S, PB):
+    if pr is None: continue
+    ab[g['c']] += 1; ab['كل'] += 1
+    if clean(pr) == g['r']: cb[g['c']] += 1; cb['كل'] += 1
+print('نسخة «أطول سابقة أولًا» (نوع | دقة كلية):', {k: f'{cb[k]/max(1,sum(1 for g in S if g["c"]==k) if k!="كل" else len(S)):.1%}' for k in ['كل','سالم','مهموز','مثال','أجوف','رباعي+']})
 P = json.load(open(B + 'out.json', encoding='utf-8'))
 tot = collections.Counter(); ans = collections.Counter(); cor = collections.Counter(); errs = []
 for g, pr in zip(S, P):
