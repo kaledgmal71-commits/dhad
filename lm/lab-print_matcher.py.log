@@ -1,0 +1,316 @@
+// High-speed, linguistically accurate Arabic Morphological Root Matcher
+// Maps any surface Arabic word to its canonical root in `rootsSet`, handling:
+// - Clitics (proclitics: و ف ب ك ل س أ ال | enclitics: ه ها هم هن هما ك كم كن كما نا ي ون ين ان ات وا ت تم تن ة)
+// - Weak verbs (مثال واوي: ميزان->وزن, أجوف: قال/يقول/استقامة->قوم, ناقص: دعا/رمى/سماء->دعو/رمي/سمو)
+// - Assimilated افتعل (اتصل->وصل, اتقى->وقي, اتخذ->أخذ, اضطرب->ضرب, اصطفى->صفو, ازداد->زيد, ادعى->دعو)
+// - Doubled roots (مد/يمد/استمد->مدد)
+// - Classical irregular/biliteral nouns (اسم->سمو, ابن->بنو, أب->أبو, أخ->أخو, يد->يدي, دم->دمي, فم->فوه, ماء->موه, سنة->سنو/سنه, امرؤ->مرأ, ناس->أنس, الله->أله)
+
+const DIACRITICS_RE = /[\u064B-\u065F\u0670\u0640]/g;
+
+function normalizeSurface(s) {
+  let out = '';
+  for (const ch of s.replace(DIACRITICS_RE, '')) {
+    if (ch >= '\u0621' && ch <= '\u064A') {
+      if (ch === 'إ' || ch === 'أ' || ch === 'آ' || ch === 'ؤ' || ch === 'ئ' || ch === 'ء') out += 'أ';
+      else if (ch === 'ى') out += 'ي';
+      else out += ch;
+    }
+  }
+  return out;
+}
+
+// Preserve raw 'ا' vs hamza 'أ' separately for accurate infix matching!
+function normKeepAlif(s) {
+  let out = '';
+  for (const ch of s.replace(DIACRITICS_RE, '')) {
+    if (ch >= '\u0621' && ch <= '\u064A') {
+      if (ch === 'إ' || ch === 'ؤ' || ch === 'ئ' || ch === 'ء') out += 'أ';
+      else if (ch === 'ى') out += 'ي';
+      else out += ch;
+    }
+  }
+  return out;
+}
+
+const SPECIAL_LEXICAL = new Map([
+  ['الله', 'أله'], ['اللهم', 'أله'], ['اله', 'أله'], ['الاله', 'أله'],
+  ['اسم', 'سمو'], ['اسماء', 'سمو'], ['ابن', 'بنو'], ['ابناء', 'بنو'], ['بني', 'بنو'], ['بنو', 'بنو'], ['بنين', 'بنو'], ['ابنة', 'بنو'], ['بنت', 'بنو'],
+  ['أب', 'أبو'], ['أبا', 'أبو'], ['أبو', 'أبو'], ['أبي', 'أبو'], ['آباء', 'أبو'], ['أبناء', 'بنو'],
+  ['أخ', 'أخو'], ['أخا', 'أخو'], ['أخو', 'أخو'], ['أخي', 'أخو'], ['إخوة', 'أخو'], ['إخوان', 'أخو'],
+  ['يد', 'يدي'], ['أيدي', 'يدي'], ['أيد', 'يدي'],
+  ['دم', 'دمي'], ['دماء', 'دمي'],
+  ['فم', 'فوه'], ['أفواه', 'فوه'], ['فو', 'فوه'], ['في', 'فوه'],
+  ['ماء', 'موه'], ['مياه', 'موه'], ['أمواه', 'موه'],
+  ['سنة', 'سنو'], ['سنين', 'سنو'], ['سنون', 'سنو'], ['سنوات', 'سنو'],
+  ['ناس', 'أنس'], ['الناس', 'أنس'], ['أناس', 'أنس'], ['إنسان', 'أنس'],
+  ['امرؤ', 'مرأ'], ['امرأ', 'مرأ'], ['امرأة', 'مرأ'], ['مرء', 'مرأ'],
+  ['شيء', 'شيأ'], ['أشياء', 'شيأ'],
+  ['ذو', 'ذوو'], ['ذا', 'ذوو'], ['ذي', 'ذوو'], ['ذات', 'ذوو'], ['أولو', 'أول'], ['أولي', 'أول'],
+  ['صلاة', 'صلو'], ['صلوات', 'صلو'], ['زكاة', 'زكو'], ['حياة', 'حيي'], ['نجاة', 'نجو'],
+  ['دنيا', 'دنو'], ['عليا', 'علو'], ['أولى', 'أول'], ['أخرى', 'أخر'], ['أخر', 'أخر'],
+  ['رؤيا', 'رأي'], ['مرآة', 'رأي'], ['ملائكة', 'ملك'], ['ملك', 'ملك'],
+  ['نبي', 'نبأ'], ['أنبياء', 'نبأ'], ['نبوة', 'نبأ'],
+  ['آمن', 'أمن'], ['آمنوا', 'أمن'], ['إيمان', 'أمن'], ['مؤمن', 'أمن'],
+  ['قرآن', 'قرأ'], ['قرآنا', 'قرأ'], ['قيل', 'قول'], ['طائفة', 'طوف'], ['طوائف', 'طوف'],
+  ['سماأ', 'سمو'], ['السماأ', 'سمو'], ['اسماأ', 'سمو'], ['الاسماأ', 'سمو'],
+  ['يومأذ', 'يوم'], ['حينأذ', 'حين'], ['ملاأكة', 'ملك'], ['الملاأكة', 'ملك'],
+  ['طاأفة', 'طوف'], ['طواأف', 'طوف'], ['ابتغاأ', 'بغي'], ['صلصال', 'صلصل'],
+  ['آتي', 'أتي'], ['آتى', 'أتي'], ['آتوا', 'أتي'], ['تؤتي', 'أتي'],
+  ['آخر', 'أخر'], ['آخرة', 'أخر'], ['تاريخ', 'أرخ'],
+  ['آدم', 'أدم'], ['آية', 'أيي'], ['آيات', 'أيي'],
+  ['اتخذ', 'أخذ'], ['اتخذوا', 'أخذ'], ['متخذ', 'أخذ'],
+  ['اتقى', 'وقي'], ['يتقي', 'وقي'], ['تقوى', 'وقي'], ['متقين', 'وقي'],
+  ['اتصل', 'وصل'], ['يتصل', 'وصل'], ['اتحد', 'وحد'], ['اتفق', 'وفق'], ['اتبع', 'تبع'], ['اتسع', 'وسع'],
+  ['كل', 'كلل'], ['بعض', 'بعض'], ['غير', 'غير'], ['مثل', 'مثل'], ['نفس', 'نفس'],
+  ['رب', 'ربب'], ['حق', 'حقق'], ['شر', 'شرر'], ['بر', 'برر'], ['سر', 'سرر'],
+  ['حب', 'حبب'], ['ظن', 'ظنن'], ['شد', 'شدد'], ['مد', 'مدد'], ['رد', 'ردد'],
+  ['عد', 'عدد'], ['حد', 'حدد'], ['جد', 'جدد'], ['ود', 'ودد'], ['صد', 'صدد'],
+]);
+
+const PROCLITICS = ['', 'و', 'ف', 'ب', 'ك', 'ل', 'س', 'أ', 'ال', 'وال', 'فال', 'بال', 'كال', 'لل', 'ولل', 'فلل', 'وب', 'فب', 'وك', 'فك', 'ول', 'فل', 'وس', 'فس', 'أو', 'أف', 'أب', 'أك', 'أل', 'وسال', 'وبال', 'فبال', 'وكال', 'فكال'];
+const ENCLITICS = [
+  '', 'ا', 'ة', 'ه', 'ها', 'هم', 'هن', 'هما', 'ك', 'كم', 'كن', 'كما', 'ي', 'نا', 'ني',
+  'ون', 'ين', 'ان', 'ات', 'وا', 'ت', 'تم', 'تن', 'تا', 'ن',
+  'ته', 'تها', 'تهم', 'تهن', 'تك', 'تكم', 'تنا', 'هات', 'اته', 'اتها', 'اتهم',
+  'ناك', 'ناهم', 'ناكم', 'ناه', 'ناها', 'ونك', 'ونهم', 'ونه', 'ونها', 'وهم', 'وها', 'وك', 'وني', 'وكم', 'ونكم', 'تموهن', 'تموها', 'تموهم', 'تني', 'وا',
+  'يه', 'يها', 'يهم', 'يك', 'يكم'
+];
+
+function buildRootMatcher(rootsSet) {
+  function has(r) { return rootsSet.has(r); }
+
+  // Try resolving a stem (no clitics) to a root in rootsSet
+  function resolveStem(w) {
+    if (!w || w.length < 2) return null;
+    if (SPECIAL_LEXICAL.has(w) && has(SPECIAL_LEXICAL.get(w))) return SPECIAL_LEXICAL.get(w);
+
+    // Direct 3, 4, 5-letter check
+    if (w.length >= 3 && w.length <= 5 && has(w)) return w;
+
+    // Normalize initial 'ا' -> 'أ' or 'آ' -> 'أأ' / 'أو' / 'أي'
+    if (w[0] === 'آ') {
+      const rest = w.slice(1);
+      for (const p of ['أأ', 'أو', 'أي', 'أ']) {
+        const hit = resolveStem(p + rest);
+        if (hit) return hit;
+      }
+    }
+
+    // 2-letter doubled / weak (e.g., قل -> قول, بع -> بيع, مد -> مدد, دع -> ودع / دعو, خذ -> أخذ, كل -> أكل, مر -> أمر)
+    if (w.length === 2) {
+      const [a, b] = w;
+      const cands = [
+        a + b + b,
+        a + 'و' + b, a + 'ي' + b, a + 'أ' + b,
+        'و' + a + b, 'ي' + a + b, 'أ' + a + b,
+        a + b + 'و', a + b + 'ي', a + b + 'أ',
+      ];
+      for (const c of cands) if (has(c)) return c;
+      return null;
+    }
+
+    // 3-letter surface forms (أمر، مضارع مجزوم، معتل أجوف/ناقص، مهموز)
+    if (w.length === 3) {
+      const [c0, c1, c2] = w;
+      // قال -> قول / قيل, باع -> بيع, سار -> سير
+      if (c1 === 'ا' || c1 === 'آ') {
+        if (has(c0 + 'و' + c2)) return c0 + 'و' + c2;
+        if (has(c0 + 'ي' + c2)) return c0 + 'ي' + c2;
+        if (has(c0 + 'أ' + c2)) return c0 + 'أ' + c2;
+      }
+      if (c1 === 'ي' && has(c0 + 'و' + c2)) return c0 + 'و' + c2; // قيل -> قول, صيم -> صوم
+      // دعا -> دعو, رمى -> رمي, سعى -> سعي, رأى -> رأي
+      if (c2 === 'ا') {
+        if (has(c0 + c1 + 'و')) return c0 + c1 + 'و';
+        if (has(c0 + c1 + 'ي')) return c0 + c1 + 'ي';
+      }
+      // initial 'ا' (imperative اكتب? no 4, but ابن -> بنو, اسم -> سمو; or ا -> أ like اخذ -> أخذ)
+      if (c0 === 'ا') {
+        if (has('أ' + c1 + c2)) return 'أ' + c1 + c2;
+      }
+      // Prefix ي/ت/ن/أ + 2-letter weak/doubled (يقل -> قول, يمد -> مدد, يجد -> وجد, يدع -> دعو/ودع)
+      if ('يتنأا'.includes(c0)) {
+        const sub = w.slice(1);
+        const r = resolveStem(sub);
+        if (r) return r;
+      }
+      // Suffix ا/و/ي stripped (e.g. سعي/دعا)
+      if (c2 === 'و' || c2 === 'ي') {
+        if (has(c0 + c1 + c1)) return c0 + c1 + c1;
+      }
+      // Assimilated doubled e.g. مَدَّ / أَمَدَّ
+      if (c0 === 'م' && has(c1 + c2 + c2)) return c1 + c2 + c2;
+      return null;
+    }
+
+    // Strip verb/noun prefixes & infixes systematically for length 4..9
+    const candidates = new Set();
+
+    // Common morphological strips
+    // 1. Imperfective / Form IV / Form II / etc. single-letter prefixes: ي ت ن أ ا م
+    if (w.length >= 4 && 'يتنأم'.includes(w[0])) {
+      candidates.add(w.slice(1));
+      if (w[0] === 'أ') candidates.add('أ' + w.slice(1));
+    }
+    if (w.length >= 4 && w[0] === 'ا') {
+      candidates.add(w.slice(1));
+    }
+    // 2. Two-letter prefixes: است, مست, مت, من, ان, افت-style, تـ + أ/ت
+    if (w.length >= 6 && (w.startsWith('است') || w.startsWith('مست') || w.startsWith('يست') || w.startsWith('تست') || w.startsWith('نست') || w.startsWith('أست'))) {
+      candidates.add(w.slice(3));
+    }
+    if (w.length >= 5 && (w.startsWith('ان') || w.startsWith('من') || w.startsWith('ين') || w.startsWith('تن') || w.startsWith('مت'))) {
+      candidates.add(w.slice(2));
+    }
+    // 3. Form VIII (افتعل / مفتعل / يفتعل / تفتعل + إبدال تاء افتعل)
+    if (w.length >= 5 && 'ايمتنأ'.includes(w[0]) && w[2] === 'ت') {
+      const f = w[1] === 'ت' ? 'و' : w[1]; // اتصل -> وصل, اتخذ -> أخذ
+      candidates.add(f + w.slice(3));
+      if (w[1] === 'ت') candidates.add('أ' + w.slice(3));
+    }
+    if (w.length >= 5 && 'ايمتنأ'.includes(w[0]) && 'طد'.includes(w[2]) && 'صضطظدذز'.includes(w[1])) {
+      candidates.add(w[1] + w.slice(3)); // اضطرب -> ضرب, اصطفى -> صفو, ازداد -> زيد
+    }
+    if (w.length >= 5 && 'ايمتنأ'.includes(w[0]) && w[1] === w[2] && 'دذزطظثص'.includes(w[1])) {
+      candidates.add(w[1] + w.slice(3)); // ادعى -> دعو, اطهر -> طهر
+    }
+    // 4. Form V / VI (تفعّل / تفاعل / متفعّل / يتفاعل)
+    if (w.length >= 5 && 'تيمنا'.includes(w[0])) {
+      const body = w.slice(1);
+      candidates.add(body);
+      if (body.length >= 4 && body[1] === 'ا') candidates.add(body[0] + body.slice(2)); // تفاعل -> فعل
+    }
+    // 5. Infix removal for 4-6 char words (فاعل, فعيل, فعال, فعول, مفعول, مفعال, مفعيل, تفعيل, فعائل, فواعل, مفاعل, أفاعل, فعلان)
+    const addInfixStrips = (s) => {
+      if (s.length === 4) {
+        if ('اوي'.includes(s[1])) candidates.add(s[0] + s[2] + s[3]); // فاعل / فوعل / فيعل
+        if (s[1] === 'ا' && s[2] === 'أ') { // جائع/قائل/دائر -> جوع/قول/دور & جيع/قيل/دير
+          candidates.add(s[0] + 'و' + s[3]);
+          candidates.add(s[0] + 'ي' + s[3]);
+        }
+        if (s[0] === 'ا' && s[2] === 'ت') { // اشتد/احتج -> شدد/حجج
+          candidates.add(s[1] + s[3] + s[3]);
+        }
+        if ('يتنأ'.includes(s[0]) && s[2] === 'ت') { // يرتد/يشتد/تحتج -> ردد/شدد/حجج
+          candidates.add(s[1] + s[3] + s[3]);
+        }
+        if ('اوي'.includes(s[2])) candidates.add(s[0] + s[1] + s[3]); // فعال / فعول / فعيل
+        if (s[0] === 'م' || s[0] === 'ت' || s[0] === 'أ' || s[0] === 'ا' || s[0] === 'ي') candidates.add(s.slice(1));
+        if (s[3] === 'ي' || s[3] === 'ا' || s[3] === 'ن') candidates.add(s.slice(0, 3));
+      } else if (s.length === 5) {
+        // مفعول / مفعال / مفعيل / تفعيل / تفعال / فعائل / فواعل / مفاعل / أفاعيل / فعالل (عناصر)
+        if ('متأاين'.includes(s[0]) && 'اوي'.includes(s[3])) candidates.add(s[1] + s[2] + s[4]);
+        if ('متأاين'.includes(s[0]) && 'اوي'.includes(s[2])) candidates.add(s[1] + s[3] + s[4]);
+        if (s[2] === 'ا' && s[3] === 'أ') { // فعائل: فضائل/شرائع/طبائع/خزائن/حقائق/شعائر
+          candidates.add(s[0] + s[1] + s[4]);
+          candidates.add(s[0] + s[1] + 'و');
+          candidates.add(s[0] + s[1] + 'ي');
+        }
+        if (s[2] === 'ا' && s[3] !== 'أ') { // فعالل: عناصر -> عنصر, دراهم -> درهم
+          candidates.add(s[0] + s[1] + s[3] + s[4]);
+        }
+        if (s[1] === 'ا' && (s[2] === 'أ' || s[2] === 'و' || s[2] === 'ي')) candidates.add(s[0] + s[2] + s[3] + s[4]);
+        if (s[1] === 'و' && s[2] === 'ا') candidates.add(s[0] + s[3] + s[4]); // فواعل -> فعل
+        if (s[3] === 'ا' && s[4] === 'ن') candidates.add(s.slice(0, 3)); // فعلان -> فعل
+        if (s[0] === 'أ' && s[2] === 'ا') candidates.add(s[1] + s[3] + s[4]); // أفعال / أفال
+        if (s[0] === 'م' && s[2] === 'ا') candidates.add(s[1] + s[3] + s[4]); // مفاعل -> فعل
+        if (s[0] === 'ت' && s[2] === 'ا') candidates.add(s[1] + s[3] + s[4]); // تفاعل -> فعل
+        if (s[0] === 'ت' && 'اوي'.includes(s[3])) candidates.add(s[1] + s[2] + s[4]); // تفعيل
+        if (s[0] === 'ا' && s[3] === 'ا') candidates.add(s[1] + s[2] + s[4]); // افعال / انفعال / افتعال
+        if (s[0] === 'ا' && s[2] === 'ت') candidates.add(s[1] + s[3] + s[4]); // افتعل
+        if (s[0] === 'ا' && s[1] === 'ن') candidates.add(s.slice(2)); // انفعل
+        if (s.endsWith('ان') || s.endsWith('اأ')) candidates.add(s.slice(0, 3));
+        if (s.endsWith('اأ')) {
+          candidates.add(s.slice(0, 2) + 'و');
+          candidates.add(s.slice(0, 2) + 'ي');
+          if (s[0] === 'ا' && s[2] === 'ت') candidates.add(s[1] + s[3] + 'ي');
+        }
+        if (s.endsWith('و')) candidates.add(s.slice(0, 4));
+      } else if (s.length === 6) {
+        if (s.endsWith('اأ')) {
+          if (s[0] === 'ا' && s[2] === 'ت') {
+            candidates.add(s[1] + s[3] + 'ي');
+            candidates.add(s[1] + s[3] + 'و');
+          }
+          if (s[0] === 'ا' && s[1] === 'س' && s[2] === 'ت') {
+            candidates.add(s[3] + s[4] + 'و');
+            candidates.add(s[3] + s[4] + 'ي');
+          }
+          candidates.add(s.slice(0, 4));
+          if (s[0] === 'أ') candidates.add(s.slice(1, 4));
+        }
+        if (s.length === 6 && s.startsWith('است') && !'اوي'.includes(s[4])) {
+          // استعذ -> عوذ, استقم -> قوم
+          candidates.add(s[3] + 'و' + s[4] + s[5]);
+          candidates.add(s[3] + 'و' + s[4]);
+          candidates.add(s[3] + 'ي' + s[4]);
+          candidates.add(s[3] + s[4] + s[4]);
+        }
+        if (s.includes('آ')) candidates.add(s.replace('آ', 'أ'));
+        if ((s[0] === 'م' || s[0] === 'ت' || s[0] === 'أ' || s[0] === 'ا') && s[3] === 'ي') {
+          candidates.add(s[1] + s[2] + s[4] + s[5]); // مفاعيل / تفاعيل
+        }
+        if ((s[0] === 'م' || s[0] === 'أ') && s[2] === 'ا' && 'ي'.includes(s[4])) {
+          candidates.add(s[1] + s[3] + s[5]); // مفاعيل / أفاعيل -> فعل
+        }
+        if (s[0] === 'ا' && s[1] === 'س' && s[2] === 'ت') candidates.add(s.slice(3));
+        if (s[0] === 'م' && s[1] === 'س' && s[2] === 'ت') candidates.add(s.slice(3));
+        if (s[0] === 'ا' && s[1] === 'ن' && s[4] === 'ا') candidates.add(s[2] + s[3] + s[5]); // انفعال
+        if (s[0] === 'ا' && s[2] === 'ت' && s[4] === 'ا') candidates.add(s[1] + s[3] + s[5]); // افتعال
+        if (s.endsWith('ان') && s.length === 6) addInfixStrips(s.slice(0, 4));
+      } else if (s.length === 7) {
+        if ((s.startsWith('است') || s.startsWith('مست')) && s[5] === 'ا') {
+          candidates.add(s[3] + s[4] + s[6]); // استفعال / مستفعل -> فعل
+        }
+      }
+    };
+    addInfixStrips(w);
+    for (const c of [...candidates]) {
+      if (c.length >= 4 && c.length <= 6) addInfixStrips(c);
+    }
+
+    for (const c of candidates) {
+      if (c.length >= 3 && c.length <= 5 && has(c)) return c;
+    }
+    // Second pass resolving weak/doubled 2-3 char candidates
+    for (const c of candidates) {
+      if (c.length === 2 || c.length === 3) {
+        if (c !== w) {
+          const r = resolveStem(c);
+          if (r) return r;
+        }
+      }
+    }
+    return null;
+  }
+
+  function matchWord(rawWord) {
+    const w0 = normKeepAlif(rawWord);
+    if (!w0 || w0.length < 2 || w0.length > 16) return null;
+
+    // Fast path: check special lexical map first
+    if (SPECIAL_LEXICAL.has(w0) && has(SPECIAL_LEXICAL.get(w0))) return SPECIAL_LEXICAL.get(w0);
+    if (w0.length >= 3 && w0.length <= 5 && has(w0)) return w0;
+
+    // Try stripping proclitic + enclitic pairs
+    for (const pre of PROCLITICS) {
+      if (pre && !w0.startsWith(pre)) continue;
+      const afterPre = w0.slice(pre.length);
+      if (afterPre.length < 2) continue;
+      for (const suf of ENCLITICS) {
+        if (suf && !afterPre.endsWith(suf)) continue;
+        const stem = afterPre.slice(0, afterPre.length - suf.length);
+        if (stem.length < 2) continue;
+        const r = resolveStem(stem);
+        if (r) return r;
+      }
+    }
+    return null;
+  }
+
+  return { matchWord, normalizeSurface, normKeepAlif };
+}
+
+module.exports = { buildRootMatcher, normalizeSurface, normKeepAlif };
+
