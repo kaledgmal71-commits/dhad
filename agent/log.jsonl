@@ -42,3 +42,7 @@
 {"task": "research", "ok": true, "item": "ش١٣", "n": 5, "cands": 10, "at": "2026-12-12T22:13:55.502286Z"}
 {"task": "corpus", "ok": true, "class": "نحو_وإعراب", "n": 20, "at": "2026-12-12T22:13:57.061915Z"}
 {"task": "inbox", "ok": true, "at": "2026-12-12T22:13:57.062172Z"}
+{"task": "digest", "ok": false, "why": "http404:The page could not be found\n\nNOT_FOUND\n\npdx1::lbt58-1797168669635-264fa8b1178d\n", "at": "2026-12-13T13:32:24.788634Z"}
+{"task": "research", "ok": false, "why": "http404:The page could not be found\n\nNOT_FOUND\n\npdx1::kzgcs-1797168820981-c2886404dc28\n", "item": "ل٥", "at": "2026-12-13T13:34:56.148334Z"}
+{"task": "corpus", "ok": false, "why": "http404:The page could not be found\n\nNOT_FOUND\n\npdx1::tbrhk-1797168972113-0cf5127828e2\n", "class": "صرف_وتشكيل", "at": "2026-12-13T13:37:27.134569Z"}
+{"task": "inbox", "ok": true, "at": "2026-12-13T13:37:27.135105Z"}
