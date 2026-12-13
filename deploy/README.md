@@ -4,7 +4,7 @@
 
 ## الخطوات
 1. `git push` ثم خذ SHA الكامل: `git rev-parse HEAD`.
-2. `create_deployment` (بلا target فيكون معاينة) بسبعة ملفات (**ملفا `api/chat.js` و`api/agent.js` إلزاميان**؛ حذفهما يقتل الشات العام ويعطي 404 على `/api/chat`، وقد حدث ذلك في ٢٠٢٦-١٢-١٣ من ٠٨:١٧ إلى ٢٠:٥٤ بتوقيت القاهرة):
+2. `create_deployment` (بلا target فيكون معاينة) بسبعة ملفات (**ملفا `api/chat.js` و`api/agent.js` إلزاميان**؛ حذفهما يقتل الشات العام ويعطي 404 على `/api/chat`، وقد حدث ذلك في ٢٠٢٦-١٢-١٣ من ٠٨:١٧ إلى ١٩:٥٤ بتوقيت القاهرة):
    - `build.js` = deploy/build.js.tpl بعد استبدال __SHA__
    - `package.json` = deploy/package.json
    - `vercel.json` و `api/keepalive.js` و `api/run.js` من المستودع نفسه. ما لم يتغير منها يُمرَّر بالمرجع بدل النص:
