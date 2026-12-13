@@ -64,28 +64,56 @@ PATTERNS
 PATTERNS 216
 
 == أداة الجذر ==
-أسطر 315 ['module.exports = { buildRootMatcher, normalizeSurface, normKeepAlif };']
-ميزان -> ERR m is not a function مطلوب وزن ✗
-قال -> ERR m is not a function مطلوب قول ✗
-استقامة -> ERR m is not a function مطلوب قوم ✗
-دعا -> ERR m is not a function مطلوب دعو ✗
-سماء -> ERR m is not a function مطلوب سمو ✗
-اتصل -> ERR m is not a function مطلوب وصل ✗
-اتقى -> ERR m is not a function مطلوب وقي ✗
-اتخذ -> ERR m is not a function مطلوب اخذ ✗
-اضطرب -> ERR m is not a function مطلوب ضرب ✗
-مستشارون -> ERR m is not a function مطلوب شور ✗
-كاتبون -> ERR m is not a function مطلوب كتب ✗
-المكتبة -> ERR m is not a function مطلوب كتب ✗
-يستغفرون -> ERR m is not a function مطلوب غفر ✗
-والمسلمون -> ERR m is not a function مطلوب سلم ✗
-فاستسقيناهم -> ERR m is not a function مطلوب سقي ✗
-مدد -> ERR m is not a function مطلوب مدد ✗
-استمد -> ERR m is not a function مطلوب مدد ✗
-وجدنا -> ERR m is not a function مطلوب وجد ✗
-علماء -> ERR m is not a function مطلوب علم ✗
-أكاتبكم -> ERR m is not a function مطلوب كتب ✗
-صحيح 0 من 20
+    const w0 = normKeepAlif(rawWord);
+    if (!w0 || w0.length < 2 || w0.length > 16) return null;
+
+    // Fast path: check special lexical map first
+    if (SPECIAL_LEXICAL.has(w0) && has(SPECIAL_LEXICAL.get(w0))) return SPECIAL_LEXICAL.get(w0);
+    if (w0.length >= 3 && w0.length <= 5 && has(w0)) return w0;
+
+    // Try stripping proclitic + enclitic pairs
+    for (const pre of PROCLITICS) {
+      if (pre && !w0.startsWith(pre)) continue;
+      const afterPre = w0.slice(pre.length);
+      if (afterPre.length < 2) continue;
+      for (const suf of ENCLITICS) {
+        if (suf && !afterPre.endsWith(suf)) continue;
+        const stem = afterPre.slice(0, afterPre.length - suf.length);
+        if (stem.length < 2) continue;
+        const r = resolveStem(stem);
+        if (r) return r;
+      }
+    }
+    return null;
+  }
+
+  return { matchWord, normalizeSurface, normKeepAlif };
+}
+
+module.exports = { buildRootMatcher, normalizeSurface, normKeepAlif };
+
+نوع object matchWord,normalizeSurface,normKeepAlif
+ميزان -> يزن مطلوب وزن NO
+قال -> قول مطلوب قول OK
+استقامة -> سقم مطلوب قوم NO
+دعا -> دعو مطلوب دعو OK
+سماء -> سمو مطلوب سمو OK
+اتصل -> وصل مطلوب وصل OK
+اتقى -> تقي مطلوب وقي NO
+اتخذ -> أخذ مطلوب اخذ OK
+اضطرب -> ضرب مطلوب ضرب OK
+مستشارون -> شور مطلوب شور OK
+كاتبون -> كتب مطلوب كتب OK
+المكتبة -> كتب مطلوب كتب OK
+يستغفرون -> غفر مطلوب غفر OK
+والمسلمون -> سلم مطلوب سلم OK
+فاستسقيناهم -> سقي مطلوب سقي OK
+مدد -> مدد مطلوب مدد OK
+استمد -> سمد مطلوب مدد NO
+وجدنا -> وجد مطلوب وجد OK
+علماء -> علم مطلوب علم OK
+أكاتبكم -> كتب مطلوب كتب OK
+صحيح 16 من 20
 
 == الناقص بحسب التصنيف ==
 بحوث ومسائل: 1491 عندنا 27 ناقص 1464
