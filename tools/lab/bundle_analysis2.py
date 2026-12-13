@@ -15,17 +15,18 @@ print('أسطر', pb.count('\n'), 'تصدير:', re.findall(r'module\.exports[^;
 r = subprocess.run(['node', '-e', "const m=require('" + B + "patterns_builder.js');const k=Object.keys(m);console.log(k.join(','));for(const x of k){const v=m[x];console.log(x,Array.isArray(v)?v.length:typeof v==='object'?Object.keys(v).length:typeof v);}"], capture_output=True, text=True, cwd=B)
 print((r.stdout + r.stderr)[:1500])
 print('== أداة الجذر ==')
-mm = open(B + 'morph_matcher.js', encoding='utf-8').read(); print('أسطر', mm.count('\n'), re.findall(r'module\.exports[^;]*;', mm)[:2])
-test = r'''
+mm = open(B + 'morph_matcher.js', encoding='utf-8').read(); print('\n'.join(mm.split('\n')[-28:])[:2200])
+test = r"""
 const {buildRootMatcher}=require('./morph_matcher');const fs=require('fs');
 const roots=new Set(fs.readFileSync('lexicon_roots.jsonl','utf8').split('\n').filter(Boolean).map(l=>JSON.parse(l).r));
-const m=buildRootMatcher(roots);
+const m=buildRootMatcher(roots);console.log('نوع',typeof m,typeof m==='object'?Object.keys(m).join(','):'');
+const f=typeof m==='function'?m:(m.match||m.findRoot||m.root||m.get||Object.values(m).find(x=>typeof x==='function'));
 const T=[['ميزان','وزن'],['قال','قول'],['استقامة','قوم'],['دعا','دعو'],['سماء','سمو'],['اتصل','وصل'],['اتقى','وقي'],['اتخذ','اخذ'],['اضطرب','ضرب'],['مستشارون','شور'],['كاتبون','كتب'],['المكتبة','كتب'],['يستغفرون','غفر'],['والمسلمون','سلم'],['فاستسقيناهم','سقي'],['مدد','مدد'],['استمد','مدد'],['وجدنا','وجد'],['علماء','علم'],['أكاتبكم','كتب']];
-let ok=0;for(const [w,r] of T){let g;try{g=m(w);}catch(e){g='ERR '+e.message}const gs=Array.isArray(g)?g.join('|'):String(g&&g.root||g);const norm=s=>s.replace(/[أإآ]/g,'ا');const good=norm(gs).includes(norm(r));ok+=good;console.log(w,'->',gs,'مطلوب',r,good?'✓':'✗');}
+let ok=0;for(const [w,r] of T){let g;try{g=f(w);}catch(e){g='ERR '+e.message}const gs=Array.isArray(g)?g.join('|'):(g&&typeof g==='object'?JSON.stringify(g):String(g));const nz=s=>s.replace(/[أإآ]/g,'ا');const good=nz(gs).includes(nz(r));ok+=good;console.log(w,'->',gs.slice(0,80),'مطلوب',r,good?'OK':'NO');}
 console.log('صحيح',ok,'من',T.length);
-'''
+"""
 open(B + 't.js', 'w').write(test)
-r = subprocess.run(['node', 't.js'], capture_output=True, text=True, cwd=B); print((r.stdout + r.stderr)[:2500])
+r = subprocess.run(['node', 't.js'], capture_output=True, text=True, cwd=B); print((r.stdout + r.stderr)[:3000])
 print('== الناقص بحسب التصنيف ==')
 rows = [l.rstrip('\n').split('\t') for l in open(B + 'catalog.tsv', encoding='utf-8')]
 have = set()
