@@ -11,7 +11,7 @@
      `{"file":"vercel.json","sha":"8b80a6e4d2507cf96fd2485802c7f4243db0761e","size":71}`
      `{"file":"api/keepalive.js","sha":"a3c9da3a8ea94aca0c30ecd4acbab00045c5805e","size":842}`
      `{"file":"api/run.js","sha":"833d00c3f4ab2aa6882dca8b86418dfaf8be5bbf","size":7787}`
-     `{"file":"api/chat.js","sha":"633ce6ef2178ad2305122c4647c1581e8785d379","size":15757}`
+     `{"file":"api/chat.js","sha":"9b1d9ccf617efaa3ddf485d91bf485f0ecf2fe74","size":15757}`
      `{"file":"api/agent.js","sha":"9d0d471d3f4c93a0e4ac6aca0f0cdd42810dea94","size":2938}`
      (المراجع أعلاه للنسخ الحالية؛ إن تغيّر `api/chat.js` أو `api/agent.js` فأرسل نصه كاملًا بدل المرجع، وحدّث الرقمين هنا)
      (تحقّق قبل ذلك أن `sha1sum` للملف المحلي يطابق؛ إن اختلف أرسل نصه)
