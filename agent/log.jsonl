@@ -46,3 +46,7 @@
 {"task": "research", "ok": false, "why": "http404:The page could not be found\n\nNOT_FOUND\n\npdx1::kzgcs-1797168820981-c2886404dc28\n", "item": "ل٥", "at": "2026-12-13T13:34:56.148334Z"}
 {"task": "corpus", "ok": false, "why": "http404:The page could not be found\n\nNOT_FOUND\n\npdx1::tbrhk-1797168972113-0cf5127828e2\n", "class": "صرف_وتشكيل", "at": "2026-12-13T13:37:27.134569Z"}
 {"task": "inbox", "ok": true, "at": "2026-12-13T13:37:27.135105Z"}
+{"task": "digest", "ok": true, "n": 5, "at": "2026-12-14T05:41:54.715023Z"}
+{"task": "research", "ok": true, "item": "ك٣ نقطة API موحَّدة موثَّقة وأحداث المهام الطويلة", "n": 5, "cands": 18, "at": "2026-12-14T05:42:16.345620Z"}
+{"task": "corpus", "ok": true, "class": "فقه_شافعي", "n": 20, "at": "2026-12-14T05:42:17.682204Z"}
+{"task": "inbox", "ok": true, "at": "2026-12-14T05:42:17.682482Z"}

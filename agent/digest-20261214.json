@@ -1,0 +1,32 @@
+[
+ {
+  "title": "Preserving Task Principles in Recursive Self-Play",
+  "why_for_us": "يساعد في تحسين أداء النماذج من خلال التوليد الذاتي للمهام، وهو مفيد لضبط النموذج على بيانات شرعية.",
+  "action": "استخدام تقنيات التحسين الذاتي التكراري لتعزيز قدرات الاستدلال المنطقي في النصوص الشرعية.",
+  "url": "https://huggingface.co/papers/2612.14114"
+ },
+ {
+  "title": "B-MEM: Belief-Grounded Procedural Knowledge Use for LLM Agents",
+  "why_for_us": "يدعم بناء وكلاء قادرين على استخدام المعرفة الإجرائية، مما يسهل استرجاع الأحكام الشرعية الموثقة.",
+  "action": "دمج المعرفة الإجرائية القائمة على المعتقدات لتقليل الاعتماد على الحفظ الصرف وزيادة دقة الاستنتاج.",
+  "url": "https://huggingface.co/papers/2612.16400"
+ },
+ {
+  "title": "Can We Linearize Transformers without Training? An Analysis of Random Feature Approximation for Attention Maps",
+  "why_for_us": "يقدم طرقًا لتقليل التكلفة الحسابية لنموذج الترانسفورمر، مما يسهل التدريب بموارد محدودة.",
+  "action": "دراسة إمكانية تطبيق التقريب الخطي لتقليل استهلاك الذاكرة عند معالجة النصوص الطويلة في كتب التراث.",
+  "url": "https://huggingface.co/papers/2612.18631"
+ },
+ {
+  "title": "Towards Trustworthy Change Captioning: A Semantic-Guided Framework for Hallucination Suppression in Remote Sensing Images",
+  "why_for_us": "يوفر إطارًا توجيهيًا دلاليًا للحد من الهلوسة، وهو أمر حيوي لضمان دقة النقل في العلوم الشرعية.",
+  "action": "استلهام تقنيات التوجيه الدلالي لتطوير آليات كشف الهلوسة في النصوص المولدّة.",
+  "url": "https://huggingface.co/papers/2612.16118"
+ },
+ {
+  "title": "AnyTool-Agent: API-Guided Tool Use for Data-Scarce Ecosystems via Execution-Grounded Policy Optimization",
+  "why_for_us": "يدعم بناء وكلاء في بيئات فقيرة البيانات، وهو تحدٍ يواجه رقمنة المصادر الشرعية النادرة.",
+  "action": "تجربة تحسين السياسات القائمة على التنفيذ لتمكين الوكلاء من استخدام أدوات البحث في قواعد البيانات الشرعية.",
+  "url": "https://huggingface.co/papers/2612.12533"
+ }
+]
