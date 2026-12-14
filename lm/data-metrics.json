@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T22:18:56Z",
+ "updated": "2026-12-14T22:21:55Z",
  "totals": {
   "docs": 58499149,
   "chars": 171224119792,
@@ -325,9 +325,9 @@
   }
  ],
  "prep": {
-  "openiti": {
-   "raw": 9,
-   "prepared": 9
+  "wikisource_ar": {
+   "raw": 1,
+   "prepared": 1
   },
   "fineweb2_arz": {
    "raw": 2,
@@ -341,9 +341,9 @@
    "raw": 4,
    "prepared": 4
   },
-  "wikisource_ar": {
-   "raw": 1,
-   "prepared": 1
+  "openiti": {
+   "raw": 9,
+   "prepared": 9
   },
   "fineweb2_arb": {
    "raw": 59,
