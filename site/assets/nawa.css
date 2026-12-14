@@ -356,3 +356,57 @@ body.chat header.top .in{height:44px}
 body.chat nav.tabs a{height:30px}
 body.chat nav.tabs{padding:3px}
 .msg .tx .cb .bar a{text-decoration:none;color:inherit}
+
+/* حزمة مطابقة الواجهة */
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#in:focus-visible{outline:none}
+.msg{position:relative}
+.sbtoggle{position:absolute;top:10px;inset-inline-start:10px;z-index:5;width:36px;height:36px;border:0;background:none;border-radius:9px;cursor:pointer;display:grid;place-items:center;color:var(--mut)}
+.sbtoggle:hover{background:var(--accbg);color:var(--ink)}
+.sbtoggle svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:860px){.sbtoggle{display:none}}
+@media(min-width:861px){body.noside aside.side{display:none}}
+.chead{display:flex;align-items:center;gap:8px;padding:8px 54px 4px;min-height:48px}
+.chead[hidden]{display:none}
+.chead .sp{flex:1}
+.ctitle{border:0;background:none;font:700 15.5px Cairo;color:var(--ink);cursor:pointer;padding:6px 10px;border-radius:9px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctitle:hover{background:var(--accbg)}
+.ctitle::after{content:"▾";margin-inline-start:6px;color:var(--mut);font-size:12px}
+.cshare{height:34px}
+.cshare svg{width:16px;height:16px}
+.sharedview .dock{display:none}
+.tempbadge{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:4;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:4px 14px;font:600 13px Cairo;color:var(--mut);pointer-events:none}
+.ws:has(#hero){justify-content:center;padding-bottom:6vh}
+.ws:has(#hero) .scroll{flex:0 0 auto;overflow:visible;padding:0 16px}
+.ws:has(#hero) .hero{min-height:0;padding:0 0 14px}
+.att button.x{border:0;background:none;font:inherit;font-style:normal;margin-inline-start:2px;color:var(--mut);cursor:pointer;padding:0 3px;border-radius:5px}
+.att button.x:hover{background:var(--accbg);color:var(--bad)}
+.mcopy{width:30px;height:30px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--mut);opacity:0;display:grid;place-items:center;align-self:flex-start;margin-top:2px;transition:opacity .12s}
+.mcopy svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.msg.u:hover .mcopy,.mcopy:focus{opacity:1}
+.mcopy:hover{background:var(--accbg);color:var(--ink)}
+.msg.u.editing .tx{flex:1;max-width:100%;width:100%}
+.msg.u.editing .medit,.msg.u.editing .mcopy{display:none}
+.einp{width:100%;min-height:64px;resize:vertical;border:1px solid var(--btnline);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;padding:8px 10px;direction:rtl;box-sizing:border-box}
+.erow{display:flex;gap:8px;margin-top:8px}
+.msg.u:has(.vnav){margin-bottom:34px}
+.vnav{position:absolute;bottom:-26px;inset-inline-end:42px;display:flex;align-items:center;gap:2px;font:600 12.5px Cairo;color:var(--mut);direction:ltr}
+.vnav button{border:0;background:none;width:24px;height:24px;border-radius:6px;cursor:pointer;color:inherit;font-size:16px;line-height:1}
+.vnav button:hover:not(:disabled){background:var(--accbg);color:var(--ink)}
+.vnav button:disabled{opacity:.35;cursor:default}
+.xpop{z-index:60;min-width:200px}
+.menu button[aria-checked=true]::after{content:"✓";margin-inline-start:auto;color:var(--acc)}
+.menu button span{flex:1}
+.sfoot .userbtn{font-weight:700}
+.uav{width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 13px Cairo;font-style:normal;flex:none}
+.cbtn.modelbtn{display:inline-flex;width:auto;padding:0 10px;gap:6px;align-items:center;font:600 13px Cairo}
+.cbtn.mic.on{color:var(--bad);background:var(--accbg)}
+.dropzone{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.35);pointer-events:none}
+.dropzone.show{display:flex}
+.dropzone .dzin{background:var(--bg);border:2px dashed var(--acc);border-radius:18px;padding:36px 56px;font:700 20px Cairo;color:var(--ink)}
+.xtoast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font:600 14px Cairo;z-index:100}
+.sinp{border:1px solid var(--btnline);background:var(--bg);color:var(--ink);border-radius:9px;padding:8px 10px;font:inherit;min-width:160px;box-sizing:border-box}
+.srow.col{flex-direction:column;align-items:stretch;gap:8px}
+.cinst{width:100%;min-height:90px;resize:vertical}
+.cstat{font-style:normal;font-size:12px;color:var(--mut)}
+.cstat.ok{color:var(--ok)}

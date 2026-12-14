@@ -18,6 +18,7 @@
   async function chatCloud(messages, onTok, tools) {
     var body = { messages: messages.map(function (x) { var o = { role: x.role, content: x.content }; if (x.calls) o.calls = x.calls; if (x.name) o.name = x.name; return o; }) };
     if (tools && tools.length) body.tools = tools;
+    try { var tr = window.NawaTier && window.NawaTier(); if (tr) body.tier = tr; } catch (x) { /* */ }
     // أعطال الخدمة المجانية عابرة وتأتي دفعات (ازدحام، حصة لحظية): تُعاد المحاولة مرتين بفاصل قبل أن يُعدّ الطلب فاشلًا؛ والرفض النهائي (لا مفتاح، طلب مرفوض، حدّ الاستخدام) لا يُعاد
     var r = null, err = 'net', waits = [0, 1500, 4000];
     for (var a = 0; a < waits.length; a++) {

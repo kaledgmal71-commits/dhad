@@ -19,7 +19,7 @@ srv.listen(0, async () => {
     await p.route('**/api/chat', async r => { const x = plan[Math.min(n++, plan.length - 1)]; if (x.delay) await new Promise(k => setTimeout(k, x.delay)); r.fulfill(x.s === 200 ? { status: 200, contentType: 'text/plain;charset=utf-8', body: x.body } : { status: x.s, contentType: 'application/json', body: JSON.stringify({ ok: false, error: x.err || 'upstream' }) }); });
     await p.goto(URL, { waitUntil: 'load' }); await p.waitForTimeout(900); return p;
   };
-  const say = async (p, q, ms) => { await p.fill('textarea#in', q); await p.keyboard.press('Enter'); await p.waitForTimeout(ms || 2500); };
+  const say = async (p, q, ms) => { await p.fill('textarea#in', q); await p.keyboard.press('Enter'); if (ms) await p.waitForTimeout(ms); else { await p.waitForSelector('.msg.a .acts', { timeout: 9000 }).catch(() => {}); await p.waitForTimeout(600); } };
   const vis = (p, sel) => p.evaluate(s => [...document.querySelectorAll(s)].some(e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }), sel);
   const txt = (p, re) => p.evaluate(r => { const e = [...document.querySelectorAll('body *')].filter(x => x.children.length === 0 && x.offsetParent !== null && new RegExp(r).test(x.innerText)); return e.length; }, re.source);
   const btnNames = p => p.evaluate(() => [...document.querySelectorAll('button,a,[role=button]')].filter(e => e.offsetParent !== null).map(e => (e.getAttribute('aria-label') || e.title || e.innerText || '').trim()));

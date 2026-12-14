@@ -38,7 +38,7 @@ ${DOCS.header("/nawa/", true)}
     <div class="hist" id="hist"></div>
   </aside>
   <main class="ws">
-    <div class="scroll" id="scroll"><div class="col" id="col"><div class="hero" id="hero"><div class="mark">ن</div><h1>ماذا تريد أن تبني اليوم؟</h1></div></div></div>
+    <div class="scroll" id="scroll"><div class="col" id="col"><div class="hero" id="hero"><div class="mark">ن</div><h1>أهلا بك</h1></div></div></div>
     <div class="dock">
       <div class="composer">
         <div class="attached" id="attached"></div>

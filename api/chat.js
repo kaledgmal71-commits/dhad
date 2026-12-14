@@ -90,9 +90,10 @@ function toGroq(messages, opt) {
 }
 // المحاولات تتناوب بين المزوّدين؛ وسجلّ أدوات سابق يثبّت المزوّد الذي أنتجه (توقيع الفكر لجيميناي، ولا توقيع في Groq)
 let rr = 0;
-function plan(forced, hasQ) {
-  const g = keys().length ? [MODELS[0]].concat(MODELS).map(m => ({ p: "g", m })) : [];
-  const q = hasQ && gkeys().length ? [GROQ_MODELS[0]].concat(GROQ_MODELS).map(m => ({ p: "q", m })) : [];
+function plan(forced, hasQ, tier) {
+  const M = tier === "deep" ? MODELS.slice().reverse() : MODELS, GM = tier === "deep" ? GROQ_MODELS.slice().reverse() : GROQ_MODELS; // «متعمّق»: النماذج الأكبر أولًا
+  const g = keys().length ? [M[0]].concat(M).map(m => ({ p: "g", m })) : [];
+  const q = hasQ && gkeys().length ? [GM[0]].concat(GM).map(m => ({ p: "q", m })) : [];
   if (forced === "g" && g.length) return g;
   if (forced === "q" && q.length) return q;
   const a = rr++ % 2 === 0 ? [g, q] : [q, g], out = [];
@@ -105,18 +106,18 @@ function forcedProv(messages) {
   return f;
 }
 // يجرّب المحاولات بالتناوب حتى ينجح الاتصال؛ يعيد استجابة البث مع اسم المزوّد أو سبب الفشل
-async function open(body, fetchFn, tmo, qbody, forced) {
+async function open(body, fetchFn, tmo, qbody, forced, tier) {
   const gk = keys(), qk = qbody ? gkeys() : [];
   if (!gk.length && !qk.length) return { err: "nokey" };
   let last = "quota", why = [];
-  const per = tmo ? 20000 : (+process.env.CHAT_TIMEOUT_MS || 3500);
+  const per = tmo ? 20000 : tier === "deep" ? 9000 : (+process.env.CHAT_TIMEOUT_MS || 3500);
   async function once(ep, b, ms) {
     const ac = new AbortController(), tm = setTimeout(() => ac.abort(), ms);
     try { return await fetchFn(ep.u, { method: "POST", signal: ac.signal, headers: Object.assign({ "content-type": "application/json" }, ep.h), body: JSON.stringify(b) }); } catch (e) { return null; } finally { clearTimeout(tm); }
   }
   // سقف زمني للمحاولات كلها: بعده يعيد الوسيط الفشل سريعًا ليعيد المتصفح المحاولة بدل أن ينتظر الزائر نصف دقيقة
-  const t0 = Date.now(), CAP = tmo ? 60000 : (+process.env.CHAT_CAP_MS || 10000);
-  for (const a of plan(forced, !!qbody)) for (const k of (a.p === "g" ? gk : qk)) {
+  const t0 = Date.now(), CAP = tmo ? 60000 : tier === "deep" ? 22000 : (+process.env.CHAT_CAP_MS || 10000);
+  for (const a of plan(forced, !!qbody, tier)) for (const k of (a.p === "g" ? gk : qk)) {
     const rem = CAP - (Date.now() - t0);
     if (rem < 1500) { why.push("سقف الزمن"); return { err: last, why: why.slice(0, 6) }; }
     const ep = a.p === "g" ? { u: "https://generativelanguage.googleapis.com/v1beta/models/" + a.m + ":streamGenerateContent?alt=sse", h: { "x-goog-api-key": k } } : { u: GROQ_URL, h: { authorization: "Bearer " + k } };
@@ -137,7 +138,7 @@ async function open(body, fetchFn, tmo, qbody, forced) {
   return { err: last, why: why.slice(0, 6) };
 }
 // واجهة موحّدة: رسائل ← بثّ (للعامل الدوري وغيره)
-function open2(msgs, opt, fetchFn, tmo) { opt = opt || {}; return open(toGemini(msgs, opt), fetchFn, tmo, opt.search ? null : toGroq(msgs, opt), forcedProv(msgs)); }
+function open2(msgs, opt, fetchFn, tmo) { opt = opt || {}; return open(toGemini(msgs, opt), fetchFn, tmo, opt.search ? null : toGroq(msgs, opt), forcedProv(msgs), opt.tier); }
 // يقرأ البث من أي مزوّد: يمرّر النص إلى onText ويعيد طلبات الأدوات
 async function pump(o, onText) {
   const dec = new TextDecoder(); let buf = ""; const calls = [], acc = {};
@@ -192,7 +193,8 @@ module.exports = async (req, res, fetchFn) => {
   const lim = limited(ip); if (lim) return res.status(429).json({ ok: false, error: lim });
   const body = typeof req.body === "string" ? (() => { try { return JSON.parse(req.body); } catch (e) { return null; } })() : req.body;
   if (!valid(body)) return res.status(400).json({ ok: false, error: "bad" });
-  const o = await open2(body.messages, { tools: body.tools }, fetchFn);
+  const tier = /^(fast|deep)$/.test(String(body.tier || "")) ? body.tier : "";
+  const o = await open2(body.messages, { tools: body.tools, tier }, fetchFn);
   if (o.err) return res.status(o.err === "nokey" || o.err === "quota" ? 503 : o.err === "bad" ? 400 : 502).json({ ok: false, error: o.err, why: o.why || null });
   res.status(200); res.setHeader("content-type", "text/plain; charset=utf-8"); res.setHeader("cache-control", "no-store");
   const calls = await pump(o, t => res.write(t));
