@@ -4,5 +4,15 @@
    "site/assets/nawa.js",
    "function renderDocs\\(\\)"
   ]
+ ],
+ "G8": [
+  [
+   "site/assets/nawa.js",
+   "var el = function \\(tag, cls, txt\\) { var d = document.createElement\\(tag\\); if \\(cls\\) d.className = cls; if \\(txt !"
+  ],
+  [
+   "site/assets/nawa.js",
+   "ready\\.then\\(restoreDocs, function \\(\\) \\{\\}\\);"
+  ]
  ]
 }
