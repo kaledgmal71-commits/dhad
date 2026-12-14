@@ -1,27 +1,11 @@
 {
- "at": "2026-12-14T00:08:10.019557Z",
+ "at": "2026-12-14T14:54:39.399516Z",
  "health": {
   "ok": true,
-  "gemini": true,
+  "gemini": false,
   "groq": true
  },
- "ran": [
-  {
-   "task": "G7",
-   "result": "رُفض",
-   "branch": null,
-   "why": "بنود المهمة لم تنجح: S03"
-  },
-  {
-   "task": "G11",
-   "result": "ملف خارج نطاق المهمة",
-   "branch": null,
-   "why": ""
-  }
- ],
+ "ran": [],
  "reviews": [],
- "ready": [
-  "G7",
-  "G11"
- ]
+ "ready": []
 }

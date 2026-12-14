@@ -14,5 +14,19 @@
    "site/assets/nawa.js",
    "ready\\.then\\(restoreDocs, function \\(\\) \\{\\}\\);"
   ]
+ ],
+ "G4": [
+  [
+   "site/assets/nawa.js",
+   "function addLinked\\(path, size, ref\\) {"
+  ],
+  [
+   "site/assets/nawa.js",
+   "function renderDocs\\(\\) {"
+  ],
+  [
+   "site/assets/nawa.js",
+   "var el = function \\(tag, cls, txt\\) \\{ var d = document.createElement\\(tag\\);"
+  ]
  ]
 }
