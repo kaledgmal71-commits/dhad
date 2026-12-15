@@ -37,6 +37,7 @@ if not tp and os.environ.get('INIT_REPO'):
     try:
         from huggingface_hub import hf_hub_download as _h; tp = _h(os.environ['INIT_REPO'], 'tokenizer.json', token=HF_TOKEN, local_dir=OUT); print('مجزّئ من', os.environ['INIT_REPO'], flush=True)
     except Exception as e: print('تعذّر مجزّئ البداية', e, flush=True)
+if not tp and SFT: print('وضع الضبط بلا مجزّئ البداية (INIT_REPO بلا tokenizer.json): يُرفض؛ كان يُنتج نموذج بايتات (مفردات ٢٥٨) من الصفر بدل الضبط', flush=True); sys.exit(5)
 if tp: tok = Tokenizer.from_file(tp); print('مجزّئ مستأنف', tok.get_vocab_size(), flush=True)
 else:
     tok = Tokenizer(models.BPE()); tok.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False); tok.decoder = decoders.ByteLevel()
@@ -130,7 +131,9 @@ class GPT(nn.Module):
         for b in s.blocks: h = b(h, s.cos, s.sin)
         lg = F.linear(s.nf(h), s.emb.weight)
         return lg, (F.cross_entropy(lg.float().view(-1, V), y.view(-1), ignore_index=-100) if y is not None else None)
+from nan_guard import Guard, ema_update, finite
 model = GPT(CFG).to(dev); npar = sum(p.numel() for p in model.parameters()); print(f"المعاملات {npar/1e6:.1f}M", flush=True)
+def params_finite(): return all(bool(torch.isfinite(p).all()) for p in model.parameters())
 dec = [p for n, p in model.named_parameters() if p.dim() >= 2]; nod = [p for n, p in model.named_parameters() if p.dim() < 2]
 opt = torch.optim.AdamW([{'params': dec, 'weight_decay': 0.1}, {'params': nod, 'weight_decay': 0.0}], lr=CFG['lr'], betas=(0.9, 0.95), fused=(dev == 'cuda'))
 if os.environ.get('MUON') == '1':   # Muon (تعامد نيوتن–شولتس) لمصفوفات الطبقات، وAdamW لبقية المعاملات؛ أثره المقيس −0.119 في التجربة ٤
@@ -155,13 +158,16 @@ last = hf_get('last.pt') or (OUT + '/last.pt' if os.path.exists(OUT + '/last.pt'
 if not last and INIT_REPO:   # ضبط: أوزان النموذج الأساسي فقط (بلا حالة المحسّن)، ثم تدريب جديد من الخطوة صفر بمعدل أخفض
     try:
         ip = hf_hub_download(INIT_REPO, 'last.pt', token=HF_TOKEN, local_dir=OUT + '/init'); ick = torch.load(ip, map_location=dev)
-        model.load_state_dict(ick['model']); CFG['lr'] *= float(os.environ.get('INIT_LR_SCALE') or 0.3); print('بدء من أوزان', INIT_REPO, 'خطوة', ick['step'], 'lr', CFG['lr'], flush=True)
-    except Exception as e: print('تعذّر تحميل أوزان البداية', e, flush=True)
+        model.load_state_dict(ick['model'])
+        if not params_finite(): print('أوزان البداية', INIT_REPO, 'غير متناهية (NaN)؛ يُرفض التدريب منها', flush=True); sys.exit(4)
+        CFG['lr'] *= float(os.environ.get('INIT_LR_SCALE') or 0.3); print('بدء من أوزان', INIT_REPO, 'خطوة', ick['step'], 'lr', CFG['lr'], flush=True)
+    except Exception as e: print('تعذّر تحميل أوزان البداية', INIT_REPO, repr(e)[:200], '— يُرفض التدريب من الصفر بدلًا من الضبط', flush=True); sys.exit(5)
 if last:
     ck = torch.load(last, map_location=dev)
     SHAPE = [k for k in CFG if k not in ('steps', 'lr', 'mb', 'acc')]
     if all(ck.get('cfg', {}).get(k) == CFG[k] for k in SHAPE):
         model.load_state_dict(ck['model']); opt.load_state_dict(ck['opt']); step = ck['step']; print('استئناف من الخطوة', step, flush=True)
+        if not params_finite(): print('نقطة الحفظ التالفة (NaN) لا يُستأنف منها؛ استعد نسخة سليمة من تاريخ المستودع', flush=True); sys.exit(4)
     else:
         print('نقطة الحفظ من إعداد مختلف (', {k: ck.get('cfg', {}).get(k) for k in SHAPE}, ') فيبدأ التدريب من الصفر', flush=True)
 def lr_at(s):
@@ -177,25 +183,47 @@ def evaluate(n=20):
         L.append(l.item())
     model.train(); return float(np.mean(L))
 def save(tag):
+    if not params_finite(): print('رفض الحفظ: أوزان غير متناهية', flush=True); sys.exit(3)
     p = OUT + '/last.pt'; torch.save({'model': model.state_dict(), 'opt': opt.state_dict(), 'step': step, 'cfg': CFG}, p)
     hf_put(p, 'last.pt'); json.dump({'step': step, 'cfg': CFG, 'params': npar, 'vocab': V}, open(OUT + '/status.json', 'w')); hf_put(OUT + '/status.json')
 # ٤) حلقة التدريب بمهلة زمنية
 budget = 0 if EVAL_ONLY else HOURS * 3600 - 420; model.train(); t_last = time.time(); t_ck = time.time(); tokens_seen = 0; ema = None
+_INJ_AT = int(os.environ.get('NAN_INJECT_AT') or 10 ** 9); _INJ_N = int(os.environ.get('NAN_INJECT_N') or 0)   # للاختبار الآلي فقط
+GD = Guard(); lr_mult = 1.0; snap = None; snap_step = step
+def take_snap(): return {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
+if params_finite(): snap = take_snap(); snap_step = step
 while step < CFG['steps'] and (time.time() - T0) < budget:
-    for g in opt.param_groups: g['lr'] = lr_at(step) * g.get('scale', 1.0)
+    for g in opt.param_groups: g['lr'] = lr_at(step) * lr_mult * g.get('scale', 1.0)
     tot = 0.0
     for _ in range(CFG['acc']):
         x, y = batch_of(train, CFG['mb'], CFG['T'])
         with torch.autocast(dev, dtype=torch.float16, enabled=(dev == 'cuda')): _, loss = model(x, y)
         scaler.scale(loss / CFG['acc']).backward(); tot += loss.item() / CFG['acc']
-    scaler.unscale_(opt); torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0); scaler.step(opt); scaler.update(); opt.zero_grad(set_to_none=True); step += 1
-    tokens_seen += CFG['mb'] * CFG['acc'] * CFG['T']; ema = tot if ema is None else 0.98 * ema + 0.02 * tot
-    if step % 25 == 0: print(f"خطوة {step} خسارة {ema:.3f} lr {lr_at(step):.2e} رمز/ث {tokens_seen/(time.time()-t_last+1e-9):.0f}", flush=True)
-    if step % 250 == 0: print(f"تحقق {step}: خسارة {evaluate():.3f}", flush=True)
+    if _INJ_N > 0 and step >= _INJ_AT: tot = float('nan'); _INJ_N -= 1
+    if not finite(tot):   # خسارة غير متناهية: لا تُطبَّق الخطوة ولا تُحدَّث الأوزان
+        opt.zero_grad(set_to_none=True); act = GD.observe(False)
+        print(f"خسارة غير متناهية عند الخطوة {step} (مقياس {scaler.get_scale():.0f}، lr {lr_at(step) * lr_mult:.2e}) → {act}", flush=True)
+    else:
+        scaler.unscale_(opt); torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0); scaler.step(opt); scaler.update(); opt.zero_grad(set_to_none=True); step += 1; act = GD.observe(True)
+        if step % 25 == 0 and not params_finite(): act = GD.corrupted(); print(f"أوزان غير متناهية عند الخطوة {step} → {act}", flush=True)
+    if act == 'abort': print(f"إيقاف: خسارة/أوزان غير متناهية بعد {GD.max_restores} استعادات؛ لا حفظ ولا رفع", flush=True); sys.exit(3)
+    if act == 'restore':
+        if snap is None: print('لا لقطة سليمة للاستعادة', flush=True); sys.exit(3)
+        model.load_state_dict(snap); step = snap_step; lr_mult *= 0.5; scaler = torch.amp.GradScaler(enabled=(dev == 'cuda'))
+        for o in getattr(opt, 'opts', [opt]): o.state.clear()
+        print(f"استعادة اللقطة عند الخطوة {step}: معدل التعلّم ×{lr_mult} (استعادة {GD.restores})", flush=True); continue
+    if act == 'skip': continue
+    tokens_seen += CFG['mb'] * CFG['acc'] * CFG['T']; ema = ema_update(ema, tot)
+    if step % 25 == 0: print(f"خطوة {step} خسارة {(ema if ema is not None else float('nan')):.3f} lr {lr_at(step) * lr_mult:.2e} رمز/ث {tokens_seen/(time.time()-t_last+1e-9):.0f}", flush=True)
+    if step % 250 == 0:
+        vx = evaluate(); print(f"تحقق {step}: خسارة {vx:.3f}", flush=True)
+        if finite(vx) and params_finite(): snap = take_snap(); snap_step = step
     if time.time() - t_ck > 2700: save('mid'); t_ck = time.time()
 if EVAL_ONLY:
     exec(open(os.environ['LAB'], encoding='utf8').read()); sys.exit(0)
-vl = evaluate(50); print(f"نهاية التشغيل: خطوة {step} خسارة تحقق {vl:.3f} حيرة {math.exp(vl):.1f}", flush=True)
+vl = evaluate(50)
+if not finite(vl) or not params_finite(): print('نهاية غير سليمة: خسارة التحقق', vl, '— لا حفظ ولا تصدير ولا رفع', flush=True); sys.exit(3)
+print(f"نهاية التشغيل: خطوة {step} خسارة تحقق {vl:.3f} حيرة {math.exp(vl):.1f}", flush=True)
 save('end')
 # ٥) تصدير الأوزان بصيغة npz (fp32) لتحميلها بمحركنا المستقل لاحقًا + عيّنات توليد
 np.savez(OUT + '/nawa_lm.npz', **{k: v.float().cpu().numpy() for k, v in model.state_dict().items()}); json.dump(dict(CFG, vocab=V, params=npar, step=step, val_loss=vl), open(OUT + '/nawa_lm.json', 'w'))
@@ -207,6 +235,7 @@ def gen(prompt, n=60, k=20):
         lg, _ = model(ids[:, -CFG['T']:]); p = F.softmax(lg[0, -1].float(), -1); v, ix = p.topk(k); ids = torch.cat([ids, ix[torch.multinomial(v, 1)].view(1, 1)], 1)
     return tok.decode(ids[0].tolist())
 for pr in ['بسم الله الرحمن الرحيم', 'قال رسول الله صلى الله عليه وسلم', 'الحمد لله رب العالمين', 'باب في أحكام الصلاة', 'اختلف الفقهاء في']:
-    print('>>', gen(pr).replace('\n', ' '), flush=True)
+    try: print('>>', gen(pr).replace('\n', ' '), flush=True)
+    except Exception as e: print('تعذّر التوليد التجريبي (لا يؤثر في الأوزان المرفوعة):', repr(e)[:160], flush=True); break
 
 if os.environ.get('LAB'): exec(open(os.environ['LAB'], encoding='utf8').read())

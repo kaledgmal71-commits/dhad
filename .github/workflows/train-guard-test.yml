@@ -1,0 +1,18 @@
+name: train-guard-test
+# يختبر حارس NaN في tools/lm/train.py بتدريب مصغّر حقيقي على المعالج مع حقن NaN؛ لا يُرسَل تدريب إلى Kaggle قبل نجاحه.
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip -q install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip -q install tokenizers numpy huggingface_hub
+      - run: python3 tools/lm/test_nan_guard.py
+      - run: python3 tools/lm/test_sft_mask.py
+      - run: python3 tools/lm/test_train_guard.py

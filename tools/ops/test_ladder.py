@@ -40,6 +40,9 @@ check('stuck' in st and 'للتدخل' in n, 'تعثّر للتدخل')
 meta = json.dumps({'val_loss': 2.25}); log = 'x\nنتيجة التجربة ٥ ' + json.dumps({'grounded_pair': {'Q_pair': {'n': 200, 'acc': 1.0}, 'H_pair': {'n': 200, 'acc': 0.97}}}, ensure_ascii=False) + '\n'
 check(L.parse_metrics(meta, log) == {'val_loss': 2.25, 'pair_acc_Q': 1.0, 'pair_acc_H': 0.97}, 'استخراج المقاييس')
 check(L.parse_metrics('x', '') == {}, 'مدخل تالف')
+check(L.parse_metrics('{"val_loss": NaN}', '') == {}, 'val_loss=NaN لا يُقبل مقياسًا')
+check(L.judge({'val_loss_max': 3.0}, {'val_loss': float('nan')})[0] is False, 'بوّابة لا تجيز NaN')
+check(L.judge({'val_loss_max': 3.0}, {'val_loss': float('inf')})[0] is False, 'بوّابة لا تجيز inf')
 # ١٠) لا يُغيَّر المدخل
 st = NS(); snap = json.dumps(st); L.on_done(S, st, {'ladder': {'level': 1, 'station': 'train'}}, {}, 't'); check(json.dumps(st) == snap, 'المدخل لم يُغيَّر')
 # المستوى ٩ قابل للمقارنة: تُسجَّل عتبة الخسارة

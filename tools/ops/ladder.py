@@ -1,6 +1,6 @@
 # سلّم الترقي: منطق صرف (بلا شبكة) يحدّد المهمة التالية ويحكم على المستوى ويرتقي به. يستعمله steward.py ويُختبر بـtest_ladder.py.
 # المحطات لكل مستوى: train ← eval ← judge. العتبات تُسجَّل في الحالة قبل تشغيل المستوى (تسجيل مسبق) ولا تُعدَّل بعد رؤية النتيجة.
-import json, os, re
+import json, math, os, re
 
 LF = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ladder.json')
 
@@ -71,6 +71,7 @@ def judge(thr, m):
     for key, v in thr.items():
         name, kind = key.rsplit('_', 1)
         if name not in m: why.append('غاب ' + name); continue
+        if isinstance(m[name], float) and not math.isfinite(m[name]): why.append('%s غير متناهٍ (%s)' % (name, m[name])); continue
         if kind == 'max' and not m[name] <= v: why.append('%s=%s>%s' % (name, m[name], v))
         if kind == 'min' and not m[name] >= v: why.append('%s=%s<%s' % (name, m[name], v))
     return (not why), why
@@ -81,7 +82,7 @@ def parse_metrics(meta_json, log_text):
     m = {}
     try:
         v = json.loads(meta_json).get('val_loss')
-        if isinstance(v, (int, float)): m['val_loss'] = float(v)
+        if isinstance(v, (int, float)) and math.isfinite(v): m['val_loss'] = float(v)
     except Exception: pass
     for ln in (log_text or '').splitlines():
         k9 = ln.find('نتيجة التجربة ٩')
