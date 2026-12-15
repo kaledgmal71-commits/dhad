@@ -1,0 +1,46 @@
+{
+ "item": "ب٣ تدريب مسبق",
+ "status": "◐ نموذج ٢٥ ألف وسيط على شيفرة ضاد؛ بلا قدرة مفيدة",
+ "queries": [
+  "Arabic legal corpus",
+  "Sharia NLP datasets",
+  "Arabic jurisprudence model training"
+ ],
+ "items": [
+  {
+   "title": "SaudiLegalCorpus",
+   "why_for_us": "يُعد أكبر مصدر مفتوح للبيانات القانونية السعودية، مما يجعله ركيزة أساسية لتدريب نموذج 'ضاد' على فهم السياق التشريعي واللغة القانونية العربية.",
+   "first_step": "تحميل البيانات ومعالجتها لتنسيقها في شكل أزواج (سؤال-جواب) أو نصوص تعليمية (Instruction Tuning).",
+   "risk": "تنوع الصياغات القانونية في النصوص قد يتطلب تنظيفًا لغويًا مكثفًا لضمان دقة مخرجات النموذج.",
+   "url": "https://github.com/Ahmed-Sleem/SaudiLegalCorpus"
+  },
+  {
+   "title": "arabic-legal-text",
+   "why_for_us": "يوفر نصوصًا قانونية إماراتية رسمية، مما يثري التنوع الإقليمي للنموذج ويعزز دقة المصطلحات القانونية المشتركة.",
+   "first_step": "دمج هذه البيانات مع 'SaudiLegalCorpus' لإنشاء مجموعة بيانات قانونية عربية موحدة.",
+   "risk": "احتمالية تضارب المصطلحات القانونية بين الأنظمة القضائية المختلفة مما قد يربك النموذج في المهام التخصصية.",
+   "url": "https://github.com/University-of-Dubai-Research/arabic-legal-text"
+  },
+  {
+   "title": "saudi-labor-law-legal-rag-dataset",
+   "why_for_us": "يوفر هيكلية جاهزة لنظام استرجاع المعلومات (RAG)، وهو ما يختصر وقت بناء نظام إجابة على الأسئلة القانونية للنموذج.",
+   "first_step": "بناء فهرس متجهي (Vector Index) للنصوص القانونية الواردة في المجموعة.",
+   "risk": "الاعتماد المفرط على RAG قد يؤدي إلى هلوسة النموذج إذا كانت النصوص المسترجعة غير كافية للإجابة.",
+   "url": "https://github.com/ShaimaAli1/saudi-labor-law-legal-rag-dataset"
+  },
+  {
+   "title": "Random-Token Replacement Shifts Grammatical Errors Toward Frequent Words",
+   "why_for_us": "تقدم الورقة رؤية تقنية حول تأثير استراتيجيات التدريب المسبق (Masking vs Replacement) على جودة اللغة، مما يساعد في تحسين جودة 'ضاد'.",
+   "first_step": "تجربة تقنية 'Random-token replacement' عند إعادة تدريب النموذج لتقليل الأخطاء النحوية.",
+   "risk": "قد تؤدي هذه التقنية إلى انخفاض في أداء النموذج إذا لم تُضبط معايير استبدال الرموز بعناية.",
+   "url": "https://arxiv.org/abs/2612.22587v1"
+  },
+  {
+   "title": "Digital-Store",
+   "why_for_us": "يساعد في تحسين قدرات النموذج على الترجمة القانونية والحكومية، وهو أمر حيوي لدعم اللغات الأجنبية في السياق العربي.",
+   "first_step": "استخدام البيانات ثنائية اللغة لضبط النموذج (Fine-tuning) لمهام الترجمة.",
+   "risk": "البيانات المترجمة آليًا قد تحتوي على أخطاء دلالية تحتاج إلى مراجعة بشرية متخصصة.",
+   "url": "https://github.com/Tahsen77/Digital-Store"
+  }
+ ]
+}

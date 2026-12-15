@@ -1,32 +1,32 @@
 [
  {
-  "title": "Config2Weights: Generating LLM Initializations from Architecture Configurations",
-  "why_for_us": "يساعد في تقليل تكاليف التدريب من الصفر، وهو مطلب أساسي لمشروع نواة الذي يعتمد على موارد مجانية.",
-  "action": "دراسة منهجية توليد أوزان التهيئة لتقليل استهلاك الموارد الحسابية.",
-  "url": "https://huggingface.co/papers/2612.18451"
+  "title": "RuqLM: What Scales in a Small Arabic Language Model? Surface Form and Lexical Diversity Saturate, Entity Persistence Scales",
+  "why_for_us": "يركز على النماذج العربية الصغيرة، مما يخدم توجه مشروع نواة في كفاءة الموارد.",
+  "action": "تحليل معايير قياس الأداء في النماذج العربية الصغيرة للاستفادة منها في تطوير نواة.",
+  "url": "https://huggingface.co/papers/2612.19103"
  },
  {
-  "title": "EvidenceQuest: A Woven, Deterministically Graded Benchmark for Reproducible Evaluations of Web Agents",
-  "why_for_us": "يوفر إطاراً لقياس دقة الوكلاء بعيداً عن الهلوسة، مما يخدم ضبط جودة الاستدلال الشرعي.",
-  "action": "تبني معايير التقييم الحتمي لضمان موثوقية مخرجات النموذج في المسائل الفقهية.",
-  "url": "https://huggingface.co/papers/2612.16826"
+  "title": "MinCPSD: Distillation of a Black-Box Model into a Thinking Model with Minimal Contrastive On-Policy Self-Distillation",
+  "why_for_us": "يوفر تقنية لتقطير نماذج التفكير، وهو مفيد لتعزيز القدرة الاستدلالية في العلوم الشرعية.",
+  "action": "دراسة إمكانية تقطير نماذج استدلال قوية لخدمة مهام الفتوى والاستنباط الشرعي.",
+  "url": "https://huggingface.co/papers/2612.17933"
  },
  {
-  "title": "Agentic Skill Attribution via Causal Graph Discovery",
-  "why_for_us": "يساعد في فهم مهارات الوكلاء الذكاء الاصطناعي وتتبع أسباب اتخاذ القرار، وهو أمر حيوي لضبط استنتاجات النموذج.",
-  "action": "استكشاف تقنيات الرسم البياني السببي لتعزيز شفافية الاستدلال في الأحكام الشرعية.",
-  "url": "https://huggingface.co/papers/2612.15898"
+  "title": "Stochastic Rounding Enables End-to-End Low-Precision Asynchronous RL",
+  "why_for_us": "يقلل التكلفة الحسابية للتدريب باستخدام دقة منخفضة، مما يسهل التدريب بموارد محدودة.",
+  "action": "تجربة تقنيات الدقة المنخفضة لتقليل استهلاك موارد الحوسبة في تدريب نموذج نواة.",
+  "url": "https://huggingface.co/papers/2612.18291"
  },
  {
-  "title": "Self-Awareness in Frontier Language Models",
-  "why_for_us": "تمكين النموذج من تقدير دقة إجاباته يقلل من مخاطر الهلوسة في النصوص الشرعية الحساسة.",
-  "action": "البحث في آليات الوعي الذاتي لتقييم مدى موثوقية النموذج قبل تقديم الإجابة للمستخدم.",
-  "url": "https://huggingface.co/papers/2612.18003"
+  "title": "CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications",
+  "why_for_us": "يوفر إطار عمل للوكلاء المتعددين، مما يساعد في محاكاة لجان علمية أو بحثية شرعية.",
+  "action": "استخدام إطار العمل لبناء وكلاء متخصصين في فحص النصوص الشرعية والتحقق من صحتها.",
+  "url": "https://huggingface.co/papers/2612.18082"
  },
  {
-  "title": "DecisionScore: Exploring Decision Models for Summarization Evaluation",
-  "why_for_us": "يعد أداة فعالة لتقييم تلخيص النصوص، وهو أمر نحتاجه عند معالجة أمهات الكتب والمدونات الحديثية.",
-  "action": "استخدام نماذج اتخاذ القرار لتقييم جودة التلخيص وضمان عدم ضياع المعاني الشرعية.",
-  "url": "https://huggingface.co/papers/2612.15773"
+  "title": "CG-DIS: Confidence-Gated Dynamic Inference for Energy-Efficient Large Language Models on Consumer Laptops",
+  "why_for_us": "يسمح بالاستدلال الذكي الموفر للطاقة، مما يعزز إمكانية تشغيل نماذج نواة على أجهزة محلية.",
+  "action": "اختبار تقنيات الاستدلال الديناميكي لتقليل تكلفة تشغيل النموذج مع الحفاظ على الدقة.",
+  "url": "https://huggingface.co/papers/2612.19911"
  }
 ]
