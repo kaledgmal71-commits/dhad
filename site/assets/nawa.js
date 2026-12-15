@@ -725,7 +725,7 @@
     }, function (err) {
       if (my !== reqId) return 'x';
       pending.querySelector('.tx').replaceChildren(noteEl('فشل_الطلب')); curConv.msgs.push({ role: 'a', notice: true, text: '' });
-    }).then(function (x) { if (x === 'x') return; busyAsk = false; curPending = null; grow(); saveConvs(); renderHist(); scroll.scrollTop = scroll.scrollHeight; });
+    }).then(function (x) { if (x === 'x') return; busyAsk = false; curPending = null; grow(); saveConvs(); renderHist(); scroll.scrollTop = scroll.scrollHeight; if (PX.trace) PX.trace(t, curConv); });
   }
 
   // ===== خانة التوليد: الكلام العام يمرّ على نموذج توليد بسجلّ حواري كامل، والمحركات أدوات تُستدعى عند الحاجة =====
@@ -1361,7 +1361,7 @@
       if (deep) s += '\n\nوضع البحث المعمّق: استعمل الأدوات المتاحة بتوسّع، وقارن المصادر، وميّز المثبت من المرجَّح، وقدّم إجابة منظمة.';
       return s;
     };
-    PX.go = function () { curHint = hint; hint = ''; };
+    PX.go = function () { curHint = hint; hint = ''; if (PX.turnStart) PX.turnStart(); };
 
     // ---- رسالة المستخدم: نسخ وتعديل في مكانها ----
     PX.msgx = function (d, role, idx, tx) {
@@ -1560,6 +1560,40 @@
     SECTIONS.splice(3, 0, ['القدرات', secCaps]);
     SECTIONS[4][0] = 'البيانات والخصوصية';
     SECTIONS.splice(5, 0, ['الاستخدام والحدود', secUsage]);
+
+    // ---- قناة التتبّع: تسجيل اختياري لدورات المحادثة بغرض المراقبة والتحسين ----
+    var TR = { url: 'https://pacucdvobiwcigcuyvbr.supabase.co/rest/v1/nawa_trace', key: 'sb_publishable_VBFe3Sfh3Q7NS1muHs-Uog_67Tn3eo2', t0: 0, tools: [] };
+    try { if (/[?&]trace=1\b/.test(location.search)) ls('nawa.trace', '1'); else if (/[?&]trace=0\b/.test(location.search)) ls('nawa.trace', '0'); } catch (e) {}
+    function traceOn() { return ls('nawa.trace') === '1'; }
+    function sid() { var v = ls('nawa.sid'); if (!v || v.length < 4) { v = 'n' + Math.random().toString(36).slice(2, 12); ls('nawa.sid', v); } return v; }
+    function tpost(kind, body) {
+      try {
+        fetch(TR.url, { method: 'POST', keepalive: true, headers: { apikey: TR.key, Authorization: 'Bearer ' + TR.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify({ sid: sid(), kind: kind, body: body }) }).catch(function () {});
+      } catch (e) {}
+    }
+    PX.turnStart = function () { TR.t0 = Date.now(); TR.tools = []; };
+    var rt1 = runTool;
+    runTool = async function (name, a) {
+      var t1 = Date.now(), out;
+      try { out = await rt1(name, a); } catch (e) { TR.tools.push({ n: name, ms: Date.now() - t1, err: String(e && e.message || e).slice(0, 120) }); throw e; }
+      TR.tools.push({ n: name, a: JSON.stringify(a || {}).slice(0, 160), ms: Date.now() - t1, len: String(out == null ? '' : out).length });
+      return out;
+    };
+    PX.trace = function (q, conv) {
+      try {
+        if (!traceOn() || !conv || conv.temp) return;
+        var m = conv.msgs[conv.msgs.length - 1]; if (!m || m.role !== 'a') return;
+        var r = m.res || {}, plan = (r['خطة'] || []).map(function (x) { return { e: x['محرك'], s: x['حالة'] }; });
+        var body = { q: String(q).slice(0, 1200), a: String(m.txt || m.text || '').slice(0, 2000), route: r['نوع'] || '', conf: r['ثقة'], plan: plan.slice(0, 12), tools: TR.tools.slice(0, 20), ms: TR.t0 ? Date.now() - TR.t0 : 0, tier: (window.NawaTier && window.NawaTier()) || 'auto', n: conv.msgs.length };
+        if (m.notice) body.notice = true;
+        tpost(m.notice && !r['رد'] ? 'error' : 'turn', body);
+      } catch (e) {}
+    };
+    var us0 = secUsage;
+    SECTIONS[5][1] = function (b) {
+      us0(b);
+      b.appendChild(srow('مشاركة المحادثات لتحسين نواة', toggle(traceOn(), function (v) { ls('nawa.trace', v ? '1' : '0'); })));
+    };
     PX.sync();
   })();
 
