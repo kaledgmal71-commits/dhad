@@ -1,0 +1,43 @@
+===== kaledgmal/nawa-lm
+عدد الإيداعات: 72
+  b8493e46 2026-11-28 15:41 Upload nawa_lm.json with huggingface_hub
+  94945106 2026-11-28 15:41 Upload nawa_lm.npz with huggingface_hub
+  2e82c10a 2026-11-28 15:41 Upload status.json with huggingface_hub
+  d184863a 2026-11-28 15:41 Upload last.pt with huggingface_hub
+  f9ff39a6 2026-11-28 15:36 Upload status.json with huggingface_hub
+  7d9099f7 2026-11-28 15:36 Upload last.pt with huggingface_hub
+  rev b8493e46 2026-11-28 15:41 سليمة | عناصر 53466240 | {"d": 640, "L": 10, "H": 10, "T": 1024, "mb": 12, "acc": 3, "vocab": 8000, "lr": 0.0006, "steps": 30000, "params": 53466240, "step": 3372, "val_loss": 2.550028579235077}
+آخر نسخة سليمة موجودة: True
+===== kaledgmal/nawa-L2
+عدد الإيداعات: 13
+  593ba201 2026-12-06 09:05 Upload nawa_lm.json with huggingface_hub
+  5ed46fd1 2026-12-06 09:05 Upload nawa_lm.npz with huggingface_hub
+  27fbba9c 2026-12-06 09:05 Upload status.json with huggingface_hub
+  8236ea2f 2026-12-06 09:05 Upload last.pt with huggingface_hub
+  4e298034 2026-12-06 08:26 Upload status.json with huggingface_hub
+  43c92f34 2026-12-06 08:26 Upload last.pt with huggingface_hub
+  rev 593ba201 2026-12-06 09:05 سليمة | عناصر 109529856 | {"d": 768, "L": 12, "H": 12, "T": 1024, "mb": 10, "acc": 4, "vocab": 32000, "lr": 0.00015, "steps": 250000, "params": 109529856, "step": 3437, "val_loss": 3.5453153038024903}
+آخر نسخة سليمة موجودة: True
+===== kaledgmal/nawa-L3
+عدد الإيداعات: 112
+  816b26f6 2026-12-15 06:56 Upload nawa_lm.json with huggingface_hub
+  cc31b3fc 2026-12-15 06:56 Upload status.json with huggingface_hub
+  ea8a2fa2 2026-12-15 06:56 Upload last.pt with huggingface_hub
+  ebe88312 2026-12-15 06:23 Upload status.json with huggingface_hub
+  b71cece1 2026-12-15 06:23 Upload last.pt with huggingface_hub
+  18fa0d37 2026-12-15 05:38 Upload status.json with huggingface_hub
+  rev 816b26f6 2026-12-15 06:56 NaN في 86 مصفوفة (مثال [('emb.weight', 198144), ('blocks.0.n1.w', 768)]) | عناصر 85152000 | {"d": 768, "L": 12, "H": 12, "T": 1024, "mb": 10, "acc": 4, "vocab": 258, "lr": 0.0005, "steps": 60000, "params": 85152000, "step": 56598, "val_loss": NaN}
+  rev cc31b3fc 2026-12-15 06:56 NaN في 86 مصفوفة (مثال [('emb.weight', 198144), ('blocks.0.n1.w', 768)]) | عناصر 85152000 | {"d": 768, "L": 12, "H": 12, "T": 1024, "mb": 10, "acc": 4, "vocab": 258, "lr": 0.0005, "steps": 60000, "params": 85152000, "step": 51857, "val_loss": NaN}
+  rev ea8a2fa2 2026-12-15 06:56 NaN في 86 مصفوفة (مثال [('emb.weight', 198144), ('blocks.0.n1.w', 768)]) | عناصر 85152000 | {"d": 768, "L": 12, "H": 12, "T": 1024, "mb": 10, "acc": 4, "vocab": 258, "lr": 0.0005, "steps": 60000, "params": 85152000, "step": 51857, "val_loss": NaN}
+  rev ebe88312 2026-12-15 06:23 NaN في 86 مصفوفة (مثال [('emb.weight', 198144), ('blocks.0.n1.w', 768)]) | عناصر 85152000 | {"d": 768, "L": 12, "H": 12, "T": 1024, "mb": 10, "acc": 4, "vocab": 258, "lr": 0.0005, "steps": 60000, "params": 85152000, "step": 51857, "val_loss": NaN}
+  rev b71cece1 2026-12-15 06:23 NaN في 86 مصفوفة (مثال [('emb.weight', 198144), ('blocks.0.n1.w', 768)]) | عناصر 85152000 | {"d": 768, "L": 12, "H": 12, "T": 1024, "mb": 10, "acc": 4, "vocab": 258, "lr": 0.0005, "steps": 60000, "params": 85152000, "step": 51857, "val_loss": NaN}
+  rev 18fa0d37 2026-12-15 05:38 NaN في 86 مصفوفة (مثال [('emb.weight', 198144), ('blocks.0.n1.w', 768)]) | عناصر 85152000 | {"d": 768, "L": 12, "H": 12, "T": 1024, "mb": 10, "acc": 4, "vocab": 258, "lr": 0.0005, "steps": 60000, "params": 85152000, "step": 51857, "val_loss": NaN}
+  rev 6a6832de 2026-12-15 05:38 NaN في 86 مصفوفة (مثال [('emb.weight', 198144), ('blocks.0.n1.w', 768)]) | عناصر 85152000 | {"d": 768, "L": 12, "H": 12, "T": 1024, "mb": 10, "acc": 4, "vocab": 258, "lr": 0.0005, "steps": 60000, "params": 85152000, "step": 51857, "val_loss": NaN}
+  rev e2c4e90a 2026-12-15 04:53 NaN في 86 مصفوفة (مثال [('emb.weight', 198144), ('blocks.0.n1.w', 768)]) | عناصر 85152000 | {"d": 768, "L": 12, "H": 12, "T": 1024, "mb": 10, "acc": 4, "vocab": 258, "lr": 0.0005, "steps": 60000, "params": 85152000, "step": 51857, "val_loss": NaN}
+  rev c418e2da 2026-12-15 04:53 NaN في 86 مصفوفة (مثال [('emb.weight', 198144), ('blocks.0.n1.w', 768)]) | عناصر 85152000 | {"d": 768, "L": 12, "H": 12, "T": 1024, "mb": 10, "acc": 4, "vocab": 258, "lr": 0.0005, "steps": 60000, "params": 85152000, "step": 51857, "val_loss": NaN}
+  rev b05ea537 2026-12-14 21:26 NaN في 86 مصفوفة (مثال [('emb.weight', 198144), ('blocks.0.n1.w', 768)]) | عناصر 85152000 | {"d": 768, "L": 12, "H": 12, "T": 1024, "mb": 10, "acc": 4, "vocab": 258, "lr": 0.0005, "steps": 60000, "params": 85152000, "step": 51857, "val_loss": NaN}
+  rev 7232a60e 2026-12-14 21:26 NaN في 86 مصفوفة (مثال [('emb.weight', 198144), ('blocks.0.n1.w', 768)]) | عناصر 85152000 | {"d": 768, "L": 12, "H": 12, "T": 1024, "mb": 10, "acc": 4, "vocab": 258, "lr": 0.0005, "steps": 60000, "params": 85152000, "step": 47290, "val_loss": NaN}
+  rev 93bcb692 2026-12-14 21:26 NaN في 86 مصفوفة (مثال [('emb.weight', 198144), ('blocks.0.n1.w', 768)]) | عناصر 85152000 | {"d": 768, "L": 12, "H": 12, "T": 1024, "mb": 10, "acc": 4, "vocab": 258, "lr": 0.0005, "steps": 60000, "params": 85152000, "step": 47290, "val_loss": NaN}
+  rev 27229d2a 2026-12-14 20:54 NaN في 86 مصفوفة (مثال [('emb.weight', 198144), ('blocks.0.n1.w', 768)]) | عناصر 85152000 | {"d": 768, "L": 12, "H": 12, "T": 1024, "mb": 10, "acc": 4, "vocab": 258, "lr": 0.0005, "steps": 60000, "params": 85152000, "step": 47290, "val_loss": NaN}
+  rev 97154958 2026-12-14 20:54 NaN في 86 مصفوفة (مثال [('emb.weight', 198144), ('blocks.0.n1.w', 768)]) | عناصر 85152000 | {"d": 768, "L": 12, "H": 12, "T": 1024, "mb": 10, "acc": 4, "vocab": 258, "lr": 0.0005, "steps": 60000, "params": 85152000, "step": 47290, "val_loss": NaN}
+آخر نسخة سليمة موجودة: False
