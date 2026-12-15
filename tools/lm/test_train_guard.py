@@ -7,7 +7,7 @@ def t(c, m):
     else: bad += 1; print('FAIL', m)
 d = tempfile.mkdtemp(); rnd = random.Random(0)
 words = 'الحمد لله رب العالمين الرحمن الرحيم مالك يوم الدين إياك نعبد وإياك نستعين اهدنا الصراط المستقيم قال رسول الله صلى الله عليه وسلم'.split()
-open(d + '/corp.txt', 'w', encoding='utf8').write('\n\n'.join(' '.join(rnd.choice(words) for _ in range(60)) for _ in range(400)))
+open(d + '/corp.txt', 'w', encoding='utf8').write('\n\n'.join(' '.join(rnd.choice(words) for _ in range(220)) for _ in range(1600)))
 json.dump({'corp': {'rep': 1}}, open(d + '/manifest.json', 'w'))
 def run(inj_at, inj_n):
     out = tempfile.mkdtemp(); env = dict(os.environ, DATA=d, OUT=out, PRESET='smoke', HOURS='0.5', MAX_STEPS='24', NAN_INJECT_AT=str(inj_at), NAN_INJECT_N=str(inj_n), HF_TOKEN='', PYTHONIOENCODING='utf-8')
