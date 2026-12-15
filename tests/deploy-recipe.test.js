@@ -10,4 +10,10 @@ for (const f of ["api/chat.js", "api/agent.js", "api/keepalive.js", "api/run.js"
   ok(m[1] === sha && Number(m[2]) === src.length, "مرجع " + f + " قديم: الصحيح sha=" + sha + " size=" + src.length);
 }
 ok(R.includes("/api/chat?check=1"), "الوصفة لا تفرض فحص الشات قبل النشر");
+const B = require("../deploy/request.js").build("0123456789abcdef0123456789abcdef01234567");
+const names = B.files.map(f => f.file);
+for (const f of ["build.js", "package.json", "vercel.json", "api/keepalive.js", "api/run.js", "api/chat.js", "api/agent.js"]) ok(names.includes(f), "طلب النشر المولَّد ينقصه " + f);
+ok(names.length === 7, "سبعة ملفات بالضبط: " + names.length);
+ok(B.files[0].data.includes("0123456789abcdef0123456789abcdef01234567") && !B.files[0].data.includes("__SHA__"), "SHA مثبَّت في build.js");
+for (const f of B.files.slice(2)) { const src = fs.readFileSync(__dirname + "/../" + f.file); ok(f.size === src.length && f.sha === require("crypto").createHash("sha1").update(src).digest("hex"), "مرجع مولَّد خاطئ: " + f.file); }
 console.log("deploy-recipe: " + n + " فحصًا ناجحًا");
