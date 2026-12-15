@@ -1,11 +1,25 @@
 {
- "at": "2026-12-14T14:54:39.399516Z",
+ "at": "2026-12-15T13:00:39.780269Z",
  "health": {
   "ok": true,
-  "gemini": false,
+  "gemini": true,
   "groq": true
  },
- "ran": [],
- "reviews": [],
- "ready": []
+ "ran": [
+  {
+   "task": "G1",
+   "result": "قُبل ودُفع إلى فرع للمراجعة",
+   "branch": "nawa-dev/G1-12151308",
+   "why": "نجحت بنود المهمة (3) ولا تراجع في 26 بندًا، وكل الاختبارات"
+  }
+ ],
+ "reviews": [
+  {
+   "branch": "nawa-dev/G1-12151308",
+   "verdict": "revise"
+  }
+ ],
+ "ready": [
+  "G1"
+ ]
 }

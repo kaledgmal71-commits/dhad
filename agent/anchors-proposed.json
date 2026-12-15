@@ -28,5 +28,21 @@
    "site/assets/nawa.js",
    "var el = function \\(tag, cls, txt\\) \\{ var d = document.createElement\\(tag\\);"
   ]
+ ],
+ "G1": [
+  [
+   "site/assets/nawa.css",
+   ""
+  ]
+ ],
+ "G5": [
+  [
+   "site/assets/nawa.js",
+   "var x = el\\('button', '', '×'\\);\\s*x.title = 'إزالة';\\s*x.onclick = function \\(\\) { removeDoc\\(n\\); \\};"
+  ],
+  [
+   "site/assets/nawa.js",
+   "function renderDocs\\(\\) \\{[\\s\\S]*?names\\.forEach\\(function \\(n\\) \\{[\\s\\S]*?var d = docs\\[n\\];[\\s\\S]*?if \\(d\\.mode === 'attach'\\)"
+  ]
  ]
 }
