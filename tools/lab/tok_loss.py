@@ -37,7 +37,7 @@ toks = {'lm-base': Tokenizer.from_file(H('kaledgmal/nawa-lm-base', 'tokenizer.js
 def loss(repo, tk):
     cfg = json.load(open(H(repo, 'nawa_lm.json', token=T))); z = np.load(H(repo, 'nawa_lm.npz', token=T))
     m = GPT(cfg['vocab'], cfg['d'], cfg['L'], cfg['H'], cfg['T']); m.load_state_dict({k: torch.from_numpy(z[k]) for k in z.files}, strict=False); m.eval()
-    ids = tk.encode(txt).ids; W = 256; tot = n = 0
+    ids = tk.encode_batch([txt])[0].ids; W = 256; tot = n = 0
     with torch.no_grad():
         for i in range(0, min(len(ids) - W - 1, W * 24), W):
             x = torch.tensor([ids[i:i + W]]); y = torch.tensor([ids[i + 1:i + W + 1]])
