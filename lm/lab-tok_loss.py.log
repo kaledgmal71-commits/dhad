@@ -7,6 +7,6 @@ Traceback (most recent call last):
     l, nt, cpt = loss(repo, tk); print('%-28s مجزّئ %-8s خسارة %.3f | رموز %d | أحرف/رمز %.2f' % (repo.split('/')[1], name, l, nt, cpt), flush=True)
                  ^^^^^^^^^^^^^^
   File "/home/runner/work/dhad/dhad/tools/lab/tok_loss.py", line 40, in loss
-    ids = tk.encode(txt).ids; W = 256; tot = n = 0
-          ^^^^^^^^^
-AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode'
+    ids = tk.encode_batch([txt])[0].ids; W = 256; tot = n = 0
+          ^^^^^^^^^^^^^^^
+AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode_batch'
