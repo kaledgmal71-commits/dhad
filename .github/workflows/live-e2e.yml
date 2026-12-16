@@ -1,0 +1,26 @@
+name: live-e2e
+# اختبار طرفي بمتصفح كامل على الموقع الحي؛ النتائج والصور في builder-results/e2e.
+on:
+  workflow_dispatch:
+    inputs:
+      base: { description: 'عنوان الموقع', default: 'https://dhad-lang-beta.vercel.app' }
+permissions:
+  contents: write
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - run: node tools/lab/live_e2e.js 2>&1 | tee /tmp/e2e.log
+        env: { BASE: '${{ inputs.base }}', OUT: /tmp/e2e-out }
+      - if: always()
+        run: |
+          git config user.name nawa-builder; git config user.email builder@nawa.local
+          git fetch origin builder-results && git checkout -B builder-results origin/builder-results
+          rm -rf e2e; mkdir -p e2e; cp /tmp/e2e.log e2e/log.txt; cp /tmp/e2e-out/*.png e2e/ 2>/dev/null || true
+          git add e2e; git commit -qm "اختبار طرفي حي" || echo none
+          git pull -q --rebase origin builder-results || true; git push origin builder-results
