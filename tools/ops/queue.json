@@ -6,11 +6,11 @@
    "workflow": "train.yml",
    "inputs": {
     "preset": "base",
-    "hours": "3",
+    "hours": "1",
     "muon": "1",
     "sft": "grounded",
     "init_repo": "kaledgmal/nawa-L2",
-    "hf_repo": "kaledgmal/nawa-L3"
+    "hf_repo": "kaledgmal/nawa-L3r"
    },
    "ladder": {
     "level": 3,
@@ -558,7 +558,7 @@
    "muon": "1",
    "sft": "grounded",
    "init_repo": "kaledgmal/nawa-L2",
-   "hf_repo": "kaledgmal/nawa-L3"
+   "hf_repo": "kaledgmal/nawa-L3r"
   },
   "ladder": {
    "level": 3,
@@ -566,7 +566,7 @@
   }
  },
  "running": null,
- "fails": 24,
+ "fails": 0,
  "ladder": {
   "level": 3,
   "station": "train",
@@ -640,6 +640,5 @@
    "lib": "ilal"
   }
  },
- "hold_until": "2026-12-22T00:00:00Z",
- "hold_reason": "2026-12-15: الخسارة NaN منذ ٩ ديسمبر والتدريب يواصل عليها وسجّل نجاحًا؛ لا إرسال تدريب قبل إصلاح train.py وفحص الأوزان (انظر docs/جرد-النواقص-الكامل.md)."
+ "ملاحظة_تجربة": "2026-12-16: L3 يُدرَّب في مستودع جديد nawa-L3r (مستودع nawa-L3 القديم فيه نقطة حفظ NaN فلا يُستأنف منها). أول تشغيل تجربة ساعة واحدة تحت حارس NaN (نجاحه شرط للتشغيلات الأطول)، والمجزّئ استُرجع من L1 إلى L2."
 }
