@@ -1,29 +1,29 @@
 $ nvidia-smi -L 
-,{"stream_name":"stdout","time":2.421078144,"data":"GPU 0: Tesla T4 (UUID: GPU-5c85342d-55f8-c564-c87b-6c4e8e2af63a)\n"}
-,{"stream_name":"stdout","time":2.421115277,"data":"GPU 1: Tesla T4 (UUID: GPU-92b180b5-ec1f-f857-2578-66bac589a83e)\n"}
-,{"stream_name":"stdout","time":2.428451686,"data":"$ pip -q install \"tokenizers\u003c1\" datasets huggingface_hub 2\u003e\u00261 \n"}
-,{"stream_name":"stdout","time":10.112859025,"data":"$ rm -rf /kaggle/working/dhad \u0026\u0026 git clone -q --depth 1 https://github.com/kaledgmal71-commits/dhad.gi\n"}
-,{"stream_name":"stdout","time":13.437917363,"data":"$ python3 /kaggle/working/dhad/tools/lm/train.py\n"}
-,{"stream_name":"stdout","time":27.113942065,"data":"الجهاز cuda Tesla T4\n"}
-,{"stream_name":"stdout","time":28.648200429,"data":"تعذّر مجزّئ البداية 404 Client Error. (Request ID: Root=1-6b2271dd-2f835542039b071f6dc2f459;395ca644-a18a-4b15-bbf7-458eaf1c949e)\n"}
-,{"stream_name":"stdout","time":28.64823612,"data":"\n"}
-,{"stream_name":"stdout","time":28.648242543,"data":"Entry Not Found for url: https://huggingface.co/kaledgmal/nawa-L3r/resolve/main/tokenizer.json.\n"}
-,{"stream_name":"stdout","time":28.648250016,"data":"وضع الضبط بلا مجزّئ البداية (INIT_REPO بلا tokenizer.json): يُرفض؛ كان يُنتج نموذج بايتات (مفردات ٢٥٨) من الصفر بدل الضبط\n"}
-,{"stream_name":"stderr","time":34.255174662,"data":"Traceback (most recent call last):\n"}
-,{"stream_name":"stderr","time":34.256006757,"data":"  File \"/kaggle/src/script.py\", line 12, in \u003cmodule\u003e\n"}
-,{"stream_name":"stderr","time":34.256024371,"data":"    sh('python3 /kaggle/working/dhad/tools/lm/train.py')\n"}
-,{"stream_name":"stderr","time":34.256029257,"data":"    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":34.256033411,"data":"  File \"/kaggle/src/script.py\", line 3, in sh\n"}
-,{"stream_name":"stderr","time":34.256037334,"data":"    def sh(c): print('$', c.split('|')[0][:100], flush=True); subprocess.run(c, shell=True, check=True)\n"}
-,{"stream_name":"stderr","time":34.256041268,"data":"                                                              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":34.256045035,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 578, in run\n"}
-,{"stream_name":"stderr","time":34.256048745,"data":"    raise CalledProcessError(retcode, process.args,\n"}
-,{"stream_name":"stderr","time":34.256052355,"data":"                             output=stdout, stderr=stderr)\n"}
-,{"stream_name":"stderr","time":34.256055848,"data":"subprocess.CalledProcessError: Command 'python3 /kaggle/working/dhad/tools/lm/train.py' returned non-zero exit status 5.\n"}
-,{"stream_name":"stderr","time":37.079857998,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":37.079915789,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":37.540436662,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":37.540463967,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":38.563794967,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
-,{"stream_name":"stderr","time":40.095801391,"data":"[NbConvertApp] Writing 277505 bytes to __results__.html\n"}
+,{"stream_name":"stdout","time":0.859384624,"data":"GPU 0: Tesla T4 (UUID: GPU-807ae31b-d88a-b4b9-7eeb-433a6523b468)\n"}
+,{"stream_name":"stdout","time":0.859572383,"data":"GPU 1: Tesla T4 (UUID: GPU-d5123223-97b0-5295-b3f1-29b226bcdf21)\n"}
+,{"stream_name":"stdout","time":0.881662395,"data":"$ pip -q install \"tokenizers\u003c1\" datasets huggingface_hub 2\u003e\u00261 \n"}
+,{"stream_name":"stdout","time":4.493338338,"data":"$ rm -rf /kaggle/working/dhad \u0026\u0026 git clone -q --depth 1 https://github.com/kaledgmal71-commits/dhad.gi\n"}
+,{"stream_name":"stdout","time":7.221738653,"data":"$ python3 /kaggle/working/dhad/tools/lm/train.py\n"}
+,{"stream_name":"stdout","time":13.231437527,"data":"الجهاز cuda Tesla T4\n"}
+,{"stream_name":"stdout","time":14.172179951,"data":"تعذّر مجزّئ البداية 404 Client Error. (Request ID: Root=1-6b22a439-7bb9236e5b51350064cd6a84;0438d198-3ffe-4cf1-8531-d00453f305ee)\n"}
+,{"stream_name":"stdout","time":14.172212217,"data":"\n"}
+,{"stream_name":"stdout","time":14.17221685,"data":"Entry Not Found for url: https://huggingface.co/kaledgmal/nawa-L3r/resolve/main/tokenizer.json.\n"}
+,{"stream_name":"stdout","time":14.172220119,"data":"وضع الضبط بلا مجزّئ البداية (INIT_REPO بلا tokenizer.json): يُرفض؛ كان يُنتج نموذج بايتات (مفردات ٢٥٨) من الصفر بدل الضبط\n"}
+,{"stream_name":"stderr","time":16.540860442,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":16.541644086,"data":"  File \"/kaggle/src/script.py\", line 12, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":16.541657876,"data":"    sh('python3 /kaggle/working/dhad/tools/lm/train.py')\n"}
+,{"stream_name":"stderr","time":16.541661838,"data":"    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":16.541665054,"data":"  File \"/kaggle/src/script.py\", line 3, in sh\n"}
+,{"stream_name":"stderr","time":16.54166829,"data":"    def sh(c): print('$', c.split('|')[0][:100], flush=True); subprocess.run(c, shell=True, check=True)\n"}
+,{"stream_name":"stderr","time":16.541671538,"data":"                                                              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":16.541674608,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 578, in run\n"}
+,{"stream_name":"stderr","time":16.54167768,"data":"    raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":16.541680602,"data":"                             output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":16.541696377,"data":"subprocess.CalledProcessError: Command 'python3 /kaggle/working/dhad/tools/lm/train.py' returned non-zero exit status 5.\n"}
+,{"stream_name":"stderr","time":18.651998657,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":18.652029865,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":18.879589792,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":18.879645611,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":19.659307542,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":20.587564663,"data":"[NbConvertApp] Writing 277505 bytes to __results__.html\n"}
 
