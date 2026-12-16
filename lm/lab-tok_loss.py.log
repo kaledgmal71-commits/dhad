@@ -1,0 +1,12 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+أحرف التقييم 90000
+Traceback (most recent call last):
+  File "/home/runner/work/dhad/dhad/tools/lab/tok_loss.py", line 48, in <module>
+    l, nt, cpt = loss(repo, tk); print('%-28s مجزّئ %-8s خسارة %.3f | رموز %d | أحرف/رمز %.2f' % (repo.split('/')[1], name, l, nt, cpt), flush=True)
+                 ^^^^^^^^^^^^^^
+  File "/home/runner/work/dhad/dhad/tools/lab/tok_loss.py", line 40, in loss
+    ids = tk.encode(txt).ids; W = 256; tot = n = 0
+          ^^^^^^^^^
+AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode'
