@@ -1,0 +1,13 @@
+lm-base مفردات 32000 دمجات 31742 | L1 مفردات 32000 دمجات 31742
+رموز بمعرّف مختلف أو غائبة في L1: 31728 ['ĠÙ', 'ÙĨ', 'ĠØ§ÙĦ', 'Ùħ', 'ÙĪ', 'Ø§Ø', 'Ùİ', 'Ø©']
+sha مطابق للملف: False
+kaledgmal/nawa-lm-base مفاتيح بحجم المفردات: ['emb.weight']
+kaledgmal/nawa-lm-base-muon مفاتيح بحجم المفردات: ['emb.weight']
+kaledgmal/nawa-L1 مفاتيح بحجم المفردات: ['emb.weight']
+kaledgmal/nawa-L2 مفاتيح بحجم المفردات: ['emb.weight']
+بعد نسبي nawa-lm-base ↔ nawa-lm-base-muon = 0.4597 | وسيط جيب التمام 0.8945
+بعد نسبي nawa-lm-base ↔ nawa-L1 = 0.6216 | وسيط جيب التمام 0.8157
+بعد نسبي nawa-lm-base ↔ nawa-L2 = 0.7055 | وسيط جيب التمام 0.7668
+بعد نسبي nawa-lm-base-muon ↔ nawa-L1 = 0.3834 | وسيط جيب التمام 0.9312
+بعد نسبي nawa-lm-base-muon ↔ nawa-L2 = 0.5061 | وسيط جيب التمام 0.8808
+بعد نسبي nawa-L1 ↔ nawa-L2 = 0.2376 | وسيط جيب التمام 0.9735
