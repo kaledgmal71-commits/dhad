@@ -2,11 +2,9 @@
 [notice] A new release of pip is available: 26.3 -> 26.3.1
 [notice] To update, run: pip install --upgrade pip
 أحرف التقييم 90000
-Traceback (most recent call last):
-  File "/home/runner/work/dhad/dhad/tools/lab/tok_loss.py", line 48, in <module>
-    l, nt, cpt = loss(repo, tk); print('%-28s مجزّئ %-8s خسارة %.3f | رموز %d | أحرف/رمز %.2f' % (repo.split('/')[1], name, l, nt, cpt), flush=True)
-                 ^^^^^^^^^^^^^^
-  File "/home/runner/work/dhad/dhad/tools/lab/tok_loss.py", line 40, in loss
-    ids = tk.encode_batch([txt])[0].ids; W = 256; tot = n = 0
-          ^^^^^^^^^^^^^^^
-AttributeError: 'tokenizers.Tokenizer' object has no attribute 'encode_batch'
+nawa-lm-base-muon            مجزّئ lm-base  خسارة 5.321 | رموز 29609 | أحرف/رمز 3.04
+nawa-lm-base-muon            مجزّئ L1       خسارة 10.101 | رموز 27508 | أحرف/رمز 3.27
+nawa-L1                      مجزّئ lm-base  خسارة 8.476 | رموز 29609 | أحرف/رمز 3.04
+nawa-L1                      مجزّئ L1       خسارة 5.698 | رموز 27508 | أحرف/رمز 3.27
+nawa-L2                      مجزّئ lm-base  خسارة 8.560 | رموز 29609 | أحرف/رمز 3.04
+nawa-L2                      مجزّئ L1       خسارة 5.741 | رموز 27508 | أحرف/رمز 3.27
