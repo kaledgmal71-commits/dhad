@@ -1,0 +1,10 @@
+{
+ "verdict": "revise",
+ "risks": [
+  "Inconsistent theme support",
+  "Hardcoded design value"
+ ],
+ "notes": "The variable --chat-top was added to the light theme root but omitted from the dark mode overrides, which will cause visual inconsistency. Additionally, magic layout numbers should be avoided in global CSS variables.",
+ "branch": "nawa-dev/G1-12160755",
+ "at": "2026-12-16T07:55:26.845437Z"
+}
