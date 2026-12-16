@@ -1,0 +1,10 @@
+{
+ "verdict": "revise",
+ "risks": [
+  "Inconsistent theme implementation",
+  "Missing dark mode equivalent"
+ ],
+ "notes": "The variable --chat-top was added to the light mode root but omitted from the dark mode overrides, which will cause visual inconsistency when the theme is toggled.",
+ "branch": "nawa-dev/G1-12161915",
+ "at": "2026-12-16T19:16:03.070392Z"
+}
