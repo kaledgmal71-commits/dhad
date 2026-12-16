@@ -1,0 +1,32 @@
+{
+ "item": "ب٧ الشخصية والسلامة",
+ "status": "⬜",
+ "queries": [
+  "personal safety standards",
+  "character assessment models",
+  "Arabic ethical guidelines"
+ ],
+ "items": [
+  {
+   "title": "Classify-Websites-into-Amiable-or-Malicious-using-Raw-Data",
+   "why_for_us": "يساهم في تعزيز السلامة الرقمية عبر تصنيف المواقع وحماية المستخدمين من التهديدات السيبرانية.",
+   "first_step": "تحليل مجموعة البيانات (Raw Data) المستخدمة في المشروع لفهم معايير التصنيف.",
+   "risk": "دقة النموذج تعتمد كلياً على جودة البيانات المتاحة وتطور أساليب الهجمات السيبرانية.",
+   "url": "https://github.com/MadhavSingh2236/Classify-Websites-into-Amiable-or-Malicious-using-Raw-Data"
+  },
+  {
+   "title": "sentiment-analysis-deeplearning",
+   "why_for_us": "فهم التوجهات العامة وتحليل الآراء، مما يساعد في تحسين جودة التواصل وضبط الشخصية الرقمية.",
+   "first_step": "تجهيز مجموعة بيانات نصية باللغة العربية لتدريب النموذج على تحليل المشاعر.",
+   "risk": "صعوبة معالجة اللهجات المختلفة والتعابير الثقافية المعقدة في النصوص العربية.",
+   "url": "https://github.com/vinaykumarbu/sentiment-analysis-deeplearning"
+  },
+  {
+   "title": "Uncertainty-Characterization-in-Building-Detection-using-Satellite-Images-using-Deep-Learning",
+   "why_for_us": "يوفر أداة لقياس دقة النتائج وموثوقيتها (Uncertainty)، وهو أمر جوهري للسلامة والتحقق.",
+   "first_step": "دراسة خوارزمية U-Net المطبقة في المشروع وتكييفها مع متطلبات النطاق الخاص بنا.",
+   "risk": "الحاجة إلى موارد حوسبة عالية لمعالجة الصور والبيانات الضخمة.",
+   "url": "https://github.com/Unravel-Pranav/-Uncertainty-Characterization-in-Building-Detection-using-Satellite-Images-using-Deep-Learning"
+  }
+ ]
+}

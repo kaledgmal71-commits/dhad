@@ -1,0 +1,32 @@
+[
+ {
+  "title": "No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference",
+  "why_for_us": "يساعدنا في تقليل تكلفة استضافة ونشر نماذجنا الشرعية الضخمة عبر تحسين كفاءة الاستنتاج.",
+  "action": "اختبار تقنيات الاستنتاج السريع لتقليل متطلبات العتاد المادي للمشروع.",
+  "url": "https://huggingface.co/papers/2612.18018"
+ },
+ {
+  "title": "More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows",
+  "why_for_us": "فهم معضلات التفكير الجماعي للوكلاء ضروري لبناء نظام وكلاء شرعي دقيق يتجنب تضارب المعلومات.",
+  "action": "مراجعة منهجية بناء أنظمة الوكلاء المتعددة لضمان دقة الاستنباط الفقهي.",
+  "url": "https://huggingface.co/papers/2612.24280"
+ },
+ {
+  "title": "CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers",
+  "why_for_us": "يساهم في معالجة الهلوسة عبر تعزيز الذاكرة طويلة المدى بالحقائق الموثوقة، وهو أمر حيوي للمتون والحديث.",
+  "action": "تطبيق آليات الذاكرة الموثوقة لربط النموذج بالمصادر الشرعية الأساسية.",
+  "url": "https://huggingface.co/papers/2612.24625"
+ },
+ {
+  "title": "Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling",
+  "why_for_us": "يوفر تقنية لاسترجاع النصوص الطويلة بدقة عالية، مما يساعد في معالجة الكتب التراثية الضخمة.",
+  "action": "تجربة تقنية الانتباه الجديدة لتحسين قدرة النموذج على استحضار نصوص الحديث بدقة.",
+  "url": "https://huggingface.co/papers/2612.20844"
+ },
+ {
+  "title": "Looped Delta N-gram: Recitation as the Address of a Forward-Written N-gram Memory",
+  "why_for_us": "يدعم إمكانية كتابة حقائق جديدة في النموذج بشكل مبرمج، مما يسهل تحديثه بالمعلومات الشرعية.",
+  "action": "دراسة إمكانية دمج حقائق شرعية ثابتة في ذاكرة النموذج عبر تقنيات N-gram.",
+  "url": "https://huggingface.co/papers/2612.24932"
+ }
+]
