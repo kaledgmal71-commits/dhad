@@ -1,0 +1,2 @@
+tokenizers 1.0.0 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/tokenizers/__init__.py
+<class 'tokenizers.Tokenizer'> ['add_special_tokens', 'add_tokens', 'compile', 'decoder', 'from_file', 'from_pretrained', 'from_str', 'model', 'normalizer', 'padding', 'piece_normalizer', 'post_processor', 'pre_tokenizer', 'save', 'to_str', 'truncation']
