@@ -41,7 +41,7 @@ jobs:
         with: { python-version: '3.12' }
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
-      - run: pip -q install huggingface_hub tokenizers
+      - run: pip -q install huggingface_hub 'tokenizers<1'
       - run: |
           ARGS="--source ${{ matrix.src }}"; [ -n "$MAXS" ] && ARGS="$ARGS --max-shards $MAXS"
           python3 tools/data/prepare.py $ARGS

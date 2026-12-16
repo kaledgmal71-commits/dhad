@@ -6,7 +6,7 @@ import modal
 
 app = modal.App('nawa-lm')
 image = (modal.Image.debian_slim(python_version='3.12').apt_install('git', 'curl')
-         .pip_install('torch', 'numpy', 'tokenizers', 'datasets', 'huggingface_hub', 'zstandard'))
+         .pip_install('torch', 'numpy', 'tokenizers<1', 'datasets', 'huggingface_hub', 'zstandard'))
 GPU = os.environ.get('NAWA_MODAL_GPU', 'A10G')   # A10G: ٢٤ جيجابايت وbf16؛ أرخص منه T4 وأقوى A100
 
 @app.function(image=image, gpu=GPU, timeout=6 * 3600)

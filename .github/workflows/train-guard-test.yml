@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip -q install torch --index-url https://download.pytorch.org/whl/cpu
-      - run: pip -q install tokenizers numpy huggingface_hub
+      - run: pip -q install 'tokenizers<1' numpy huggingface_hub
       - run: python3 tools/lm/test_nan_guard.py
       - run: python3 tools/lm/test_sft_mask.py
       - run: python3 tools/lm/test_train_guard.py
