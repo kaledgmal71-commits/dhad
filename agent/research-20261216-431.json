@@ -1,0 +1,46 @@
+{
+ "item": "ج٤ تحقق ذاتي",
+ "status": "◐ بتنفيذ الشيفرة",
+ "queries": [
+  "self‑verification model",
+  "Arabic legal corpus",
+  "religious language dataset"
+ ],
+ "items": [
+  {
+   "title": "Ahmed-Sleem/SaudiLegalCorpus",
+   "why_for_us": "يوفر قاعدة بيانات قانونية سعودية مهيكلة تخدم أهداف مشروع ضاد في بناء نماذج لغوية متخصصة في العلوم الشرعية والقانونية.",
+   "first_step": "تحميل البيانات ومعالجتها لتتوافق مع تنسيق التدريب الخاص بنواة ضاد.",
+   "risk": "تفاوت جودة النصوص الأصلية المستخرجة من المصادر الحكومية مما قد يتطلب تنقية إضافية.",
+   "url": "https://github.com/Ahmed-Sleem/SaudiLegalCorpus"
+  },
+  {
+   "title": "automix-llm/automix",
+   "why_for_us": "يُمكننا من دمج نماذج لغوية مع آلية التحقق الذاتي لضمان دقة المخرجات الشرعية وتقليل الهلوسة.",
+   "first_step": "اختبار دمج نموذج لغوي عربي مفتوح مع محرك التحقق الذاتي.",
+   "risk": "تعقيد ضبط المعايير (Meta-Verification) لضمان توافقها مع الضوابط الشرعية.",
+   "url": "https://github.com/automix-llm/automix"
+  },
+  {
+   "title": "sakher/open-ai-quran-eval-generation",
+   "why_for_us": "يساعد في إنشاء معايير تقييم دقيقة للنصوص القرآنية، وهو ركن أساسي لضمان سلامة المخرجات في مشروع ضاد.",
+   "first_step": "استخدام أدوات التوليد المتاحة لإنشاء مجموعة اختبار (Evaluation Set) للتحقق من دقة النماذج في الاستشهاد بالقرآن.",
+   "risk": "الحاجة إلى مراجعة بشرية دقيقة لكل مخرجات التقييم لضمان عدم وجود أخطاء في الاستشهاد.",
+   "url": "https://github.com/sakher/open-ai-quran-eval-generation"
+  },
+  {
+   "title": "University-of-Dubai-Research/arabic-legal-text",
+   "why_for_us": "إثراء المحتوى القانوني العربي بمصادر إماراتية تدعم التنوع التشريعي في مشروع ضاد.",
+   "first_step": "دمج البيانات مع المحتوى القانوني السعودي لإنشاء قاعدة معرفية قانونية عربية موحدة.",
+   "risk": "اختلاف المصطلحات القانونية بين الأنظمة التشريعية مما قد يسبب تضارباً في دقة الاستنباط.",
+   "url": "https://github.com/University-of-Dubai-Research/arabic-legal-text"
+  },
+  {
+   "title": "vlaoumis/religious-web-scraping-corpus",
+   "why_for_us": "يوفر أدوات برمجية لجمع النصوص الدينية وتنظيفها، مما يسرع عملية بناء كوربوس ضاد.",
+   "first_step": "تعديل سكربتات التنظيف لتتوافق مع طبيعة النصوص العربية والشرعية وتنسيقها.",
+   "risk": "احتمالية جمع نصوص غير موثوقة أو مبتدعة تتطلب فلترة دقيقة للمصادر.",
+   "url": "https://github.com/vlaoumis/religious-web-scraping-corpus"
+  }
+ ]
+}
