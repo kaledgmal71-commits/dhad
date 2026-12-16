@@ -28,7 +28,11 @@ def open_level(spec, st):
     return None, blocked
 
 
-def repo_of(spec, n): return spec['repo_prefix'] + str(n)
+def repo_of(spec, n):
+    """مستودع أوزان المستوى: المفتاح repo في المستوى يتقدّم على البادئة (يلزم حين يتلف مستودع المستوى القديم فيُبنى في مستودع جديد)."""
+    for l in spec['levels']:
+        if l['id'] == n and l.get('repo'): return l['repo']
+    return spec['repo_prefix'] + str(n)
 
 
 def next_job(spec, st):
