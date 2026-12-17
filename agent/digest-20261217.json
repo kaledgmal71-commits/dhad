@@ -1,32 +1,32 @@
 [
  {
   "title": "Accept, Repair, or Restart: Step-Level Risk-Aware SLM-LLM Collaboration",
-  "why_for_us": "يساعد في تقليل الهلوسة في الإجابات الشرعية عبر دمج نماذج صغيرة متخصصة مع نماذج كبيرة لضمان دقة الاستدلال.",
-  "action": "دراسة إمكانية تطبيق هذا التعاون بين نموذج لغوي كبير ونموذج متخصص في متون الحديث لتقليل الأخطاء.",
+  "why_for_us": "يساعد في تقليل الهلوسة عبر دمج نماذج صغيرة متخصصة (SLM) مع نماذج كبيرة، وهو مفيد لضبط دقة المخرجات الشرعية.",
+  "action": "دراسة منهجية التعاون بين النماذج لتقليل المخاطر في الإجابات الفقهية.",
   "url": "https://huggingface.co/papers/2612.07094"
  },
  {
-  "title": "Words as Coordinates: Replacing Sparse Autoencoders with Counterfactual Lexical Bases",
-  "why_for_us": "يوفر فهماً أعمق لتمثيلات الكلمات، وهو مفيد في تحليل وتفسير استجابات النموذج للنصوص العربية الفصحى.",
-  "action": "استكشاف التقنية لفهم كيفية تمثيل المصطلحات الشرعية داخل النموذج.",
-  "url": "https://huggingface.co/papers/2612.09835"
+  "title": "Apriel Agent Preview: Efficient Post-Training for Enterprise Agents",
+  "why_for_us": "يوفر إطار عمل فعال للضبط اللاحق للنماذج (Post-Training)، مما يقلل تكلفة تدريب وكلاء متخصصين.",
+  "action": "تجربة تقنيات الضبط اللاحق على نماذج مفتوحة المصدر لتعزيز قدرة الوكلاء على الاستدلال.",
+  "url": "https://huggingface.co/papers/2612.25636"
+ },
+ {
+  "title": "Online Context Distillation: Learning from a Single Forward Pass",
+  "why_for_us": "يقلل من تعقيد وتكلفة تدريب المحولات (Adapters)، مما يسرع عملية تكييف النموذج مع بيانات شرعية جديدة.",
+  "action": "استكشاف تقنية التقطير عبر تمريرة واحدة لتسريع تحديث معرفة النموذج.",
+  "url": "https://huggingface.co/papers/2612.26372"
+ },
+ {
+  "title": "WebSearchActions: Harnessing Site Search Endpoints for Agentic and Federated Search",
+  "why_for_us": "يعزز قدرة الوكيل على البحث في مصادر موثوقة، وهو أمر حيوي للتحقق من الإسناد والنصوص الشرعية.",
+  "action": "دمج آليات البحث الموجه في وكيل 'ضاد' لضمان استقاء المعلومات من قواعد بيانات حديثية موثوقة.",
+  "url": "https://huggingface.co/papers/2612.26861"
  },
  {
   "title": "What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction",
-  "why_for_us": "يساهم في تحسين جودة الحوار في الاستشارات الشرعية عبر توجيه انتباه النموذج لما يهم المستخدم فعلياً.",
-  "action": "تحليل أداء النموذج في الحوارات الطويلة لضمان التزامه بسياق السؤال الشرعي.",
+  "why_for_us": "يعالج مشكلة تشتت الانتباه في الحوارات الطويلة، مما يضمن بقاء النموذج مركزًا على سياق السؤال الشرعي.",
+  "action": "تحليل مصفوفات الانتباه في نموذجنا لضمان دقة الاستجابة في الحوارات الفقهية المعقدة.",
   "url": "https://huggingface.co/papers/2612.11568"
- },
- {
-  "title": "BOXBOX: Recursive Harness Self-Improvement for Long-Running Performance Optimization",
-  "why_for_us": "يعد أداة فعالة لتحسين أداء الوكلاء (Agents) في مهام البحث والاسترجاع من مصادر البيانات الشرعية.",
-  "action": "تجربة إطار العمل لتحسين قدرة الوكلاء على استرجاع الأحاديث النبوية بدقة.",
-  "url": "https://huggingface.co/papers/2611.09218"
- },
- {
-  "title": "NavRSI: Navigating Multi-Objective Recursive Self-Improvement of Agent Harnesses",
-  "why_for_us": "يدعم تطوير وكلاء قادرين على تحسين أدائهم ذاتياً في مهام معقدة مثل تصنيف الأحاديث أو تخريجها.",
-  "action": "تقييم إمكانية استخدامه في تطوير وكلاء متخصصين في علوم الحديث.",
-  "url": "https://huggingface.co/papers/2612.25663"
  }
 ]

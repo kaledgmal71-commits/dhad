@@ -1,0 +1,46 @@
+{
+ "item": "د٦ تلخيص",
+ "status": "◐ استخراجي؛ توليدي ⬜",
+ "queries": [
+  "Islamic Arabic summarization dataset",
+  "Sharia law text extraction models",
+  "Arabic legal document summarization"
+ ],
+ "items": [
+  {
+   "title": "uameless/juridrag",
+   "why_for_us": "يوفر أداة برمجية جاهزة لمعالجة وتلخيص الوثائق القانونية العربية باستخدام تقنيات OCR وLangChain، مما يخدم أهداف مشروع ضاد في تحليل النصوص الشرعية والقانونية.",
+   "first_step": "استنساخ المستودع (Clone) وتثبيت المتطلبات البرمجية المذكورة في ملف README لتشغيل واجهة Streamlit.",
+   "risk": "الاعتماد الكلي على Gemini قد يحد من الخصوصية أو يفرض تكاليف في حال تجاوز حدود الاستخدام المجاني للـ API.",
+   "url": "https://github.com/uameless/juridrag"
+  },
+  {
+   "title": "alanqoudif/shariaai-omani-legal-assistant",
+   "why_for_us": "نموذج تطبيقي متخصص في المساعدة القانونية الشرعية العمانية، يتيح لنا دراسة كيفية دمج البحث في ملفات PDF مع التلخيص والمقارنة.",
+   "first_step": "تحليل هيكلية ملفات الـ PDF المعتمدة في النظام وتجربة محرك البحث المدمج بها.",
+   "risk": "قد تكون الأدوات المدمجة مرتبطة بقوانين محلية محددة مما يتطلب إعادة ضبط المعايير لتناسب سياقات شرعية أوسع.",
+   "url": "https://github.com/alanqoudif/shariaai-omani-legal-assistant"
+  },
+  {
+   "title": "uameless/juridcag",
+   "why_for_us": "يقدم تقنية (CAG) بجانب (RAG) لتحسين استرجاع وتلخيص الوثائق القانونية العربية، مما يرفع كفاءة المعالجة للنصوص الطويلة.",
+   "first_step": "مقارنة أداء تقنية CAG مع RAG التقليدي باستخدام عينة من النصوص الفقهية.",
+   "risk": "تعقيد تقنية CAG في إدارة ذاكرة السياق (Context Window) مقارنة بالأنظمة التقليدية.",
+   "url": "https://github.com/uameless/juridcag"
+  },
+  {
+   "title": "Sheref-Elgohary/Legal-analyzer-",
+   "why_for_us": "أداة لاستخراج البيانات الهيكلية (التواريخ، الأطراف، البنود) من النصوص القانونية العربية، وهو أمر حيوي لأرشفة النصوص الشرعية.",
+   "first_step": "اختبار قدرة الأداة على استخراج الكيانات (NER) من نصوص فقهية قديمة أو معاصرة.",
+   "risk": "دقة الاستخراج قد تتأثر بأسلوب صياغة النصوص الشرعية التراثية التي تختلف عن صياغة العقود القانونية الحديثة.",
+   "url": "https://github.com/Sheref-Elgohary/Legal-analyzer-"
+  },
+  {
+   "title": "Prediction-Powered Corpus Mining: Coverage-Valid Statistics from Scarce Labels",
+   "why_for_us": "يوفر منهجية علمية لاستخدام النماذج اللغوية في استخراج إحصائيات موثوقة من نصوص قليلة الموارد، وهو تحدٍ يواجهنا في النصوص الشرعية النادرة.",
+   "first_step": "قراءة الورقة البحثية لتطبيق المنهجية الإحصائية (Coverage-Valid) على مجموعات بيانات نصية شرعية صغيرة.",
+   "risk": "الحاجة إلى مهارات رياضية وإحصائية متقدمة لتطبيق المعايير المذكورة في الورقة.",
+   "url": "https://arxiv.org/abs/2612.27149v1"
+  }
+ ]
+}
