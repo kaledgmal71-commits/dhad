@@ -1,0 +1,22 @@
+name: jami-derive
+on:
+  push:
+    branches: [jami-derive]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: derive
+        run: |
+          df -h . | tail -1
+          cd w && npm init -y >/dev/null && npm i @electric-sql/pglite@0.5.13 2>&1 | tail -1
+          node fetch_db.mjs /tmp/pgdata
+          node derive.mjs /tmp/pgdata /tmp/out
+          pip -q install huggingface_hub
+          python3 upload.py
