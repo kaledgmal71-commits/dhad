@@ -1,32 +1,32 @@
 [
  {
-  "title": "CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers",
-  "why_for_us": "يساعد في تقليل الهلوسة وتعزيز الموثوقية في استرجاع المعلومات الشرعية عبر ذاكرة طويلة المدى.",
-  "action": "دراسة منهجية التحقق من الإجابات لضمان دقة الفتاوى والنصوص الشرعية المسترجعة.",
-  "url": "https://huggingface.co/papers/2612.24625"
+  "title": "Accept, Repair, or Restart: Step-Level Risk-Aware SLM-LLM Collaboration",
+  "why_for_us": "يساعد في تقليل الهلوسة في الإجابات الشرعية عبر دمج نماذج صغيرة متخصصة مع نماذج كبيرة لضمان دقة الاستدلال.",
+  "action": "دراسة إمكانية تطبيق هذا التعاون بين نموذج لغوي كبير ونموذج متخصص في متون الحديث لتقليل الأخطاء.",
+  "url": "https://huggingface.co/papers/2612.07094"
  },
  {
-  "title": "SkillRefiner: Offline Skill Refinement from Historical Agent Traces",
-  "why_for_us": "تطوير مهارات الوكلاء الذكية بناءً على بيانات تاريخية، مما يسهل بناء وكلاء متخصصين في البحث الفقهي.",
-  "action": "استخدام تقنيات صقل المهارات لتحسين أداء وكلاء 'نواة' في المهام التكرارية.",
-  "url": "https://huggingface.co/papers/2612.22969"
+  "title": "Words as Coordinates: Replacing Sparse Autoencoders with Counterfactual Lexical Bases",
+  "why_for_us": "يوفر فهماً أعمق لتمثيلات الكلمات، وهو مفيد في تحليل وتفسير استجابات النموذج للنصوص العربية الفصحى.",
+  "action": "استكشاف التقنية لفهم كيفية تمثيل المصطلحات الشرعية داخل النموذج.",
+  "url": "https://huggingface.co/papers/2612.09835"
  },
  {
-  "title": "No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference",
-  "why_for_us": "يوفر طرقًا لرفع كفاءة الاستدلال وتقليل تكلفة تشغيل النماذج الضخمة على موارد محدودة.",
-  "action": "تجربة تقنيات الاستدلال السريع لتقليل استهلاك الموارد عند استضافة نموذج 'ضاد'.",
-  "url": "https://huggingface.co/papers/2612.18018"
+  "title": "What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction",
+  "why_for_us": "يساهم في تحسين جودة الحوار في الاستشارات الشرعية عبر توجيه انتباه النموذج لما يهم المستخدم فعلياً.",
+  "action": "تحليل أداء النموذج في الحوارات الطويلة لضمان التزامه بسياق السؤال الشرعي.",
+  "url": "https://huggingface.co/papers/2612.11568"
  },
  {
-  "title": "More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows",
-  "why_for_us": "يقدم تحليلاً نقدياً لتعاون الوكلاء، وهو أمر جوهري عند بناء أنظمة وكلاء متعددة لاستنباط الأحكام.",
-  "action": "تحليل كيفية توزيع المعرفة بين وكلاء 'نواة' لتجنب التكرار وتضخم الأخطاء.",
-  "url": "https://huggingface.co/papers/2612.24280"
+  "title": "BOXBOX: Recursive Harness Self-Improvement for Long-Running Performance Optimization",
+  "why_for_us": "يعد أداة فعالة لتحسين أداء الوكلاء (Agents) في مهام البحث والاسترجاع من مصادر البيانات الشرعية.",
+  "action": "تجربة إطار العمل لتحسين قدرة الوكلاء على استرجاع الأحاديث النبوية بدقة.",
+  "url": "https://huggingface.co/papers/2611.09218"
  },
  {
-  "title": "AS1Bench: Evaluating System-One Decisions Across the Agent Lifecycle",
-  "why_for_us": "يوفر معياراً لتقييم القرارات اللحظية للوكلاء، وهو ضروري لضبط أداء النماذج في سياق العلوم الشرعية.",
-  "action": "استخدام هذا المعيار لتقييم مدى دقة وسرعة قرارات وكلاء 'نواة' في معالجة الاستفسارات.",
-  "url": "https://huggingface.co/papers/2612.22634"
+  "title": "NavRSI: Navigating Multi-Objective Recursive Self-Improvement of Agent Harnesses",
+  "why_for_us": "يدعم تطوير وكلاء قادرين على تحسين أدائهم ذاتياً في مهام معقدة مثل تصنيف الأحاديث أو تخريجها.",
+  "action": "تقييم إمكانية استخدامه في تطوير وكلاء متخصصين في علوم الحديث.",
+  "url": "https://huggingface.co/papers/2612.25663"
  }
 ]

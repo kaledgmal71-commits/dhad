@@ -1,0 +1,39 @@
+{
+ "item": "د٤ ترجمة بين لغات البرمجة",
+ "status": "⬜",
+ "queries": [
+  "programming language translation datasets",
+  "code translation benchmark corpora",
+  "multilingual source code mapping"
+ ],
+ "items": [
+  {
+   "title": "Vishesta/Bi-communicational-system-for-Deaf-and-Dumb-People",
+   "why_for_us": "يُسهم في بناء أدوات ترجمة بين لغات الإشارة والنصوص، مما يخدم ذوي الاحتياجات الخاصة ويدعم إمكانية الوصول.",
+   "first_step": "تحليل هيكلية الكود المصدري المعتمد على Python لفهم كيفية معالجة بيانات الإشارة.",
+   "risk": "تفاوت دقة النماذج عند تطبيقها على لغات إشارة غير المدربة عليها في قاعدة البيانات الأصلية.",
+   "url": "https://github.com/Vishesta/Bi-communicational-system-for-Deaf-and-Dumb-People"
+  },
+  {
+   "title": "nebiberke/turkish-mental-health-bert-benchmark",
+   "why_for_us": "يوفر منهجية لتقييم النماذج اللغوية (BERT) باستخدام نصوص مترجمة آلياً، وهو مفيد لتطوير معايير قياس للنواة.",
+   "first_step": "دراسة طريقة تقسيم البيانات المتبعة في المشروع لتقييم فاعلية الترجمة الآلية في سياق التصنيف.",
+   "risk": "احتمالية انتقال أخطاء الترجمة الآلية إلى نتائج التصنيف النهائي.",
+   "url": "https://github.com/nebiberke/turkish-mental-health-bert-benchmark"
+  },
+  {
+   "title": "KaigorodovTuskul/codex-skill-market-investigative-research",
+   "why_for_us": "يساعد في تطوير مهارات البحث التحليلي متعدد اللغات، وهو أساسي لبناء ذكاء اصطناعي يربط بين المصادر المتنوعة.",
+   "first_step": "فحص كيفية دمج المصادر اللغوية المتعددة في أداة البحث المعتمدة على Codex.",
+   "risk": "الاعتماد على واجهات برمجية قد تتطلب اشتراكات أو قيوداً في الوصول.",
+   "url": "https://github.com/KaigorodovTuskul/codex-skill-market-investigative-research"
+  },
+  {
+   "title": "KaigorodovTuskul/codex-skill-corporate-investigative-research",
+   "why_for_us": "يدعم بناء قدرات تحليل البيانات الضخمة والسجلات المؤسسية، مما يعزز دقة المعلومات في النواة.",
+   "first_step": "استكشاف تقنيات رسم العلاقات (Relationship mapping) المطبقة في هذا المستودع.",
+   "risk": "تعقيد هيكلة البيانات المؤسسية وتنوع مصادرها مما يصعب عملية الأتمتة.",
+   "url": "https://github.com/KaigorodovTuskul/codex-skill-corporate-investigative-research"
+  }
+ ]
+}
