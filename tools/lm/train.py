@@ -18,12 +18,13 @@ if HF_TOKEN:
 def hf_get(name):
     try: return hf_hub_download(HF_REPO, name, token=HF_TOKEN, local_dir=OUT)
     except Exception: return None
-def hf_put(path, name=None):
-    if api:
-        try: api.upload_file(path_or_fileobj=path, path_in_repo=name or os.path.basename(path), repo_id=HF_REPO); print('رُفع', name or path, flush=True)
-        except Exception as e: print('تعذّر الرفع', e, flush=True)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from hf_io import Uploader
+UP = Uploader(api, HF_REPO)   # يوقف التدريب بعد فشلين متتاليين لرفع ملف حرج ويفشل التشغيل إن لم تُرفع الأوزان (كان يُعدّ ناجحًا وتضيع الساعات)
+def hf_put(path, name=None): return UP.put(path, name)
 # ١) المجزّئ: يُستأنف من المستودع إن وُجد وإلا يُدرَّب من متننا (BPE بايتي)
 EVAL_ONLY = os.path.basename(os.environ.get('LAB', '')) == 'e9_sft_eval.py'   # تقييم بلا تدريب ولا حفظ
+if not EVAL_ONLY and not UP.preflight(): print('حصة التخزين ممتلئة أو المستودع لا يقبل الرفع؛ يُرفض التدريب قبل أن يبدأ', flush=True); sys.exit(6)
 SFT = os.environ.get('SFT') == '1'   # وضع الضبط: الخسارة على الجواب فقط من بيانات nawa-sft، بدءًا من أوزان INIT_REPO ومجزّئه
 manifest = {} if SFT else json.load(open(DATA + '/manifest.json', encoding='utf8'))
 def docs(name):
@@ -227,7 +228,7 @@ print(f"نهاية التشغيل: خطوة {step} خسارة تحقق {vl:.3f} 
 save('end')
 # ٥) تصدير الأوزان بصيغة npz (fp32) لتحميلها بمحركنا المستقل لاحقًا + عيّنات توليد
 np.savez(OUT + '/nawa_lm.npz', **{k: v.float().cpu().numpy() for k, v in model.state_dict().items()}); json.dump(dict(CFG, vocab=V, params=npar, step=step, val_loss=vl), open(OUT + '/nawa_lm.json', 'w'))
-hf_put(OUT + '/nawa_lm.npz'); hf_put(OUT + '/nawa_lm.json')
+hf_put(OUT + '/nawa_lm.npz'); hf_put(OUT + '/nawa_lm.json'); UP.finish()
 @torch.no_grad()
 def gen(prompt, n=60, k=20):
     ids = torch.tensor([tok.encode(prompt).ids], device=dev); model.eval()
