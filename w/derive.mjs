@@ -21,3 +21,13 @@ const pc = new Map()
 for (const r of ch) { const a = r.a || []; for (let i = 0; i + 1 < a.length; i++) { const k = a[i] + '\t' + a[i + 1]; pc.set(k, (pc.get(k) || 0) + 1) } }
 fs.writeFileSync(out + '/adjacency.tsv', [...pc].map(([k, v]) => k + '\t' + v).join('\n'))
 console.log('chains', ch.length, 'pairs', pc.size)
+const dump = async (name, sql) => {
+  const rows = await q(sql)
+  fs.writeFileSync(out + '/' + name + '.jsonl', rows.map(r => JSON.stringify(r)).join('\n'))
+  console.log(name, rows.length)
+}
+await dump('narrators_full', 'select id,name,abb_name,kunia,laqab,nasab,esm_shuhra,name_normalized,death_year_num,tabaqa,tabaqa_num,hadiths_count,martaba_ibn_hajar,martaba_zahabi,is_companion,is_female,is_mobham from narrators order by id')
+await dump('name_forms', 'select rawy_id,rawy_text,frequency from narrator_name_forms')
+await dump('teachers', 'select rawy_id,shyoukh_id,hadiths_count from narrator_teachers')
+await dump('relations', 'select first_id,second_id,relation_type,is_sheikh from narrator_relations')
+await dump('relation_types', 'select id,text from narrator_relation_types')
