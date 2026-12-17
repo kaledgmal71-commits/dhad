@@ -2,22 +2,22 @@
  "ملاحظة": "طابور المناوب: يُرسَل أول عنصر حين لا يعمل تدريب (GitHub ولا Kaggle)، فيُحكم على نتيجته في الجولة التالية (running → done، أو يُعاد حتى ٣ محاولات). الترتيب = أولوية. إذا فرغ الطابور أُرسل perpetual: استئناف تدريب نموذجنا من آخر نقطة حفظ (last.pt) في مستودعه الخاص، بلا توقف، والأوزان لا تُحذف. مدة العنصر ≤ ٥ ساعات لأن GitHub يقطع المهمة المستضافة عند ٦ ساعات. البداية الدافئة: muon يبدأ من أوزان الأساس (init_repo) فلا تضيع ساعاته التسع.",
  "jobs": [
   {
-   "id": "L3-eval",
+   "id": "L3-train",
    "workflow": "train.yml",
    "inputs": {
     "preset": "base",
-    "hours": "0.3",
-    "init_repo": "kaledgmal/nawa-L3r",
-    "hf_repo": "kaledgmal/nawa-eval",
-    "sft": "1",
-    "lab": "/kaggle/working/dhad/tools/lab/e9_sft_eval.py"
+    "hours": "1",
+    "muon": "1",
+    "sft": "grounded",
+    "init_repo": "kaledgmal/nawa-L2",
+    "hf_repo": "kaledgmal/nawa-L3r"
    },
    "ladder": {
     "level": 3,
-    "station": "eval"
+    "station": "train"
    },
-   "tries": 3,
-   "waits": 1
+   "tries": 1,
+   "waits": 3
   }
  ],
  "done": [
@@ -568,10 +568,10 @@
   }
  },
  "running": null,
- "fails": 5,
+ "fails": 0,
  "ladder": {
   "level": 3,
-  "station": "eval",
+  "station": "train",
   "features": [
    "sft_mode"
   ],
@@ -643,5 +643,6 @@
   }
  },
  "ملاحظة_تجربة": "2026-12-16: L3 يُدرَّب في مستودع جديد nawa-L3r (مستودع nawa-L3 القديم فيه نقطة حفظ NaN فلا يُستأنف منها). أول تشغيل تجربة ساعة واحدة تحت حارس NaN (نجاحه شرط للتشغيلات الأطول)، والمجزّئ استُرجع من L1 إلى L2.",
- "hold_until": "2026-12-17T05:09:17Z"
+ "hold_until": "2026-12-31T00:00:00Z",
+ "hold_reason": "2026-12-17: لا إرسال تدريب حتى تُحرَّر حصة تخزين Hugging Face الخاصة: امتلأت (١٠٠ GB منها ٨٩ GB نسخ LFS قديمة لنقاط الحفظ) فضاعت أوزان تجربة L3 (ساعة GPU) ولم يُكتشف لأن الرفع الفاشل كان يُعدّ نجاحًا؛ أُصلح المدرِّب (فحص مسبق + فشل صريح) وبقي حذف النسخ القديمة بموافقة المالك. ثم تُعاد تجربة L3 (ساعة) في nawa-L3r."
 }
