@@ -9,7 +9,7 @@ freed = 0
 for rid in REPOS:
     info = api.repo_info(rid, repo_type='model', files_metadata=True)
     cur = {s.lfs.sha256 for s in info.siblings if getattr(s, 'lfs', None)}
-    old = [f for f in api.list_lfs_files(rid, repo_type='model') if f.oid not in cur]
+    old = [f for f in api.list_lfs_files(rid, repo_type='model') if f.file_oid not in cur]
     sz = sum(f.size for f in old); by = collections.Counter(f.filename for f in old)
     print('%s | حالي محفوظ %d ملفًّا | قديم %d نسخة = %.2f GB | %s' % (rid, len(cur), len(old), sz / 1e9, dict(by)), flush=True)
     if APPLY and old:
