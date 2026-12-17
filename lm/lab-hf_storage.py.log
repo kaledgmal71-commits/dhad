@@ -1,5 +1,5 @@
 الحساب kaledgmal | الخطة None | isPro False
-  215.81 GB | dataset | عام     | kaledgmal/nawa-data                           | ملفات 356 | أكبرها [(810, 'prep/fineweb2_arb/20261201T113214.jsonl.gz'), (809, 'prep/fineweb2_arb/20261202T071608.jsonl.gz'), (801, 'prep/fineweb2_arb/20261207T011048.jsonl.gz')]
+  228.29 GB | dataset | عام     | kaledgmal/nawa-data                           | ملفات 374 | أكبرها [(810, 'prep/fineweb2_arb/20261201T113214.jsonl.gz'), (809, 'prep/fineweb2_arb/20261202T071608.jsonl.gz'), (801, 'prep/fineweb2_arb/20261207T011048.jsonl.gz')]
     3.32 GB | dataset | عام     | kaledgmal/nawa-corpus                         | ملفات 42 | أكبرها [(582, 'nawa_fiqh.db'), (520, 'nawa_fiqh.chk'), (364, 'nawa_hadith.chk')]
     1.76 GB | model   | خاص     | kaledgmal/nawa-lm-base                        | ملفات 6 | أكبرها [(1314, 'last.pt'), (438, 'nawa_lm.npz'), (3, 'tokenizer.json')]
     1.62 GB | dataset | خاص     | kaledgmal/aljami-private                      | ملفات 67 | أكبرها [(26, 'aljami-pg-2026-11-23-fixed1.part049.gz'), (26, 'aljami-pg-2026-11-23-fixed1.part029.gz'), (26, 'aljami-pg-2026-11-23-fixed1.part051.gz')]
@@ -11,7 +11,8 @@
     0.73 GB | model   | خاص     | kaledgmal/nawa-lm-lab                         | ملفات 6 | أكبرها [(364, 'last.pt'), (364, 'nawa_lm.npz'), (1, 'tokenizer.json')]
     0.59 GB | dataset | خاص     | kaledgmal/nawa-sft                            | ملفات 3 | أكبرها [(584, 'sft.jsonl'), (2, 'distill.jsonl'), (0, '.gitattributes')]
     0.10 GB | dataset | خاص     | kaledgmal/aljami-sft                          | ملفات 4 | أكبرها [(91, 'train.jsonl'), (5, 'dev.jsonl'), (0, '.gitattributes')]
+    0.04 GB | dataset | خاص     | kaledgmal/aljami-derived                      | ملفات 9 | أكبرها [(14, 'narrators_full.jsonl'), (8, 'teachers.jsonl'), (7, 'name_forms.jsonl')]
     0.00 GB | dataset | خاص     | kaledgmal/nawa-rules                          | ملفات 5 | أكبرها [(0, 'run-1795591300/rules.jsonl'), (0, '.gitattributes'), (0, 'run-1795591300/stats.json')]
     0.00 GB | model   | خاص     | kaledgmal/nawa-L3r                            | ملفات 3 | أكبرها [(0, '.gitattributes'), (0, 'nawa_lm.json'), (0, 'status.json')]
     0.00 GB | model   | خاص     | kaledgmal/nawa-eval                           | ملفات 1 | أكبرها [(0, '.gitattributes')]
-المجموع الخاص 10.97 GB | العام 219.13 GB
+المجموع الخاص 11.01 GB | العام 231.61 GB
