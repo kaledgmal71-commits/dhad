@@ -44,5 +44,19 @@
    "site/assets/nawa.js",
    "function renderDocs\\(\\) \\{[\\s\\S]*?names\\.forEach\\(function \\(n\\) \\{[\\s\\S]*?var d = docs\\[n\\];[\\s\\S]*?if \\(d\\.mode === 'attach'\\)"
   ]
+ ],
+ "G10": [
+  [
+   "site/assets/nawa.js",
+   "function\\s+spawn\\s*\\("
+  ],
+  [
+   "site/assets/nawa.js",
+   "var\\s+el\\s*=\\s*function\\s*\\(tag,\\s*cls,\\s*txt\\)"
+  ],
+  [
+   "site/assets/nawa.js",
+   "window\\.showDirectoryPicker\\s*\\("
+  ]
  ]
 }
