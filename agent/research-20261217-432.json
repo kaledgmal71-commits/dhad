@@ -1,0 +1,46 @@
+{
+ "item": "ج٥ بثّ الرموز",
+ "status": "◐",
+ "queries": [
+  "Arabic religious symbols dataset",
+  "Islamic language symbol corpus",
+  "Arabic script glyph collection"
+ ],
+ "items": [
+  {
+   "title": "ReSight: Agentic Tracking for Referring Video Object Segmentation",
+   "why_for_us": "يساعدنا في تطوير قدرات تتبع الأشياء وتحديدها بدقة داخل المقاطع المرئية، وهو أساس حيوي لمعالجة المحتوى البصري في مشروع ضاد.",
+   "first_step": "تحميل الكود المصدري من المستودع المرتبط بالورقة البحثية وفحصه للتأكد من توافقه مع بيئة العمل.",
+   "risk": "تعقيد ربط هوية الكائن عبر الإطارات في حال حدوث تداخل أو تشابه بصري كبير.",
+   "url": "https://arxiv.org/abs/2612.25148v1"
+  },
+  {
+   "title": "SafeUMM: Safety Alignment of Unified Multimodal Models with Learned Refinement and Utility-Aware Rewards",
+   "why_for_us": "يوفر منهجية لضبط النماذج متعددة الوسائط لضمان سلامة المخرجات مع الحفاظ على الفائدة، وهو ضروري لضبط نموذج لغوي شرعي.",
+   "first_step": "دراسة خوارزمية GRPO المذكورة في الورقة لتطبيقها على بياناتنا الخاصة بالسلامة.",
+   "risk": "صعوبة الموازنة بين تقييد المحتوى لضمان السلامة والحفاظ على جودة الأداء (Utility).",
+   "url": "https://arxiv.org/abs/2612.25141v1"
+  },
+  {
+   "title": "KAAN: Kolmogorov-Arnold attention network for medical image segmentation",
+   "why_for_us": "تقنية واعدة في تحليل الصور وتجزئتها، يمكن الاستفادة منها في تحليل المخطوطات والوثائق العربية القديمة.",
+   "first_step": "اختبار بنية شبكة (KAAN) على مجموعة بيانات تجريبية من صور المخطوطات العربية.",
+   "risk": "الاختلاف الجوهري بين طبيعة الصور الطبية وهياكل الحروف العربية في المخطوطات.",
+   "url": "https://arxiv.org/abs/2612.25130v1"
+  },
+  {
+   "title": "Recency Decayed Prioritization for Context Estimation in Contextual MDPs",
+   "why_for_us": "يساعد في تحسين قدرة النموذج على التكيف مع تغير سياق الاستفسارات، وهو أمر جوهري في الفتاوى والعلوم الشرعية.",
+   "first_step": "تطبيق آلية (Recency Decayed) على خوارزميات التعلم المعزز المستخدمة في ضبط سياق النموذج.",
+   "risk": "احتمالية فقدان المعلومات القديمة المهمة عند إعطاء أولوية قصوى للمدخلات الحديثة.",
+   "url": "https://arxiv.org/abs/2612.25083v1"
+  },
+  {
+   "title": "Reconstruct to Recognize: Geometric Pretraining as a Foundation for Visual Disambiguation",
+   "why_for_us": "يعزز قدرة النظام على التمييز البصري بين الهياكل المتشابهة، مما يفيد في تصنيف النصوص والرموز البصرية.",
+   "first_step": "استخدام التمثيل الهندسي المدرب مسبقاً (Geometric Pretraining) كقاعدة لمهام التصنيف البصري.",
+   "risk": "الحاجة إلى قوة حوسبية عالية لمعالجة البيانات الهندسية المعقدة.",
+   "url": "https://arxiv.org/abs/2612.25124v1"
+  }
+ ]
+}
