@@ -1,32 +1,32 @@
 [
  {
-  "title": "Accept, Repair, or Restart: Step-Level Risk-Aware SLM-LLM Collaboration",
-  "why_for_us": "يساعد في تقليل الهلوسة عبر دمج نماذج صغيرة متخصصة (SLM) مع نماذج كبيرة، وهو مفيد لضبط دقة المخرجات الشرعية.",
-  "action": "دراسة منهجية التعاون بين النماذج لتقليل المخاطر في الإجابات الفقهية.",
-  "url": "https://huggingface.co/papers/2612.07094"
+  "title": "RoVeRSI: Rolling-Verified Recursive Self-Improvement from Noisy Feedback in Batched Data Streams",
+  "why_for_us": "يساعد في تحسين جودة البيانات الشرعية ذات الضجيج العالي عبر التحقق الذاتي، مما يرفع دقة النموذج.",
+  "action": "دراسة آلية التحقق التكراري لتقليل الهلوسة في الإجابات الفقهية.",
+  "url": "https://huggingface.co/papers/2612.25282"
  },
  {
   "title": "Apriel Agent Preview: Efficient Post-Training for Enterprise Agents",
-  "why_for_us": "يوفر إطار عمل فعال للضبط اللاحق للنماذج (Post-Training)، مما يقلل تكلفة تدريب وكلاء متخصصين.",
-  "action": "تجربة تقنيات الضبط اللاحق على نماذج مفتوحة المصدر لتعزيز قدرة الوكلاء على الاستدلال.",
+  "why_for_us": "يوفر منهجية فعالة للضبط الدقيق (Post-Training) لنماذج مفتوحة الوزن، مما يقلل تكاليف تدريب نموذج 'ضاد'.",
+  "action": "تقييم كفاءة هذه المنهجية في تخصيص النماذج للمجال الشرعي.",
   "url": "https://huggingface.co/papers/2612.25636"
  },
  {
+  "title": "Memory Enables Continual Improvement of Biomedical AI Agents",
+  "why_for_us": "العلوم الشرعية تراكمية، وتقنية الذاكرة تتيح للوكلاء استرجاع المعلومات العلمية بدقة.",
+  "action": "تكييف تقنيات الذاكرة لربط الوكلاء بالمصادر التراثية والمراجع المعتمدة.",
+  "url": "https://huggingface.co/papers/2612.24873"
+ },
+ {
+  "title": "Accept, Repair, or Restart: Step-Level Risk-Aware SLM-LLM Collaboration",
+  "why_for_us": "يوازن بين النماذج الكبيرة والصغيرة لتقليل الهلوسة، وهو أمر حيوي لضبط الفتاوى والأحكام.",
+  "action": "استخدام إطار العمل هذا لتقليل تكلفة الاستدلال مع الحفاظ على دقة الإسناد.",
+  "url": "https://huggingface.co/papers/2612.07094"
+ },
+ {
   "title": "Online Context Distillation: Learning from a Single Forward Pass",
-  "why_for_us": "يقلل من تعقيد وتكلفة تدريب المحولات (Adapters)، مما يسرع عملية تكييف النموذج مع بيانات شرعية جديدة.",
-  "action": "استكشاف تقنية التقطير عبر تمريرة واحدة لتسريع تحديث معرفة النموذج.",
+  "why_for_us": "يسرع عملية تعلم السياق دون الحاجة لخطوط تدريب معقدة، مما يدعم التوسع بموارد محدودة.",
+  "action": "تجربة تقطير السياق لتحسين فهم النموذج للنصوص العربية التراثية.",
   "url": "https://huggingface.co/papers/2612.26372"
- },
- {
-  "title": "WebSearchActions: Harnessing Site Search Endpoints for Agentic and Federated Search",
-  "why_for_us": "يعزز قدرة الوكيل على البحث في مصادر موثوقة، وهو أمر حيوي للتحقق من الإسناد والنصوص الشرعية.",
-  "action": "دمج آليات البحث الموجه في وكيل 'ضاد' لضمان استقاء المعلومات من قواعد بيانات حديثية موثوقة.",
-  "url": "https://huggingface.co/papers/2612.26861"
- },
- {
-  "title": "What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction",
-  "why_for_us": "يعالج مشكلة تشتت الانتباه في الحوارات الطويلة، مما يضمن بقاء النموذج مركزًا على سياق السؤال الشرعي.",
-  "action": "تحليل مصفوفات الانتباه في نموذجنا لضمان دقة الاستجابة في الحوارات الفقهية المعقدة.",
-  "url": "https://huggingface.co/papers/2612.11568"
  }
 ]

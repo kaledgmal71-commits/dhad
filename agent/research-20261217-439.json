@@ -1,0 +1,32 @@
+{
+ "item": "د٧ب **تشكيل آلي (مشكِّل)**",
+ "status": "✅ نموذج Transformer ١٠٫٧م معامل: DER ٥٫٥٩٪ على اختبار مستقل (العتبة ≤١٠٪ ✓)، WER ١٨٫٥٪ (١١-٢١). ◐ المجال فقه/حديث فقط؛ لم يُوصَل بالواجهة؛ الأوزان خارج المستودع (ODbL)",
+ "queries": [
+  "Arabic diacritization transformer",
+  "automatic Arabic text diacritization dataset",
+  "Arabic morphological tagging research"
+ ],
+ "items": [
+  {
+   "title": "mukhal/transformer-diacritization",
+   "why_for_us": "يوفر نموذج محول (Transformer) متخصصًا لتشكيل النصوص العربية، مما يدعم دقة النصوص الشرعية وفهمها.",
+   "first_step": "استنساخ المستودع وتجربة النموذج على عينة من نصوص الفقه والحديث لتقييم جودة التشكيل.",
+   "risk": "قد يتطلب النموذج تدريبًا إضافيًا ليتناسب مع المصطلحات الفقهية والحديثية الدقيقة.",
+   "url": "https://github.com/mukhal/transformer-diacritization"
+  },
+  {
+   "title": "0xAgamy/arabic_tashkeel_transformer",
+   "why_for_us": "يقدم تنفيذًا بلغة بايثون لنظام تشكيل على مستوى الحرف، وهو مناسب لمعالجة النصوص التراثية.",
+   "first_step": "تحميل الكود المصدري وإعداد بيئة العمل (PyTorch) للبدء في معالجة النصوص.",
+   "risk": "احتمالية ضعف الأداء مع النصوص التي تحتوي على تنوع لغوي كبير خارج نطاق التدريب.",
+   "url": "https://github.com/0xAgamy/arabic_tashkeel_transformer"
+  },
+  {
+   "title": "YoussefHelmy22/CATT-Character-based-Arabic-Tashkeel-Transformer",
+   "why_for_us": "يعد نموذجًا متطورًا (SOTA) يعتمد على الحروف، مما يضمن دقة أعلى في التعامل مع البنية الصرفية العربية.",
+   "first_step": "مراجعة توثيق النموذج والتحقق من توافق الأوزان مع متطلبات مشروع نواة.",
+   "risk": "تعقيد البنية قد يؤدي إلى استهلاك عالٍ لموارد الحوسبة أثناء الاستدلال.",
+   "url": "https://github.com/YoussefHelmy22/CATT-Character-based-Arabic-Tashkeel-Transformer"
+  }
+ ]
+}
