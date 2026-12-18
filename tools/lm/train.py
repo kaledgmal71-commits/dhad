@@ -37,6 +37,7 @@ tp = hf_get('tokenizer.json') or (OUT + '/tokenizer.json' if os.path.exists(OUT 
 if not tp and os.environ.get('INIT_REPO'):
     try:
         from huggingface_hub import hf_hub_download as _h; tp = _h(os.environ['INIT_REPO'], 'tokenizer.json', token=HF_TOKEN, local_dir=OUT); print('مجزّئ من', os.environ['INIT_REPO'], flush=True)
+        if not EVAL_ONLY: hf_put(tp)   # يخصّ مستودع المستوى فيكفي نفسه: بلا مجزّئ يفشل التقييم اللاحق (exit 5)
     except Exception as e: print('تعذّر مجزّئ البداية', e, flush=True)
 if not tp and SFT: print('وضع الضبط بلا مجزّئ البداية (INIT_REPO بلا tokenizer.json): يُرفض؛ كان يُنتج نموذج بايتات (مفردات ٢٥٨) من الصفر بدل الضبط', flush=True); sys.exit(5)
 if tp: tok = Tokenizer.from_file(tp); print('مجزّئ مستأنف', tok.get_vocab_size(), flush=True)

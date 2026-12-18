@@ -32,3 +32,8 @@ except Exit as e: check(e.args[0] == EXIT_UPLOAD, 'النهاية بلا رفع 
 # بلا api (محلي): كل شيء ينجح
 check(Uploader(None, 'r').preflight() and Uploader(None, 'r').put(tmp.name, 'last.pt'), 'بلا HF يعمل محليًّا')
 print('نجح' if not fail else 'فشل %d' % len(fail)); sys.exit(1 if fail else 0)
+
+# حارس ثابت: المجزّئ المنزَّل من INIT_REPO يُرفع إلى مستودع المستوى (غيابه أفشل تقييم L3 مرتين)
+src = open(__file__.replace('test_hf_io.py', 'train.py'), encoding='utf-8').read()
+assert 'if not EVAL_ONLY: hf_put(tp)' in src, 'train.py لا يرفع المجزّئ إلى مستودع المستوى'
+print('نجح مجزّئ المستوى')
