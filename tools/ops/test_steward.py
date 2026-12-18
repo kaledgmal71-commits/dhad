@@ -1,7 +1,7 @@
 # اختبار منطق المناوب (الدالة الصرفة decide) بلا شبكة. يفشل (خروج ≠ ٠) عند أي خلل.
 import os, sys, json, copy, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from steward import decide, backoff_min, iso, parse
+from steward import decide, backoff_min, iso, parse, keepalive_due
 fail = []
 def check(c, m):
     if not c: fail.append(m); print('✗', m)
@@ -59,4 +59,8 @@ q0 = Q(['B'], running=disp('A', 300)); snap = copy.deepcopy(q0); decide(q0, [run
 # ١٤) تشغيل ظاهر بعد الإرسال يُحكم عليه هو لا ما قبله (تشغيل قديم فاشل قبل الإرسال لا يُحتسب)
 q0 = Q(['B'], running=disp('A', 60)); q, j, n = decide(q0, [run(ago(59)), run(ago(400), 'completed', 'failure')], OK, T)
 check(q['done'][-1]['result'] == 'ok', 'تشغيل قديم لا يُحتسب')
+# ١٥) إيقاظ سير العمل المجدول الذي أسقطته cron: لا نشط + فجوة طويلة ⇒ يُوقَظ؛ نشط أو حديث ⇒ لا
+r_old = {'status': 'completed', 'createdAt': ago(5 * 60)}; r_new = {'status': 'completed', 'createdAt': ago(30)}; r_act = {'status': 'in_progress', 'createdAt': ago(600)}
+check(keepalive_due([r_old], T, 4) and keepalive_due([], T, 4), 'يُوقَظ بعد فجوة أو بلا تشغيل')
+check(not keepalive_due([r_new], T, 4) and not keepalive_due([r_old, r_act], T, 4) and not keepalive_due([r_new, r_old], T, 4), 'لا يُوقَظ إن كان حديثًا أو نشطًا')
 print('نجح' if not fail else 'فشل %d' % len(fail)); sys.exit(1 if fail else 0)

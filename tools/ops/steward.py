@@ -14,6 +14,8 @@ MAX_TRIES = 3
 MAX_WAITS = 4
 WAIT_HOURS = 6
 TICK = 180
+# جدولة cron في GitHub تُسقط دورات (لم يعمل nawa-agent ٥ ساعات رغم أنه كل ٣): المناوب حيّ دائمًا فيوقظها إن طالت الفجوة.
+KEEPALIVE = {'nawa-agent.yml': 4, 'nawa-selfdev.yml': 8, 'builder.yml': 8, 'nawa-tashkeel.yml': 8}   # سير العمل ← أقصى فجوة بالساعات
 
 
 def utc(): return dt.datetime.now(dt.timezone.utc)
@@ -133,8 +135,27 @@ def ladder_step(q, q2, runs, ks, t):
     return q3, job, note + ' | ' + n3
 
 
+def keepalive_due(runs, t, hours):
+    """runs: تشغيلات سير عمل واحد [{status, createdAt}]. يُوقَظ إن لم يكن فيه تشغيل نشط وكان آخر إنشاء أقدم من hours (أو لا تشغيل)."""
+    if any(r['status'] in ACTIVE_GH for r in runs): return False
+    if not runs: return True
+    return (t - max(parse(r['createdAt']) for r in runs)) > dt.timedelta(hours=hours)
+
+
+def keepalive(t):
+    for wf, h in KEEPALIVE.items():
+        p = sh('gh', 'run', 'list', '--workflow', wf, '--limit', '5', '--json', 'status,createdAt')
+        try: runs = json.loads(p.stdout) if p.returncode == 0 else None
+        except Exception: runs = None
+        if runs is None or not keepalive_due(runs, t, h): continue
+        r = sh('gh', 'workflow', 'run', wf, '--ref', 'main'); print('أيقظ المناوب', wf, '(فجوة >%dس):' % h, 'أُرسل' if not r.returncode else (r.stderr or r.stdout)[-120:], flush=True)
+
+
 def tick():
     sh('git', 'pull', '-q', '--rebase', 'origin', 'main')
+    if utc().minute % 30 < 3:   # مرة كل نصف ساعة تقريبًا (الجولة كل ٣ دقائق)
+        try: keepalive(utc())
+        except Exception as e: print('خطأ في الإيقاظ:', repr(e)[:200], flush=True)
     q = json.load(open(QF, encoding='utf8')); runs = gh_runs(); ks = kaggle_status(); t = utc()
     if runs is None or ks is None: print('[%s] تعذّر قراءة الحالة (GitHub=%s Kaggle=%s)، أنتظر' % (iso(t), runs is not None, ks is not None), flush=True); return
     if 'ladder' in q:
