@@ -1,32 +1,32 @@
 [
  {
-  "title": "Geometric Decomposition of Reasoning Logic in Latent Spaces",
-  "why_for_us": "يساعد في فهم وتحسين استدلال النموذج الشرعي عبر تقليل تعقيد الحالات الكامنة، مما يقلل الهلوسة.",
-  "action": "دراسة تطبيق تقنيات التفكيك الهندسي على استدلالات النموذج في المسائل الفقهية.",
-  "url": "https://huggingface.co/papers/2612.28819"
- },
- {
-  "title": "Recurva: Explicit Recursive Self-Improvement via Nested Loops",
-  "why_for_us": "يوفر منهجية لتحسين أداء النموذج ذاتيًا، وهو أمر حيوي لرفع كفاءة النماذج التخصصية بموارد محدودة.",
-  "action": "استكشاف إمكانية دمج التحسين الذاتي المتكرر في دورة تدريب النموذج.",
-  "url": "https://huggingface.co/papers/2612.29132"
+  "title": "FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation",
+  "why_for_us": "يساعد في تطوير منهجيات قياس دقة الإسناد وتقليل الهلوسة، وهو أمر جوهري للنماذج الشرعية.",
+  "action": "دراسة معايير التقييم المقترحة لتطبيقها على مخرجات النموذج في سياق النصوص التراثية.",
+  "url": "https://huggingface.co/papers/2612.28814"
  },
  {
   "title": "In-Context Learning as a Rehearsal of Recovery for Depth Pruning",
-  "why_for_us": "يدعم تقليص حجم النموذج (Pruning) مع الحفاظ على قدرات التعلم في السياق، مما يقلل تكاليف التشغيل.",
-  "action": "اختبار تقنيات تقليم طبقات النموذج لجعله أخف وأسرع في الاستجابة.",
+  "why_for_us": "يوفر تقنيات لتقليص حجم النماذج (Pruning) مع الحفاظ على الأداء، مما يقلل تكلفة التدريب والتشغيل.",
+  "action": "تجربة تقنيات تقليص الطبقات للحصول على نموذج أخف وأسرع يناسب الموارد المحدودة.",
   "url": "https://huggingface.co/papers/2612.29360"
  },
  {
-  "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
-  "why_for_us": "يساعد في تعزيز موثوقية المدخلات الصوتية للنموذج عبر كشف التزييف، وهو جزء من ضمان صحة الإسناد.",
-  "action": "استخدام معايير الكشف لضمان سلامة البيانات الصوتية المستخدمة في التدريب.",
-  "url": "https://huggingface.co/papers/2612.23279"
+  "title": "Geometric Decomposition of Reasoning Logic in Latent Spaces",
+  "why_for_us": "يعزز قدرات الاستدلال المنطقي داخل النموذج، مما يرفع جودة الاستنباط في المسائل الفقهية.",
+  "action": "استكشاف كيفية تحسين سلسلة التفكير (CoT) من خلال تمثيلات الفضاء الكامن.",
+  "url": "https://huggingface.co/papers/2612.28819"
  },
  {
-  "title": "Generative Verification of Evolving Code States for Early Feedback and RL Rewards",
-  "why_for_us": "طريقة فعالة للتحقق من صحة المخرجات المتسلسلة، مما يقلل الهلوسة في الاستنباطات الشرعية.",
-  "action": "تطوير آلية تحقق توليدية لمراجعة منطق الاستنباط قبل عرض النتيجة النهائية.",
-  "url": "https://huggingface.co/papers/2612.29253"
+  "title": "Suppressed, Not Removed: Clean Mentions of a Trigger Raise the Poisoning Threshold but Leave the Backdoor Hidden",
+  "why_for_us": "ضروري لفهم أمن البيانات وتجنب الثغرات في مجموعات البيانات المستخدمة في تدريب النموذج.",
+  "action": "تطوير بروتوكولات فحص بيانات التدريب لضمان خلوها من أنماط التسميم المتعمدة.",
+  "url": "https://huggingface.co/papers/2612.29300"
+ },
+ {
+  "title": "Ageval: Composable and Durable Framework for Evaluating Long-Running Agents",
+  "why_for_us": "يوفر إطار عمل لتقييم الوكلاء الأذكياء الذين ينفذون مهام معقدة وطويلة، وهو مفيد لمحاكاة البحث الفقهي.",
+  "action": "استخدام إطار التقييم لقياس أداء الوكلاء في مهام استخراج الأحكام من النصوص الشرعية.",
+  "url": "https://huggingface.co/papers/2612.28044"
  }
 ]
