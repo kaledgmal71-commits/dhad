@@ -1,0 +1,25 @@
+{
+ "item": "د٧د **اللهجات (المصرية وغيرها)**",
+ "status": "⬜",
+ "queries": [
+  "Arabic dialect corpora",
+  "Egyptian Arabic linguistic datasets",
+  "Arabic dialectal speech models"
+ ],
+ "items": [
+  {
+   "title": "ArabicOntology",
+   "why_for_us": "يوفر قاعدة بيانات معجمية ضخمة للهجات العربية تساعد في معالجة اللغات الطبيعية وفهم التباين اللغوي.",
+   "first_step": "تحميل المستودع وفحص هيكلية البيانات (Lemmas) لربطها بمدخلاتنا المعجمية.",
+   "risk": "حجم البيانات الضخم قد يتطلب موارد حوسبية عالية للمزامنة والمعالجة.",
+   "url": "https://github.com/PeterJemley/ArabicOntology"
+  },
+  {
+   "title": "BERT-based-Q-A-Approach-for-MSA-Multi-Dialect-and-Tunisian-Data",
+   "why_for_us": "يُقدم نموذجاً تقنياً جاهزاً للتعامل مع الفصحى واللهجات في مهام الإجابة على الأسئلة.",
+   "first_step": "اختبار كفاءة النماذج المذكورة (AraBERTv2/TunBERT) على عينات من بيانات المشروع.",
+   "risk": "الاختلاف في دقة الأداء بين اللهجات المختلفة قد يؤدي إلى تفاوت في جودة النتائج.",
+   "url": "https://github.com/KOSbassem/BERT-based-Q-A-Approach-for-MSA-Multi-Dialect-and-Tunisian-Data"
+  }
+ ]
+}

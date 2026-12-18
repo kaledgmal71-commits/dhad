@@ -1,0 +1,32 @@
+[
+ {
+  "title": "Remembering Is Not Being Right: Long-Horizon Agents Hold State but Do Not Check It",
+  "why_for_us": "يساعدنا في فهم مشكلات الذاكرة والتحقق من الحالة لدى الوكلاء، وهو أمر جوهري لمنع الهلوسة في الاستنباط الشرعي.",
+  "action": "استخدام المنهجية المذكورة لتطوير آليات التحقق من صحة الحالة في وكلاء مشروع نواة.",
+  "url": "https://huggingface.co/papers/2612.11030"
+ },
+ {
+  "title": "Did Your Agent Tell You? Evaluating Deviation Disclosure in LLM Agents",
+  "why_for_us": "يضع معايير لتقييم شفافية الوكلاء عند انحرافهم عن المهمة، مما يحسن من موثوقية الأجوبة الشرعية.",
+  "action": "تطبيق معايير التقييم هذه لضبط وكلاء نواة وضمان إفصاحهم عن مصادرهم وحدود معرفتهم.",
+  "url": "https://huggingface.co/papers/2612.21511"
+ },
+ {
+  "title": "Apriel Agent Preview: Efficient Post-Training for Enterprise Agents",
+  "why_for_us": "نموذج مفتوح الوزن (Gemma) يوفر تقنيات فعالة لما بعد التدريب، وهو ما يحتاجه مشروعنا لضبط النماذج بموارد محدودة.",
+  "action": "دراسة تقنيات الضبط الفعال المتبعة في هذا النموذج وتطبيقها على نماذجنا المتخصصة.",
+  "url": "https://huggingface.co/papers/2612.25636"
+ },
+ {
+  "title": "RoVeRSI: Rolling-Verified Recursive Self-Improvement from Noisy Feedback in Batched Data Streams",
+  "why_for_us": "يوفر إطارًا للتحسين الذاتي المتكرر باستخدام التغذية الراجعة، وهو مفيد جداً لتحسين جودة النصوص الشرعية الناتجة.",
+  "action": "تجربة خوارزمية التحسين الذاتي الموثق لتحسين أداء النموذج في المهام الاستنباطية.",
+  "url": "https://huggingface.co/papers/2612.25282"
+ },
+ {
+  "title": "Fast Weight External Memory",
+  "why_for_us": "يعالج قصور النماذج في حفظ المعرفة الضخمة، وهو أمر حيوي لتمكين نموذجنا من استحضار النصوص الشرعية بدقة.",
+  "action": "تقييم إمكانية دمج ذاكرة خارجية سريعة لتعزيز استرجاع النصوص الحديثية والشرعية.",
+  "url": "https://huggingface.co/papers/2612.27029"
+ }
+]
