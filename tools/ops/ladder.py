@@ -81,9 +81,22 @@ def judge(thr, m):
     return (not why), why
 
 
+def plain_log(text):
+    """سجل كاجل المحفوظ في builder-results قائمة JSON من {"stream_name","data"}: تُحذف عنه الهروبات (\\") فلا يُقرأ سطر «نتيجة التجربة» منه
+    (كان الحكم يسجّل «غاب sft_faithful» دائمًا). يعيد النص العادي المتصل؛ وإن لم يكن بتلك الصيغة يعيده كما هو."""
+    parts = []
+    for ln in (text or '').splitlines():
+        ln = ln.strip().lstrip(',').lstrip('[').rstrip(']').rstrip(',')
+        if ln.startswith('{') and '"data"' in ln:
+            try: d = json.loads(ln); parts.append(d.get('data') or '')
+            except Exception: pass
+    return ''.join(parts) if parts else (text or '')
+
+
 def parse_metrics(meta_json, log_text):
     """يستخرج المقاييس: val_loss من nawa_lm.json، ودقة التمييز من سطر «نتيجة التجربة ٥» في السجل."""
     m = {}
+    log_text = plain_log(log_text)
     try:
         v = json.loads(meta_json).get('val_loss')
         if isinstance(v, (int, float)) and math.isfinite(v): m['val_loss'] = float(v)

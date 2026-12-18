@@ -60,6 +60,10 @@ l9 = '\u0646\u062a\u064a\u062c\u0629 \u0627\u0644\u062a\u062c\u0631\u0628\u0629 
 m9 = L.parse_metrics('x', 'a\n' + l9 + '\n')
 check(m9 == {'sft_faithful': 0.95, 'sft_responded': 0.9, 'sft_source_ok': 0.7, 'sft_abstained': 0.2}, 'استخراج مقاييس ٩')
 check(L.judge(lv3['eval_sft'], m9)[0] and not L.judge(lv3['eval_sft'], dict(m9, sft_faithful=0.5))[0] and not L.judge(lv3['eval_sft'], {})[0], 'الحكم: ينجح/يفشل/غياب القياس يفشل')
+real = open(__file__.rsplit('/', 1)[0] + '/fixtures/kaggle_e9_line.txt', encoding='utf-8').read()   # سطر حقيقي بصيغة سجل كاجل (JSON مهروب) من تقييم L3r
+mr = L.parse_metrics(json.dumps({'val_loss': 0.3232}), real)
+check(mr.get('sft_faithful') == 0.7667 and mr.get('sft_responded') == 0.9267, 'مقاييس ٩ من سجل كاجل الخام (كان الحكم يسجّل «غاب sft_faithful» دائمًا)')
+check(not L.judge(lv3['eval_sft'], mr)[0] and any('sft_faithful' in w for w in L.judge(lv3['eval_sft'], mr)[1]), 'حكم L3 بالمقاييس الحقيقية: يفشل على الأمانة 0.767')
 st = NS(); st['level'] = 3; st['station'] = 'eval'; st['features'] = ['sft_mode']; st['thresholds'] = {}
 st2, n = L.on_done(S, st, {'ladder': {'level': 3, 'station': 'eval'}}, {}, 't'); check(st2['level'] == 3 and not st2['history'][-1]['ok'], 'بوابة م٣ لا تمرّ بلا قياس ٩')
 S3 = json.loads(json.dumps(S)); [l.update(repo='kaledgmal/nawa-X') for l in S3['levels'] if l['id'] == 3]

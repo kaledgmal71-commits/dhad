@@ -646,6 +646,26 @@
      "غاب sft_responded"
     ],
     "t": "2026-12-18T08:19:25Z"
+   },
+   {
+    "level": 3,
+    "ok": false,
+    "metrics": {
+     "val_loss": 0.3232546319067478,
+     "sft_faithful": 0.7667,
+     "sft_responded": 0.9267,
+     "sft_source_ok": 0.8833,
+     "sft_abstained": 0.23
+    },
+    "thresholds": {
+     "sft_faithful_min": 0.9,
+     "sft_responded_min": 0.8
+    },
+    "why": [
+     "sft_faithful=0.7667<0.9"
+    ],
+    "t": "2026-12-18T08:19:25Z",
+    "note": "إعادة الحكم بالمقاييس الحقيقية بعد إصلاح قراءة سجل كاجل (e9 عند الخطوة ٥١٢٥)"
    }
   ],
   "thresholds": {
@@ -653,21 +673,14 @@
    "sft_responded_min": 0.8
   },
   "attempts": {
-   "3": 3
+   "3": 1
   },
   "best": {
    "val_loss": 3.5453153038024903
   },
   "data_done": 0,
   "eval_reads": 0,
-  "last_repo": "kaledgmal/nawa-L2",
-  "stuck": {
-   "level": 3,
-   "why": [
-    "غاب sft_faithful",
-    "غاب sft_responded"
-   ]
-  }
+  "last_repo": "kaledgmal/nawa-L2"
  },
  "fallback": {
   "id": "continue",
