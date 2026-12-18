@@ -1,32 +1,32 @@
 [
  {
   "title": "FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation",
-  "why_for_us": "يساعد في تطوير منهجيات قياس دقة الإسناد وتقليل الهلوسة، وهو أمر جوهري للنماذج الشرعية.",
-  "action": "دراسة معايير التقييم المقترحة لتطبيقها على مخرجات النموذج في سياق النصوص التراثية.",
+  "why_for_us": "يساعد في تطوير منهجيات قياس دقة الإسناد وتقليل الهلوسة، وهو أمر جوهري لضبط النماذج في العلوم الشرعية.",
+  "action": "تحليل معايير قياس الأمانة العلمية (Faithfulness) وتطبيقها على استرجاع النصوص الشرعية.",
   "url": "https://huggingface.co/papers/2612.28814"
  },
  {
+  "title": "FEAL: The First Exam for Agentic Laboratories",
+  "why_for_us": "يوفر إطار عمل لتقييم الوكلاء الأذكياء في المهام العلمية، مما يفيد في بناء وكلاء قادرين على البحث الفقهي والحديثي.",
+  "action": "استلهام هيكلية الاختبار لتقييم قدرة وكلاء نواة على استخراج الأحكام من المصادر.",
+  "url": "https://huggingface.co/papers/2612.25628"
+ },
+ {
+  "title": "A Fusion of Minds: Multi-Teacher On-Policy Distillation across Dynamic Depth",
+  "why_for_us": "تقنية فعالة لتقطير المعرفة من عدة نماذج متخصصة إلى نموذج واحد، مما يقلل تكلفة الاستدلال.",
+  "action": "دراسة إمكانية دمج نماذج لغوية متخصصة في الحديث والفقه في نموذج أصغر وأسرع.",
+  "url": "https://huggingface.co/papers/2612.28238"
+ },
+ {
   "title": "In-Context Learning as a Rehearsal of Recovery for Depth Pruning",
-  "why_for_us": "يوفر تقنيات لتقليص حجم النماذج (Pruning) مع الحفاظ على الأداء، مما يقلل تكلفة التدريب والتشغيل.",
-  "action": "تجربة تقنيات تقليص الطبقات للحصول على نموذج أخف وأسرع يناسب الموارد المحدودة.",
+  "why_for_us": "طريقة تقنية لضغط النماذج (Pruning) مع الحفاظ على الأداء، مما يسهل تشغيل نماذج ضاد على موارد محدودة.",
+  "action": "تجربة تقنيات تقليم طبقات المحولات (Transformer blocks) لتقليل حجم النماذج دون فقدان الدقة.",
   "url": "https://huggingface.co/papers/2612.29360"
  },
  {
   "title": "Geometric Decomposition of Reasoning Logic in Latent Spaces",
-  "why_for_us": "يعزز قدرات الاستدلال المنطقي داخل النموذج، مما يرفع جودة الاستنباط في المسائل الفقهية.",
-  "action": "استكشاف كيفية تحسين سلسلة التفكير (CoT) من خلال تمثيلات الفضاء الكامن.",
+  "why_for_us": "يساهم في فهم وتحسين سلاسل التفكير (CoT) داخل النماذج، وهو ضروري لضبط الاستنباط الشرعي.",
+  "action": "استكشاف تمثيلات التفكير الكامنة لتحسين جودة الاستدلال الفقهي في النموذج.",
   "url": "https://huggingface.co/papers/2612.28819"
- },
- {
-  "title": "Suppressed, Not Removed: Clean Mentions of a Trigger Raise the Poisoning Threshold but Leave the Backdoor Hidden",
-  "why_for_us": "ضروري لفهم أمن البيانات وتجنب الثغرات في مجموعات البيانات المستخدمة في تدريب النموذج.",
-  "action": "تطوير بروتوكولات فحص بيانات التدريب لضمان خلوها من أنماط التسميم المتعمدة.",
-  "url": "https://huggingface.co/papers/2612.29300"
- },
- {
-  "title": "Ageval: Composable and Durable Framework for Evaluating Long-Running Agents",
-  "why_for_us": "يوفر إطار عمل لتقييم الوكلاء الأذكياء الذين ينفذون مهام معقدة وطويلة، وهو مفيد لمحاكاة البحث الفقهي.",
-  "action": "استخدام إطار التقييم لقياس أداء الوكلاء في مهام استخراج الأحكام من النصوص الشرعية.",
-  "url": "https://huggingface.co/papers/2612.28044"
  }
 ]
