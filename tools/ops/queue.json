@@ -16,24 +16,6 @@
     "steps": "200000",
     "lib": "ilal"
    },
-   "dispatched": "2026-12-01T07:24:54Z",
-   "tries": 1,
-   "result": "ok"
-  },
-  {
-   "id": "continue",
-   "workflow": "train.yml",
-   "inputs": {
-    "preset": "base",
-    "hours": "4.5",
-    "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH",
-    "wiki_docs": "100000",
-    "hf_repo": "kaledgmal/nawa-lm-base-muon",
-    "init_repo": "kaledgmal/nawa-lm-base",
-    "muon": "1",
-    "steps": "200000",
-    "lib": "ilal"
-   },
    "dispatched": "2026-12-01T07:31:01Z",
    "tries": 1,
    "result": "ok"
@@ -532,46 +514,65 @@
    "waits": 3,
    "dispatched": "2026-12-18T00:30:02Z",
    "result": "ok"
+  },
+  {
+   "id": "L3-eval",
+   "workflow": "train.yml",
+   "inputs": {
+    "preset": "base",
+    "hours": "0.3",
+    "init_repo": "kaledgmal/nawa-L3r",
+    "hf_repo": "kaledgmal/nawa-eval",
+    "sft": "1",
+    "lab": "/kaggle/working/dhad/tools/lab/e9_sft_eval.py"
+   },
+   "ladder": {
+    "level": 3,
+    "station": "eval"
+   },
+   "tries": 3,
+   "dispatched": "2026-12-18T04:53:46Z",
+   "result": "ok"
   }
  ],
  "perpetual": {
-  "id": "L3-eval",
+  "id": "L3-train",
   "workflow": "train.yml",
   "inputs": {
    "preset": "base",
-   "hours": "0.3",
-   "init_repo": "kaledgmal/nawa-L3r",
-   "hf_repo": "kaledgmal/nawa-eval",
-   "sft": "1",
-   "lab": "/kaggle/working/dhad/tools/lab/e9_sft_eval.py"
+   "hours": "3",
+   "muon": "1",
+   "sft": "grounded",
+   "init_repo": "kaledgmal/nawa-L2",
+   "hf_repo": "kaledgmal/nawa-L3r"
   },
   "ladder": {
    "level": 3,
-   "station": "eval"
+   "station": "train"
   }
  },
  "running": {
-  "id": "L3-eval",
+  "id": "L3-train",
   "workflow": "train.yml",
   "inputs": {
    "preset": "base",
-   "hours": "0.3",
-   "init_repo": "kaledgmal/nawa-L3r",
-   "hf_repo": "kaledgmal/nawa-eval",
-   "sft": "1",
-   "lab": "/kaggle/working/dhad/tools/lab/e9_sft_eval.py"
+   "hours": "3",
+   "muon": "1",
+   "sft": "grounded",
+   "init_repo": "kaledgmal/nawa-L2",
+   "hf_repo": "kaledgmal/nawa-L3r"
   },
   "ladder": {
    "level": 3,
-   "station": "eval"
+   "station": "train"
   },
-  "tries": 3,
-  "dispatched": "2026-12-18T04:53:46Z"
+  "dispatched": "2026-12-18T05:06:04Z",
+  "tries": 1
  },
- "fails": 2,
+ "fails": 0,
  "ladder": {
   "level": 3,
-  "station": "eval",
+  "station": "train",
   "features": [
    "sft_mode"
   ],
@@ -611,6 +612,22 @@
      "غاب sft_responded"
     ],
     "t": "2026-12-08T20:37:57Z"
+   },
+   {
+    "level": 3,
+    "ok": false,
+    "metrics": {
+     "val_loss": 0.34067734122276305
+    },
+    "thresholds": {
+     "sft_faithful_min": 0.9,
+     "sft_responded_min": 0.8
+    },
+    "why": [
+     "غاب sft_faithful",
+     "غاب sft_responded"
+    ],
+    "t": "2026-12-18T05:06:04Z"
    }
   ],
   "thresholds": {
@@ -618,7 +635,7 @@
    "sft_responded_min": 0.8
   },
   "attempts": {
-   "3": 1
+   "3": 2
   },
   "best": {
    "val_loss": 3.5453153038024903
@@ -642,6 +659,5 @@
    "lib": "ilal"
   }
  },
- "ملاحظة_تجربة": "2026-12-16: L3 يُدرَّب في مستودع جديد nawa-L3r (مستودع nawa-L3 القديم فيه نقطة حفظ NaN فلا يُستأنف منها). أول تشغيل تجربة ساعة واحدة تحت حارس NaN (نجاحه شرط للتشغيلات الأطول)، والمجزّئ استُرجع من L1 إلى L2. | 2026-12-18: حُرّرت حصة HF الخاصة (٦٧٫٥٣ من ١٠٠ جيجا بعد حذف نسخ L3 القديمة بموافقة المالك) ونجح فحص الرفع المسبق الفعلي على nawa-L3r؛ رُفع التعليق.",
- "hold_until": "2026-12-18T04:30:49Z"
+ "ملاحظة_تجربة": "2026-12-16: L3 يُدرَّب في مستودع جديد nawa-L3r (مستودع nawa-L3 القديم فيه نقطة حفظ NaN فلا يُستأنف منها). أول تشغيل تجربة ساعة واحدة تحت حارس NaN (نجاحه شرط للتشغيلات الأطول)، والمجزّئ استُرجع من L1 إلى L2. | 2026-12-18: حُرّرت حصة HF الخاصة (٦٧٫٥٣ من ١٠٠ جيجا بعد حذف نسخ L3 القديمة بموافقة المالك) ونجح فحص الرفع المسبق الفعلي على nawa-L3r؛ رُفع التعليق."
 }
