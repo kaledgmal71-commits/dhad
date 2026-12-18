@@ -1,0 +1,15 @@
+# اختبار الخط كاملًا على معجم اصطناعي صغير (بلا HF وبدقيقة تدريب): يتحقق من البيانات والتدريب والتقييم والتقرير والبوابة قبل أن يُطلَق على ساعات حقيقية.
+import os, sys, json, subprocess, tempfile
+here = os.path.dirname(os.path.abspath(__file__)); d = tempfile.mkdtemp()
+S = ['إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى فَمَنْ كَانَتْ هِجْرَتُهُ إِلَى اللَّهِ وَرَسُولِهِ', 'ذَهَبَ الرَّجُلُ إِلَى الْمَسْجِدِ فَصَلَّى الظُّهْرَ مَعَ الْجَمَاعَةِ ثُمَّ رَجَعَ إِلَى بَيْتِهِ مُسْرِعًا',
+     'قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ طَرِيقًا إِلَى الْجَنَّةِ']
+with open(d + '/lex.jsonl', 'w', encoding='utf-8') as f:
+    for i in range(400):
+        f.write(json.dumps({'r': 'جذر%dأب' % i, 'srcs': ['تج', 'لس'], 'texts': {'تج': 'x\n' + S[i % 3] + ' %d' % i + '\n' + S[(i + 1) % 3], 'لس': S[(i + 2) % 3] + '\nنص قصير'}}, ensure_ascii=False) + '\n')
+env = dict(os.environ, SMOKE='1', LEXICON=d + '/lex.jsonl', WORK=d + '/w', RESULTS=d + '/res', MINUTES='0.3', CAP_PER_SRC='50')
+r = subprocess.run([sys.executable, here + '/pipeline.py'], env=env, capture_output=True, text=True); print(r.stdout[-1800:]); print(r.stderr[-600:])
+assert r.returncode == 0, 'فشل الخط'
+rep = json.load(open(d + '/res/latest.json'))
+for k in ('heldout_der_noend_base', 'heldout_der_noend_new', 'macro_new', 'ref_agreement', 'gate_passed'): assert k in rep, k
+assert 0 <= rep['macro_new'] <= 1 and rep['heldout_der_noend_new'], rep
+print('نجح'); 

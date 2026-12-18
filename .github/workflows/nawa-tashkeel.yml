@@ -1,0 +1,43 @@
+name: nawa-tashkeel
+# تشكيل المعاجم الدائم لنواة: يواصل تدريب المشكِّل على نصوص معاجم الحزمة المشكولة (مقسومة بالجذر) ويقيسه على جذور محجوزة،
+# كل ٦ ساعات بلا تدخّل، ويكتب تقريره في فرع النتائج (agent/tashkeel). لا يمسّ main ولا الموقع. الاختبارات تسبق كل إطلاق.
+on:
+  schedule:
+    - cron: '25 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      minutes: { description: 'دقائق التدريب', default: '300' }
+permissions:
+  contents: write
+concurrency:
+  group: nawa-tashkeel
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/checkout@v4
+        with: { ref: builder-results, path: out }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip -q install numpy huggingface_hub
+      - name: اختبار قبل الإطلاق
+        run: |
+          python3 tools/tashkeel/test_dia_np.py
+          python3 tools/tashkeel/test_pipeline.py
+          python3 tools/lm/test_hf_io.py
+        env: { PYTHONIOENCODING: utf-8 }
+      - name: الخط
+        run: python3 tools/tashkeel/pipeline.py 2>&1 | tee /tmp/tashkeel.log
+        env: { HF_TOKEN: '${{ secrets.HF_TOKEN }}', MINUTES: "${{ inputs.minutes || '300' }}", RESULTS: out/agent/tashkeel, PYTHONIOENCODING: utf-8 }
+      - name: حفظ التقرير
+        if: always()
+        run: |
+          mkdir -p out/agent/tashkeel; cp /tmp/tashkeel.log out/agent/tashkeel/last.log 2>/dev/null || true
+          bash tools/agent/save_results.sh "tashkeel: تقرير"
