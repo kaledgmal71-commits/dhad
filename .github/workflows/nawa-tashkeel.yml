@@ -9,6 +9,7 @@ on:
       minutes: { description: 'دقائق التدريب', default: '300' }
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: nawa-tashkeel
   cancel-in-progress: false
@@ -41,3 +42,8 @@ jobs:
         run: |
           mkdir -p out/agent/tashkeel; cp /tmp/tashkeel.log out/agent/tashkeel/last.log 2>/dev/null || true
           bash tools/agent/save_results.sh "tashkeel: تقرير"
+      - name: إعادة الإطلاق (جدولة cron على GitHub تُسقط دورات، فيواصل الخط نفسه حتى تُجتاز البوابة)
+        if: success()
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          if [ -f /tmp/tashkeel/next ]; then gh api -X POST repos/${{ github.repository }}/actions/workflows/nawa-tashkeel.yml/dispatches -f ref=main -f 'inputs[minutes]=300' && echo "أُعيد الإطلاق"; else echo "لا إعادة (البوابة اجتيزت أو لا تدريب في هذه الدورة)"; fi

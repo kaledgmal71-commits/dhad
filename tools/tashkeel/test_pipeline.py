@@ -10,6 +10,6 @@ env = dict(os.environ, SMOKE='1', LEXICON=d + '/lex.jsonl', WORK=d + '/w', RESUL
 r = subprocess.run([sys.executable, here + '/pipeline.py'], env=env, capture_output=True, text=True); print(r.stdout[-1800:]); print(r.stderr[-600:])
 assert r.returncode == 0, 'فشل الخط'
 rep = json.load(open(d + '/res/latest.json'))
-for k in ('heldout_der_noend_base', 'heldout_der_noend_new', 'macro_new', 'ref_agreement', 'gate_passed'): assert k in rep, k
+for k in ('heldout_der_noend_base', 'heldout_der_noend_new', 'macro_new', 'forgetting_ref_agreement', 'gate_passed'): assert k in rep, k
 assert 0 <= rep['macro_new'] <= 1 and rep['heldout_der_noend_new'], rep
 print('نجح'); 
