@@ -1,32 +1,32 @@
 [
  {
-  "title": "Remembering Is Not Being Right: Long-Horizon Agents Hold State but Do Not Check It",
-  "why_for_us": "يساعدنا في فهم مشكلات الذاكرة والتحقق من الحالة لدى الوكلاء، وهو أمر جوهري لمنع الهلوسة في الاستنباط الشرعي.",
-  "action": "استخدام المنهجية المذكورة لتطوير آليات التحقق من صحة الحالة في وكلاء مشروع نواة.",
-  "url": "https://huggingface.co/papers/2612.11030"
+  "title": "Geometric Decomposition of Reasoning Logic in Latent Spaces",
+  "why_for_us": "يساعد في فهم وتحسين استدلال النموذج الشرعي عبر تقليل تعقيد الحالات الكامنة، مما يقلل الهلوسة.",
+  "action": "دراسة تطبيق تقنيات التفكيك الهندسي على استدلالات النموذج في المسائل الفقهية.",
+  "url": "https://huggingface.co/papers/2612.28819"
  },
  {
-  "title": "Did Your Agent Tell You? Evaluating Deviation Disclosure in LLM Agents",
-  "why_for_us": "يضع معايير لتقييم شفافية الوكلاء عند انحرافهم عن المهمة، مما يحسن من موثوقية الأجوبة الشرعية.",
-  "action": "تطبيق معايير التقييم هذه لضبط وكلاء نواة وضمان إفصاحهم عن مصادرهم وحدود معرفتهم.",
-  "url": "https://huggingface.co/papers/2612.21511"
+  "title": "Recurva: Explicit Recursive Self-Improvement via Nested Loops",
+  "why_for_us": "يوفر منهجية لتحسين أداء النموذج ذاتيًا، وهو أمر حيوي لرفع كفاءة النماذج التخصصية بموارد محدودة.",
+  "action": "استكشاف إمكانية دمج التحسين الذاتي المتكرر في دورة تدريب النموذج.",
+  "url": "https://huggingface.co/papers/2612.29132"
  },
  {
-  "title": "Apriel Agent Preview: Efficient Post-Training for Enterprise Agents",
-  "why_for_us": "نموذج مفتوح الوزن (Gemma) يوفر تقنيات فعالة لما بعد التدريب، وهو ما يحتاجه مشروعنا لضبط النماذج بموارد محدودة.",
-  "action": "دراسة تقنيات الضبط الفعال المتبعة في هذا النموذج وتطبيقها على نماذجنا المتخصصة.",
-  "url": "https://huggingface.co/papers/2612.25636"
+  "title": "In-Context Learning as a Rehearsal of Recovery for Depth Pruning",
+  "why_for_us": "يدعم تقليص حجم النموذج (Pruning) مع الحفاظ على قدرات التعلم في السياق، مما يقلل تكاليف التشغيل.",
+  "action": "اختبار تقنيات تقليم طبقات النموذج لجعله أخف وأسرع في الاستجابة.",
+  "url": "https://huggingface.co/papers/2612.29360"
  },
  {
-  "title": "RoVeRSI: Rolling-Verified Recursive Self-Improvement from Noisy Feedback in Batched Data Streams",
-  "why_for_us": "يوفر إطارًا للتحسين الذاتي المتكرر باستخدام التغذية الراجعة، وهو مفيد جداً لتحسين جودة النصوص الشرعية الناتجة.",
-  "action": "تجربة خوارزمية التحسين الذاتي الموثق لتحسين أداء النموذج في المهام الاستنباطية.",
-  "url": "https://huggingface.co/papers/2612.25282"
+  "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
+  "why_for_us": "يساعد في تعزيز موثوقية المدخلات الصوتية للنموذج عبر كشف التزييف، وهو جزء من ضمان صحة الإسناد.",
+  "action": "استخدام معايير الكشف لضمان سلامة البيانات الصوتية المستخدمة في التدريب.",
+  "url": "https://huggingface.co/papers/2612.23279"
  },
  {
-  "title": "Fast Weight External Memory",
-  "why_for_us": "يعالج قصور النماذج في حفظ المعرفة الضخمة، وهو أمر حيوي لتمكين نموذجنا من استحضار النصوص الشرعية بدقة.",
-  "action": "تقييم إمكانية دمج ذاكرة خارجية سريعة لتعزيز استرجاع النصوص الحديثية والشرعية.",
-  "url": "https://huggingface.co/papers/2612.27029"
+  "title": "Generative Verification of Evolving Code States for Early Feedback and RL Rewards",
+  "why_for_us": "طريقة فعالة للتحقق من صحة المخرجات المتسلسلة، مما يقلل الهلوسة في الاستنباطات الشرعية.",
+  "action": "تطوير آلية تحقق توليدية لمراجعة منطق الاستنباط قبل عرض النتيجة النهائية.",
+  "url": "https://huggingface.co/papers/2612.29253"
  }
 ]
