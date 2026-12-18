@@ -1,0 +1,250 @@
+/home/runner/work/dhad/dhad/tools/pc/worker.py:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  line = datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M:%SZ ') + ' '.join(str(x) for x in a)
+2026-12-18 23:25:09Z لا نقطة حفظ سابقة في kaledgmal/nawa-pc-e2e — يبدأ من أوزان البداية
+2026-12-18 23:25:09Z جولة تدريب: preset base mb 1 acc 1 ساعات 0.15
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  .../pc-e2e/home/ckpt/last.pt:  20%|██        | 88.0MB /  438MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt:  20%|██        | 88.0MB /  438MB            [A[AProcessing Files (0 / 1)      :  20%|██        | 88.0MB /  438MB,   ???B/s  
+
+  .../pc-e2e/home/ckpt/last.pt:  51%|█████     |  224MB /  438MB            [A[AProcessing Files (0 / 1)      :  51%|█████     |  224MB /  438MB, 22.1MB/s  
+
+  .../pc-e2e/home/ckpt/last.pt:  82%|████████▏ |  360MB /  438MB            [A[AProcessing Files (0 / 1)      :  82%|████████▏ |  360MB /  438MB, 35.3MB/s  
+
+  .../pc-e2e/home/ckpt/last.pt:  89%|████████▉ |  390MB /  438MB            [A[AProcessing Files (0 / 1)      :  89%|████████▉ |  390MB /  438MB, 38.0MB/s  
+
+  .../pc-e2e/home/ckpt/last.pt:  89%|████████▉ |  391MB /  438MB            [A[AProcessing Files (0 / 1)      :  89%|████████▉ |  391MB /  438MB, 37.7MB/s  
+New Data Upload               :   2%|▏         | 1.10MB / 48.0MB,  108kB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  94%|█████████▍|  413MB /  438MB            [A[AProcessing Files (0 / 1)      :  94%|█████████▍|  413MB /  438MB, 39.4MB/s  
+New Data Upload               :  47%|████▋     | 22.6MB / 48.0MB, 2.21MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  99%|█████████▉|  433MB /  438MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▉|  433MB /  438MB, 41.0MB/s  
+New Data Upload               :  89%|████████▉ | 42.9MB / 48.0MB, 4.17MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  438MB /  438MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  438MB /  438MB, 41.1MB/s  
+New Data Upload               : 100%|█████████▉| 48.0MB / 48.0MB, 4.63MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  438MB /  438MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  438MB /  438MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  438MB /  438MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  438MB /  438MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  438MB /  438MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  438MB /  438MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  438MB /  438MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  438MB /  438MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  438MB /  438MB            [A[AProcessing Files (1 / 1)      : 100%|██████████|  438MB /  438MB, 37.7MB/s  
+New Data Upload               : 100%|██████████| 48.0MB / 48.0MB, 4.25MB/s  [A
+
+
+Validating                    :           |   0%            [A[A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  438MB /  438MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  438MB /  438MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████|  438MB /  438MB, 37.0MB/s  
+New Data Upload               : 100%|██████████| 48.0MB / 48.0MB, 4.17MB/s  
+Validating                    : ██████████| 100%            
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  438MB /  438MB            
+2026-12-18 23:30:37Z رُفع last.pt
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...e2e/home/ckpt/nawa_lm.npz:   4%|▎         | 16.0MB /  438MB            [A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz:   4%|▎         | 16.0MB /  438MB            [A[AProcessing Files (0 / 1)      :   4%|▎         | 16.0MB /  438MB,   ???B/s  
+
+  ...e2e/home/ckpt/nawa_lm.npz:  29%|██▉       |  128MB /  438MB            [A[AProcessing Files (0 / 1)      :  29%|██▉       |  128MB /  438MB,   ???B/s  
+
+  ...e2e/home/ckpt/nawa_lm.npz:  55%|█████▍    |  240MB /  438MB            [A[AProcessing Files (0 / 1)      :  55%|█████▍    |  240MB /  438MB,   ???B/s  
+
+  ...e2e/home/ckpt/nawa_lm.npz:  82%|████████▏ |  360MB /  438MB            [A[AProcessing Files (0 / 1)      :  82%|████████▏ |  360MB /  438MB, 35.4MB/s  
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            [A[AProcessing Files (1 / 1)      : 100%|██████████|  438MB /  438MB, 42.8MB/s  
+
+
+Validating                    :           |   0%            [A[A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████|  438MB /  438MB, 42.2MB/s  
+New Data Upload               : |          |  0.00B /  0.00B,  0.00B/s  
+Validating                    : ██████████| 100%            
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            
+2026-12-18 23:30:39Z رُفع nawa_lm.npz
+2026-12-18 23:30:39Z رُفع status.json
+2026-12-18 23:30:39Z رُفع tokenizer.json
+/home/runner/work/dhad/dhad/tools/pc/worker.py:94: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  g = gpu(); st = dict(extra, at=datetime.datetime.utcnow().isoformat() + 'Z', gpu=(g[0] if g else None), vram_gb=(round(g[1], 1) if g else None), step=local_step(), host=platform.node()[:20])
+جولة 1 rc 0
+/home/runner/work/dhad/dhad/tools/pc/worker.py:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  line = datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M:%SZ ') + ' '.join(str(x) for x in a)
+2026-12-18 23:30:44Z جولة تدريب: preset base mb 1 acc 1 ساعات 0.15
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  .../pc-e2e/home/ckpt/last.pt:   7%|▋         | 31.9MB /  438MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt:   7%|▋         | 31.9MB /  438MB            [A[AProcessing Files (0 / 1)      :   7%|▋         | 31.9MB /  438MB,   ???B/s  
+
+  .../pc-e2e/home/ckpt/last.pt:  31%|███       |  136MB /  438MB            [A[AProcessing Files (0 / 1)      :  31%|███       |  136MB /  438MB,   ???B/s  
+
+  .../pc-e2e/home/ckpt/last.pt:  57%|█████▋    |  248MB /  438MB            [A[AProcessing Files (0 / 1)      :  57%|█████▋    |  248MB /  438MB,   ???B/s  
+
+  .../pc-e2e/home/ckpt/last.pt:  82%|████████▏ |  360MB /  438MB            [A[AProcessing Files (0 / 1)      :  82%|████████▏ |  360MB /  438MB, 35.4MB/s  
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  438MB /  438MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  438MB /  438MB, 42.7MB/s  
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  438MB /  438MB            [A[AProcessing Files (1 / 1)      : 100%|██████████|  438MB /  438MB, 42.3MB/s  
+New Data Upload               : 100%|██████████| 68.3kB / 68.3kB, 6.73kB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  438MB /  438MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  438MB /  438MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  438MB /  438MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  438MB /  438MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████|  438MB /  438MB, 40.9MB/s  
+New Data Upload               : 100%|██████████| 68.3kB / 68.3kB, 6.49kB/s  
+Validating                    : ██████████| 100%            
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  438MB /  438MB            
+/home/runner/work/dhad/dhad/tools/pc/worker.py:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  line = datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M:%SZ ') + ' '.join(str(x) for x in a)
+2026-12-18 23:36:05Z رُفع last.pt
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...e2e/home/ckpt/nawa_lm.npz:  26%|██▌       |  112MB /  438MB            [A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz:  26%|██▌       |  112MB /  438MB            [A[AProcessing Files (0 / 1)      :  26%|██▌       |  112MB /  438MB,   ???B/s  
+
+  ...e2e/home/ckpt/nawa_lm.npz:  55%|█████▍    |  240MB /  438MB            [A[AProcessing Files (0 / 1)      :  55%|█████▍    |  240MB /  438MB,   ???B/s  
+
+  ...e2e/home/ckpt/nawa_lm.npz:  77%|███████▋  |  336MB /  438MB            [A[AProcessing Files (0 / 1)      :  77%|███████▋  |  336MB /  438MB,   ???B/s  
+
+  ...e2e/home/ckpt/nawa_lm.npz:  97%|█████████▋|  424MB /  438MB            [A[AProcessing Files (0 / 1)      :  97%|█████████▋|  424MB /  438MB, 41.5MB/s  
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            [A[AProcessing Files (1 / 1)      : 100%|██████████|  438MB /  438MB, 42.5MB/s  
+
+
+Validating                    :           |   0%            [A[A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████|  438MB /  438MB, 41.9MB/s  
+New Data Upload               : |          |  0.00B /  0.00B,  0.00B/s  
+Validating                    : ██████████| 100%            
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            
+No files have been modified since last commit. Skipping to prevent empty commit.
+2026-12-18 23:36:05Z رُفع nawa_lm.npz
+2026-12-18 23:36:06Z رُفع status.json
+No files have been modified since last commit. Skipping to prevent empty commit.
+2026-12-18 23:36:06Z رُفع tokenizer.json
+/home/runner/work/dhad/dhad/tools/pc/worker.py:94: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  g = gpu(); st = dict(extra, at=datetime.datetime.utcnow().isoformat() + 'Z', gpu=(g[0] if g else None), vram_gb=(round(g[1], 1) if g else None), step=local_step(), host=platform.node()[:20])
+== worker.log
+2026-12-18 23:25:09Z لا نقطة حفظ سابقة في kaledgmal/nawa-pc-e2e — يبدأ من أوزان البداية
+2026-12-18 23:25:09Z جولة تدريب: preset base mb 1 acc 1 ساعات 0.15
+2026-12-18 23:30:37Z رُفع last.pt
+2026-12-18 23:30:39Z رُفع nawa_lm.npz
+2026-12-18 23:30:39Z رُفع status.json
+2026-12-18 23:30:39Z رُفع tokenizer.json
+
+== train.log
+الجهاز cpu 
+مجزّئ من kaledgmal/nawa-L2
+مجزّئ مستأنف 32000
+المفردات 32000 زمن 0
+أمثلة الضبط 223902 تحقق 2303 مُسقَط لطوله 13795
+المعاملات 109.5M
+المحسّن: Muon + AdamW
+بدء من أوزان kaledgmal/nawa-L2 خطوة 3437 lr 0.00015
+نهاية التشغيل: خطوة 0 خسارة تحقق 3.736 حيرة 41.9
+>> بسم الله الرحمن الرحيملينكات برانيهمصادرسياسيين سياسيين المانانطونيو هاستيڤيك كان سياسى من المانيا.حياته انطونيو هاستيڤيك من مواليد يوم 7 سبتمبر 1930 فى بون, مات فى 6 سبتمبر 2005.الحياه العمليه كان عضو فى حزب الاتحاد الاشتراكى فى المانيا و الحزب
+>> قال رسول الله صلى الله عليه وسلم قال أبو عيسى هذا حديث حسن صحيح وقد روى مالك بن أنس هذا الحديث عن زيد بن أسلم وهو من أصحاب النبي صلى الله عليه وسلم أنه رأى على عائشة أثر صفرة في وجهها بياض وفي حديث سفيان الثوري عن زيد بن أسلم عن عائشة نحوه قال أبو عيسى هذا حديث حسن صحيح قد روى أبو عيسى هذا الحديث
+>> الحمد لله رب العالمين. ولنجد من دونه خليفة يحبهم ويحبونه، والله تعالى يحبهم ويحبونه قال المصنف: هذا حديث لا يصح عن رسول الله - صلى الله عليه وسلم -، وقد رواه مسلم، عن أبي ذر. حدثنا علي بن الحسن العنبري، أخبرنا أبو عبد الله (1)،
+>> باب في أحكام الصلاة أنها لا تجب عليه؛ لأن هذه صلاة لا يصح فيها الصلاة ولا يجوز فيها الصوم، فإن الله تعالى يقول: (ومن يعش منكم فسيرى اختلافا مشتهرا فلا إثم عليه) وأما إذا شك في أنها لا تجب عليه أو شك فيما لا يجب عليها أو شك أنها تجب
+>> اختلف الفقهاء في ذلك فقال بعضهم: إنما هو في حكم التكرار فإنه يجوز التكرار على غير قياس، وقال بعضهم: إن قيل: إنه من القياس وجب أن يكون من القياس؛ لأنه قياس صحيح، وهو قول الفقهاء فيجوز أن يكون من الأصوليين من يقول هذا مذهب أبي حنيفة والشافعي وأحمد في 
+
+status {"step": 0, "cfg": {"d": 768, "L": 12, "H": 12, "T": 1024, "mb": 1, "acc": 1, "vocab": 32000, "lr": 0.00015, "steps": 3}
+جولة 2 rc 0
+== worker.log
+2026-12-18 23:25:09Z لا نقطة حفظ سابقة في kaledgmal/nawa-pc-e2e — يبدأ من أوزان البداية
+2026-12-18 23:25:09Z جولة تدريب: preset base mb 1 acc 1 ساعات 0.15
+2026-12-18 23:30:37Z رُفع last.pt
+2026-12-18 23:30:39Z رُفع nawa_lm.npz
+2026-12-18 23:30:39Z رُفع status.json
+2026-12-18 23:30:39Z رُفع tokenizer.json
+2026-12-18 23:30:44Z جولة تدريب: preset base mb 1 acc 1 ساعات 0.15
+2026-12-18 23:36:05Z رُفع last.pt
+2026-12-18 23:36:05Z رُفع nawa_lm.npz
+2026-12-18 23:36:06Z رُفع status.json
+2026-12-18 23:36:06Z رُفع tokenizer.json
+
+== train.log
+>> اختلف الفقهاء في ذلك فقال بعضهم: إنما هو في حكم التكرار فإنه يجوز التكرار على غير قياس، وقال بعضهم: إن قيل: إنه من القياس وجب أن يكون من القياس؛ لأنه قياس صحيح، وهو قول الفقهاء فيجوز أن يكون من الأصوليين من يقول هذا مذهب أبي حنيفة والشافعي وأحمد في 
+الجهاز cpu 
+مجزّئ مستأنف 32000
+المفردات 32000 زمن 0
+أمثلة الضبط 223902 تحقق 2303 مُسقَط لطوله 13795
+المعاملات 109.5M
+المحسّن: Muon + AdamW
+استئناف من الخطوة 0
+نهاية التشغيل: خطوة 0 خسارة تحقق 3.736 حيرة 41.9
+>> بسم الله الرحمن الرحيم: {ولا تكن أخاك} في موضع (هو الله الرحمن الرحيم) ثم قال: {ولا تكن أخاك} أي: لا تكن من قومك، ولا تكن من قومنا، وهو من الأسماء المفردة، أي: لا تكون من قومك. قوله تعالى: {ولو
+>> قال رسول الله صلى الله عليه وسلم: " من كان عنده طعام فليستتر، ومن كان عنده طعام فليستتر " (1) هذا الحديث قد روي عن ابن عمر من قوله، واختلفوا في من هو؟ فقال ابن جريج عن نافع: ابن عمر أنه سمع رسول الله صلى الله عليه وسلم يقول: "
+>> الحمد لله رب العالمين. فكل من مات منهم مات من أهل التوحيد، وكل من دخل الجنة مات من أهل النار، وكل من دخل النار مات من أهل التوحيد. ولا يجوز أن يدخل الجنة أحد إلا بإذن من الله عز وجل (59)، فإن كان دخلها بغير إذن من الله تعالى، فلا بأس
+>> باب في أحكام الصلاة، وأما إذا قلنا: إن ذلك لا يبطل الصلاة، فلا بأس به في ظاهر المذهب، وهو قول الثوري وإسحاق وأبي ثور وغيرهما من أصحاب أحمد، ولم يذكروا قول أحمد في ذلك رواية، عن إسحاق، وأبي ثور، واحتج أبو الخطاب بأنه لو كان في الصلاة نجاسة، ل
+>> اختلف الفقهاء في ذلك، فراجعت أن أبا حنيفة رحمه الله تعالى فرق بين المسألتين في ذلك بعد أن استأذن القاضي في ذلك، وكان لا يقول: إن الاستئذان لا يجوز إلا بعد أن استأذن القاضي، وهو مذهب مالك، والشافعي رحمه الله تعالى. قال الشيخ أبو محمد رحمه
+
+status {"step": 0, "cfg": {"d": 768, "L": 12, "H": 12, "T": 1024, "mb": 1, "acc": 1, "vocab": 32000, "lr": 0.0005, "steps": 6},
+ملفات المستودع التجريبي: ['.gitattributes', 'last.pt', 'nawa_lm.npz', 'pc-status.json', 'status.json', 'tokenizer.json']
+حُذف المستودع التجريبي
