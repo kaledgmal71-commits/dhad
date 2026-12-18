@@ -1,0 +1,17 @@
+# تجربة العامل على مشغّل GitHub (بلا بطاقة): جولتان بخطوات قليلة تتحققان من: تنزيل الشيفرة، أوزان البداية، ضبط SFT، حفظ محلي بلا رفع، الاستئناف المحلي، تقرير الحال.
+import os, sys, json, subprocess, shutil
+H = '/tmp/pc-e2e'; shutil.rmtree(H, ignore_errors=True); os.makedirs(H)
+job = json.load(open('tools/pc/job.json', encoding='utf-8')); job.update(hf_repo='kaledgmal/nawa-pc-e2e', squash_after_upload=False, chunk_hours=0.15, upload_every_h=999)
+json.dump(job, open(H + '/job.json', 'w', encoding='utf-8'))
+env = dict(os.environ, NAWA_PC_HOME=H + '/home', NAWA_PC_JOB=H + '/job.json', PYTHONIOENCODING='utf-8')
+for n, ms in ((1, 3), (2, 6)):
+    e = dict(env, NAWA_PC_MAXSTEPS=str(ms), **({'NAWA_PC_FORCE_UPLOAD': '1'} if n == 2 else {}))
+    r = subprocess.run([sys.executable, 'tools/pc/worker.py', '--once', '--allow-cpu', '--no-setup'], env=e)
+    print('جولة', n, 'rc', r.returncode, flush=True)
+    for f in ('worker.log', 'train.log'):
+        p = H + '/home/' + f
+        if os.path.exists(p): print('==', f); print(''.join(open(p, encoding='utf-8').readlines()[-14:]))
+    st = H + '/home/ckpt/status.json'; print('status', open(st).read()[:120] if os.path.exists(st) else 'لا status')
+from huggingface_hub import HfApi
+api = HfApi(token=os.environ['HF_TOKEN']); fs = api.list_repo_files('kaledgmal/nawa-pc-e2e'); print('ملفات المستودع التجريبي:', fs)
+api.delete_repo('kaledgmal/nawa-pc-e2e'); print('حُذف المستودع التجريبي')

@@ -10,6 +10,7 @@ CFG = {'smoke': dict(d=256, L=4, H=4, T=512, mb=16, acc=1, vocab=8000, lr=1e-3, 
        'small': dict(d=640, L=10, H=10, T=1024, mb=12, acc=3, vocab=24000, lr=6e-4, steps=30000),
        'base': dict(d=768, L=12, H=12, T=1024, mb=10, acc=4, vocab=32000, lr=5e-4, steps=60000)}[PRESET]
 CFG['steps'] = int(os.environ.get('MAX_STEPS') or CFG['steps'])
+CFG['mb'] = int(os.environ.get('MB') or CFG['mb']); CFG['acc'] = int(os.environ.get('ACC') or CFG['acc'])   # تكييف الذاكرة على بطاقة أصغر (لا يغيّر شكل النموذج فيبقى الاستئناف صالحًا)
 dev = 'cuda' if torch.cuda.is_available() else 'cpu'; print('الجهاز', dev, torch.cuda.get_device_name(0) if dev == 'cuda' else '', flush=True)
 api = None
 if HF_TOKEN:
@@ -20,7 +21,8 @@ def hf_get(name):
     except Exception: return None
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hf_io import Uploader
-UP = Uploader(api, HF_REPO)   # يوقف التدريب بعد فشلين متتاليين لرفع ملف حرج ويفشل التشغيل إن لم تُرفع الأوزان (كان يُعدّ ناجحًا وتضيع الساعات)
+NO_UPLOAD = os.environ.get('NO_UPLOAD') == '1'   # جهاز شخصي: نقاط الحفظ محلية والعامل يرفعها دوريًّا (كل رفع نسخة LFS جديدة تُحسب من الحصة)
+UP = Uploader(None if NO_UPLOAD else api, HF_REPO)   # يوقف التدريب بعد فشلين متتاليين لرفع ملف حرج ويفشل التشغيل إن لم تُرفع الأوزان (كان يُعدّ ناجحًا وتضيع الساعات)
 def hf_put(path, name=None): return UP.put(path, name)
 # ١) المجزّئ: يُستأنف من المستودع إن وُجد وإلا يُدرَّب من متننا (BPE بايتي)
 EVAL_ONLY = os.path.basename(os.environ.get('LAB', '')) == 'e9_sft_eval.py'   # تقييم بلا تدريب ولا حفظ
@@ -156,7 +158,7 @@ if os.environ.get('MUON') == '1':   # Muon (تعامد نيوتن–شولتس) 
     opt = Multi([om, oa]); print('المحسّن: Muon + AdamW', flush=True)
 scaler = torch.amp.GradScaler(enabled=(dev == 'cuda')); step = 0
 INIT_REPO = os.environ.get('INIT_REPO', '')
-last = hf_get('last.pt') or (OUT + '/last.pt' if os.path.exists(OUT + '/last.pt') else None)
+last = (None if NO_UPLOAD else hf_get('last.pt')) or (OUT + '/last.pt' if os.path.exists(OUT + '/last.pt') else None)
 if not last and INIT_REPO:   # ضبط: أوزان النموذج الأساسي فقط (بلا حالة المحسّن)، ثم تدريب جديد من الخطوة صفر بمعدل أخفض
     try:
         ip = hf_hub_download(INIT_REPO, 'last.pt', token=HF_TOKEN, local_dir=OUT + '/init'); ick = torch.load(ip, map_location=dev)

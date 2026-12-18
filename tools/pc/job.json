@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "ملاحظة": "قناة التحكم: العامل على الحاسوب يعيد قراءة هذا الملف من main قبل كل جولة، فيتغير عمله دون أن يلمس جهازك. مستودع L3p يكتب فيه هذا الجهاز وحده (لا يشاركه كاجل) فيُسمح بضغط تاريخه بعد كل رفع.",
+  "hf_repo": "kaledgmal/nawa-L3p",
+  "init_repo": "kaledgmal/nawa-L2",
+  "preset": "base",
+  "sft": "grounded",
+  "muon": "1",
+  "chunk_hours": 1.0,
+  "upload_every_h": 12,
+  "squash_after_upload": true,
+  "max_steps": ""
+}
