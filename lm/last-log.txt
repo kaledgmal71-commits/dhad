@@ -1,29 +1,21 @@
 $ nvidia-smi -L 
-,{"stream_name":"stdout","time":0.906963314,"data":"GPU 0: Tesla T4 (UUID: GPU-8e9464c1-0b81-b25e-8c2c-147c74debc50)\n"}
-,{"stream_name":"stdout","time":0.906986368,"data":"GPU 1: Tesla T4 (UUID: GPU-ec6bc551-f7d7-5ced-4771-c35f7e71153d)\n"}
-,{"stream_name":"stdout","time":0.943927674,"data":"$ pip -q install \"tokenizers\u003c1\" datasets huggingface_hub 2\u003e\u00261 \n"}
-,{"stream_name":"stdout","time":4.270985299,"data":"$ rm -rf /kaggle/working/dhad \u0026\u0026 git clone -q --depth 1 https://github.com/kaledgmal71-commits/dhad.gi\n"}
-,{"stream_name":"stdout","time":6.804738494,"data":"$ python3 /kaggle/working/dhad/tools/lm/train.py\n"}
-,{"stream_name":"stdout","time":12.640309439,"data":"الجهاز cuda Tesla T4\n"}
-,{"stream_name":"stdout","time":13.514870112,"data":"تعذّر مجزّئ البداية 404 Client Error. (Request ID: Root=1-6b24b051-76d78ab22a62227c5f99539f;dc5a7d05-80f4-4935-a2d3-c0c7c713fe39)\n"}
-,{"stream_name":"stdout","time":13.514904583,"data":"\n"}
-,{"stream_name":"stdout","time":13.514924405,"data":"Entry Not Found for url: https://huggingface.co/kaledgmal/nawa-L3r/resolve/main/tokenizer.json.\n"}
-,{"stream_name":"stdout","time":13.514930281,"data":"وضع الضبط بلا مجزّئ البداية (INIT_REPO بلا tokenizer.json): يُرفض؛ كان يُنتج نموذج بايتات (مفردات ٢٥٨) من الصفر بدل الضبط\n"}
-,{"stream_name":"stderr","time":15.745945314,"data":"Traceback (most recent call last):\n"}
-,{"stream_name":"stderr","time":15.746596376,"data":"  File \"/kaggle/src/script.py\", line 12, in \u003cmodule\u003e\n"}
-,{"stream_name":"stderr","time":15.746644336,"data":"    sh('python3 /kaggle/working/dhad/tools/lm/train.py')\n"}
-,{"stream_name":"stderr","time":15.746650191,"data":"    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":15.746654931,"data":"  File \"/kaggle/src/script.py\", line 3, in sh\n"}
-,{"stream_name":"stderr","time":15.746659703,"data":"    def sh(c): print('$', c.split('|')[0][:100], flush=True); subprocess.run(c, shell=True, check=True)\n"}
-,{"stream_name":"stderr","time":15.746664342999999,"data":"                                                              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":15.746669398,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 578, in run\n"}
-,{"stream_name":"stderr","time":15.746674105,"data":"    raise CalledProcessError(retcode, process.args,\n"}
-,{"stream_name":"stderr","time":15.746678375,"data":"                             output=stdout, stderr=stderr)\n"}
-,{"stream_name":"stderr","time":15.746683006,"data":"subprocess.CalledProcessError: Command 'python3 /kaggle/working/dhad/tools/lm/train.py' returned non-zero exit status 5.\n"}
-,{"stream_name":"stderr","time":17.784645135,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":17.784676248,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":18.00838841,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":18.008415673,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":18.764411265,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
-,{"stream_name":"stderr","time":19.687109205,"data":"[NbConvertApp] Writing 277505 bytes to __results__.html\n"}
+,{"stream_name":"stdout","time":1.377962936,"data":"GPU 0: Tesla T4 (UUID: GPU-5c765941-1853-a56d-477b-1b7a358d4d8b)\n"}
+,{"stream_name":"stdout","time":1.377985689,"data":"GPU 1: Tesla T4 (UUID: GPU-a8f60c95-393f-7b99-e731-d6f0d8c4a829)\n"}
+,{"stream_name":"stdout","time":1.385336623,"data":"$ pip -q install \"tokenizers\u003c1\" datasets huggingface_hub 2\u003e\u00261 \n"}
+,{"stream_name":"stdout","time":5.727374102,"data":"$ rm -rf /kaggle/working/dhad \u0026\u0026 git clone -q --depth 1 https://github.com/kaledgmal71-commits/dhad.gi\n"}
+,{"stream_name":"stdout","time":8.476347032,"data":"$ python3 /kaggle/working/dhad/tools/lm/train.py\n"}
+,{"stream_name":"stdout","time":16.366102622,"data":"الجهاز cuda Tesla T4\n"}
+,{"stream_name":"stdout","time":17.61142458,"data":"مجزّئ من kaledgmal/nawa-L3r\n"}
+,{"stream_name":"stdout","time":17.715109725,"data":"مجزّئ مستأنف 32000\n"}
+,{"stream_name":"stdout","time":17.715141097,"data":"المفردات 32000 زمن 1\n"}
+,{"stream_name":"stdout","time":23.903068513,"data":"أمثلة الضبط 2966 تحقق 34 مُسقَط لطوله 186\n"}
+,{"stream_name":"stdout","time":25.994694831,"data":"المعاملات 109.5M\n"}
+,{"stream_name":"stdout","time":39.190084157,"data":"بدء من أوزان kaledgmal/nawa-L3r خطوة 1159 lr 0.00015\n"}
+,{"stream_name":"stdout","time":314.096928839,"data":"نتيجة التجربة ٩ {\"abstain\": {\"n\": 69, \"faithful\": 1.0, \"source_ok\": 0.971, \"exact\": 0.971, \"abstained\": 0.971, \"responded\": 1.0}, \"attribute\": {\"n\": 57, \"faithful\": 1.0, \"source_ok\": 0.9123, \"exact\": 0.9123, \"abstained\": 0.0, \"responded\": 0.9474}, \"continue\": {\"n\": 78, \"faithful\": 0.6026, \"source_ok\": 0.8718, \"exact\": 0.0641, \"abstained\": 0.0, \"responded\": 0.9103}, \"locate\": {\"n\": 96, \"faithful\": 0.5104, \"source_ok\": 0.7708, \"exact\": 0.0, \"abstained\": 0.0104, \"responded\": 0.8854}, \"all\": {\"n\": 300, \"faithful\": 0.74, \"source_ok\": 0.87, \"exact\": 0.4133, \"abstained\": 0.2267, \"responded\": 0.93}}\n"}
+,{"stream_name":"stderr","time":320.319229415,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":320.319275892,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":320.578466697,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":320.578502041,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":321.463252678,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":322.489733578,"data":"[NbConvertApp] Writing 277505 bytes to __results__.html\n"}
 
