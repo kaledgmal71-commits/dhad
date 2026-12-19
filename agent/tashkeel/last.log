@@ -2,7 +2,7 @@
 استئناف من نقطة الحفظ في kaledgmal/nawa-dia-lex
 $ /home/runner/work/dhad/dhad/tools/dia_train.py /tmp/tashkeel/data.npz /tmp/tashkeel/ckpt --resume /tmp/tashkeel/ckpt --minutes 300.0 --lr 3e-4 --batch 32 --T 128 --val /tmp/tashkeel/val.txt
 params 10668687 cfg {'vocab': 40, 'classes': 15, 'd': 384, 'layers': 6, 'heads': 6, 'ff': 1536, 'maxlen': 256} gpu False
-step 200 loss 0.4198 t 1036s val_hadith_der 0.1817 val_fiqh_der 0.1640
+step 200 loss 0.4199 t 938s val_hadith_der 0.1817 val_fiqh_der 0.1639
 Traceback (most recent call last):
   File "/home/runner/work/dhad/dhad/tools/dia_train.py", line 60, in <module>
     P(msg); m.save(A.out)
