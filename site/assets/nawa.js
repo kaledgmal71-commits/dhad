@@ -896,7 +896,7 @@
         return 'الكلمة بعد الضبط: ' + w + '\n' + an.slice(0, 5).map(function (x) { return '- ' + x.kind + ' | جذر: ' + x.root + ' | وزن: ' + x.pattern + ' | ' + x.type + (x.bab ? ' | باب: ' + x.bab : ''); }).join('\n');
       } catch (e) { return 'تعذّر التحليل.'; }
     }
-    if (name === 'quran_lookup') { var qq = String(a.query || '').trim(); if (!qq) return 'لا مرجع.'; try { var vv = await completeVerse(qq); return vv ? String(vv) : 'لم أجد آية مطابقة.'; } catch (e) { return 'تعذّر البحث في المصحف.'; } }
+    if (name === 'quran_lookup') { var qq = String(a.query || '').trim(); if (!qq) return 'لا مرجع.'; try { var vv = await completeVerse(qq); return vv ? String(vv) : 'لا آية مطابقة في المصحف.'; } catch (e) { return 'تعذّر البحث في المصحف.'; } }
     if (name === 'library_search') {
       var R2 = window.NawaRetrieve, q2 = String(a.query || '').trim(); if (!q2 || !R2) return 'لا عبارة بحث.';
       var ps2 = await Promise.race([R2.search(q2), new Promise(function (res) { setTimeout(function () { res([]); }, 12000); })]).catch(function () { return []; });
