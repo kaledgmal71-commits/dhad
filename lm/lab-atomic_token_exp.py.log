@@ -1,0 +1,42 @@
+أسطر تدريب 71972 محجوزة 6610 أحرف تدريب 12000093
+
+
+
+8000 A_nfc_default {'tok_per_letter': 1.4153, 'tok_per_word': 5.765, 'bytes_per_tok': 2.639, 'roundtrip_bad': 0, 'n': 6610, 'secs': 4}
+
+
+
+8000 B_nfc_wordsplit {'tok_per_letter': 0.5639, 'tok_per_word': 2.297, 'bytes_per_tok': 6.625, 'roundtrip_bad': 0, 'n': 6610, 'secs': 9}
+
+
+
+8000 C_atomic_default {'tok_per_letter': 0.7039, 'tok_per_word': 2.867, 'bytes_per_tok': 4.258, 'roundtrip_bad': 0, 'n': 6610, 'secs': 11}
+
+
+
+8000 D_atomic_wordsplit {'tok_per_letter': 0.5626, 'tok_per_word': 2.291, 'bytes_per_tok': 5.328, 'roundtrip_bad': 0, 'n': 6610, 'secs': 14}
+
+
+
+32000 A_nfc_default {'tok_per_letter': 1.4113, 'tok_per_word': 5.748, 'bytes_per_tok': 2.647, 'roundtrip_bad': 0, 'n': 6610, 'secs': 5}
+
+
+
+32000 B_nfc_wordsplit {'tok_per_letter': 0.4733, 'tok_per_word': 1.928, 'bytes_per_tok': 7.893, 'roundtrip_bad': 0, 'n': 6610, 'secs': 9}
+
+
+
+32000 C_atomic_default {'tok_per_letter': 0.6447, 'tok_per_word': 2.626, 'bytes_per_tok': 4.649, 'roundtrip_bad': 0, 'n': 6610, 'secs': 12}
+
+
+
+32000 D_atomic_wordsplit {'tok_per_letter': 0.4763, 'tok_per_word': 1.94, 'bytes_per_tok': 6.293, 'roundtrip_bad': 0, 'n': 6610, 'secs': 14}
+
+
+
+32000 A_plain_default {'tok_per_letter': 0.3897, 'tok_per_word': 1.587, 'bytes_per_tok': 6.029, 'roundtrip_bad': 0, 'n': 6610}
+
+
+
+32000 B_plain_wordsplit {'tok_per_letter': 0.3897, 'tok_per_word': 1.587, 'bytes_per_tok': 6.029, 'roundtrip_bad': 0, 'n': 6610}
+نتيجة التجربة ١٢ {"8000/A_nfc_default": {"tok_per_letter": 1.4153, "tok_per_word": 5.765, "bytes_per_tok": 2.639, "roundtrip_bad": 0, "n": 6610, "secs": 4}, "8000/B_nfc_wordsplit": {"tok_per_letter": 0.5639, "tok_per_word": 2.297, "bytes_per_tok": 6.625, "roundtrip_bad": 0, "n": 6610, "secs": 9}, "8000/C_atomic_default": {"tok_per_letter": 0.7039, "tok_per_word": 2.867, "bytes_per_tok": 4.258, "roundtrip_bad": 0, "n": 6610, "secs": 11}, "8000/D_atomic_wordsplit": {"tok_per_letter": 0.5626, "tok_per_word": 2.291, "bytes_per_tok": 5.328, "roundtrip_bad": 0, "n": 6610, "secs": 14}, "32000/A_nfc_default": {"tok_per_letter": 1.4113, "tok_per_word": 5.748, "bytes_per_tok": 2.647, "roundtrip_bad": 0, "n": 6610, "secs": 5}, "32000/B_nfc_wordsplit": {"tok_per_letter": 0.4733, "tok_per_word": 1.928, "bytes_per_tok": 7.893, "roundtrip_bad": 0, "n": 6610, "secs": 9}, "32000/C_atomic_default": {"tok_per_letter": 0.6447, "tok_per_word": 2.626, "bytes_per_tok": 4.649, "roundtrip_bad": 0, "n": 6610, "secs": 12}, "32000/D_atomic_wordsplit": {"tok_per_letter": 0.4763, "tok_per_word": 1.94, "bytes_per_tok": 6.293, "roundtrip_bad": 0, "n": 6610, "secs": 14}, "32000/A_plain_default": {"tok_per_letter": 0.3897, "tok_per_word": 1.587, "bytes_per_tok": 6.029, "roundtrip_bad": 0, "n": 6610}, "32000/B_plain_wordsplit": {"tok_per_letter": 0.3897, "tok_per_word": 1.587, "bytes_per_tok": 6.029, "roundtrip_bad": 0, "n": 6610}}
