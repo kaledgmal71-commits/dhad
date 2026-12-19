@@ -1,32 +1,32 @@
 [
  {
+  "title": "Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety",
+  "why_for_us": "يساعد في تعزيز أمان النموذج عند التعامل مع مدخلات خبيثة، وهو أمر حيوي لضمان سلامة المحتوى الشرعي.",
+  "action": "استخدام تقنيات التدريب الذاتي العدائي لتحسين متانة النموذج ضد محاولات التضليل.",
+  "url": "https://huggingface.co/papers/2612.23707"
+ },
+ {
   "title": "Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis",
-  "why_for_us": "يساعد في تطوير وكلاء ذكاء اصطناعي قادرين على البحث والتحقق من المصادر الشرعية بشكل مستقل خارج بيانات التدريب الأصلية.",
-  "action": "دراسة منهجية تركيب المهام لتحسين قدرة النموذج على الاستدلال والبحث في النصوص التراثية.",
+  "why_for_us": "تمكين النموذج من الوصول إلى مصادر خارجية موثوقة للتحقق من المسائل الشرعية وتوسيع قاعدة معرفته.",
+  "action": "تطوير وكلاء بحث قادرين على استخلاص الأدلة من المصادر المعتمدة وتقييمها.",
   "url": "https://huggingface.co/papers/2612.28290"
  },
  {
   "title": "FEAL: The First Exam for Agentic Laboratories",
-  "why_for_us": "يوفر إطاراً لتقييم قدرة الوكلاء على صياغة الفرضيات والمنطق العلمي، وهو ما يتقاطع مع منهجية البحث الفقهي.",
-  "action": "استخدام معايير التقييم لتطوير اختبارات خاصة بمشروع نواة لقياس دقة الوكلاء في المسائل الشرعية.",
+  "why_for_us": "يوفر إطارًا لتقييم قدرة الوكلاء على الاستنتاج وتوليد الفرضيات، وهو ما يخدم أتمتة البحث العلمي الشرعي.",
+  "action": "اعتماد معايير الاختبار لتقييم دقة وكلاء المشروع في استنباط الأحكام.",
   "url": "https://huggingface.co/papers/2612.25628"
  },
  {
-  "title": "FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation",
-  "why_for_us": "يركز على تقييم الأمانة (Faithfulness) في توليد النصوص، وهو أمر حيوي لتجنب الهلوسة في النقول الشرعية.",
-  "action": "الاستفادة من منهجية قياس الأمانة لضبط معايير دقة النقل عن المصادر في نموذج ضاد.",
-  "url": "https://huggingface.co/papers/2612.28814"
+  "title": "Geometric Decomposition of Reasoning Logic in Latent Spaces",
+  "why_for_us": "يقلل من الهلوسة عبر تحسين منطق الاستنتاج في الحالات الكامنة، مما يزيد من دقة النموذج في الاستدلال.",
+  "action": "تطبيق تقنيات تحلل المنطق في الفضاءات الكامنة لتعزيز قدرات الاستدلال الاستنباطي.",
+  "url": "https://huggingface.co/papers/2612.28819"
  },
  {
   "title": "In-Context Learning as a Rehearsal of Recovery for Depth Pruning",
-  "why_for_us": "يقدم تقنيات لتقليم النماذج (Pruning) مع الحفاظ على الأداء، مما يقلل تكاليف التشغيل والتدريب.",
-  "action": "تجربة تقنيات تقليم النماذج لإنتاج نسخ أخف من نموذج ضاد قابلة للتشغيل على موارد محدودة.",
+  "why_for_us": "يسمح بتقليص حجم النموذج (Pruning) مع الحفاظ على الأداء، مما يقلل تكاليف التدريب والتشغيل.",
+  "action": "استخدام منهجية التعلم في السياق لاستعادة كفاءة النموذج بعد عمليات التقليم لضمان خفة النموذج.",
   "url": "https://huggingface.co/papers/2612.29360"
- },
- {
-  "title": "Geometric Decomposition of Reasoning Logic in Latent Spaces",
-  "why_for_us": "يساعد في فهم وتفكيك منطق الاستدلال داخل النموذج، مما يسهل مراقبة كيفية بناء الاستنتاجات الفقهية.",
-  "action": "تحليل مسارات الاستدلال داخل النموذج لضمان توافق المنطق المولد مع القواعد الأصولية.",
-  "url": "https://huggingface.co/papers/2612.28819"
  }
 ]
