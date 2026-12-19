@@ -20,7 +20,18 @@ kaledgmal/nawa-L3                        كلي 1.02 GB | الحالي 1.02 GB |
       last.pt نسخ 1 حجم كلي 0.68 GB
       nawa_lm.npz نسخ 1 حجم كلي 0.34 GB
 kaledgmal/nawa-eval                      كلي 0.00 GB | الحالي 0.00 GB | قديم 0.00 GB | نسخ 0 لملفات 0
-kaledgmal/nawa-L3r                       كلي 0.00 GB | الحالي 0.00 GB | قديم 0.00 GB | نسخ 0 لملفات 0
+kaledgmal/nawa-L3r                       كلي 30.46 GB | الحالي 1.42 GB | قديم 29.04 GB | نسخ 45 لملفات 3
+      last.pt نسخ 28 حجم كلي 27.29 GB
+      nawa_lm.npz نسخ 7 حجم كلي 3.07 GB
+kaledgmal/nawa-dia                       كلي 0.05 GB | الحالي 0.05 GB | قديم 0.00 GB | نسخ 2 لملفات 2
+      ckpt.npz نسخ 1 حجم كلي 0.04 GB
+      .preflight نسخ 1 حجم كلي 0.01 GB
+kaledgmal/nawa-dia-lex                   كلي 0.21 GB | الحالي 0.05 GB | قديم 0.16 GB | نسخ 8 لملفات 2
+      ckpt.npz نسخ 4 حجم كلي 0.17 GB
+      .preflight نسخ 4 حجم كلي 0.04 GB
+kaledgmal/nawa-L3p                       كلي 1.41 GB | الحالي 1.41 GB | قديم 0.00 GB | نسخ 2 لملفات 2
+      last.pt نسخ 1 حجم كلي 0.97 GB
+      nawa_lm.npz نسخ 1 حجم كلي 0.44 GB
 kaledgmal/aljami-private                 كلي 1.62 GB | الحالي 1.62 GB | قديم 0.00 GB | نسخ 65 لملفات 65
       aljami-pg-2026-11-23-fixed1.part049.gz نسخ 1 حجم كلي 0.03 GB
       aljami-pg-2026-11-23-fixed1.part029.gz نسخ 1 حجم كلي 0.03 GB
@@ -31,4 +42,4 @@ kaledgmal/nawa-sft                       كلي 0.83 GB | الحالي 0.58 GB |
       sft.jsonl نسخ 2 حجم كلي 0.83 GB
 kaledgmal/aljami-derived                 كلي 0.01 GB | الحالي 0.01 GB | قديم 0.00 GB | نسخ 1 لملفات 1
       narrators_full.jsonl نسخ 1 حجم كلي 0.01 GB
-المجموع الخاص (LFS): كلي 67.53 GB | الحالي 10.97 GB | قديم قابل للاستعادة 56.56 GB
+المجموع الخاص (LFS): كلي 99.67 GB | الحالي 13.91 GB | قديم قابل للاستعادة 85.76 GB
