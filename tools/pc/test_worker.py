@@ -10,6 +10,13 @@ check(W.plan(24) == (10, 4) and W.plan(16) == (10, 4), 'بطاقة ١٦–٢٤ �
 check(W.plan(12) == (6, 7) and W.plan(8) == (4, 10) and W.plan(6) == (2, 20) and W.plan(4) == (1, 40), 'تدرّج الذاكرة')
 check(W.plan(3) is None and W.plan(0) is None, 'أقل من ٤ جيجا ترفض')
 check(all(mb * acc >= 38 for mb, acc in [W.plan(v) for v in (4, 6, 8, 12, 24)]), 'حجم الدفعة الفعّال قريب من ٤٠')
+import tempfile
+check(W.apply_cap((2, 20), 1) == (1, 40) and W.apply_cap((10, 4), 5) == (5, 8) and W.apply_cap((2, 20), None) == (2, 20) and W.apply_cap(None, 1) is None, 'سقف الدفعة بعد انهيار الذاكرة')
+d = tempfile.mkdtemp(); lg = os.path.join(d, 'train.log')
+open(lg, 'w', encoding='utf-8').write('x' * 9000 + '\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.2 GiB')
+check(W.oom_in_log(lg), 'يكشف انهيار الذاكرة في ذيل السجل')
+open(lg, 'w', encoding='utf-8').write('CUDA out of memory\n' + 'y' * 9000); check(not W.oom_in_log(lg), 'لا يتأثر بانهيار قديم خارج الذيل')
+check(not W.oom_in_log(os.path.join(d, 'none.log')), 'سجل غائب لا يكسر')
 j = json.load(open(os.path.join(H, 'job.json'), encoding='utf-8'))
 for k in ('enabled', 'hf_repo', 'init_repo', 'preset', 'sft', 'muon', 'chunk_hours', 'upload_every_h', 'squash_after_upload'): check(k in j, 'مفتاح ناقص ' + k)
 check(j['hf_repo'] != 'kaledgmal/nawa-L3r', 'لا يكتب العامل في مستودع كاجل (يتنازعان الأوزان)')

@@ -21,6 +21,23 @@ def plan(vram_gb):
         if vram_gb >= need: return mb, max(1, round(40 / mb))
     return None
 
+def oom_cap():
+    """سقف حجم الدفعة بعد انهيار ذاكرة سابق على هذا الجهاز (يُحفظ في ملف فيبقى بعد إعادة التشغيل)."""
+    try: return int(open(os.path.join(HOME, 'mb_cap.txt'), encoding='utf-8').read().strip())
+    except Exception: return None
+
+def apply_cap(p, cap):
+    if not p or not cap or cap >= p[0]: return p
+    return cap, max(1, round(40 / cap))
+
+def oom_in_log(path=None):
+    path = path or os.path.join(HOME, 'train.log')
+    try:
+        with open(path, 'rb') as f:
+            f.seek(0, 2); n = f.tell(); f.seek(max(0, n - 6000)); tail = f.read().decode('utf-8', 'ignore')
+        return 'out of memory' in tail.lower()
+    except Exception: return False
+
 def gpu():
     try:
         o = subprocess.run(['nvidia-smi', '--query-gpu=name,memory.total', '--format=csv,noheader,nounits'], capture_output=True, text=True, timeout=30).stdout.strip().splitlines()[0]
@@ -123,13 +140,15 @@ def cycle(once=False, allow_cpu=False):
     if not fetch_code(): log('لا شيفرة'); return 'no-code'
     job = load_job(); tok = token()
     if not job.get('enabled', True): log('الوظيفة معطّلة في job.json'); return 'disabled'
-    g = gpu(); p = plan(g[1]) if g else None
+    g = gpu(); p = apply_cap(plan(g[1]), oom_cap()) if g else None
     if not p and allow_cpu: p = (1, 1)
     if not p: log('لا بطاقة NVIDIA كافية (٤ جيجا فأكثر):', g); return 'no-gpu'
     if not tok: log('لا توكن: ضعه في', os.path.join(HOME, 'token.txt')); return 'no-token'
     api = api_of(tok)
     pull_if_missing(api, job['hf_repo'], tok)
     rc = chunk(job, tok, *p)
+    if rc != 0 and oom_in_log() and p[0] > 1:
+        cap = max(1, p[0] // 2); open(os.path.join(HOME, 'mb_cap.txt'), 'w', encoding='utf-8').write(str(cap)); log('انهارت الذاكرة: خفض الدفعة إلى', cap)
     st = {'rc': rc, 'chunk_hours': job['chunk_hours']}
     stamp = os.path.join(HOME, 'last_upload')
     due = (not os.path.exists(stamp)) or (time.time() - os.path.getmtime(stamp) > job.get('upload_every_h', 12) * 3600)
