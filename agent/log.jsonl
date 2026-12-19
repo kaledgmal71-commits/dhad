@@ -134,3 +134,7 @@
 {"task": "research", "ok": true, "item": "و٩ مهارات", "n": 5, "cands": 12, "at": "2026-12-19T23:31:57.651570Z"}
 {"task": "corpus", "ok": true, "class": "حديث", "n": 20, "at": "2026-12-19T23:31:59.237331Z"}
 {"task": "inbox", "ok": true, "at": "2026-12-19T23:31:59.237654Z"}
+{"task": "digest", "ok": true, "n": 5, "at": "2026-12-19T23:52:58.807377Z"}
+{"task": "research", "ok": true, "item": "و٩ مهارات", "n": 4, "cands": 17, "at": "2026-12-19T23:53:04.210522Z"}
+{"task": "corpus", "ok": true, "class": "حديث", "n": 20, "at": "2026-12-19T23:53:05.726582Z"}
+{"task": "inbox", "ok": true, "at": "2026-12-19T23:53:05.726861Z"}

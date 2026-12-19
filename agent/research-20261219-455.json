@@ -2,45 +2,38 @@
  "item": "و٩ مهارات",
  "status": "⬜",
  "queries": [
-  "Arabic legal NLP datasets",
-  "Islamic text annotation tools",
-  "Arabic jurisprudence corpora"
+  "Islamic language skills",
+  "Arabic legal terminology",
+  "Sharia linguistic resources"
  ],
  "items": [
   {
-   "title": "abealshe/CS476-Arabic-Legal-NLP",
-   "why_for_us": "يوفر نموذجًا لتصنيف النصوص القانونية العربية، مما يخدم أتمتة تصنيف الوثائق الشرعية والقضائية.",
-   "first_step": "تحميل مجموعة بيانات ALARB المذكورة في المستودع وتجربة نموذج التصنيف الأساسي.",
-   "risk": "محدودية دقة النماذج الكلاسيكية مقارنة بالنماذج اللغوية الضخمة الحديثة.",
-   "url": "https://github.com/abealshe/CS476-Arabic-Legal-NLP"
+   "title": "WalawAya: A Resource-Constrained End-to-End ASR Framework for On-Device Detection of Quranic Recitation and Tajweed Errors",
+   "why_for_us": "يوفر أداة تقنية لضبط تلاوة القرآن الكريم وتصحيح أحكام التجويد آلياً، مما يخدم أهداف مشروع ضاد في العلوم الشرعية.",
+   "first_step": "تحميل الورقة العلمية وفحص معمارية النموذج (ASR) المذكور لتقييم مدى قابليته للتكامل مع أدوات لغة ضاد.",
+   "risk": "الحاجة إلى بيانات صوتية ضخمة ومصنفة بدقة لتدريب النموذج وضمان دقة النتائج في اكتشاف أخطاء التجويد.",
+   "url": "https://arxiv.org/abs/2612.29162v1"
   },
   {
-   "title": "CodifiedPoet/BurhanApp",
-   "why_for_us": "أداة تعليق توضيحي (Annotation) للنصوص الإسلامية، تسهل دراسة المخطوطات والكتب الممسوحة ضوئيًا.",
-   "first_step": "تثبيت الأداة محليًا وتجربة إضافة تعليق على صفحة نصية شرعية.",
-   "risk": "اعتماد الأداة على معالجة الصور قد يجعل البحث في النصوص العربية داخلها صعبًا دون تقنية OCR.",
-   "url": "https://github.com/CodifiedPoet/BurhanApp"
+   "title": "Mihrab-academy",
+   "why_for_us": "منصة تعليمية متكاملة تدمج بين علوم الشريعة واللغة العربية، مما يعد نموذجاً تطبيقياً لمشروع ضاد.",
+   "first_step": "استكشاف هيكلية المنصة البرمجية والمناهج التعليمية المتاحة في المستودع للاستفادة من أساليب التعليم الرقمي.",
+   "risk": "احتمالية تفاوت جودة المحتوى التعليمي أو الحاجة إلى مواءمة المناهج مع المعايير الأكاديمية المعتمدة في مشروع ضاد.",
+   "url": "https://github.com/shawkatsamir/Mihrab-academy"
   },
   {
-   "title": "On Post-Hoc Dimensionality Reduction of Text Embeddings",
-   "why_for_us": "يساعد في تقليل أبعاد تمثيلات النصوص (Embeddings)، مما يسرع البحث الدلالي في قواعد البيانات الشرعية الضخمة.",
-   "first_step": "قراءة الورقة البحثية لفهم خوارزمية تقليل الأبعاد المطبقة على النماذج اللغوية.",
-   "risk": "احتمالية فقدان جزء من الدقة الدلالية عند ضغط تمثيلات النصوص.",
-   "url": "https://arxiv.org/abs/2612.29450v1"
+   "title": "Turkish-Arabic-Legel-Dict-onary",
+   "why_for_us": "إثراء المحتوى اللغوي المتخصص في العلوم الشرعية والقانونية، وهو ما يدعم بناء قاعدة بيانات لغوية دقيقة.",
+   "first_step": "تحليل البيانات المصطلحية الموجودة في القاموس وتنسيقها لتتوافق مع معايير المعالجة اللغوية في ضاد.",
+   "risk": "احتمالية وجود أخطاء في الترجمة القانونية التخصصية تتطلب مراجعة من قبل متخصصين في اللغة والقانون.",
+   "url": "https://github.com/abduhasan2801-creator/Turkish-Arabic-Legel-Dict-onary"
   },
   {
-   "title": "Curse of Corpus: Do Models Reason Beyond Counting and Composition?",
-   "why_for_us": "يساهم في تقييم دقة نماذج الاستدلال المنطقي في النصوص، وهو أمر حيوي لضمان صحة الاستنباط الشرعي الآلي.",
-   "first_step": "تحليل معايير التقييم المقترحة للتحقق من جودة استدلال النماذج اللغوية.",
-   "risk": "صعوبة تطبيق معايير التقييم هذه على النماذج التي لم تُدرب خصيصًا على الاستدلال الشرعي.",
-   "url": "https://arxiv.org/abs/2612.29403v1"
-  },
-  {
-   "title": "Comparing different physics fields using statistical linguistics",
-   "why_for_us": "يوفر منهجية لغوية إحصائية لتحليل بنية النصوص العلمية، يمكن إسقاطها على تحليل تطور المصطلحات الفقهية عبر العصور.",
-   "first_step": "تطبيق أدوات اللسانيات الحاسوبية المذكورة على عينة من نصوص المذاهب الفقهية.",
-   "risk": "الاختلاف الجوهري بين لغة الفيزياء ولغة العلوم الشرعية قد يتطلب تعديلًا في المعايير الإحصائية.",
-   "url": "https://arxiv.org/abs/2612.28830v1"
+   "title": "abu-fares-digital-school",
+   "why_for_us": "منصة تعليمية رقمية مفتوحة تخدم نطاقاً جغرافياً واسعاً، مما يساعد في نشر أدوات وموارد مشروع ضاد.",
+   "first_step": "دراسة نظام إدارة التعلم (LMS) المستخدم في المنصة لتقييم إمكانية استضافته أو الربط معه.",
+   "risk": "صعوبة ضمان استمرارية وتحديث المحتوى التعليمي عبر المراحل الدراسية المختلفة (KG1-Grade 12).",
+   "url": "https://github.com/mugahidbashir91-crypto/abu-fares-digital-school"
   }
  ]
 }
