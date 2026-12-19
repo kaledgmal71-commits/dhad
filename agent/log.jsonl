@@ -130,3 +130,7 @@
 {"task": "research", "ok": true, "item": "و٨ أعمال مجدولة", "n": 1, "cands": 1, "at": "2026-12-19T19:07:53.006331Z"}
 {"task": "corpus", "ok": true, "class": "تفسير", "n": 20, "at": "2026-12-19T19:07:54.304366Z"}
 {"task": "inbox", "ok": true, "at": "2026-12-19T19:07:54.304565Z"}
+{"task": "digest", "ok": true, "n": 5, "at": "2026-12-19T23:31:51.570838Z"}
+{"task": "research", "ok": true, "item": "و٩ مهارات", "n": 5, "cands": 12, "at": "2026-12-19T23:31:57.651570Z"}
+{"task": "corpus", "ok": true, "class": "حديث", "n": 20, "at": "2026-12-19T23:31:59.237331Z"}
+{"task": "inbox", "ok": true, "at": "2026-12-19T23:31:59.237654Z"}
