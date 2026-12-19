@@ -106,3 +106,7 @@
 {"task": "research", "ok": true, "item": "و١ الملفات", "n": 5, "cands": 17, "at": "2026-12-19T00:31:27.444359Z"}
 {"task": "corpus", "ok": true, "class": "فقه_شافعي", "n": 20, "at": "2026-12-19T00:31:28.724566Z"}
 {"task": "inbox", "ok": true, "at": "2026-12-19T00:31:28.724777Z"}
+{"task": "digest", "ok": true, "n": 5, "at": "2026-12-19T04:32:15.123526Z"}
+{"task": "research", "ok": true, "item": "و٣ الويب", "n": 5, "cands": 6, "at": "2026-12-19T04:32:21.260213Z"}
+{"task": "corpus", "ok": true, "class": "قرآن", "n": 20, "at": "2026-12-19T04:32:22.761774Z"}
+{"task": "inbox", "ok": true, "at": "2026-12-19T04:32:22.762136Z"}
