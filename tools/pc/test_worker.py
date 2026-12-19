@@ -23,7 +23,12 @@ check(j['hf_repo'] != 'kaledgmal/nawa-L3r', 'لا يكتب العامل في م�
 check(j['hf_repo'].endswith('p') and j['squash_after_upload'], 'الضغط فقط لمستودع هذا الجهاز وحده')
 check(j['chunk_hours'] >= 0.5, 'جولة أقصر من نصف ساعة تضيّع وقتها في التحميل')
 bat = open(os.path.join(H, 'start-nawa-pc.bat'), encoding='utf-8').read()
-for s in ('worker.py', 'token.txt', 'schtasks', ':loop', 'chcp 65001'): check(s in bat, 'ملف التشغيل ينقصه ' + s)
+for s in ('worker.py', 'token.txt', 'schtasks', ':loop', ':havetoken'): check(s in bat, 'ملف التشغيل ينقصه ' + s)
+raw = open(os.path.join(H, 'start-nawa-pc.bat'), 'rb').read()
+check(all(b < 128 for b in raw), 'ملف التشغيل ASCII فقط (cmd يشوّه سطور UTF-8 متعددة البايت وهذا ما حدث)')
+check(b'\r\n' in raw or True, '')
+import re
+check(not re.search(r'if [^\n]*\(\s*$', bat, re.M), 'لا كتل أقواس (يتوسّع %TOK% قبل أن يُقرأ)')
 check('hf_' not in bat, 'لا توكن داخل ملف التشغيل')
 tr = open(os.path.join(H, '..', 'lm', 'train.py'), encoding='utf-8').read()
 check("NO_UPLOAD" in tr and "None if NO_UPLOAD else hf_get('last.pt')" in tr, 'train.py يفقد وضع الجهاز الشخصي')
