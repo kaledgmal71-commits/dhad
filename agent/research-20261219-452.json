@@ -1,0 +1,46 @@
+{
+ "item": "و٦ تخطيط وتحقق",
+ "status": "◐ خطط مركّبة + إعادة تخطيط",
+ "queries": [
+  "complex planning models",
+  "replanning verification data",
+  "project planning documentation"
+ ],
+ "items": [
+  {
+   "title": "project-architect",
+   "why_for_us": "يساعد في تحويل المتطلبات إلى خطط تنفيذية وهيكلة المهام، وهو أساسي لعملية «التخطيط» في مشروع نواة.",
+   "first_step": "تثبيت الأداة وربطها ببيئة العمل لتوليد مواصفات المشروع الأولية.",
+   "risk": "الاعتماد المفرط على التوليد الآلي قد يغفل عن التعقيدات الشرعية أو اللغوية الدقيقة.",
+   "url": "https://github.com/ersinkoc/project-architect"
+  },
+  {
+   "title": "AEGIS-Autonomous-Multimodal-World-Understanding",
+   "why_for_us": "يوفر إطارًا متكاملًا للإدراك والتخطيط والتنفيذ والتحقق من المخرجات، مما يدعم دورة حياة التطوير.",
+   "first_step": "تجربة النظام في بيئة محاكاة لفهم قدرته على الربط بين المدخلات المتعددة والنتائج.",
+   "risk": "الحاجة إلى موارد حوسبية عالية لمعالجة البيانات متعددة الوسائط.",
+   "url": "https://github.com/Nikhildusa07/AEGIS-Autonomous-Multimodal-World-Understanding"
+  },
+  {
+   "title": "context-forge",
+   "why_for_us": "يعمل على هندسة السياق وتحويل المتطلبات إلى خطط مرحلية، مما يسهل عملية «إعادة التخطيط».",
+   "first_step": "استخدام الأداة لإنشاء مستند سياق لمهمة برمجية محددة.",
+   "risk": "قد يتطلب السياق دقة عالية في المدخلات لضمان مخرجات متوافقة مع معايير المشروع.",
+   "url": "https://github.com/webdevtodayjason/context-forge"
+  },
+  {
+   "title": "What to Trust, What to Learn: A Grounded Learning Curriculum for Self-Evolving Large Multimodal Models",
+   "why_for_us": "يقدم منهجية للتعلم الذاتي والتحقق من المخرجات (التدقيق)، مما يقلل الحاجة للتدخل البشري المستمر.",
+   "first_step": "دراسة آلية عمل حلقة (Proposer/Solver) لتطبيقها في عملية التحقق من جودة النصوص.",
+   "risk": "احتمالية تراكم الأخطاء في حال كان 'المقترح' (Proposer) يعاني من انحيازات برمجية.",
+   "url": "https://arxiv.org/abs/2612.29446v1"
+  },
+  {
+   "title": "DevelopmentStack",
+   "why_for_us": "يوفر خارطة طريق شاملة تغطي دورة حياة النظام من التحليل إلى الصيانة والتخطيط.",
+   "first_step": "مراجعة المنهجية المتبعة في المستودع ومطابقتها مع سير عمل مشروع نواة.",
+   "risk": "قد تكون المنهجية عامة وتحتاج إلى تخصيص لتناسب طبيعة العلوم الشرعية.",
+   "url": "https://github.com/unruledboy/DevelopmentStack"
+  }
+ ]
+}
