@@ -21,6 +21,42 @@ def plan(vram_gb):
         if vram_gb >= need: return mb, max(1, round(40 / mb))
     return None
 
+def idle_seconds():
+    """ثوانٍ منذ آخر إدخال من فأرة أو لوحة مفاتيح (ويندوز). خارج ويندوز: كبيرة جدًّا (لا انتظار)."""
+    if platform.system() != 'Windows': return 10 ** 9
+    try:
+        class LII(ctypes.Structure): _fields_ = [('cbSize', ctypes.c_uint), ('dwTime', ctypes.c_uint)]
+        li = LII(); li.cbSize = ctypes.sizeof(li); ctypes.windll.user32.GetLastInputInfo(ctypes.byref(li))
+        return ((ctypes.windll.kernel32.GetTickCount() - li.dwTime) & 0xFFFFFFFF) / 1000.0
+    except Exception: return 10 ** 9
+
+def gpu_busy(limit=25):
+    """تطبيق آخر يستعمل البطاقة (لعبة بيد تحكم لا تُحسب في خمول الفأرة، أو فيديو)."""
+    try:
+        o = subprocess.run(['nvidia-smi', '--query-gpu=utilization.gpu', '--format=csv,noheader,nounits'], capture_output=True, text=True, timeout=20).stdout.strip().splitlines()[0]
+        return float(o) >= limit
+    except Exception: return False
+
+def wait_for_away(minutes, sleep=time.sleep):
+    """وضع «وأنت بعيد فقط»: لا يبدأ الجولة إلا بعد minutes دقيقة بلا إدخال وبطاقة غير مشغولة بغير العامل."""
+    if not minutes: return
+    said = False
+    while idle_seconds() < minutes * 60 or gpu_busy():
+        if not said: log('بانتظار غيابك (', minutes, 'دقائق بلا لمس) لبدء التدريب'); said = True
+        sleep(15)
+
+def run_proc(cmd, env, logf, idle_min, poll=5):
+    """يشغّل التدريب ويوقفه فور عودتك (إدخال خلال ٢٠ ثانية): يحرّر البطاقة بلا إغلاق شيء. يُرجع رمز الخروج أو 'paused'."""
+    proc = subprocess.Popen(cmd, env=env, stdout=logf, stderr=subprocess.STDOUT)
+    while True:
+        try: return proc.wait(timeout=poll)
+        except subprocess.TimeoutExpired: pass
+        if idle_min and idle_seconds() < 20:
+            proc.terminate()
+            try: proc.wait(30)
+            except subprocess.TimeoutExpired: proc.kill(); proc.wait()
+            log('عدتَ إلى الجهاز: أُوقف التدريب مؤقتًا (آخر نقطة حفظ تبقى)'); return 'paused'
+
 def oom_cap():
     """سقف حجم الدفعة بعد انهيار ذاكرة سابق على هذا الجهاز (يُحفظ في ملف فيبقى بعد إعادة التشغيل)."""
     try: return int(open(os.path.join(HOME, 'mb_cap.txt'), encoding='utf-8').read().strip())
@@ -47,7 +83,7 @@ def gpu():
 def autostart_text(pyexe, home):
     """ملف بدء تلقائي عند تسجيل الدخول (مجلد Startup لا يحتاج صلاحية مدير، بخلاف schtasks). ASCII فقط."""
     w = home + '\\worker.py'
-    return ('@echo off\r\ncd /d "' + home + '"\r\n'
+    return ('@echo off\r\nif not "%1"=="min" (start "" /min cmd /c "%~f0" min & exit /b)\r\ncd /d "' + home + '"\r\n'
             'powershell -NoProfile -Command "Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/kaledgmal71-commits/dhad/main/tools/pc/worker.py -OutFile \'' + w + '\'"\r\n'
             ':loop\r\n"' + pyexe + '" "' + w + '"\r\ntimeout /t 60 /nobreak >nul\r\ngoto loop\r\n')
 
@@ -149,7 +185,7 @@ def chunk(job, tok, mb, acc):
     os.makedirs(env['DATA'], exist_ok=True); os.makedirs(OUT, exist_ok=True)
     log('جولة تدريب: preset', job['preset'], 'mb', mb, 'acc', acc, 'ساعات', job['chunk_hours'])
     with open(os.path.join(HOME, 'train.log'), 'a', encoding='utf-8') as f:
-        return subprocess.run([sys.executable, os.path.join(CODE, 'tools', 'lm', 'train.py')], env=env, stdout=f, stderr=subprocess.STDOUT).returncode
+        return run_proc([sys.executable, os.path.join(CODE, 'tools', 'lm', 'train.py')], env, f, job.get('idle_only_minutes', 0))
 
 def cycle(once=False, allow_cpu=False):
     keep_awake()
@@ -161,14 +197,15 @@ def cycle(once=False, allow_cpu=False):
     if not p: log('لا بطاقة NVIDIA كافية (٤ جيجا فأكثر):', g); return 'no-gpu'
     if not tok: log('لا توكن: ضعه في', os.path.join(HOME, 'token.txt')); return 'no-token'
     api = api_of(tok)
+    wait_for_away(job.get('idle_only_minutes', 0))
     pull_if_missing(api, job['hf_repo'], tok)
     rc = chunk(job, tok, *p)
-    if rc != 0 and oom_in_log() and p[0] > 1:
+    if rc not in (0, 'paused') and oom_in_log() and p[0] > 1:
         cap = max(1, p[0] // 2); open(os.path.join(HOME, 'mb_cap.txt'), 'w', encoding='utf-8').write(str(cap)); log('انهارت الذاكرة: خفض الدفعة إلى', cap)
     st = {'rc': rc, 'chunk_hours': job['chunk_hours']}
     stamp = os.path.join(HOME, 'last_upload')
     due = (not os.path.exists(stamp)) or (time.time() - os.path.getmtime(stamp) > job.get('upload_every_h', 12) * 3600)
-    if rc == 0 and (due or os.environ.get('NAWA_PC_FORCE_UPLOAD')):
+    if rc in (0, 'paused') and (due or os.environ.get('NAWA_PC_FORCE_UPLOAD')):
         if upload(api, job['hf_repo'], job.get('squash_after_upload', False)): open(stamp, 'w').write(str(time.time())); st['uploaded'] = True
     report(api, job['hf_repo'], st)
     return rc
@@ -183,8 +220,8 @@ def main():
     while True:
         try: rc = cycle(once, allow_cpu)
         except Exception as e: log('خطأ في الجولة:', repr(e)[:300]); rc = 99
-        if once: return 0 if rc in (0, 'disabled') else 1
-        if rc == 0: fails = 0; continue
+        if once: return 0 if rc in (0, 'disabled', 'paused') else 1
+        if rc in (0, 'paused'): fails = 0; continue
         if rc in ('disabled', 'no-gpu', 'no-token', 'no-code'): time.sleep(900); continue
         fails += 1; wait = 300 if fails < 3 else 3600; log('فشلت الجولة (رمز', rc, ') — انتظار', wait, 'ثانية'); time.sleep(wait)
 

@@ -19,6 +19,23 @@ open(lg, 'w', encoding='utf-8').write('x' * 9000 + '\ntorch.OutOfMemoryError: CU
 check(W.oom_in_log(lg), 'يكشف انهيار الذاكرة في ذيل السجل')
 open(lg, 'w', encoding='utf-8').write('CUDA out of memory\n' + 'y' * 9000); check(not W.oom_in_log(lg), 'لا يتأثر بانهيار قديم خارج الذيل')
 check(not W.oom_in_log(os.path.join(d, 'none.log')), 'سجل غائب لا يكسر')
+# وضع «وأنت بعيد فقط»: انتظار الغياب، وإيقاف فوري عند العودة، وعدم الإيقاف إن كنتَ بعيدًا
+import time as _t, sys as _s
+_i, _g = W.idle_seconds, W.gpu_busy
+seq = iter([5, 100, 400]); W.idle_seconds = lambda: next(seq); W.gpu_busy = lambda limit=25: False; sl = []
+W.wait_for_away(5, sleep=lambda s: sl.append(s)); check(len(sl) == 2, 'ينتظر حتى يتجاوز الخمول ٥ دقائق')
+g = iter([True, False]); W.idle_seconds = lambda: 10 ** 6; W.gpu_busy = lambda limit=25: next(g); sl = []
+W.wait_for_away(5, sleep=lambda s: sl.append(s)); check(len(sl) == 1, 'ينتظر ما دامت البطاقة مشغولة بغيره')
+W.idle_seconds = lambda: 0; sl = []; W.wait_for_away(0, sleep=lambda s: sl.append(s)); check(not sl, 'الوضع مغلق عند الصفر')
+nul = open(os.devnull, 'w'); t0 = _t.time()
+W.idle_seconds = lambda: 0; r = W.run_proc([_s.executable, '-c', 'import time; time.sleep(60)'], dict(os.environ), nul, 5, poll=0.2)
+check(r == 'paused' and _t.time() - t0 < 20, 'يوقف التدريب فور عودتك')
+W.idle_seconds = lambda: 10 ** 6; r = W.run_proc([_s.executable, '-c', 'import time; time.sleep(1)'], dict(os.environ), nul, 5, poll=0.2)
+check(r == 0, 'لا يوقف وأنت بعيد')
+W.idle_seconds = lambda: 0; r = W.run_proc([_s.executable, '-c', 'import time; time.sleep(1)'], dict(os.environ), nul, 0, poll=0.2)
+check(r == 0, 'الوضع مغلق: لا إيقاف')
+W.idle_seconds, W.gpu_busy = _i, _g
+check(json.load(open(os.path.join(H, 'job.json'), encoding='utf-8')).get('idle_only_minutes') == 5, 'الوضع مفعّل في job.json')
 j = json.load(open(os.path.join(H, 'job.json'), encoding='utf-8'))
 for k in ('enabled', 'hf_repo', 'init_repo', 'preset', 'sft', 'muon', 'chunk_hours', 'upload_every_h', 'squash_after_upload'): check(k in j, 'مفتاح ناقص ' + k)
 check(j['hf_repo'] != 'kaledgmal/nawa-L3r', 'لا يكتب العامل في مستودع كاجل (يتنازعان الأوزان)')
@@ -34,5 +51,6 @@ check(not re.search(r'if [^\n]*\(\s*$', bat, re.M), 'لا كتل أقواس (ي�
 check('hf_' not in bat, 'لا توكن داخل ملف التشغيل')
 tr = open(os.path.join(H, '..', 'lm', 'train.py'), encoding='utf-8').read()
 check('SAVE_EVERY' in tr and "> SAVE_EVERY" in tr and 'save_every_s' in open(os.path.join(H, 'worker.py'), encoding='utf-8').read(), 'نقاط الحفظ الوسيطة قابلة للتقصير')
+check("os.replace(p + '.tmp', p)" in tr, 'حفظ ذرّي لنقطة الحفظ')
 check("NO_UPLOAD" in tr and "None if NO_UPLOAD else hf_get('last.pt')" in tr, 'train.py يفقد وضع الجهاز الشخصي')
 print('نجح' if not fail else 'فشل: ' + ' | '.join(fail)); sys.exit(1 if fail else 0)

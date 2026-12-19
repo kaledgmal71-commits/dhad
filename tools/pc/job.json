@@ -9,5 +9,7 @@
   "chunk_hours": 1.0,
   "upload_every_h": 12,
   "squash_after_upload": true,
-  "max_steps": ""
+  "max_steps": "",
+  "idle_only_minutes": 5,
+  "save_every_s": 600
 }

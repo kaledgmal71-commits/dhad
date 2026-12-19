@@ -189,7 +189,7 @@ def evaluate(n=20):
     model.train(); return float(np.mean(L))
 def save(tag):
     if not params_finite(): print('رفض الحفظ: أوزان غير متناهية', flush=True); sys.exit(3)
-    p = OUT + '/last.pt'; torch.save({'model': model.state_dict(), 'opt': opt.state_dict(), 'step': step, 'cfg': CFG}, p)
+    p = OUT + '/last.pt'; torch.save({'model': model.state_dict(), 'opt': opt.state_dict(), 'step': step, 'cfg': CFG}, p + '.tmp'); os.replace(p + '.tmp', p)   # ذرّي: قتل العملية أثناء الحفظ لا يترك ملفًا مبتورًا
     hf_put(p, 'last.pt'); json.dump({'step': step, 'cfg': CFG, 'params': npar, 'vocab': V}, open(OUT + '/status.json', 'w')); hf_put(OUT + '/status.json')
 # ٤) حلقة التدريب بمهلة زمنية
 budget = 0 if EVAL_ONLY else HOURS * 3600 - 420; model.train(); t_last = time.time(); t_ck = time.time(); tokens_seen = 0; ema = None
