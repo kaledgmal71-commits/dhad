@@ -1,0 +1,21 @@
+$ nvidia-smi -L 
+,{"stream_name":"stdout","time":1.194405437,"data":"GPU 0: Tesla T4 (UUID: GPU-415b4f5c-b565-e6b7-bb6b-6ddf2885b9bb)\n"}
+,{"stream_name":"stdout","time":1.194430192,"data":"GPU 1: Tesla T4 (UUID: GPU-5df1cb4e-e175-e8ca-4642-ec6f192b5c64)\n"}
+,{"stream_name":"stdout","time":1.201385178,"data":"$ pip -q install \"tokenizers\u003c1\" datasets huggingface_hub 2\u003e\u00261 \n"}
+,{"stream_name":"stdout","time":5.394110985,"data":"$ rm -rf /kaggle/working/dhad \u0026\u0026 git clone -q --depth 1 https://github.com/kaledgmal71-commits/dhad.gi\n"}
+,{"stream_name":"stdout","time":8.229618476,"data":"$ python3 /kaggle/working/dhad/tools/lm/train.py\n"}
+,{"stream_name":"stdout","time":15.362620625,"data":"الجهاز cuda Tesla T4\n"}
+,{"stream_name":"stdout","time":16.658310301,"data":"مجزّئ من kaledgmal/nawa-L3r\n"}
+,{"stream_name":"stdout","time":16.773101701999998,"data":"مجزّئ مستأنف 32000\n"}
+,{"stream_name":"stdout","time":16.773135841,"data":"المفردات 32000 زمن 1\n"}
+,{"stream_name":"stdout","time":23.275436283,"data":"أمثلة الضبط 2966 تحقق 34 مُسقَط لطوله 186\n"}
+,{"stream_name":"stdout","time":25.508193114,"data":"المعاملات 109.5M\n"}
+,{"stream_name":"stdout","time":39.052036061,"data":"بدء من أوزان kaledgmal/nawa-L3r خطوة 9090 lr 0.00015\n"}
+,{"stream_name":"stdout","time":303.109111492,"data":"نتيجة التجربة ٩ {\"abstain\": {\"n\": 69, \"faithful\": 1.0, \"source_ok\": 0.971, \"exact\": 0.971, \"abstained\": 0.971, \"responded\": 1.0}, \"attribute\": {\"n\": 57, \"faithful\": 1.0, \"source_ok\": 0.9474, \"exact\": 0.9474, \"abstained\": 0.0, \"responded\": 0.9474}, \"continue\": {\"n\": 78, \"faithful\": 0.7179, \"source_ok\": 0.9231, \"exact\": 0.1026, \"abstained\": 0.0, \"responded\": 0.9231}, \"locate\": {\"n\": 96, \"faithful\": 0.375, \"source_ok\": 0.8438, \"exact\": 0.0, \"abstained\": 0.0208, \"responded\": 0.8854}, \"all\": {\"n\": 300, \"faithful\": 0.7267, \"source_ok\": 0.9133, \"exact\": 0.43, \"abstained\": 0.23, \"responded\": 0.9333}}\n"}
+,{"stream_name":"stderr","time":308.948573533,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":308.948614317,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":309.218369139,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":309.21841546,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":310.094492811,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":311.19167377,"data":"[NbConvertApp] Writing 277505 bytes to __results__.html\n"}
+
