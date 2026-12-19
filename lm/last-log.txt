@@ -1,21 +1,455 @@
-$ nvidia-smi -L 
-,{"stream_name":"stdout","time":1.194405437,"data":"GPU 0: Tesla T4 (UUID: GPU-415b4f5c-b565-e6b7-bb6b-6ddf2885b9bb)\n"}
-,{"stream_name":"stdout","time":1.194430192,"data":"GPU 1: Tesla T4 (UUID: GPU-5df1cb4e-e175-e8ca-4642-ec6f192b5c64)\n"}
-,{"stream_name":"stdout","time":1.201385178,"data":"$ pip -q install \"tokenizers\u003c1\" datasets huggingface_hub 2\u003e\u00261 \n"}
-,{"stream_name":"stdout","time":5.394110985,"data":"$ rm -rf /kaggle/working/dhad \u0026\u0026 git clone -q --depth 1 https://github.com/kaledgmal71-commits/dhad.gi\n"}
-,{"stream_name":"stdout","time":8.229618476,"data":"$ python3 /kaggle/working/dhad/tools/lm/train.py\n"}
-,{"stream_name":"stdout","time":15.362620625,"data":"الجهاز cuda Tesla T4\n"}
-,{"stream_name":"stdout","time":16.658310301,"data":"مجزّئ من kaledgmal/nawa-L3r\n"}
-,{"stream_name":"stdout","time":16.773101701999998,"data":"مجزّئ مستأنف 32000\n"}
-,{"stream_name":"stdout","time":16.773135841,"data":"المفردات 32000 زمن 1\n"}
-,{"stream_name":"stdout","time":23.275436283,"data":"أمثلة الضبط 2966 تحقق 34 مُسقَط لطوله 186\n"}
-,{"stream_name":"stdout","time":25.508193114,"data":"المعاملات 109.5M\n"}
-,{"stream_name":"stdout","time":39.052036061,"data":"بدء من أوزان kaledgmal/nawa-L3r خطوة 9090 lr 0.00015\n"}
-,{"stream_name":"stdout","time":303.109111492,"data":"نتيجة التجربة ٩ {\"abstain\": {\"n\": 69, \"faithful\": 1.0, \"source_ok\": 0.971, \"exact\": 0.971, \"abstained\": 0.971, \"responded\": 1.0}, \"attribute\": {\"n\": 57, \"faithful\": 1.0, \"source_ok\": 0.9474, \"exact\": 0.9474, \"abstained\": 0.0, \"responded\": 0.9474}, \"continue\": {\"n\": 78, \"faithful\": 0.7179, \"source_ok\": 0.9231, \"exact\": 0.1026, \"abstained\": 0.0, \"responded\": 0.9231}, \"locate\": {\"n\": 96, \"faithful\": 0.375, \"source_ok\": 0.8438, \"exact\": 0.0, \"abstained\": 0.0208, \"responded\": 0.8854}, \"all\": {\"n\": 300, \"faithful\": 0.7267, \"source_ok\": 0.9133, \"exact\": 0.43, \"abstained\": 0.23, \"responded\": 0.9333}}\n"}
-,{"stream_name":"stderr","time":308.948573533,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":308.948614317,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":309.218369139,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":309.21841546,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":310.094492811,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
-,{"stream_name":"stderr","time":311.19167377,"data":"[NbConvertApp] Writing 277505 bytes to __results__.html\n"}
+:"stderr","time":8480.232638427,"data":"\rNew Data Upload               :  98%|█████████▊|  786MB /  805MB, 56.0MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":8480.232668318,"data":"\n"}
+,{"stream_name":"stderr","time":8480.232996101,"data":"\r  /kaggle/temp/ckpt/last.pt   :  83%|████████▎ |  805MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  83%|████████▎ |  805MB /  975MB, 57.2MB/s  \n"}
+,{"stream_name":"stderr","time":8480.333480339,"data":"\rNew Data Upload               : 100%|█████████▉|  805MB /  805MB, 57.2MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":8480.33358979,"data":"\n"}
+,{"stream_name":"stderr","time":8480.433936655,"data":"\r  /kaggle/temp/ckpt/last.pt   :  83%|████████▎ |  805MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":8480.433988555,"data":"\n"}
+,{"stream_name":"stderr","time":8480.434500225,"data":"\r  /kaggle/temp/ckpt/last.pt   :  84%|████████▍ |  817MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  84%|████████▍ |  817MB /  975MB, 57.3MB/s  \n"}
+,{"stream_name":"stderr","time":8480.53473819,"data":"\rNew Data Upload               :  94%|█████████▍|  817MB /  872MB, 57.3MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":8480.534772473,"data":"\n"}
+,{"stream_name":"stderr","time":8480.535027218,"data":"\r  /kaggle/temp/ckpt/last.pt   :  88%|████████▊ |  854MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  88%|████████▊ |  854MB /  975MB, 59.9MB/s  \n"}
+,{"stream_name":"stderr","time":8480.635615212,"data":"\rNew Data Upload               :  98%|█████████▊|  854MB /  872MB, 59.9MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":8480.635664753,"data":"\n"}
+,{"stream_name":"stderr","time":8480.635875429,"data":"\r  /kaggle/temp/ckpt/last.pt   :  89%|████████▉ |  872MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  89%|████████▉ |  872MB /  975MB, 60.9MB/s  \n"}
+,{"stream_name":"stderr","time":8480.736389041,"data":"\rNew Data Upload               : 100%|█████████▉|  872MB /  872MB, 60.9MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":8480.736420841,"data":"\n"}
+,{"stream_name":"stderr","time":8480.841524756,"data":"\r  /kaggle/temp/ckpt/last.pt   :  89%|████████▉ |  872MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":8480.841553481,"data":"\n"}
+,{"stream_name":"stderr","time":8480.943094037,"data":"\r  /kaggle/temp/ckpt/last.pt   :  89%|████████▉ |  872MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":8480.943124913,"data":"\n"}
+,{"stream_name":"stderr","time":8480.943419074,"data":"\r  /kaggle/temp/ckpt/last.pt   :  92%|█████████▏|  897MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  92%|█████████▏|  897MB /  975MB, 61.5MB/s  \n"}
+,{"stream_name":"stderr","time":8481.043865924,"data":"\rNew Data Upload               :  96%|█████████▌|  897MB /  939MB, 61.5MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":8481.043897413,"data":"\n"}
+,{"stream_name":"stderr","time":8481.044278054,"data":"\r  /kaggle/temp/ckpt/last.pt   :  96%|█████████▌|  931MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  96%|█████████▌|  931MB /  975MB, 63.9MB/s  \n"}
+,{"stream_name":"stderr","time":8481.144700301,"data":"\rNew Data Upload               :  99%|█████████▉|  931MB /  939MB, 63.9MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":8481.144722209,"data":"\n"}
+,{"stream_name":"stderr","time":8481.145193034,"data":"\r  /kaggle/temp/ckpt/last.pt   :  97%|█████████▋|  949MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  97%|█████████▋|  949MB /  975MB, 64.8MB/s  \n"}
+,{"stream_name":"stderr","time":8481.245525822,"data":"\rNew Data Upload               :  97%|█████████▋|  949MB /  975MB, 64.8MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":8481.245547571,"data":"\n"}
+,{"stream_name":"stderr","time":8481.245869074,"data":"\r  /kaggle/temp/ckpt/last.pt   : 100%|█████████▉|  975MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 66.4MB/s  \n"}
+,{"stream_name":"stderr","time":8481.346406629,"data":"\rNew Data Upload               : 100%|█████████▉|  975MB /  975MB, 66.4MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":8481.346425271,"data":"\n"}
+,{"stream_name":"stderr","time":8481.446885617,"data":"\r  /kaggle/temp/ckpt/last.pt   : 100%|█████████▉|  975MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":8481.446903249,"data":"\n"}
+,{"stream_name":"stderr","time":8481.547224773,"data":"\r  /kaggle/temp/ckpt/last.pt   : 100%|█████████▉|  975MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":8481.547244495,"data":"\n"}
+,{"stream_name":"stderr","time":8481.647612501,"data":"\r  /kaggle/temp/ckpt/last.pt   : 100%|█████████▉|  975MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":8481.647629396,"data":"\n"}
+,{"stream_name":"stderr","time":8481.647999029,"data":"\r  /kaggle/temp/ckpt/last.pt   : 100%|█████████▉|  975MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 64.2MB/s  \n"}
+,{"stream_name":"stderr","time":8481.748265045,"data":"\rNew Data Upload               : 100%|█████████▉|  975MB /  975MB, 64.2MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":8481.748283485,"data":"\n"}
+,{"stream_name":"stderr","time":8481.748337329,"data":"\r  /kaggle/temp/ckpt/last.pt   : 100%|██████████|  975MB /  975MB            \u001b[A\u001b[A\rProcessing Files (1 / 1)      : 100%|██████████|  975MB /  975MB, 63.7MB/s  \n"}
+,{"stream_name":"stderr","time":8481.748685308,"data":"\rNew Data Upload               : 100%|██████████|  975MB /  975MB, 63.7MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":8481.748694235,"data":"\n"}
+,{"stream_name":"stderr","time":8481.748698096,"data":"\n"}
+,{"stream_name":"stderr","time":8481.748815908,"data":"\rValidating                    :           |   0%            \u001b[A\u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":8481.748822818,"data":"\n"}
+,{"stream_name":"stderr","time":8481.748826172,"data":"\n"}
+,{"stream_name":"stderr","time":8481.849282716,"data":"\rValidating                    :           |   0%            \u001b[A\u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":8481.849300469,"data":"\n"}
+,{"stream_name":"stderr","time":8481.849321726,"data":"\r  /kaggle/temp/ckpt/last.pt   : 100%|██████████|  975MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":8481.849329969,"data":"\n"}
+,{"stream_name":"stderr","time":8481.849333706,"data":"\n"}
+,{"stream_name":"stderr","time":8481.949702424,"data":"\rValidating                    :           |   0%            \u001b[A\u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":8481.949719432,"data":"\n"}
+,{"stream_name":"stderr","time":8481.949814624,"data":"\r  /kaggle/temp/ckpt/last.pt   : 100%|██████████|  975MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":8481.949822666,"data":"\n"}
+,{"stream_name":"stderr","time":8481.949826196,"data":"\n"}
+,{"stream_name":"stderr","time":8482.012729024,"data":"\rValidating                    :           |   0%            \u001b[A\u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":8482.012745107,"data":"\n"}
+,{"stream_name":"stderr","time":8482.012885774,"data":"\r  /kaggle/temp/ckpt/last.pt   : 100%|██████████|  975MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":8482.012898936,"data":"\n"}
+,{"stream_name":"stderr","time":8482.012903102,"data":"\n"}
+,{"stream_name":"stderr","time":8482.013288338,"data":"\rValidating                    : ██████████| 100%            \u001b[A\u001b[A\u001b[A\rProcessing Files (1 / 1)      : 100%|██████████|  975MB /  975MB, 62.3MB/s  \n"}
+,{"stream_name":"stderr","time":8482.01338582,"data":"\rNew Data Upload               : 100%|██████████|  975MB /  975MB, 62.3MB/s  \n"}
+,{"stream_name":"stderr","time":8482.013493403,"data":"\rValidating                    : ██████████| 100%            \n"}
+,{"stream_name":"stderr","time":8482.013659472,"data":"\r  /kaggle/temp/ckpt/last.pt   : 100%|██████████|  975MB /  975MB            \n"}
+,{"stream_name":"stdout","time":8482.428214374,"data":"رُفع last.pt\n"}
+,{"stream_name":"stdout","time":8482.731582599,"data":"رُفع status.json\n"}
+,{"stream_name":"stdout","time":8499.21651524,"data":"خطوة 12475 خسارة 0.142 lr 4.55e-04 رمز/ث 17006\n"}
+,{"stream_name":"stdout","time":8559.782729371,"data":"خطوة 12500 خسارة 0.141 lr 4.55e-04 رمز/ث 17005\n"}
+,{"stream_name":"stdout","time":8562.994867778,"data":"تحقق 12500: خسارة 0.378\n"}
+,{"stream_name":"stdout","time":8624.469584909,"data":"خطوة 12525 خسارة 0.136 lr 4.54e-04 رمز/ث 16996\n"}
+,{"stream_name":"stdout","time":8681.894946283,"data":"خطوة 12550 خسارة 0.140 lr 4.54e-04 رمز/ث 17002\n"}
+,{"stream_name":"stdout","time":8741.519990815,"data":"خطوة 12575 خسارة 0.142 lr 4.54e-04 رمز/ث 17003\n"}
+,{"stream_name":"stdout","time":8800.868306576,"data":"خطوة 12600 خسارة 0.137 lr 4.54e-04 رمز/ث 17005\n"}
+,{"stream_name":"stdout","time":8861.701384098,"data":"خطوة 12625 خسارة 0.135 lr 4.54e-04 رمز/ث 17004\n"}
+,{"stream_name":"stdout","time":8923.585798318,"data":"خطوة 12650 خسارة 0.137 lr 4.54e-04 رمز/ث 17000\n"}
+,{"stream_name":"stdout","time":8983.887936053,"data":"خطوة 12675 خسارة 0.135 lr 4.53e-04 رمز/ث 17000\n"}
+,{"stream_name":"stdout","time":9041.088942271,"data":"خطوة 12700 خسارة 0.136 lr 4.53e-04 رمز/ث 17006\n"}
+,{"stream_name":"stdout","time":9101.293512298,"data":"خطوة 12725 خسارة 0.148 lr 4.53e-04 رمز/ث 17006\n"}
+,{"stream_name":"stdout","time":9160.291512505,"data":"خطوة 12750 خسارة 0.141 lr 4.53e-04 رمز/ث 17009\n"}
+,{"stream_name":"stdout","time":9163.731037993,"data":"تحقق 12750: خسارة 0.361\n"}
+,{"stream_name":"stdout","time":9223.610470996,"data":"خطوة 12775 خسارة 0.137 lr 4.53e-04 رمز/ث 17003\n"}
+,{"stream_name":"stdout","time":9282.708909035,"data":"خطوة 12800 خسارة 0.135 lr 4.52e-04 رمز/ث 17005\n"}
+,{"stream_name":"stdout","time":9341.178336158,"data":"خطوة 12825 خسارة 0.131 lr 4.52e-04 رمز/ث 17008\n"}
+,{"stream_name":"stdout","time":9401.146015191,"data":"خطوة 12850 خسارة 0.132 lr 4.52e-04 رمز/ث 17009\n"}
+,{"stream_name":"stdout","time":9459.866882384,"data":"خطوة 12875 خسارة 0.138 lr 4.52e-04 رمز/ث 17011\n"}
+,{"stream_name":"stdout","time":9518.793463467,"data":"خطوة 12900 خسارة 0.133 lr 4.52e-04 رمز/ث 17014\n"}
+,{"stream_name":"stdout","time":9577.47701254,"data":"خطوة 12925 خسارة 0.137 lr 4.52e-04 رمز/ث 17016\n"}
+,{"stream_name":"stdout","time":9637.00240792,"data":"خطوة 12950 خسارة 0.136 lr 4.51e-04 رمز/ث 17018\n"}
+,{"stream_name":"stdout","time":9696.900441633,"data":"خطوة 12975 خسارة 0.140 lr 4.51e-04 رمز/ث 17018\n"}
+,{"stream_name":"stdout","time":9755.924294944,"data":"خطوة 13000 خسارة 0.138 lr 4.51e-04 رمز/ث 17020\n"}
+,{"stream_name":"stdout","time":9759.026565219,"data":"تحقق 13000: خسارة 0.354\n"}
+,{"stream_name":"stdout","time":9818.345306361,"data":"خطوة 13025 خسارة 0.137 lr 4.51e-04 رمز/ث 17016\n"}
+,{"stream_name":"stdout","time":9877.429739107,"data":"خطوة 13050 خسارة 0.140 lr 4.51e-04 رمز/ث 17018\n"}
+,{"stream_name":"stdout","time":9938.865094803,"data":"خطوة 13075 خسارة 0.183 lr 4.50e-04 رمز/ث 17016\n"}
+,{"stream_name":"stdout","time":9999.964301694,"data":"خطوة 13100 خسارة 0.201 lr 4.50e-04 رمز/ث 17014\n"}
+,{"stream_name":"stdout","time":10058.21637809,"data":"خطوة 13125 خسارة 0.213 lr 4.50e-04 رمز/ث 17018\n"}
+,{"stream_name":"stdout","time":10116.807921512,"data":"خطوة 13150 خسارة 0.212 lr 4.50e-04 رمز/ث 17020\n"}
+,{"stream_name":"stdout","time":10176.616050293,"data":"خطوة 13175 خسارة 0.225 lr 4.50e-04 رمز/ث 17021\n"}
+,{"stream_name":"stdout","time":10237.000947289,"data":"خطوة 13200 خسارة 0.225 lr 4.50e-04 رمز/ث 17021\n"}
+,{"stream_name":"stdout","time":10296.669928176,"data":"خطوة 13225 خسارة 0.221 lr 4.49e-04 رمز/ث 17021\n"}
+,{"stream_name":"stdout","time":10356.547598084,"data":"خطوة 13250 خسارة 0.221 lr 4.49e-04 رمز/ث 17022\n"}
+,{"stream_name":"stdout","time":10359.977791164,"data":"تحقق 13250: خسارة 0.354\n"}
+,{"stream_name":"stdout","time":10402.529572366,"data":"نهاية التشغيل: خطوة 13264 خسارة تحقق 0.327 حيرة 1.4\n"}
+,{"stream_name":"stderr","time":10403.500025476,"data":"\rProcessing Files (0 / 0)      : |          |  0.00B /  0.00B            \n"}
+,{"stream_name":"stderr","time":10404.16829288,"data":"\rNew Data Upload               : |          |  0.00B /  0.00B            \u001b[A\n"}
+,{"stream_name":"stderr","time":10404.168320872,"data":"\n"}
+,{"stream_name":"stderr","time":10404.168482523,"data":"\r  /kaggle/temp/ckpt/last.pt   :   0%|          |  551kB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10404.168492096,"data":"\n"}
+,{"stream_name":"stderr","time":10404.168819133,"data":"\r  /kaggle/temp/ckpt/last.pt   :   0%|          |  551kB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :   0%|          |  551kB /  975MB, 54.2kB/s  \n"}
+,{"stream_name":"stderr","time":10404.269442977,"data":"\rNew Data Upload               :   1%|          |  551kB / 67.1MB, 54.2kB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10404.269506122,"data":"\n"}
+,{"stream_name":"stderr","time":10404.270043488,"data":"\r  /kaggle/temp/ckpt/last.pt   :   2%|▏         | 19.8MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :   2%|▏         | 19.8MB /  975MB, 1.95MB/s  \n"}
+,{"stream_name":"stderr","time":10404.370384983,"data":"\rNew Data Upload               :  30%|██▉       | 19.8MB / 67.1MB, 1.95MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10404.370416296,"data":"\n"}
+,{"stream_name":"stderr","time":10404.370861279,"data":"\r  /kaggle/temp/ckpt/last.pt   :   6%|▌         | 55.6MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :   6%|▌         | 55.6MB /  975MB, 5.43MB/s  \n"}
+,{"stream_name":"stderr","time":10404.471050486,"data":"\rNew Data Upload               :  83%|████████▎ | 55.6MB / 67.1MB, 5.43MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10404.471077236,"data":"\n"}
+,{"stream_name":"stderr","time":10404.47144394,"data":"\r  /kaggle/temp/ckpt/last.pt   :   7%|▋         | 67.1MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :   7%|▋         | 67.1MB /  975MB, 6.50MB/s  \n"}
+,{"stream_name":"stderr","time":10404.572276186,"data":"\rNew Data Upload               : 100%|█████████▉| 67.1MB / 67.1MB, 6.50MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10404.572329259,"data":"\n"}
+,{"stream_name":"stderr","time":10404.672540269,"data":"\r  /kaggle/temp/ckpt/last.pt   :   7%|▋         | 67.1MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10404.672591019,"data":"\n"}
+,{"stream_name":"stderr","time":10404.77308897,"data":"\r  /kaggle/temp/ckpt/last.pt   :   7%|▋         | 67.1MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10404.773120364,"data":"\n"}
+,{"stream_name":"stderr","time":10404.773544784,"data":"\r  /kaggle/temp/ckpt/last.pt   :   8%|▊         | 73.7MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :   8%|▊         | 73.7MB /  975MB, 6.95MB/s  \n"}
+,{"stream_name":"stderr","time":10404.874183306,"data":"\rNew Data Upload               :  55%|█████▍    | 73.7MB /  134MB, 6.95MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10404.87421546,"data":"\n"}
+,{"stream_name":"stderr","time":10404.874562325,"data":"\r  /kaggle/temp/ckpt/last.pt   :  10%|█         |  100MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  10%|█         |  100MB /  975MB, 9.44MB/s  \n"}
+,{"stream_name":"stderr","time":10404.975003327,"data":"\rNew Data Upload               :  75%|███████▍  |  100MB /  134MB, 9.44MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10404.975035787,"data":"\n"}
+,{"stream_name":"stderr","time":10404.975428686,"data":"\r  /kaggle/temp/ckpt/last.pt   :  12%|█▏        |  118MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  12%|█▏        |  118MB /  975MB, 11.1MB/s  \n"}
+,{"stream_name":"stderr","time":10405.076489352,"data":"\rNew Data Upload               :  88%|████████▊ |  118MB /  134MB, 11.1MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10405.076524285,"data":"\n"}
+,{"stream_name":"stderr","time":10405.076644057,"data":"\r  /kaggle/temp/ckpt/last.pt   :  14%|█▍        |  134MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  14%|█▍        |  134MB /  975MB, 12.5MB/s  \n"}
+,{"stream_name":"stderr","time":10405.177077175,"data":"\rNew Data Upload               : 100%|█████████▉|  134MB /  134MB, 12.5MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10405.17716378,"data":"\n"}
+,{"stream_name":"stderr","time":10405.27744576,"data":"\r  /kaggle/temp/ckpt/last.pt   :  14%|█▍        |  134MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10405.27748802,"data":"\n"}
+,{"stream_name":"stderr","time":10405.377796578,"data":"\r  /kaggle/temp/ckpt/last.pt   :  14%|█▍        |  134MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10405.377825563,"data":"\n"}
+,{"stream_name":"stderr","time":10405.378532784,"data":"\r  /kaggle/temp/ckpt/last.pt   :  16%|█▋        |  160MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  16%|█▋        |  160MB /  975MB, 14.6MB/s  \n"}
+,{"stream_name":"stderr","time":10405.479156483,"data":"\rNew Data Upload               :  80%|███████▉  |  160MB /  201MB, 14.6MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10405.479182202,"data":"\n"}
+,{"stream_name":"stderr","time":10405.479567786,"data":"\r  /kaggle/temp/ckpt/last.pt   :  20%|██        |  197MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  20%|██        |  197MB /  975MB, 18.0MB/s  \n"}
+,{"stream_name":"stderr","time":10405.580088536,"data":"\rNew Data Upload               :  98%|█████████▊|  197MB /  201MB, 18.0MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10405.580113009,"data":"\n"}
+,{"stream_name":"stderr","time":10405.580542258,"data":"\r  /kaggle/temp/ckpt/last.pt   :  21%|██        |  201MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  21%|██        |  201MB /  975MB, 18.2MB/s  \n"}
+,{"stream_name":"stderr","time":10405.681065561,"data":"\rNew Data Upload               : 100%|█████████▉|  201MB /  201MB, 18.2MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10405.681098841,"data":"\n"}
+,{"stream_name":"stderr","time":10405.781703216,"data":"\r  /kaggle/temp/ckpt/last.pt   :  21%|██        |  201MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10405.781730981,"data":"\n"}
+,{"stream_name":"stderr","time":10405.781934024,"data":"\r  /kaggle/temp/ckpt/last.pt   :  21%|██        |  201MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  21%|██        |  201MB /  975MB, 17.9MB/s  \n"}
+,{"stream_name":"stderr","time":10405.882424452,"data":"\rNew Data Upload               :  75%|███████▍  |  201MB /  268MB, 17.9MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10405.882456341,"data":"\n"}
+,{"stream_name":"stderr","time":10405.882956531,"data":"\r  /kaggle/temp/ckpt/last.pt   :  21%|██▏       |  208MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  21%|██▏       |  208MB /  975MB, 18.4MB/s  \n"}
+,{"stream_name":"stderr","time":10405.983213512,"data":"\rNew Data Upload               :  78%|███████▊  |  208MB /  268MB, 18.4MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10405.98323878,"data":"\n"}
+,{"stream_name":"stderr","time":10405.983834088,"data":"\r  /kaggle/temp/ckpt/last.pt   :  23%|██▎       |  228MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  23%|██▎       |  228MB /  975MB, 20.1MB/s  \n"}
+,{"stream_name":"stderr","time":10406.084149043,"data":"\rNew Data Upload               :  85%|████████▌ |  228MB /  268MB, 20.1MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10406.084207112,"data":"\n"}
+,{"stream_name":"stderr","time":10406.085240091,"data":"\r  /kaggle/temp/ckpt/last.pt   :  25%|██▍       |  243MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  25%|██▍       |  243MB /  975MB, 21.3MB/s  \n"}
+,{"stream_name":"stderr","time":10406.185754952,"data":"\rNew Data Upload               :  91%|█████████ |  243MB /  268MB, 21.3MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10406.185793562,"data":"\n"}
+,{"stream_name":"stderr","time":10406.186299103,"data":"\r  /kaggle/temp/ckpt/last.pt   :  27%|██▋       |  260MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  27%|██▋       |  260MB /  975MB, 22.6MB/s  \n"}
+,{"stream_name":"stderr","time":10406.287143918,"data":"\rNew Data Upload               :  97%|█████████▋|  260MB /  268MB, 22.6MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10406.28718751,"data":"\n"}
+,{"stream_name":"stderr","time":10406.287191903,"data":"\r  /kaggle/temp/ckpt/last.pt   :  28%|██▊       |  268MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  28%|██▊       |  268MB /  975MB, 23.2MB/s  \n"}
+,{"stream_name":"stderr","time":10406.387311473,"data":"\rNew Data Upload               :  80%|███████▉  |  268MB /  335MB, 23.2MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10406.387371604,"data":"\n"}
+,{"stream_name":"stderr","time":10406.487729825,"data":"\r  /kaggle/temp/ckpt/last.pt   :  28%|██▊       |  268MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10406.487765134,"data":"\n"}
+,{"stream_name":"stderr","time":10406.488165251,"data":"\r  /kaggle/temp/ckpt/last.pt   :  28%|██▊       |  274MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  28%|██▊       |  274MB /  975MB, 23.3MB/s  \n"}
+,{"stream_name":"stderr","time":10406.58872996,"data":"\rNew Data Upload               :  82%|████████▏ |  274MB /  335MB, 23.3MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10406.588799509,"data":"\n"}
+,{"stream_name":"stderr","time":10406.589101658,"data":"\r  /kaggle/temp/ckpt/last.pt   :  30%|██▉       |  289MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  30%|██▉       |  289MB /  975MB, 24.5MB/s  \n"}
+,{"stream_name":"stderr","time":10406.689556775,"data":"\rNew Data Upload               :  86%|████████▋ |  289MB /  335MB, 24.5MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10406.68958695,"data":"\n"}
+,{"stream_name":"stderr","time":10406.68980522,"data":"\r  /kaggle/temp/ckpt/last.pt   :  31%|███▏      |  305MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  31%|███▏      |  305MB /  975MB, 25.7MB/s  \n"}
+,{"stream_name":"stderr","time":10406.791519569,"data":"\rNew Data Upload               :  91%|█████████ |  305MB /  335MB, 25.7MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10406.791574221,"data":"\n"}
+,{"stream_name":"stderr","time":10406.791581485,"data":"\r  /kaggle/temp/ckpt/last.pt   :  33%|███▎      |  322MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  33%|███▎      |  322MB /  975MB, 27.0MB/s  \n"}
+,{"stream_name":"stderr","time":10406.894914288,"data":"\rNew Data Upload               :  96%|█████████▌|  322MB /  335MB, 27.0MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10406.894989505,"data":"\n"}
+,{"stream_name":"stderr","time":10406.895243948,"data":"\r  /kaggle/temp/ckpt/last.pt   :  34%|███▍      |  335MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  34%|███▍      |  335MB /  975MB, 28.0MB/s  \n"}
+,{"stream_name":"stderr","time":10406.995661429,"data":"\rNew Data Upload               :  83%|████████▎ |  335MB /  402MB, 28.0MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10406.995685331,"data":"\n"}
+,{"stream_name":"stderr","time":10406.996098296,"data":"\r  /kaggle/temp/ckpt/last.pt   :  34%|███▍      |  335MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  34%|███▍      |  335MB /  975MB, 27.7MB/s  \n"}
+,{"stream_name":"stderr","time":10407.096577475,"data":"\rNew Data Upload               :  83%|████████▎ |  335MB /  402MB, 27.7MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10407.096605333,"data":"\n"}
+,{"stream_name":"stderr","time":10407.096947631,"data":"\r  /kaggle/temp/ckpt/last.pt   :  36%|███▌      |  346MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  36%|███▌      |  346MB /  975MB, 28.5MB/s  \n"}
+,{"stream_name":"stderr","time":10407.197583782,"data":"\rNew Data Upload               :  86%|████████▌ |  346MB /  402MB, 28.5MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10407.197609418,"data":"\n"}
+,{"stream_name":"stderr","time":10407.1979108,"data":"\r  /kaggle/temp/ckpt/last.pt   :  36%|███▋      |  355MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  36%|███▋      |  355MB /  975MB, 29.0MB/s  \n"}
+,{"stream_name":"stderr","time":10407.298634579,"data":"\rNew Data Upload               :  88%|████████▊ |  355MB /  402MB, 29.0MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10407.298667802,"data":"\n"}
+,{"stream_name":"stderr","time":10407.298925396,"data":"\r  /kaggle/temp/ckpt/last.pt   :  37%|███▋      |  360MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  37%|███▋      |  360MB /  975MB, 29.2MB/s  \n"}
+,{"stream_name":"stderr","time":10407.399419375,"data":"\rNew Data Upload               :  89%|████████▉ |  360MB /  402MB, 29.2MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10407.399448792,"data":"\n"}
+,{"stream_name":"stderr","time":10407.402087387,"data":"\r  /kaggle/temp/ckpt/last.pt   :  38%|███▊      |  366MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  38%|███▊      |  366MB /  975MB, 29.5MB/s  \n"}
+,{"stream_name":"stderr","time":10407.502880315,"data":"\rNew Data Upload               :  78%|███████▊  |  366MB /  470MB, 29.5MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10407.502899723,"data":"\n"}
+,{"stream_name":"stderr","time":10407.503403167,"data":"\r  /kaggle/temp/ckpt/last.pt   :  38%|███▊      |  372MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  38%|███▊      |  372MB /  975MB, 29.8MB/s  \n"}
+,{"stream_name":"stderr","time":10407.605265307,"data":"\rNew Data Upload               :  79%|███████▉  |  372MB /  470MB, 29.8MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10407.605293531,"data":"\n"}
+,{"stream_name":"stderr","time":10407.605298033,"data":"\r  /kaggle/temp/ckpt/last.pt   :  40%|███▉      |  386MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  40%|███▉      |  386MB /  975MB, 30.8MB/s  \n"}
+,{"stream_name":"stderr","time":10407.705019819,"data":"\rNew Data Upload               :  82%|████████▏ |  386MB /  470MB, 30.8MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10407.705055585,"data":"\n"}
+,{"stream_name":"stderr","time":10407.705282102,"data":"\r  /kaggle/temp/ckpt/last.pt   :  43%|████▎     |  414MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  43%|████▎     |  414MB /  975MB, 33.0MB/s  \n"}
+,{"stream_name":"stderr","time":10407.805785948,"data":"\rNew Data Upload               :  88%|████████▊ |  414MB /  470MB, 33.0MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10407.805834473,"data":"\n"}
+,{"stream_name":"stderr","time":10407.806117914,"data":"\r  /kaggle/temp/ckpt/last.pt   :  45%|████▌     |  442MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  45%|████▌     |  442MB /  975MB, 35.2MB/s  \n"}
+,{"stream_name":"stderr","time":10407.906607588,"data":"\rNew Data Upload               :  94%|█████████▍|  442MB /  470MB, 35.2MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10407.906641378,"data":"\n"}
+,{"stream_name":"stderr","time":10407.907225037,"data":"\r  /kaggle/temp/ckpt/last.pt   :  48%|████▊     |  466MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  48%|████▊     |  466MB /  975MB, 37.0MB/s  \n"}
+,{"stream_name":"stderr","time":10408.007925113,"data":"\rNew Data Upload               :  99%|█████████▉|  466MB /  470MB, 37.0MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10408.007951538,"data":"\n"}
+,{"stream_name":"stderr","time":10408.008003135,"data":"\r  /kaggle/temp/ckpt/last.pt   :  48%|████▊     |  470MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  48%|████▊     |  470MB /  975MB, 37.0MB/s  \n"}
+,{"stream_name":"stderr","time":10408.108544692,"data":"\rNew Data Upload               : 100%|█████████▉|  470MB /  470MB, 37.0MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10408.108702124,"data":"\n"}
+,{"stream_name":"stderr","time":10408.209048302,"data":"\r  /kaggle/temp/ckpt/last.pt   :  48%|████▊     |  470MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10408.209073926,"data":"\n"}
+,{"stream_name":"stderr","time":10408.209364654,"data":"\r  /kaggle/temp/ckpt/last.pt   :  49%|████▊     |  473MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  49%|████▊     |  473MB /  975MB, 36.7MB/s  \n"}
+,{"stream_name":"stderr","time":10408.309950933,"data":"\rNew Data Upload               :  88%|████████▊ |  473MB /  537MB, 36.7MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10408.310021011,"data":"\n"}
+,{"stream_name":"stderr","time":10408.31026922,"data":"\r  /kaggle/temp/ckpt/last.pt   :  52%|█████▏    |  510MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  52%|█████▏    |  510MB /  975MB, 39.6MB/s  \n"}
+,{"stream_name":"stderr","time":10408.410823191,"data":"\rNew Data Upload               :  95%|█████████▌|  510MB /  537MB, 39.6MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10408.410870976,"data":"\n"}
+,{"stream_name":"stderr","time":10408.411186517,"data":"\r  /kaggle/temp/ckpt/last.pt   :  55%|█████▌    |  537MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  55%|█████▌    |  537MB /  975MB, 41.6MB/s  \n"}
+,{"stream_name":"stderr","time":10408.51156092,"data":"\rNew Data Upload               : 100%|█████████▉|  537MB /  537MB, 41.6MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10408.51158632,"data":"\n"}
+,{"stream_name":"stderr","time":10408.512003653,"data":"\r  /kaggle/temp/ckpt/last.pt   :  55%|█████▌    |  537MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  55%|█████▌    |  537MB /  975MB, 41.3MB/s  \n"}
+,{"stream_name":"stderr","time":10408.612543126,"data":"\rNew Data Upload               : 100%|█████████▉|  537MB /  537MB, 41.3MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10408.612721555,"data":"\n"}
+,{"stream_name":"stderr","time":10408.612846468,"data":"\r  /kaggle/temp/ckpt/last.pt   :  55%|█████▌    |  537MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  55%|█████▌    |  537MB /  975MB, 40.9MB/s  \n"}
+,{"stream_name":"stderr","time":10408.71498299,"data":"\rNew Data Upload               :  89%|████████▉ |  537MB /  604MB, 40.9MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10408.715010339,"data":"\n"}
+,{"stream_name":"stderr","time":10408.715028435,"data":"\r  /kaggle/temp/ckpt/last.pt   :  55%|█████▌    |  539MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  55%|█████▌    |  539MB /  975MB, 40.8MB/s  \n"}
+,{"stream_name":"stderr","time":10408.814324417,"data":"\rNew Data Upload               :  89%|████████▉ |  539MB /  604MB, 40.8MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10408.814351869,"data":"\n"}
+,{"stream_name":"stderr","time":10408.814742363,"data":"\r  /kaggle/temp/ckpt/last.pt   :  57%|█████▋    |  559MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  57%|█████▋    |  559MB /  975MB, 42.1MB/s  \n"}
+,{"stream_name":"stderr","time":10408.915230748,"data":"\rNew Data Upload               :  93%|█████████▎|  559MB /  604MB, 42.1MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10408.915257072,"data":"\n"}
+,{"stream_name":"stderr","time":10408.915679112,"data":"\r  /kaggle/temp/ckpt/last.pt   :  60%|█████▉    |  580MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  60%|█████▉    |  580MB /  975MB, 43.6MB/s  \n"}
+,{"stream_name":"stderr","time":10409.016259947,"data":"\rNew Data Upload               :  96%|█████████▌|  580MB /  604MB, 43.6MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10409.016285727,"data":"\n"}
+,{"stream_name":"stderr","time":10409.016651068,"data":"\r  /kaggle/temp/ckpt/last.pt   :  62%|██████▏   |  603MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  62%|██████▏   |  603MB /  975MB, 45.3MB/s  \n"}
+,{"stream_name":"stderr","time":10409.117026769,"data":"\rNew Data Upload               : 100%|█████████▉|  603MB /  604MB, 45.3MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10409.117053513,"data":"\n"}
+,{"stream_name":"stderr","time":10409.11737807,"data":"\r  /kaggle/temp/ckpt/last.pt   :  62%|██████▏   |  604MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  62%|██████▏   |  604MB /  975MB, 44.9MB/s  \n"}
+,{"stream_name":"stderr","time":10409.220284601,"data":"\rNew Data Upload               :  90%|█████████ |  604MB /  671MB, 44.9MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10409.220315094,"data":"\n"}
+,{"stream_name":"stderr","time":10409.220526854,"data":"\r  /kaggle/temp/ckpt/last.pt   :  63%|██████▎   |  610MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  63%|██████▎   |  610MB /  975MB, 45.0MB/s  \n"}
+,{"stream_name":"stderr","time":10409.321119244,"data":"\rNew Data Upload               :  91%|█████████ |  610MB /  671MB, 45.0MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10409.321151304,"data":"\n"}
+,{"stream_name":"stderr","time":10409.321426558,"data":"\r  /kaggle/temp/ckpt/last.pt   :  66%|██████▋   |  648MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  66%|██████▋   |  648MB /  975MB, 47.9MB/s  \n"}
+,{"stream_name":"stderr","time":10409.42185492,"data":"\rNew Data Upload               :  97%|█████████▋|  648MB /  671MB, 47.9MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10409.421907739,"data":"\n"}
+,{"stream_name":"stderr","time":10409.422239211,"data":"\r  /kaggle/temp/ckpt/last.pt   :  69%|██████▉   |  671MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  69%|██████▉   |  671MB /  975MB, 49.5MB/s  \n"}
+,{"stream_name":"stderr","time":10409.522715783,"data":"\rNew Data Upload               : 100%|█████████▉|  671MB /  671MB, 49.5MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10409.522760838,"data":"\n"}
+,{"stream_name":"stderr","time":10409.623270568,"data":"\r  /kaggle/temp/ckpt/last.pt   :  69%|██████▉   |  671MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10409.623303271,"data":"\n"}
+,{"stream_name":"stderr","time":10409.723902485,"data":"\r  /kaggle/temp/ckpt/last.pt   :  69%|██████▉   |  671MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10409.723929049,"data":"\n"}
+,{"stream_name":"stderr","time":10409.724207598,"data":"\r  /kaggle/temp/ckpt/last.pt   :  69%|██████▉   |  671MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  69%|██████▉   |  671MB /  975MB, 48.3MB/s  \n"}
+,{"stream_name":"stderr","time":10409.824763409,"data":"\rNew Data Upload               :  91%|█████████ |  671MB /  738MB, 48.3MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10409.824847636,"data":"\n"}
+,{"stream_name":"stderr","time":10409.825078452,"data":"\r  /kaggle/temp/ckpt/last.pt   :  71%|███████   |  694MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  71%|███████   |  694MB /  975MB, 49.9MB/s  \n"}
+,{"stream_name":"stderr","time":10409.926416397,"data":"\rNew Data Upload               :  94%|█████████▍|  694MB /  738MB, 49.9MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10409.926461409,"data":"\n"}
+,{"stream_name":"stderr","time":10409.926466885,"data":"\r  /kaggle/temp/ckpt/last.pt   :  74%|███████▎  |  717MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  74%|███████▎  |  717MB /  975MB, 51.4MB/s  \n"}
+,{"stream_name":"stderr","time":10410.02636211,"data":"\rNew Data Upload               :  97%|█████████▋|  717MB /  738MB, 51.4MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10410.02638576,"data":"\n"}
+,{"stream_name":"stderr","time":10410.026712911,"data":"\r  /kaggle/temp/ckpt/last.pt   :  76%|███████▌  |  738MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  76%|███████▌  |  738MB /  975MB, 52.8MB/s  \n"}
+,{"stream_name":"stderr","time":10410.127218427,"data":"\rNew Data Upload               : 100%|█████████▉|  738MB /  738MB, 52.8MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10410.127250783,"data":"\n"}
+,{"stream_name":"stderr","time":10410.227828396,"data":"\r  /kaggle/temp/ckpt/last.pt   :  76%|███████▌  |  738MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10410.227862407,"data":"\n"}
+,{"stream_name":"stderr","time":10410.228334717,"data":"\r  /kaggle/temp/ckpt/last.pt   :  78%|███████▊  |  763MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  78%|███████▊  |  763MB /  975MB, 54.0MB/s  \n"}
+,{"stream_name":"stderr","time":10410.328843101,"data":"\rNew Data Upload               :  95%|█████████▍|  763MB /  805MB, 54.0MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10410.328872234,"data":"\n"}
+,{"stream_name":"stderr","time":10410.329248427,"data":"\r  /kaggle/temp/ckpt/last.pt   :  82%|████████▏ |  802MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  82%|████████▏ |  802MB /  975MB, 56.9MB/s  \n"}
+,{"stream_name":"stderr","time":10410.429743055,"data":"\rNew Data Upload               : 100%|█████████▉|  802MB /  805MB, 56.9MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10410.429767743,"data":"\n"}
+,{"stream_name":"stderr","time":10410.43016344,"data":"\r  /kaggle/temp/ckpt/last.pt   :  83%|████████▎ |  805MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  83%|████████▎ |  805MB /  975MB, 56.6MB/s  \n"}
+,{"stream_name":"stderr","time":10410.530639722,"data":"\rNew Data Upload               : 100%|█████████▉|  805MB /  805MB, 56.6MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10410.530667549,"data":"\n"}
+,{"stream_name":"stderr","time":10410.631234531,"data":"\r  /kaggle/temp/ckpt/last.pt   :  83%|████████▎ |  805MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10410.631265866,"data":"\n"}
+,{"stream_name":"stderr","time":10410.731760238,"data":"\r  /kaggle/temp/ckpt/last.pt   :  83%|████████▎ |  805MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10410.731790716,"data":"\n"}
+,{"stream_name":"stderr","time":10410.732089861,"data":"\r  /kaggle/temp/ckpt/last.pt   :  84%|████████▍ |  818MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  84%|████████▍ |  818MB /  975MB, 56.3MB/s  \n"}
+,{"stream_name":"stderr","time":10410.832437832,"data":"\rNew Data Upload               :  94%|█████████▍|  818MB /  872MB, 56.3MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10410.832466927,"data":"\n"}
+,{"stream_name":"stderr","time":10410.832776667,"data":"\r  /kaggle/temp/ckpt/last.pt   :  86%|████████▋ |  842MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  86%|████████▋ |  842MB /  975MB, 57.9MB/s  \n"}
+,{"stream_name":"stderr","time":10410.933619188,"data":"\rNew Data Upload               :  97%|█████████▋|  842MB /  872MB, 57.9MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10410.933650673,"data":"\n"}
+,{"stream_name":"stderr","time":10410.933655306,"data":"\r  /kaggle/temp/ckpt/last.pt   :  89%|████████▉ |  868MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  89%|████████▉ |  868MB /  975MB, 59.6MB/s  \n"}
+,{"stream_name":"stderr","time":10411.033944772,"data":"\rNew Data Upload               : 100%|█████████▉|  868MB /  872MB, 59.6MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10411.03398548,"data":"\n"}
+,{"stream_name":"stderr","time":10411.034272123,"data":"\r  /kaggle/temp/ckpt/last.pt   :  89%|████████▉ |  872MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  89%|████████▉ |  872MB /  975MB, 59.4MB/s  \n"}
+,{"stream_name":"stderr","time":10411.134678479,"data":"\rNew Data Upload               :  93%|█████████▎|  872MB /  939MB, 59.4MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10411.134700411,"data":"\n"}
+,{"stream_name":"stderr","time":10411.237289911,"data":"\r  /kaggle/temp/ckpt/last.pt   :  89%|████████▉ |  872MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10411.237312059,"data":"\n"}
+,{"stream_name":"stderr","time":10411.237316754,"data":"\r  /kaggle/temp/ckpt/last.pt   :  92%|█████████▏|  898MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  92%|█████████▏|  898MB /  975MB, 60.6MB/s  \n"}
+,{"stream_name":"stderr","time":10411.337496894,"data":"\rNew Data Upload               :  96%|█████████▌|  898MB /  939MB, 60.6MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10411.337538467,"data":"\n"}
+,{"stream_name":"stderr","time":10411.337891079,"data":"\r  /kaggle/temp/ckpt/last.pt   :  96%|█████████▋|  939MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  96%|█████████▋|  939MB /  975MB, 63.5MB/s  \n"}
+,{"stream_name":"stderr","time":10411.438495689,"data":"\rNew Data Upload               : 100%|█████████▉|  939MB /  939MB, 63.5MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10411.438566596,"data":"\n"}
+,{"stream_name":"stderr","time":10411.438706552,"data":"\r  /kaggle/temp/ckpt/last.pt   :  97%|█████████▋|  943MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  97%|█████████▋|  943MB /  975MB, 63.3MB/s  \n"}
+,{"stream_name":"stderr","time":10411.539069483,"data":"\rNew Data Upload               :  97%|█████████▋|  943MB /  975MB, 63.3MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10411.539091946,"data":"\n"}
+,{"stream_name":"stderr","time":10411.539386656,"data":"\r  /kaggle/temp/ckpt/last.pt   :  98%|█████████▊|  955MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  98%|█████████▊|  955MB /  975MB, 63.8MB/s  \n"}
+,{"stream_name":"stderr","time":10411.639791535,"data":"\rNew Data Upload               :  98%|█████████▊|  955MB /  975MB, 63.8MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10411.63981197,"data":"\n"}
+,{"stream_name":"stderr","time":10411.640032514,"data":"\r  /kaggle/temp/ckpt/last.pt   :  99%|█████████▉|  964MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  99%|█████████▉|  964MB /  975MB, 64.0MB/s  \n"}
+,{"stream_name":"stderr","time":10411.740408024,"data":"\rNew Data Upload               :  99%|█████████▉|  964MB /  975MB, 64.0MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10411.740426405,"data":"\n"}
+,{"stream_name":"stderr","time":10411.740676593,"data":"\r  /kaggle/temp/ckpt/last.pt   : 100%|█████████▉|  972MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      : 100%|█████████▉|  972MB /  975MB, 64.1MB/s  \n"}
+,{"stream_name":"stderr","time":10411.841212401,"data":"\rNew Data Upload               : 100%|█████████▉|  972MB /  975MB, 64.1MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10411.841230504,"data":"\n"}
+,{"stream_name":"stderr","time":10411.841459504,"data":"\r  /kaggle/temp/ckpt/last.pt   : 100%|█████████▉|  975MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 63.8MB/s  \n"}
+,{"stream_name":"stderr","time":10411.941933912,"data":"\rNew Data Upload               : 100%|█████████▉|  975MB /  975MB, 63.8MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10411.941951706,"data":"\n"}
+,{"stream_name":"stderr","time":10412.042425672,"data":"\r  /kaggle/temp/ckpt/last.pt   : 100%|█████████▉|  975MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10412.042439642,"data":"\n"}
+,{"stream_name":"stderr","time":10412.042712107,"data":"\r  /kaggle/temp/ckpt/last.pt   : 100%|█████████▉|  975MB /  975MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 62.8MB/s  \n"}
+,{"stream_name":"stderr","time":10412.14320296,"data":"\rNew Data Upload               : 100%|█████████▉|  975MB /  975MB, 62.8MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10412.143219662,"data":"\n"}
+,{"stream_name":"stderr","time":10412.243664402,"data":"\r  /kaggle/temp/ckpt/last.pt   : 100%|█████████▉|  975MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10412.243684908,"data":"\n"}
+,{"stream_name":"stderr","time":10412.243919148,"data":"\r  /kaggle/temp/ckpt/last.pt   : 100%|██████████|  975MB /  975MB            \u001b[A\u001b[A\rProcessing Files (1 / 1)      : 100%|██████████|  975MB /  975MB, 61.7MB/s  \n"}
+,{"stream_name":"stderr","time":10412.244332919,"data":"\rNew Data Upload               : 100%|██████████|  975MB /  975MB, 61.7MB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10412.244345511,"data":"\n"}
+,{"stream_name":"stderr","time":10412.244350519,"data":"\n"}
+,{"stream_name":"stderr","time":10412.244396501,"data":"\rValidating                    :           |   0%            \u001b[A\u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10412.244402913,"data":"\n"}
+,{"stream_name":"stderr","time":10412.244406968,"data":"\n"}
+,{"stream_name":"stderr","time":10412.344908519,"data":"\rValidating                    :           |   0%            \u001b[A\u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10412.344925601,"data":"\n"}
+,{"stream_name":"stderr","time":10412.344938914,"data":"\r  /kaggle/temp/ckpt/last.pt   : 100%|██████████|  975MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10412.344943665,"data":"\n"}
+,{"stream_name":"stderr","time":10412.344946997,"data":"\n"}
+,{"stream_name":"stderr","time":10412.445395765,"data":"\rValidating                    :           |   0%            \u001b[A\u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10412.445413731,"data":"\n"}
+,{"stream_name":"stderr","time":10412.44553796,"data":"\r  /kaggle/temp/ckpt/last.pt   : 100%|██████████|  975MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10412.445546702,"data":"\n"}
+,{"stream_name":"stderr","time":10412.445550881,"data":"\n"}
+,{"stream_name":"stderr","time":10412.509179703,"data":"\rValidating                    :           |   0%            \u001b[A\u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10412.50919731,"data":"\n"}
+,{"stream_name":"stderr","time":10412.509354033,"data":"\r  /kaggle/temp/ckpt/last.pt   : 100%|██████████|  975MB /  975MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10412.50936399,"data":"\n"}
+,{"stream_name":"stderr","time":10412.509368679,"data":"\n"}
+,{"stream_name":"stderr","time":10412.509771418,"data":"\rValidating                    : ██████████| 100%            \u001b[A\u001b[A\u001b[A\rProcessing Files (1 / 1)      : 100%|██████████|  975MB /  975MB, 60.4MB/s  \n"}
+,{"stream_name":"stderr","time":10412.509881503,"data":"\rNew Data Upload               : 100%|██████████|  975MB /  975MB, 60.4MB/s  \n"}
+,{"stream_name":"stderr","time":10412.510057627,"data":"\rValidating                    : ██████████| 100%            \n"}
+,{"stream_name":"stderr","time":10412.51026095,"data":"\r  /kaggle/temp/ckpt/last.pt   : 100%|██████████|  975MB /  975MB            \n"}
+,{"stream_name":"stdout","time":10412.775560974,"data":"رُفع last.pt\n"}
+,{"stream_name":"stdout","time":10413.061984859,"data":"رُفع status.json\n"}
+,{"stream_name":"stderr","time":10413.5380211,"data":"\rProcessing Files (0 / 0)      : |          |  0.00B /  0.00B            \n"}
+,{"stream_name":"stderr","time":10413.695309447,"data":"\rNew Data Upload               : |          |  0.00B /  0.00B            \u001b[A\n"}
+,{"stream_name":"stderr","time":10413.69533893,"data":"\n"}
+,{"stream_name":"stderr","time":10413.695343369,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:   5%|▌         | 23.8MB /  438MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10413.695348302,"data":"\n"}
+,{"stream_name":"stderr","time":10413.795623953,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:   5%|▌         | 23.8MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :   5%|▌         | 23.8MB /  438MB,   ???B/s  \n"}
+,{"stream_name":"stderr","time":10413.795669905,"data":"\n"}
+,{"stream_name":"stderr","time":10413.896305867,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:   9%|▉         | 39.9MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :   9%|▉         | 39.9MB /  438MB,   ???B/s  \n"}
+,{"stream_name":"stderr","time":10413.896332754,"data":"\n"}
+,{"stream_name":"stderr","time":10413.99707974,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:  13%|█▎        | 55.9MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  13%|█▎        | 55.9MB /  438MB,   ???B/s  \n"}
+,{"stream_name":"stderr","time":10413.997107928,"data":"\n"}
+,{"stream_name":"stderr","time":10414.09775367,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:  18%|█▊        | 79.9MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  18%|█▊        | 79.9MB /  438MB, 7.84MB/s  \n"}
+,{"stream_name":"stderr","time":10414.097781875,"data":"\n"}
+,{"stream_name":"stderr","time":10414.198387005,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:  22%|██▏       | 95.9MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  22%|██▏       | 95.9MB /  438MB, 9.34MB/s  \n"}
+,{"stream_name":"stderr","time":10414.198432738,"data":"\n"}
+,{"stream_name":"stderr","time":10414.298871169,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:  25%|██▌       |  112MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  25%|██▌       |  112MB /  438MB, 10.8MB/s  \n"}
+,{"stream_name":"stderr","time":10414.298910713,"data":"\n"}
+,{"stream_name":"stderr","time":10414.3996741,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:  29%|██▉       |  127MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  29%|██▉       |  127MB /  438MB, 12.2MB/s  \n"}
+,{"stream_name":"stderr","time":10414.399706418,"data":"\n"}
+,{"stream_name":"stderr","time":10414.500856579,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:  34%|███▍      |  151MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  34%|███▍      |  151MB /  438MB, 14.4MB/s  \n"}
+,{"stream_name":"stderr","time":10414.500889718,"data":"\n"}
+,{"stream_name":"stderr","time":10414.601158813,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:  38%|███▊      |  166MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  38%|███▊      |  166MB /  438MB, 15.8MB/s  \n"}
+,{"stream_name":"stderr","time":10414.601192022,"data":"\n"}
+,{"stream_name":"stderr","time":10414.702049782,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:  42%|████▏     |  182MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  42%|████▏     |  182MB /  438MB, 17.2MB/s  \n"}
+,{"stream_name":"stderr","time":10414.702082306,"data":"\n"}
+,{"stream_name":"stderr","time":10414.802764554,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:  45%|████▌     |  198MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  45%|████▌     |  198MB /  438MB, 18.5MB/s  \n"}
+,{"stream_name":"stderr","time":10414.802797282,"data":"\n"}
+,{"stream_name":"stderr","time":10414.903479286,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:  49%|████▉     |  214MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  49%|████▉     |  214MB /  438MB, 19.9MB/s  \n"}
+,{"stream_name":"stderr","time":10414.903511779,"data":"\n"}
+,{"stream_name":"stderr","time":10415.004103804,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:  54%|█████▍    |  237MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  54%|█████▍    |  237MB /  438MB, 22.0MB/s  \n"}
+,{"stream_name":"stderr","time":10415.004134022,"data":"\n"}
+,{"stream_name":"stderr","time":10415.104751303,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:  58%|█████▊    |  253MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  58%|█████▊    |  253MB /  438MB, 23.3MB/s  \n"}
+,{"stream_name":"stderr","time":10415.104796358,"data":"\n"}
+,{"stream_name":"stderr","time":10415.205444195,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:  61%|██████▏   |  269MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  61%|██████▏   |  269MB /  438MB, 24.6MB/s  \n"}
+,{"stream_name":"stderr","time":10415.20547495,"data":"\n"}
+,{"stream_name":"stderr","time":10415.306178102,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:  65%|██████▌   |  285MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  65%|██████▌   |  285MB /  438MB, 25.9MB/s  \n"}
+,{"stream_name":"stderr","time":10415.306209958,"data":"\n"}
+,{"stream_name":"stderr","time":10415.406775971,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:  70%|███████   |  308MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  70%|███████   |  308MB /  438MB, 27.8MB/s  \n"}
+,{"stream_name":"stderr","time":10415.406808365,"data":"\n"}
+,{"stream_name":"stderr","time":10415.507410321,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:  74%|███████▍  |  324MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  74%|███████▍  |  324MB /  438MB, 29.1MB/s  \n"}
+,{"stream_name":"stderr","time":10415.507442128,"data":"\n"}
+,{"stream_name":"stderr","time":10415.608167063,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:  78%|███████▊  |  340MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  78%|███████▊  |  340MB /  438MB, 30.3MB/s  \n"}
+,{"stream_name":"stderr","time":10415.608198984,"data":"\n"}
+,{"stream_name":"stderr","time":10415.708933861,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:  81%|████████  |  355MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  81%|████████  |  355MB /  438MB, 31.5MB/s  \n"}
+,{"stream_name":"stderr","time":10415.708990104,"data":"\n"}
+,{"stream_name":"stderr","time":10415.809607039,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:  85%|████████▍ |  371MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  85%|████████▍ |  371MB /  438MB, 32.6MB/s  \n"}
+,{"stream_name":"stderr","time":10415.80963777,"data":"\n"}
+,{"stream_name":"stderr","time":10415.910333577,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:  90%|█████████ |  395MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  90%|█████████ |  395MB /  438MB, 34.6MB/s  \n"}
+,{"stream_name":"stderr","time":10415.910365267,"data":"\n"}
+,{"stream_name":"stderr","time":10416.010687516,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:  94%|█████████▎|  411MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  94%|█████████▎|  411MB /  438MB, 35.7MB/s  \n"}
+,{"stream_name":"stderr","time":10416.01072344,"data":"\n"}
+,{"stream_name":"stderr","time":10416.111296081,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz:  97%|█████████▋|  426MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      :  97%|█████████▋|  426MB /  438MB, 36.9MB/s  \n"}
+,{"stream_name":"stderr","time":10416.111321713,"data":"\n"}
+,{"stream_name":"stderr","time":10416.111584831,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            \u001b[A\u001b[A\rProcessing Files (0 / 1)      : 100%|█████████▉|  438MB /  438MB, 37.6MB/s  \n"}
+,{"stream_name":"stderr","time":10416.21204652,"data":"\rNew Data Upload               : 100%|█████████▉| 5.85MB / 5.85MB,  547kB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10416.21207831,"data":"\n"}
+,{"stream_name":"stderr","time":10416.212327384,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            \u001b[A\u001b[A\rProcessing Files (1 / 1)      : 100%|██████████|  438MB /  438MB, 37.3MB/s  \n"}
+,{"stream_name":"stderr","time":10416.212692506,"data":"\rNew Data Upload               : 100%|██████████| 5.85MB / 5.85MB,  542kB/s  \u001b[A\n"}
+,{"stream_name":"stderr","time":10416.212701998,"data":"\n"}
+,{"stream_name":"stderr","time":10416.212705859,"data":"\n"}
+,{"stream_name":"stderr","time":10416.212793661,"data":"\rValidating                    :           |   0%            \u001b[A\u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10416.212806934,"data":"\n"}
+,{"stream_name":"stderr","time":10416.21281146,"data":"\n"}
+,{"stream_name":"stderr","time":10416.313232339,"data":"\rValidating                    :           |   0%            \u001b[A\u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10416.313255211,"data":"\n"}
+,{"stream_name":"stderr","time":10416.313370933,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10416.313379105,"data":"\n"}
+,{"stream_name":"stderr","time":10416.313382523,"data":"\n"}
+,{"stream_name":"stderr","time":10416.379012488,"data":"\rValidating                    :           |   0%            \u001b[A\u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10416.379027994,"data":"\n"}
+,{"stream_name":"stderr","time":10416.379129785,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            \u001b[A\u001b[A\n"}
+,{"stream_name":"stderr","time":10416.379138112,"data":"\n"}
+,{"stream_name":"stderr","time":10416.379141741,"data":"\n"}
+,{"stream_name":"stderr","time":10416.379486176,"data":"\rValidating                    : ██████████| 100%            \u001b[A\u001b[A\u001b[A\rProcessing Files (1 / 1)      : 100%|██████████|  438MB /  438MB, 36.7MB/s  \n"}
+,{"stream_name":"stderr","time":10416.379612333,"data":"\rNew Data Upload               : 100%|██████████| 5.85MB / 5.85MB,  534kB/s  \n"}
+,{"stream_name":"stderr","time":10416.379717398,"data":"\rValidating                    : ██████████| 100%            \n"}
+,{"stream_name":"stderr","time":10416.379862479,"data":"\r  ...gle/temp/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            \n"}
+,{"stream_name":"stdout","time":10416.701461561,"data":"رُفع nawa_lm.npz\n"}
+,{"stream_name":"stdout","time":10417.071843846,"data":"رُفع nawa_lm.json\n"}
+,{"stream_name":"stdout","time":10417.936925622,"data":"\u003e\u003e بسم الله الرحمن الرحيم — [ [ [ [ [ [ [ [ [ [ % % % يا يا يا يا يا يا يا يا يا يا — [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ [ ( [ [» — [ [ [ [ [ [ [ [\n"}
+,{"stream_name":"stdout","time":10418.573210063,"data":"\u003e\u003e قال رسول الله صلى الله عليه وسلم» — [ []]]]]] قال::::::::::::::::::::::::::::::::::::::::::::\n"}
+,{"stream_name":"stdout","time":10419.219435711,"data":"\u003e\u003e الحمد لله رب العالمين — [].].].].].].].].].].].].].].].].].].].].].].].].].].].].].].].].].].].].].].].].].]..].].].].].]. \".]].].].].].].].\n"}
+,{"stream_name":"stdout","time":10419.86027026,"data":"\u003e\u003e باب في أحكام الصلاة» — [2][2][2][2][2][2][2][2][2][2][2][2][2][2][2\n"}
+,{"stream_name":"stdout","time":10420.484458424,"data":"\u003e\u003e اختلف الفقهاء في في في في في في في في في في — — [«««««««: — [ ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( ( بن ( ( ( ( ( ( ( ( لا\n"}
+,{"stream_name":"stderr","time":10429.92734527,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":10429.927371144,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":10430.12622261,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":10430.126247683,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":10430.878910403,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":10431.772586197,"data":"[NbConvertApp] Writing 277463 bytes to __results__.html\n"}
 
