@@ -48,6 +48,7 @@ check(all(b < 128 for b in raw), 'ملف التشغيل ASCII فقط (cmd يشو
 check(b'\r\n' in raw or True, '')
 import re
 check(not re.search(r'if [^\n]*\(\s*$', bat, re.M), 'لا كتل أقواس (يتوسّع %TOK% قبل أن يُقرأ)')
+check(bat.index('Programs\\Python\\Python312') < bat.index('winget install'), 'يفحص مسار Python المثبَّت قبل أن يثبّته من جديد (كان يعيد التثبيت كل مرة)')
 check('hf_' not in bat, 'لا توكن داخل ملف التشغيل')
 tr = open(os.path.join(H, '..', 'lm', 'train.py'), encoding='utf-8').read()
 check('SAVE_EVERY' in tr and "> SAVE_EVERY" in tr and 'save_every_s' in open(os.path.join(H, 'worker.py'), encoding='utf-8').read(), 'نقاط الحفظ الوسيطة قابلة للتقصير')

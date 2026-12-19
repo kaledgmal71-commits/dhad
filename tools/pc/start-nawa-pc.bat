@@ -7,10 +7,12 @@ cd /d "%H%"
 set "PY="
 py -3 --version >nul 2>nul && set "PY=py -3"
 if not defined PY python --version >nul 2>nul && set "PY=python"
+if not defined PY if exist "%LOCALAPPDATA%\Programs\Python\Python312\python.exe" set PY="%LOCALAPPDATA%\Programs\Python\Python312\python.exe"
+if not defined PY if exist "%ProgramFiles%\Python312\python.exe" set PY="%ProgramFiles%\Python312\python.exe"
 if defined PY goto havepy
 echo Installing Python, please wait...
 winget install -e --id Python.Python.3.12 --accept-source-agreements --accept-package-agreements
-set "PY=%LOCALAPPDATA%\Programs\Python\Python312\python.exe"
+set PY="%LOCALAPPDATA%\Programs\Python\Python312\python.exe"
 :havepy
 if exist "%H%\token.txt" goto havetoken
 echo.
