@@ -13,6 +13,10 @@ GATE_DER = 0.10
 DIA = re.compile('[\u064b-\u0652]'); AR = re.compile('[\u0621-\u064a]')
 os.makedirs(W, exist_ok=True)
 
+def copy_writable(src, dst):
+    """ينسخ المحتوى فقط ويجعل الوجهة قابلة للكتابة: shutil.copy ينقل صلاحية القراءة فقط من ذاكرة HF المؤقتة (٠٤٤٤) فيفشل الحفظ لاحقًا بـPermissionError."""
+    shutil.copyfile(src, dst); os.chmod(dst, 0o644)
+
 def lexicon():
     if os.environ.get('LEXICON'): return os.environ['LEXICON']
     from huggingface_hub import hf_hub_download
@@ -80,7 +84,7 @@ def main():
     got = False
     if api:
         try:
-            for f in ('ckpt.npz', 'ckpt.json'): shutil.copy(hf_hub_download(REPO, f, token=HF, force_download=True), W + '/' + f)
+            for f in ('ckpt.npz', 'ckpt.json'): copy_writable(hf_hub_download(REPO, f, token=HF, force_download=True), W + '/' + f)
             got = True; print('استئناف من نقطة الحفظ في', REPO, flush=True)
         except Exception: print('لا نقطة حفظ سابقة: البدء من أوزان المشكِّل الأصلي', flush=True)
     if not got: base_model.save(pre)

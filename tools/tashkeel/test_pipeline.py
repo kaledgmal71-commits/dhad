@@ -12,4 +12,12 @@ assert r.returncode == 0, 'فشل الخط'
 rep = json.load(open(d + '/res/latest.json'))
 for k in ('heldout_der_noend_base', 'heldout_der_noend_new', 'macro_new', 'forgetting_ref_agreement', 'gate_passed'): assert k in rep, k
 assert 0 <= rep['macro_new'] <= 1 and rep['heldout_der_noend_new'], rep
+# الاستئناف من نقطة حفظ محمَّلة من HF: النسخة المحلية يجب أن تكون قابلة للكتابة (فشل التشغيل الدائم بـPermissionError لأن shutil.copy نقل صلاحية القراءة فقط)
+import ast, shutil
+src = open(here + '/pipeline.py', encoding='utf-8').read()
+assert 'shutil.copy(hf_hub' not in src, 'نسخ نقطة الحفظ بـshutil.copy ينقل صلاحية القراءة فقط'
+fn = [n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == 'copy_writable'][0]
+ns = {'shutil': shutil, 'os': os}; exec(ast.get_source_segment(src, fn), ns)
+ro = d + '/ro.bin'; open(ro, 'wb').write(b'x'); os.chmod(ro, 0o444); ns['copy_writable'](ro, d + '/dst.bin')
+assert os.stat(d + '/dst.bin').st_mode & 0o200, 'الوجهة غير قابلة للكتابة'
 print('نجح'); 
