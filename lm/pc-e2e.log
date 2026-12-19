@@ -1,7 +1,7 @@
 /home/runner/work/dhad/dhad/tools/pc/worker.py:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   line = datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M:%SZ ') + ' '.join(str(x) for x in a)
-2026-12-18 23:45:16Z لا نقطة حفظ سابقة في kaledgmal/nawa-pc-e2e — يبدأ من أوزان البداية
-2026-12-18 23:45:16Z جولة تدريب: preset base mb 1 acc 1 ساعات 0.3
+2026-12-19 05:08:53Z لا نقطة حفظ سابقة في kaledgmal/nawa-pc-e2e — يبدأ من أوزان البداية
+2026-12-19 05:08:53Z جولة تدريب: preset base mb 1 acc 1 ساعات 0.3
 Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
 New Data Upload               : |          |  0.00B /  0.00B            [A
 
@@ -10,184 +10,235 @@
   .../pc-e2e/home/ckpt/last.pt:   0%|          |  551kB /  975MB            [A[AProcessing Files (0 / 1)      :   0%|          |  551kB /  975MB, 54.1kB/s  
 New Data Upload               :   0%|          |  551kB /  134MB, 54.1kB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:   0%|          | 3.31MB /  975MB            [A[AProcessing Files (0 / 1)      :   0%|          | 3.31MB /  975MB,  323kB/s  
-New Data Upload               :   2%|▏         | 3.31MB /  201MB,  323kB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:   0%|          | 1.65MB /  975MB            [A[AProcessing Files (0 / 1)      :   0%|          | 1.65MB /  975MB,  162kB/s  
+New Data Upload               :   1%|          | 1.65MB /  201MB,  162kB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:   1%|          | 9.37MB /  975MB            [A[AProcessing Files (0 / 1)      :   1%|          | 9.37MB /  975MB,  912kB/s  
-New Data Upload               :   5%|▍         | 9.37MB /  201MB,  912kB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:   0%|          | 1.65MB /  975MB            [A[A
 
-  .../pc-e2e/home/ckpt/last.pt:   2%|▏         | 16.5MB /  975MB            [A[AProcessing Files (0 / 1)      :   2%|▏         | 16.5MB /  975MB, 1.60MB/s  
-New Data Upload               :   8%|▊         | 16.5MB /  201MB, 1.60MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:   1%|          | 4.96MB /  975MB            [A[AProcessing Files (0 / 1)      :   1%|          | 4.96MB /  975MB,  480kB/s  
+New Data Upload               :   2%|▏         | 4.96MB /  201MB,  480kB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:   3%|▎         | 28.7MB /  975MB            [A[AProcessing Files (0 / 1)      :   3%|▎         | 28.7MB /  975MB, 2.76MB/s  
-New Data Upload               :  14%|█▍        | 28.7MB /  201MB, 2.76MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:   1%|▏         | 13.2MB /  975MB            [A[AProcessing Files (0 / 1)      :   1%|▏         | 13.2MB /  975MB, 1.28MB/s  
+New Data Upload               :   7%|▋         | 13.2MB /  201MB, 1.28MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:   4%|▍         | 40.2MB /  975MB            [A[AProcessing Files (0 / 1)      :   4%|▍         | 40.2MB /  975MB, 3.86MB/s  
-New Data Upload               :  20%|██        | 40.2MB /  201MB, 3.86MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:   2%|▏         | 20.4MB /  975MB            [A[AProcessing Files (0 / 1)      :   2%|▏         | 20.4MB /  975MB, 1.96MB/s  
+New Data Upload               :  10%|█         | 20.4MB /  201MB, 1.96MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:   5%|▌         | 51.3MB /  975MB            [A[AProcessing Files (0 / 1)      :   5%|▌         | 51.3MB /  975MB, 4.88MB/s  
-New Data Upload               :  25%|██▌       | 51.3MB /  201MB, 4.88MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:   3%|▎         | 27.6MB /  975MB            [A[AProcessing Files (0 / 1)      :   3%|▎         | 27.6MB /  975MB, 2.63MB/s  
+New Data Upload               :  14%|█▎        | 27.6MB /  201MB, 2.63MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:   6%|▋         | 62.3MB /  975MB            [A[AProcessing Files (0 / 1)      :   6%|▋         | 62.3MB /  975MB, 5.90MB/s  
-New Data Upload               :  31%|███       | 62.3MB /  201MB, 5.90MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:   4%|▎         | 34.7MB /  975MB            [A[AProcessing Files (0 / 1)      :   4%|▎         | 34.7MB /  975MB, 3.30MB/s  
+New Data Upload               :  17%|█▋        | 34.7MB /  201MB, 3.30MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:   8%|▊         | 73.3MB /  975MB            [A[AProcessing Files (0 / 1)      :   8%|▊         | 73.3MB /  975MB, 6.90MB/s  
-New Data Upload               :  36%|███▋      | 73.3MB /  201MB, 6.90MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:   5%|▍         | 44.6MB /  975MB            [A[AProcessing Files (0 / 1)      :   5%|▍         | 44.6MB /  975MB, 4.22MB/s  
+New Data Upload               :  22%|██▏       | 44.6MB /  201MB, 4.22MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:   9%|▉         | 86.5MB /  975MB            [A[AProcessing Files (0 / 1)      :   9%|▉         | 86.5MB /  975MB, 8.10MB/s  
-New Data Upload               :  43%|████▎     | 86.5MB /  201MB, 8.10MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:   5%|▌         | 52.9MB /  975MB            [A[AProcessing Files (0 / 1)      :   5%|▌         | 52.9MB /  975MB, 4.97MB/s  
+New Data Upload               :  26%|██▋       | 52.9MB /  201MB, 4.97MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  10%|▉         | 96.5MB /  975MB            [A[AProcessing Files (0 / 1)      :  10%|▉         | 96.5MB /  975MB, 8.97MB/s  
-New Data Upload               :  48%|████▊     | 96.5MB /  201MB, 8.97MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:   6%|▋         | 62.8MB /  975MB            [A[AProcessing Files (0 / 1)      :   6%|▋         | 62.8MB /  975MB, 5.87MB/s  
+New Data Upload               :  31%|███       | 62.8MB /  201MB, 5.87MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  11%|█▏        |  110MB /  975MB            [A[AProcessing Files (0 / 1)      :  11%|█▏        |  110MB /  975MB, 10.2MB/s  
-New Data Upload               :  55%|█████▍    |  110MB /  201MB, 10.2MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:   7%|▋         | 70.0MB /  975MB            [A[AProcessing Files (0 / 1)      :   7%|▋         | 70.0MB /  975MB, 6.49MB/s  
+New Data Upload               :  35%|███▍      | 70.0MB /  201MB, 6.49MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  12%|█▏        |  117MB /  975MB            [A[AProcessing Files (0 / 1)      :  12%|█▏        |  117MB /  975MB, 10.7MB/s  
-New Data Upload               :  58%|█████▊    |  117MB /  201MB, 10.7MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:   8%|▊         | 77.7MB /  975MB            [A[AProcessing Files (0 / 1)      :   8%|▊         | 77.7MB /  975MB, 7.17MB/s  
+New Data Upload               :  39%|███▊      | 77.7MB /  201MB, 7.17MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  13%|█▎        |  128MB /  975MB            [A[AProcessing Files (0 / 1)      :  13%|█▎        |  128MB /  975MB, 11.7MB/s  
-New Data Upload               :  64%|██████▎   |  128MB /  201MB, 11.7MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:   9%|▉         | 87.6MB /  975MB            [A[AProcessing Files (0 / 1)      :   9%|▉         | 87.6MB /  975MB, 8.04MB/s  
+New Data Upload               :  44%|████▎     | 87.6MB /  201MB, 8.04MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  15%|█▍        |  142MB /  975MB            [A[AProcessing Files (0 / 1)      :  15%|█▍        |  142MB /  975MB, 12.9MB/s  
-New Data Upload               :  53%|█████▎    |  142MB /  268MB, 12.9MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  10%|▉         | 94.3MB /  975MB            [A[AProcessing Files (0 / 1)      :  10%|▉         | 94.3MB /  975MB, 8.59MB/s  
+New Data Upload               :  47%|████▋     | 94.3MB /  201MB, 8.59MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  16%|█▌        |  156MB /  975MB            [A[AProcessing Files (0 / 1)      :  16%|█▌        |  156MB /  975MB, 14.1MB/s  
-New Data Upload               :  58%|█████▊    |  156MB /  268MB, 14.1MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  11%|█         |  105MB /  975MB            [A[AProcessing Files (0 / 1)      :  11%|█         |  105MB /  975MB, 9.48MB/s  
+New Data Upload               :  52%|█████▏    |  105MB /  201MB, 9.48MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  17%|█▋        |  162MB /  975MB            [A[AProcessing Files (0 / 1)      :  17%|█▋        |  162MB /  975MB, 14.5MB/s  
-New Data Upload               :  60%|██████    |  162MB /  268MB, 14.5MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  11%|█         |  108MB /  975MB            [A[AProcessing Files (0 / 1)      :  11%|█         |  108MB /  975MB, 9.70MB/s  
+New Data Upload               :  54%|█████▎    |  108MB /  201MB, 9.70MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  17%|█▋        |  170MB /  975MB            [A[AProcessing Files (0 / 1)      :  17%|█▋        |  170MB /  975MB, 15.1MB/s  
-New Data Upload               :  63%|██████▎   |  170MB /  268MB, 15.1MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  12%|█▏        |  116MB /  975MB            [A[AProcessing Files (0 / 1)      :  12%|█▏        |  116MB /  975MB, 10.3MB/s  
+New Data Upload               :  57%|█████▋    |  116MB /  201MB, 10.3MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  18%|█▊        |  178MB /  975MB            [A[AProcessing Files (0 / 1)      :  18%|█▊        |  178MB /  975MB, 15.7MB/s  
-New Data Upload               :  66%|██████▋   |  178MB /  268MB, 15.7MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  13%|█▎        |  123MB /  975MB            [A[AProcessing Files (0 / 1)      :  13%|█▎        |  123MB /  975MB, 11.0MB/s  
+New Data Upload               :  46%|████▌     |  123MB /  268MB, 11.0MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  19%|█▉        |  189MB /  975MB            [A[AProcessing Files (0 / 1)      :  19%|█▉        |  189MB /  975MB, 16.7MB/s  
-New Data Upload               :  56%|█████▋    |  189MB /  335MB, 16.7MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  14%|█▎        |  132MB /  975MB            [A[AProcessing Files (0 / 1)      :  14%|█▎        |  132MB /  975MB, 11.7MB/s  
+New Data Upload               :  49%|████▉     |  132MB /  268MB, 11.7MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  21%|██        |  203MB /  975MB            [A[AProcessing Files (0 / 1)      :  21%|██        |  203MB /  975MB, 17.7MB/s  
-New Data Upload               :  60%|██████    |  203MB /  335MB, 17.7MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  14%|█▍        |  140MB /  975MB            [A[AProcessing Files (0 / 1)      :  14%|█▍        |  140MB /  975MB, 12.3MB/s  
+New Data Upload               :  52%|█████▏    |  140MB /  268MB, 12.3MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  22%|██▏       |  217MB /  975MB            [A[AProcessing Files (0 / 1)      :  22%|██▏       |  217MB /  975MB, 18.9MB/s  
-New Data Upload               :  65%|██████▍   |  217MB /  335MB, 18.9MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  15%|█▌        |  149MB /  975MB            [A[AProcessing Files (0 / 1)      :  15%|█▌        |  149MB /  975MB, 13.0MB/s  
+New Data Upload               :  56%|█████▌    |  149MB /  268MB, 13.0MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  24%|██▎       |  230MB /  975MB            [A[AProcessing Files (0 / 1)      :  24%|██▎       |  230MB /  975MB, 19.9MB/s  
-New Data Upload               :  57%|█████▋    |  230MB /  402MB, 19.9MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  16%|█▌        |  158MB /  975MB            [A[AProcessing Files (0 / 1)      :  16%|█▌        |  158MB /  975MB, 13.7MB/s  
+New Data Upload               :  59%|█████▉    |  158MB /  268MB, 13.7MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  25%|██▌       |  244MB /  975MB            [A[AProcessing Files (0 / 1)      :  25%|██▌       |  244MB /  975MB, 21.0MB/s  
-New Data Upload               :  61%|██████    |  244MB /  402MB, 21.0MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  17%|█▋        |  168MB /  975MB            [A[AProcessing Files (0 / 1)      :  17%|█▋        |  168MB /  975MB, 14.5MB/s  
+New Data Upload               :  50%|█████     |  168MB /  335MB, 14.5MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  27%|██▋       |  259MB /  975MB            [A[AProcessing Files (0 / 1)      :  27%|██▋       |  259MB /  975MB, 22.2MB/s  
-New Data Upload               :  64%|██████▍   |  259MB /  402MB, 22.2MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  18%|█▊        |  178MB /  975MB            [A[AProcessing Files (0 / 1)      :  18%|█▊        |  178MB /  975MB, 15.3MB/s  
+New Data Upload               :  53%|█████▎    |  178MB /  335MB, 15.3MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  28%|██▊       |  276MB /  975MB            [A[AProcessing Files (0 / 1)      :  28%|██▊       |  276MB /  975MB, 23.6MB/s  
-New Data Upload               :  59%|█████▉    |  276MB /  469MB, 23.6MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  19%|█▉        |  184MB /  975MB            [A[AProcessing Files (0 / 1)      :  19%|█▉        |  184MB /  975MB, 15.7MB/s  
+New Data Upload               :  55%|█████▍    |  184MB /  335MB, 15.7MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  30%|███       |  293MB /  975MB            [A[AProcessing Files (0 / 1)      :  30%|███       |  293MB /  975MB, 25.0MB/s  
-New Data Upload               :  55%|█████▍    |  293MB /  536MB, 25.0MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  20%|██        |  199MB /  975MB            [A[AProcessing Files (0 / 1)      :  20%|██        |  199MB /  975MB, 16.9MB/s  
+New Data Upload               :  49%|████▉     |  199MB /  402MB, 16.9MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  32%|███▏      |  315MB /  975MB            [A[AProcessing Files (0 / 1)      :  32%|███▏      |  315MB /  975MB, 26.7MB/s  
-New Data Upload               :  59%|█████▊    |  315MB /  536MB, 26.7MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  22%|██▏       |  213MB /  975MB            [A[AProcessing Files (0 / 1)      :  22%|██▏       |  213MB /  975MB, 18.0MB/s  
+New Data Upload               :  53%|█████▎    |  213MB /  402MB, 18.0MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  35%|███▍      |  337MB /  975MB            [A[AProcessing Files (0 / 1)      :  35%|███▍      |  337MB /  975MB, 28.5MB/s  
-New Data Upload               :  63%|██████▎   |  337MB /  536MB, 28.5MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  23%|██▎       |  224MB /  975MB            [A[AProcessing Files (0 / 1)      :  23%|██▎       |  224MB /  975MB, 18.9MB/s  
+New Data Upload               :  56%|█████▌    |  224MB /  402MB, 18.9MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  36%|███▌      |  352MB /  975MB            [A[AProcessing Files (0 / 1)      :  36%|███▌      |  352MB /  975MB, 29.6MB/s  
-New Data Upload               :  66%|██████▌   |  352MB /  536MB, 29.6MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  24%|██▍       |  233MB /  975MB            [A[AProcessing Files (0 / 1)      :  24%|██▍       |  233MB /  975MB, 19.5MB/s  
+New Data Upload               :  50%|████▉     |  233MB /  469MB, 19.5MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  38%|███▊      |  369MB /  975MB            [A[AProcessing Files (0 / 1)      :  38%|███▊      |  369MB /  975MB, 30.8MB/s  
-New Data Upload               :  61%|██████    |  369MB /  604MB, 30.8MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  25%|██▍       |  242MB /  975MB            [A[AProcessing Files (0 / 1)      :  25%|██▍       |  242MB /  975MB, 20.2MB/s  
+New Data Upload               :  51%|█████▏    |  242MB /  469MB, 20.2MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  40%|███▉      |  387MB /  975MB            [A[AProcessing Files (0 / 1)      :  40%|███▉      |  387MB /  975MB, 32.3MB/s  
-New Data Upload               :  64%|██████▍   |  387MB /  604MB, 32.3MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  26%|██▌       |  254MB /  975MB            [A[AProcessing Files (0 / 1)      :  26%|██▌       |  254MB /  975MB, 21.1MB/s  
+New Data Upload               :  54%|█████▍    |  254MB /  469MB, 21.1MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  42%|████▏     |  412MB /  975MB            [A[AProcessing Files (0 / 1)      :  42%|████▏     |  412MB /  975MB, 34.2MB/s  
-New Data Upload               :  61%|██████▏   |  412MB /  671MB, 34.2MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  27%|██▋       |  264MB /  975MB            [A[AProcessing Files (0 / 1)      :  27%|██▋       |  264MB /  975MB, 21.8MB/s  
+New Data Upload               :  56%|█████▋    |  264MB /  469MB, 21.8MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  45%|████▍     |  437MB /  975MB            [A[AProcessing Files (0 / 1)      :  45%|████▍     |  437MB /  975MB, 36.1MB/s  
-New Data Upload               :  65%|██████▌   |  437MB /  671MB, 36.1MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  29%|██▉       |  282MB /  975MB            [A[AProcessing Files (0 / 1)      :  29%|██▉       |  282MB /  975MB, 23.2MB/s  
+New Data Upload               :  60%|██████    |  282MB /  469MB, 23.2MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  48%|████▊     |  468MB /  975MB            [A[AProcessing Files (0 / 1)      :  48%|████▊     |  468MB /  975MB, 38.6MB/s  
-New Data Upload               :  70%|██████▉   |  468MB /  671MB, 38.6MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  31%|███       |  299MB /  975MB            [A[AProcessing Files (0 / 1)      :  31%|███       |  299MB /  975MB, 24.6MB/s  
+New Data Upload               :  56%|█████▌    |  299MB /  536MB, 24.6MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  51%|█████     |  496MB /  975MB            [A[AProcessing Files (0 / 1)      :  51%|█████     |  496MB /  975MB, 40.7MB/s  
-New Data Upload               :  67%|██████▋   |  496MB /  738MB, 40.7MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  33%|███▎      |  318MB /  975MB            [A[AProcessing Files (0 / 1)      :  33%|███▎      |  318MB /  975MB, 26.0MB/s  
+New Data Upload               :  59%|█████▉    |  318MB /  536MB, 26.0MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  54%|█████▍    |  526MB /  975MB            [A[AProcessing Files (0 / 1)      :  54%|█████▍    |  526MB /  975MB, 43.1MB/s  
-New Data Upload               :  71%|███████▏  |  526MB /  738MB, 43.1MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  35%|███▍      |  337MB /  975MB            [A[AProcessing Files (0 / 1)      :  35%|███▍      |  337MB /  975MB, 27.6MB/s  
+New Data Upload               :  56%|█████▌    |  337MB /  604MB, 27.6MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  57%|█████▋    |  560MB /  975MB            [A[AProcessing Files (0 / 1)      :  57%|█████▋    |  560MB /  975MB, 45.8MB/s  
-New Data Upload               :  76%|███████▌  |  560MB /  738MB, 45.8MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  36%|███▋      |  355MB /  975MB            [A[AProcessing Files (0 / 1)      :  36%|███▋      |  355MB /  975MB, 28.9MB/s  
+New Data Upload               :  59%|█████▉    |  355MB /  604MB, 28.9MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  61%|██████▏   |  597MB /  975MB            [A[AProcessing Files (0 / 1)      :  61%|██████▏   |  597MB /  975MB, 48.7MB/s  
-New Data Upload               :  74%|███████▍  |  597MB /  805MB, 48.7MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  39%|███▊      |  378MB /  975MB            [A[AProcessing Files (0 / 1)      :  39%|███▊      |  378MB /  975MB, 30.7MB/s  
+New Data Upload               :  63%|██████▎   |  378MB /  604MB, 30.7MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  64%|██████▍   |  626MB /  975MB            [A[AProcessing Files (0 / 1)      :  64%|██████▍   |  626MB /  975MB, 50.8MB/s  
-New Data Upload               :  78%|███████▊  |  626MB /  805MB, 50.8MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  41%|████      |  399MB /  975MB            [A[AProcessing Files (0 / 1)      :  41%|████      |  399MB /  975MB, 32.3MB/s  
+New Data Upload               :  60%|█████▉    |  399MB /  671MB, 32.3MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  67%|██████▋   |  655MB /  975MB            [A[AProcessing Files (0 / 1)      :  67%|██████▋   |  655MB /  975MB, 52.9MB/s  
-New Data Upload               :  75%|███████▌  |  655MB /  872MB, 52.9MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  44%|████▎     |  424MB /  975MB            [A[AProcessing Files (0 / 1)      :  44%|████▎     |  424MB /  975MB, 34.3MB/s  
+New Data Upload               :  63%|██████▎   |  424MB /  671MB, 34.3MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  70%|███████   |  682MB /  975MB            [A[AProcessing Files (0 / 1)      :  70%|███████   |  682MB /  975MB, 54.9MB/s  
-New Data Upload               :  73%|███████▎  |  682MB /  939MB, 54.9MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  46%|████▋     |  452MB /  975MB            [A[AProcessing Files (0 / 1)      :  46%|████▋     |  452MB /  975MB, 36.4MB/s  
+New Data Upload               :  61%|██████▏   |  452MB /  738MB, 36.4MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  74%|███████▍  |  719MB /  975MB            [A[AProcessing Files (0 / 1)      :  74%|███████▍  |  719MB /  975MB, 57.7MB/s  
-New Data Upload               :  77%|███████▋  |  719MB /  939MB, 57.7MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  50%|████▉     |  483MB /  975MB            [A[AProcessing Files (0 / 1)      :  50%|████▉     |  483MB /  975MB, 38.9MB/s  
+New Data Upload               :  66%|██████▌   |  483MB /  738MB, 38.9MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  77%|███████▋  |  750MB /  975MB            [A[AProcessing Files (0 / 1)      :  77%|███████▋  |  750MB /  975MB, 59.9MB/s  
-New Data Upload               :  80%|███████▉  |  750MB /  939MB, 59.9MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  53%|█████▎    |  513MB /  975MB            [A[AProcessing Files (0 / 1)      :  53%|█████▎    |  513MB /  975MB, 41.2MB/s  
+New Data Upload               :  70%|██████▉   |  513MB /  738MB, 41.2MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  80%|████████  |  782MB /  975MB            [A[AProcessing Files (0 / 1)      :  80%|████████  |  782MB /  975MB, 62.2MB/s  
-New Data Upload               :  83%|████████▎ |  782MB /  939MB, 62.2MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  56%|█████▌    |  542MB /  975MB            [A[AProcessing Files (0 / 1)      :  56%|█████▌    |  542MB /  975MB, 43.4MB/s  
+New Data Upload               :  73%|███████▎  |  542MB /  738MB, 43.4MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  83%|████████▎ |  813MB /  975MB            [A[AProcessing Files (0 / 1)      :  83%|████████▎ |  813MB /  975MB, 64.4MB/s  
-New Data Upload               :  87%|████████▋ |  813MB /  939MB, 64.4MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  59%|█████▊    |  572MB /  975MB            [A[AProcessing Files (0 / 1)      :  59%|█████▊    |  572MB /  975MB, 45.6MB/s  
+New Data Upload               :  71%|███████   |  572MB /  805MB, 45.6MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  85%|████████▌ |  831MB /  975MB            [A[AProcessing Files (0 / 1)      :  85%|████████▌ |  831MB /  975MB, 65.4MB/s  
-New Data Upload               :  85%|████████▌ |  831MB /  975MB, 65.4MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  61%|██████    |  595MB /  975MB            [A[AProcessing Files (0 / 1)      :  61%|██████    |  595MB /  975MB, 47.2MB/s  
+New Data Upload               :  74%|███████▍  |  595MB /  805MB, 47.2MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  88%|████████▊ |  858MB /  975MB            [A[AProcessing Files (0 / 1)      :  88%|████████▊ |  858MB /  975MB, 67.1MB/s  
-New Data Upload               :  88%|████████▊ |  858MB /  975MB, 67.1MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  63%|██████▎   |  611MB /  975MB            [A[AProcessing Files (0 / 1)      :  63%|██████▎   |  611MB /  975MB, 48.2MB/s  
+New Data Upload               :  76%|███████▌  |  611MB /  805MB, 48.2MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  91%|█████████▏|  891MB /  975MB            [A[AProcessing Files (0 / 1)      :  91%|█████████▏|  891MB /  975MB, 69.4MB/s  
-New Data Upload               :  91%|█████████▏|  891MB /  975MB, 69.4MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  64%|██████▍   |  625MB /  975MB            [A[AProcessing Files (0 / 1)      :  64%|██████▍   |  625MB /  975MB, 49.0MB/s  
+New Data Upload               :  78%|███████▊  |  625MB /  805MB, 49.0MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  94%|█████████▍|  915MB /  975MB            [A[AProcessing Files (0 / 1)      :  94%|█████████▍|  915MB /  975MB, 71.0MB/s  
-New Data Upload               :  94%|█████████▍|  915MB /  975MB, 71.0MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  66%|██████▌   |  644MB /  975MB            [A[AProcessing Files (0 / 1)      :  66%|██████▌   |  644MB /  975MB, 50.2MB/s  
+New Data Upload               :  80%|████████  |  644MB /  805MB, 50.2MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  96%|█████████▌|  932MB /  975MB            [A[AProcessing Files (0 / 1)      :  96%|█████████▌|  932MB /  975MB, 71.8MB/s  
-New Data Upload               :  96%|█████████▌|  932MB /  975MB, 71.8MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  69%|██████▊   |  669MB /  975MB            [A[AProcessing Files (0 / 1)      :  69%|██████▊   |  669MB /  975MB, 52.0MB/s  
+New Data Upload               :  77%|███████▋  |  669MB /  872MB, 52.0MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  97%|█████████▋|  944MB /  975MB            [A[AProcessing Files (0 / 1)      :  97%|█████████▋|  944MB /  975MB, 72.2MB/s  
-New Data Upload               :  97%|█████████▋|  944MB /  975MB, 72.2MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  71%|███████   |  688MB /  975MB            [A[AProcessing Files (0 / 1)      :  71%|███████   |  688MB /  975MB, 53.2MB/s  
+New Data Upload               :  79%|███████▉  |  688MB /  872MB, 53.2MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  98%|█████████▊|  951MB /  975MB            [A[AProcessing Files (0 / 1)      :  98%|█████████▊|  951MB /  975MB, 72.2MB/s  
-New Data Upload               :  98%|█████████▊|  951MB /  975MB, 72.2MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  73%|███████▎  |  710MB /  975MB            [A[AProcessing Files (0 / 1)      :  73%|███████▎  |  710MB /  975MB, 54.7MB/s  
+New Data Upload               :  76%|███████▌  |  710MB /  939MB, 54.7MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  98%|█████████▊|  958MB /  975MB            [A[AProcessing Files (0 / 1)      :  98%|█████████▊|  958MB /  975MB, 72.2MB/s  
-New Data Upload               :  98%|█████████▊|  958MB /  975MB, 72.2MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  75%|███████▌  |  735MB /  975MB            [A[AProcessing Files (0 / 1)      :  75%|███████▌  |  735MB /  975MB, 56.3MB/s  
+New Data Upload               :  78%|███████▊  |  735MB /  939MB, 56.3MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt:  99%|█████████▉|  964MB /  975MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▉|  964MB /  975MB, 72.1MB/s  
-New Data Upload               :  99%|█████████▉|  964MB /  975MB, 72.1MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  78%|███████▊  |  760MB /  975MB            [A[AProcessing Files (0 / 1)      :  78%|███████▊  |  760MB /  975MB, 58.0MB/s  
+New Data Upload               :  78%|███████▊  |  760MB /  975MB, 58.0MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  971MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  971MB /  975MB, 72.1MB/s  
-New Data Upload               : 100%|█████████▉|  971MB /  975MB, 72.1MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  81%|████████▏ |  794MB /  975MB            [A[AProcessing Files (0 / 1)      :  81%|████████▏ |  794MB /  975MB, 60.5MB/s  
+New Data Upload               :  81%|████████▏ |  794MB /  975MB, 60.5MB/s  [A
 
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 71.8MB/s  
-New Data Upload               : 100%|█████████▉|  975MB /  975MB, 71.8MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt:  84%|████████▎ |  816MB /  975MB            [A[AProcessing Files (0 / 1)      :  84%|████████▎ |  816MB /  975MB, 61.8MB/s  
+New Data Upload               :  84%|████████▎ |  816MB /  975MB, 61.8MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  86%|████████▌ |  836MB /  975MB            [A[AProcessing Files (0 / 1)      :  86%|████████▌ |  836MB /  975MB, 63.0MB/s  
+New Data Upload               :  86%|████████▌ |  836MB /  975MB, 63.0MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  88%|████████▊ |  858MB /  975MB            [A[AProcessing Files (0 / 1)      :  88%|████████▊ |  858MB /  975MB, 64.4MB/s  
+New Data Upload               :  88%|████████▊ |  858MB /  975MB, 64.4MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  90%|████████▉ |  875MB /  975MB            [A[AProcessing Files (0 / 1)      :  90%|████████▉ |  875MB /  975MB, 65.3MB/s  
+New Data Upload               :  90%|████████▉ |  875MB /  975MB, 65.3MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  91%|█████████▏|  891MB /  975MB            [A[AProcessing Files (0 / 1)      :  91%|█████████▏|  891MB /  975MB, 66.1MB/s  
+New Data Upload               :  91%|█████████▏|  891MB /  975MB, 66.1MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  92%|█████████▏|  901MB /  975MB            [A[AProcessing Files (0 / 1)      :  92%|█████████▏|  901MB /  975MB, 66.4MB/s  
+New Data Upload               :  92%|█████████▏|  901MB /  975MB, 66.4MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  94%|█████████▍|  916MB /  975MB            [A[AProcessing Files (0 / 1)      :  94%|█████████▍|  916MB /  975MB, 67.0MB/s  
+New Data Upload               :  94%|█████████▍|  916MB /  975MB, 67.0MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  95%|█████████▍|  924MB /  975MB            [A[AProcessing Files (0 / 1)      :  95%|█████████▍|  924MB /  975MB, 67.2MB/s  
+New Data Upload               :  95%|█████████▍|  924MB /  975MB, 67.2MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  95%|█████████▌|  930MB /  975MB            [A[AProcessing Files (0 / 1)      :  95%|█████████▌|  930MB /  975MB, 67.2MB/s  
+New Data Upload               :  95%|█████████▌|  930MB /  975MB, 67.2MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  96%|█████████▋|  939MB /  975MB            [A[AProcessing Files (0 / 1)      :  96%|█████████▋|  939MB /  975MB, 67.3MB/s  
+New Data Upload               :  96%|█████████▋|  939MB /  975MB, 67.3MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  97%|█████████▋|  946MB /  975MB            [A[AProcessing Files (0 / 1)      :  97%|█████████▋|  946MB /  975MB, 67.3MB/s  
+New Data Upload               :  97%|█████████▋|  946MB /  975MB, 67.3MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  98%|█████████▊|  952MB /  975MB            [A[AProcessing Files (0 / 1)      :  98%|█████████▊|  952MB /  975MB, 67.3MB/s  
+New Data Upload               :  98%|█████████▊|  952MB /  975MB, 67.3MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  99%|█████████▊|  962MB /  975MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▊|  962MB /  975MB, 67.5MB/s  
+New Data Upload               :  99%|█████████▊|  962MB /  975MB, 67.5MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  99%|█████████▉|  965MB /  975MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▉|  965MB /  975MB, 67.2MB/s  
+New Data Upload               :  99%|█████████▉|  965MB /  975MB, 67.2MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  99%|█████████▉|  967MB /  975MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▉|  967MB /  975MB, 66.8MB/s  
+New Data Upload               :  99%|█████████▉|  967MB /  975MB, 66.8MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  99%|█████████▉|  970MB /  975MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▉|  970MB /  975MB, 66.5MB/s  
+New Data Upload               :  99%|█████████▉|  970MB /  975MB, 66.5MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  973MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  973MB /  975MB, 66.2MB/s  
+New Data Upload               : 100%|█████████▉|  973MB /  975MB, 66.2MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  974MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  974MB /  975MB, 65.7MB/s  
+New Data Upload               : 100%|█████████▉|  974MB /  975MB, 65.7MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 65.2MB/s  
+New Data Upload               : 100%|█████████▉|  975MB /  975MB, 65.2MB/s  [A
 
   .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
 
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 70.5MB/s  
-New Data Upload               : 100%|█████████▉|  975MB /  975MB, 70.5MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
 
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 69.9MB/s  
-New Data Upload               : 100%|█████████▉|  975MB /  975MB, 69.9MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
 
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 69.3MB/s  
-New Data Upload               : 100%|█████████▉|  975MB /  975MB, 69.3MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 63.1MB/s  
+New Data Upload               : 100%|█████████▉|  975MB /  975MB, 63.1MB/s  [A
 
   .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
 
@@ -199,8 +250,8 @@
 
   .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
 
-  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            [A[AProcessing Files (1 / 1)      : 100%|██████████|  975MB /  975MB, 65.8MB/s  
-New Data Upload               : 100%|██████████|  975MB /  975MB, 65.8MB/s  [A
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            [A[AProcessing Files (1 / 1)      : 100%|██████████|  975MB /  975MB, 60.0MB/s  
+New Data Upload               : 100%|██████████|  975MB /  975MB, 60.0MB/s  [A
 
 
 Validating                    :           |   0%            [A[A[A
@@ -221,41 +272,41 @@
   .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            [A[A
 
 
-Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████|  975MB /  975MB, 64.4MB/s  
-New Data Upload               : 100%|██████████|  975MB /  975MB, 64.4MB/s  
+Validating                    : ██████████| 100%            [A[A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████|  975MB /  975MB, 58.4MB/s  
+New Data Upload               : 100%|██████████|  975MB /  975MB, 58.4MB/s  
 Validating                    : ██████████| 100%            
   .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            
-2026-12-18 23:50:03Z رُفع last.pt
+2026-12-19 05:14:51Z رُفع last.pt
 Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
 New Data Upload               : |          |  0.00B /  0.00B            [A
 
-  ...e2e/home/ckpt/nawa_lm.npz:  20%|██        | 87.9MB /  438MB            [A[A
+  ...e2e/home/ckpt/nawa_lm.npz:  18%|█▊        | 79.9MB /  438MB            [A[A
 
-  ...e2e/home/ckpt/nawa_lm.npz:  20%|██        | 87.9MB /  438MB            [A[AProcessing Files (0 / 1)      :  20%|██        | 87.9MB /  438MB,   ???B/s  
+  ...e2e/home/ckpt/nawa_lm.npz:  18%|█▊        | 79.9MB /  438MB            [A[AProcessing Files (0 / 1)      :  18%|█▊        | 79.9MB /  438MB,   ???B/s  
 
   ...e2e/home/ckpt/nawa_lm.npz:  45%|████▌     |  198MB /  438MB            [A[AProcessing Files (0 / 1)      :  45%|████▌     |  198MB /  438MB,   ???B/s  
 
-  ...e2e/home/ckpt/nawa_lm.npz:  68%|██████▊   |  299MB /  438MB            [A[AProcessing Files (0 / 1)      :  68%|██████▊   |  299MB /  438MB, 29.5MB/s  
+  ...e2e/home/ckpt/nawa_lm.npz:  67%|██████▋   |  292MB /  438MB            [A[AProcessing Files (0 / 1)      :  67%|██████▋   |  292MB /  438MB, 28.7MB/s  
 
-  ...e2e/home/ckpt/nawa_lm.npz:  92%|█████████▏|  401MB /  438MB            [A[AProcessing Files (0 / 1)      :  92%|█████████▏|  401MB /  438MB, 39.2MB/s  
+  ...e2e/home/ckpt/nawa_lm.npz:  88%|████████▊ |  386MB /  438MB            [A[AProcessing Files (0 / 1)      :  88%|████████▊ |  386MB /  438MB, 37.7MB/s  
 
   ...e2e/home/ckpt/nawa_lm.npz:  98%|█████████▊|  431MB /  438MB            [A[AProcessing Files (0 / 1)      :  98%|█████████▊|  431MB /  438MB, 41.8MB/s  
 
   ...e2e/home/ckpt/nawa_lm.npz:  98%|█████████▊|  431MB /  438MB            [A[A
 
-  ...e2e/home/ckpt/nawa_lm.npz:  98%|█████████▊|  431MB /  438MB            [A[AProcessing Files (0 / 1)      :  98%|█████████▊|  431MB /  438MB, 41.0MB/s  
-New Data Upload               :   8%|▊         |  556kB / 7.39MB, 54.4kB/s  [A
+  ...e2e/home/ckpt/nawa_lm.npz:  99%|█████████▊|  432MB /  438MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▊|  432MB /  438MB, 41.0MB/s  
+New Data Upload               :   8%|▊         |  556kB / 7.01MB, 54.4kB/s  [A
 
-  ...e2e/home/ckpt/nawa_lm.npz:  98%|█████████▊|  431MB /  438MB            [A[A
+  ...e2e/home/ckpt/nawa_lm.npz:  99%|█████████▉|  434MB /  438MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▉|  434MB /  438MB, 40.9MB/s  
+New Data Upload               :  40%|███▉      | 2.78MB / 7.01MB,  271kB/s  [A
 
-  ...e2e/home/ckpt/nawa_lm.npz:  99%|█████████▉|  436MB /  438MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▉|  436MB /  438MB, 40.6MB/s  
-New Data Upload               :  68%|██████▊   | 5.00MB / 7.39MB,  486kB/s  [A
-
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  437MB /  438MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  437MB /  438MB, 40.4MB/s  
-New Data Upload               :  90%|█████████ | 6.67MB / 7.39MB,  643kB/s  [A
-
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  438MB /  438MB, 40.1MB/s  
-New Data Upload               : 100%|█████████▉| 7.39MB / 7.39MB,  707kB/s  [A
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  438MB /  438MB, 40.9MB/s  
+New Data Upload               : 100%|█████████▉| 7.01MB / 7.01MB,  680kB/s  [A
 
   ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[A
 
@@ -263,8 +314,10 @@
 
   ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[A
 
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            [A[AProcessing Files (1 / 1)      : 100%|██████████|  438MB /  438MB, 38.5MB/s  
-New Data Upload               : 100%|██████████| 7.39MB / 7.39MB,  680kB/s  [A
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            [A[AProcessing Files (1 / 1)      : 100%|██████████|  438MB /  438MB, 38.9MB/s  
+New Data Upload               : 100%|██████████| 7.01MB / 7.01MB,  648kB/s  [A
 
 
 Validating                    :           |   0%            [A[A[A
@@ -273,602 +326,6 @@
 Validating                    :           |   0%            [A[A[A
 
   ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            [A[A
-
-
-Validating                    :           |   0%            [A[A[A
-
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            [A[A
-
-
-Validating                    : ██████████| 100%            [A[A[A
-
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            [A[A
-
-
-Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████|  438MB /  438MB, 37.8MB/s  
-New Data Upload               : 100%|██████████| 7.39MB / 7.39MB,  667kB/s  
-Validating                    : ██████████| 100%            
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            
-2026-12-18 23:50:06Z رُفع nawa_lm.npz
-2026-12-18 23:50:06Z رُفع status.json
-2026-12-18 23:50:07Z رُفع tokenizer.json
-/home/runner/work/dhad/dhad/tools/pc/worker.py:94: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
-  g = gpu(); st = dict(extra, at=datetime.datetime.utcnow().isoformat() + 'Z', gpu=(g[0] if g else None), vram_gb=(round(g[1], 1) if g else None), step=local_step(), host=platform.node()[:20])
-جولة 1 rc 0 خطوة بعدها 3
-/home/runner/work/dhad/dhad/tools/pc/worker.py:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
-  line = datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M:%SZ ') + ' '.join(str(x) for x in a)
-2026-12-18 23:50:11Z جولة تدريب: preset base mb 1 acc 1 ساعات 0.3
-Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
-New Data Upload               : |          |  0.00B /  0.00B            [A
-
-  .../pc-e2e/home/ckpt/last.pt:   0%|          | 1.10MB /  975MB            [A[A
-
-  .../pc-e2e/home/ckpt/last.pt:   0%|          | 1.10MB /  975MB            [A[AProcessing Files (0 / 1)      :   0%|          | 1.10MB /  975MB,  108kB/s  
-New Data Upload               :   1%|          | 1.10MB /  201MB,  108kB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:   1%|          | 5.51MB /  975MB            [A[AProcessing Files (0 / 1)      :   1%|          | 5.51MB /  975MB,  538kB/s  
-New Data Upload               :   3%|▎         | 5.51MB /  201MB,  538kB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:   1%|▏         | 13.8MB /  975MB            [A[AProcessing Files (0 / 1)      :   1%|▏         | 13.8MB /  975MB, 1.34MB/s  
-New Data Upload               :   7%|▋         | 13.8MB /  201MB, 1.34MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:   3%|▎         | 25.9MB /  975MB            [A[AProcessing Files (0 / 1)      :   3%|▎         | 25.9MB /  975MB, 2.51MB/s  
-New Data Upload               :  13%|█▎        | 25.9MB /  201MB, 2.51MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:   5%|▍         | 46.8MB /  975MB            [A[AProcessing Files (0 / 1)      :   5%|▍         | 46.8MB /  975MB, 4.52MB/s  
-New Data Upload               :  23%|██▎       | 46.8MB /  201MB, 4.52MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:   7%|▋         | 65.6MB /  975MB            [A[AProcessing Files (0 / 1)      :   7%|▋         | 65.6MB /  975MB, 6.29MB/s  
-New Data Upload               :  33%|███▎      | 65.6MB /  201MB, 6.29MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:   8%|▊         | 81.0MB /  975MB            [A[AProcessing Files (0 / 1)      :   8%|▊         | 81.0MB /  975MB, 7.71MB/s  
-New Data Upload               :  40%|████      | 81.0MB /  201MB, 7.71MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  11%|█         |  102MB /  975MB            [A[AProcessing Files (0 / 1)      :  11%|█         |  102MB /  975MB, 9.71MB/s  
-New Data Upload               :  51%|█████     |  102MB /  201MB, 9.71MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  12%|█▏        |  119MB /  975MB            [A[AProcessing Files (0 / 1)      :  12%|█▏        |  119MB /  975MB, 11.2MB/s  
-New Data Upload               :  59%|█████▉    |  119MB /  201MB, 11.2MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  14%|█▍        |  134MB /  975MB            [A[AProcessing Files (0 / 1)      :  14%|█▍        |  134MB /  975MB, 12.5MB/s  
-New Data Upload               :  67%|██████▋   |  134MB /  201MB, 12.5MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  14%|█▍        |  138MB /  975MB            [A[AProcessing Files (0 / 1)      :  14%|█▍        |  138MB /  975MB, 12.8MB/s  
-New Data Upload               :  69%|██████▊   |  138MB /  201MB, 12.8MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  15%|█▍        |  144MB /  975MB            [A[AProcessing Files (0 / 1)      :  15%|█▍        |  144MB /  975MB, 13.3MB/s  
-New Data Upload               :  54%|█████▎    |  144MB /  268MB, 13.3MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  16%|█▌        |  152MB /  975MB            [A[AProcessing Files (0 / 1)      :  16%|█▌        |  152MB /  975MB, 13.9MB/s  
-New Data Upload               :  57%|█████▋    |  152MB /  268MB, 13.9MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  17%|█▋        |  162MB /  975MB            [A[AProcessing Files (0 / 1)      :  17%|█▋        |  162MB /  975MB, 14.7MB/s  
-New Data Upload               :  60%|██████    |  162MB /  268MB, 14.7MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  17%|█▋        |  169MB /  975MB            [A[AProcessing Files (0 / 1)      :  17%|█▋        |  169MB /  975MB, 15.2MB/s  
-New Data Upload               :  63%|██████▎   |  169MB /  268MB, 15.2MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  19%|█▊        |  182MB /  975MB            [A[AProcessing Files (0 / 1)      :  19%|█▊        |  182MB /  975MB, 16.3MB/s  
-New Data Upload               :  68%|██████▊   |  182MB /  268MB, 16.3MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  20%|██        |  196MB /  975MB            [A[AProcessing Files (0 / 1)      :  20%|██        |  196MB /  975MB, 17.5MB/s  
-New Data Upload               :  58%|█████▊    |  196MB /  335MB, 17.5MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  22%|██▏       |  215MB /  975MB            [A[AProcessing Files (0 / 1)      :  22%|██▏       |  215MB /  975MB, 19.1MB/s  
-New Data Upload               :  64%|██████▍   |  215MB /  335MB, 19.1MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  24%|██▍       |  232MB /  975MB            [A[AProcessing Files (0 / 1)      :  24%|██▍       |  232MB /  975MB, 20.5MB/s  
-New Data Upload               :  69%|██████▉   |  232MB /  335MB, 20.5MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  25%|██▍       |  242MB /  975MB            [A[AProcessing Files (0 / 1)      :  25%|██▍       |  242MB /  975MB, 21.2MB/s  
-New Data Upload               :  72%|███████▏  |  242MB /  335MB, 21.2MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  26%|██▋       |  257MB /  975MB            [A[AProcessing Files (0 / 1)      :  26%|██▋       |  257MB /  975MB, 22.4MB/s  
-New Data Upload               :  64%|██████▍   |  257MB /  402MB, 22.4MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  28%|██▊       |  275MB /  975MB            [A[AProcessing Files (0 / 1)      :  28%|██▊       |  275MB /  975MB, 23.9MB/s  
-New Data Upload               :  68%|██████▊   |  275MB /  402MB, 23.9MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  30%|██▉       |  288MB /  975MB            [A[AProcessing Files (0 / 1)      :  30%|██▉       |  288MB /  975MB, 24.8MB/s  
-New Data Upload               :  61%|██████▏   |  288MB /  470MB, 24.8MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  31%|███▏      |  306MB /  975MB            [A[AProcessing Files (0 / 1)      :  31%|███▏      |  306MB /  975MB, 26.3MB/s  
-New Data Upload               :  65%|██████▌   |  306MB /  470MB, 26.3MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  33%|███▎      |  326MB /  975MB            [A[AProcessing Files (0 / 1)      :  33%|███▎      |  326MB /  975MB, 27.9MB/s  
-New Data Upload               :  61%|██████    |  326MB /  537MB, 27.9MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  36%|███▌      |  348MB /  975MB            [A[AProcessing Files (0 / 1)      :  36%|███▌      |  348MB /  975MB, 29.6MB/s  
-New Data Upload               :  65%|██████▍   |  348MB /  537MB, 29.6MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  38%|███▊      |  372MB /  975MB            [A[AProcessing Files (0 / 1)      :  38%|███▊      |  372MB /  975MB, 31.6MB/s  
-New Data Upload               :  69%|██████▉   |  372MB /  537MB, 31.6MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  41%|████      |  395MB /  975MB            [A[AProcessing Files (0 / 1)      :  41%|████      |  395MB /  975MB, 33.4MB/s  
-New Data Upload               :  65%|██████▌   |  395MB /  604MB, 33.4MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  43%|████▎     |  422MB /  975MB            [A[AProcessing Files (0 / 1)      :  43%|████▎     |  422MB /  975MB, 35.5MB/s  
-New Data Upload               :  70%|██████▉   |  422MB /  604MB, 35.5MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  46%|████▌     |  445MB /  975MB            [A[AProcessing Files (0 / 1)      :  46%|████▌     |  445MB /  975MB, 37.3MB/s  
-New Data Upload               :  66%|██████▋   |  445MB /  671MB, 37.3MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  48%|████▊     |  466MB /  975MB            [A[AProcessing Files (0 / 1)      :  48%|████▊     |  466MB /  975MB, 38.9MB/s  
-New Data Upload               :  69%|██████▉   |  466MB /  671MB, 38.9MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  50%|█████     |  490MB /  975MB            [A[AProcessing Files (0 / 1)      :  50%|█████     |  490MB /  975MB, 40.7MB/s  
-New Data Upload               :  73%|███████▎  |  490MB /  671MB, 40.7MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  54%|█████▎    |  523MB /  975MB            [A[AProcessing Files (0 / 1)      :  54%|█████▎    |  523MB /  975MB, 43.4MB/s  
-New Data Upload               :  78%|███████▊  |  523MB /  671MB, 43.4MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  57%|█████▋    |  551MB /  975MB            [A[AProcessing Files (0 / 1)      :  57%|█████▋    |  551MB /  975MB, 45.5MB/s  
-New Data Upload               :  69%|██████▊   |  551MB /  805MB, 45.5MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  59%|█████▉    |  577MB /  975MB            [A[AProcessing Files (0 / 1)      :  59%|█████▉    |  577MB /  975MB, 47.4MB/s  
-New Data Upload               :  72%|███████▏  |  577MB /  805MB, 47.4MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  62%|██████▏   |  606MB /  975MB            [A[AProcessing Files (0 / 1)      :  62%|██████▏   |  606MB /  975MB, 49.6MB/s  
-New Data Upload               :  75%|███████▌  |  606MB /  805MB, 49.6MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  65%|██████▌   |  634MB /  975MB            [A[AProcessing Files (0 / 1)      :  65%|██████▌   |  634MB /  975MB, 51.7MB/s  
-New Data Upload               :  79%|███████▉  |  634MB /  805MB, 51.7MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  69%|██████▉   |  674MB /  975MB            [A[AProcessing Files (0 / 1)      :  69%|██████▉   |  674MB /  975MB, 54.8MB/s  
-New Data Upload               :  77%|███████▋  |  674MB /  872MB, 54.8MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  73%|███████▎  |  713MB /  975MB            [A[AProcessing Files (0 / 1)      :  73%|███████▎  |  713MB /  975MB, 57.8MB/s  
-New Data Upload               :  76%|███████▌  |  713MB /  939MB, 57.8MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  76%|███████▌  |  739MB /  975MB            [A[AProcessing Files (0 / 1)      :  76%|███████▌  |  739MB /  975MB, 59.6MB/s  
-New Data Upload               :  79%|███████▊  |  739MB /  939MB, 59.6MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  79%|███████▉  |  770MB /  975MB            [A[AProcessing Files (0 / 1)      :  79%|███████▉  |  770MB /  975MB, 61.8MB/s  
-New Data Upload               :  79%|███████▉  |  770MB /  975MB, 61.8MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  83%|████████▎ |  806MB /  975MB            [A[AProcessing Files (0 / 1)      :  83%|████████▎ |  806MB /  975MB, 64.5MB/s  
-New Data Upload               :  83%|████████▎ |  806MB /  975MB, 64.5MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  86%|████████▌ |  838MB /  975MB            [A[AProcessing Files (0 / 1)      :  86%|████████▌ |  838MB /  975MB, 66.7MB/s  
-New Data Upload               :  86%|████████▌ |  838MB /  975MB, 66.7MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  90%|████████▉ |  875MB /  975MB            [A[AProcessing Files (0 / 1)      :  90%|████████▉ |  875MB /  975MB, 69.4MB/s  
-New Data Upload               :  90%|████████▉ |  875MB /  975MB, 69.4MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  93%|█████████▎|  904MB /  975MB            [A[AProcessing Files (0 / 1)      :  93%|█████████▎|  904MB /  975MB, 71.4MB/s  
-New Data Upload               :  93%|█████████▎|  904MB /  975MB, 71.4MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  95%|█████████▌|  928MB /  975MB            [A[AProcessing Files (0 / 1)      :  95%|█████████▌|  928MB /  975MB, 72.8MB/s  
-New Data Upload               :  95%|█████████▌|  928MB /  975MB, 72.8MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  97%|█████████▋|  948MB /  975MB            [A[AProcessing Files (0 / 1)      :  97%|█████████▋|  948MB /  975MB, 73.9MB/s  
-New Data Upload               :  97%|█████████▋|  948MB /  975MB, 73.9MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  98%|█████████▊|  956MB /  975MB            [A[AProcessing Files (0 / 1)      :  98%|█████████▊|  956MB /  975MB, 74.0MB/s  
-New Data Upload               :  98%|█████████▊|  956MB /  975MB, 74.0MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  99%|█████████▉|  963MB /  975MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▉|  963MB /  975MB, 73.9MB/s  
-New Data Upload               :  99%|█████████▉|  963MB /  975MB, 73.9MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  970MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  970MB /  975MB, 73.9MB/s  
-New Data Upload               : 100%|█████████▉|  970MB /  975MB, 73.9MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 73.7MB/s  
-New Data Upload               : 100%|█████████▉|  975MB /  975MB, 73.7MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 71.1MB/s  
-New Data Upload               : 100%|█████████▉|  975MB /  975MB, 71.1MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 69.9MB/s  
-New Data Upload               : 100%|█████████▉|  975MB /  975MB, 69.9MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            [A[AProcessing Files (1 / 1)      : 100%|██████████|  975MB /  975MB, 69.3MB/s  
-New Data Upload               : 100%|██████████|  975MB /  975MB, 69.3MB/s  [A
-
-
-Validating                    :           |   0%            [A[A[A
-
-
-Validating                    :           |   0%            [A[A[A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            [A[A
-
-
-Validating                    :           |   0%            [A[A[A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            [A[A
-
-
-Validating                    : ██████████| 100%            [A[A[A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            [A[A
-
-
-Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████|  975MB /  975MB, 67.9MB/s  
-New Data Upload               : 100%|██████████|  975MB /  975MB, 67.9MB/s  
-Validating                    : ██████████| 100%            
-  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            
-/home/runner/work/dhad/dhad/tools/pc/worker.py:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
-  line = datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M:%SZ ') + ' '.join(str(x) for x in a)
-2026-12-18 23:54:51Z رُفع last.pt
-Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
-New Data Upload               : |          |  0.00B /  0.00B            [A
-
-  ...e2e/home/ckpt/nawa_lm.npz:  13%|█▎        | 55.9MB /  438MB            [A[A
-
-  ...e2e/home/ckpt/nawa_lm.npz:  13%|█▎        | 55.9MB /  438MB            [A[AProcessing Files (0 / 1)      :  13%|█▎        | 55.9MB /  438MB,   ???B/s  
-
-  ...e2e/home/ckpt/nawa_lm.npz:  38%|███▊      |  166MB /  438MB            [A[AProcessing Files (0 / 1)      :  38%|███▊      |  166MB /  438MB,   ???B/s  
-
-  ...e2e/home/ckpt/nawa_lm.npz:  63%|██████▎   |  276MB /  438MB            [A[AProcessing Files (0 / 1)      :  63%|██████▎   |  276MB /  438MB, 27.2MB/s  
-
-  ...e2e/home/ckpt/nawa_lm.npz:  88%|████████▊ |  386MB /  438MB            [A[AProcessing Files (0 / 1)      :  88%|████████▊ |  386MB /  438MB, 37.8MB/s  
-
-  ...e2e/home/ckpt/nawa_lm.npz:  98%|█████████▊|  431MB /  438MB            [A[AProcessing Files (0 / 1)      :  98%|█████████▊|  431MB /  438MB, 41.8MB/s  
-
-  ...e2e/home/ckpt/nawa_lm.npz:  98%|█████████▊|  431MB /  438MB            [A[A
-
-  ...e2e/home/ckpt/nawa_lm.npz:  98%|█████████▊|  432MB /  438MB            [A[AProcessing Files (0 / 1)      :  98%|█████████▊|  432MB /  438MB, 41.1MB/s  
-New Data Upload               :   8%|▊         |  556kB / 7.18MB, 54.4kB/s  [A
-
-  ...e2e/home/ckpt/nawa_lm.npz:  98%|█████████▊|  432MB /  438MB            [A[A
-
-  ...e2e/home/ckpt/nawa_lm.npz:  99%|█████████▉|  435MB /  438MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▉|  435MB /  438MB, 40.6MB/s  
-New Data Upload               :  54%|█████▍    | 3.89MB / 7.18MB,  378kB/s  [A
-
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  438MB /  438MB, 40.5MB/s  
-New Data Upload               : 100%|█████████▉| 7.18MB / 7.18MB,  694kB/s  [A
-
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[A
-
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[A
-
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[A
-
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[A
-
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[A
-
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[A
-
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            [A[AProcessing Files (1 / 1)      : 100%|██████████|  438MB /  438MB, 37.9MB/s  
-New Data Upload               : 100%|██████████| 7.18MB / 7.18MB,  649kB/s  [A
-
-
-Validating                    :           |   0%            [A[A[A
-
-
-Validating                    :           |   0%            [A[A[A
-
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            [A[A
-
-
-Validating                    :           |   0%            [A[A[A
-
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            [A[A
-
-
-Validating                    : ██████████| 100%            [A[A[A
-
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            [A[A
-
-
-Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████|  438MB /  438MB, 36.9MB/s  
-New Data Upload               : 100%|██████████| 7.18MB / 7.18MB,  633kB/s  
-Validating                    : ██████████| 100%            
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            
-2026-12-18 23:54:53Z رُفع nawa_lm.npz
-2026-12-18 23:54:54Z رُفع status.json
-No files have been modified since last commit. Skipping to prevent empty commit.
-2026-12-18 23:54:54Z رُفع tokenizer.json
-/home/runner/work/dhad/dhad/tools/pc/worker.py:94: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
-  g = gpu(); st = dict(extra, at=datetime.datetime.utcnow().isoformat() + 'Z', gpu=(g[0] if g else None), vram_gb=(round(g[1], 1) if g else None), step=local_step(), host=platform.node()[:20])
-== worker.log
-2026-12-18 23:45:16Z لا نقطة حفظ سابقة في kaledgmal/nawa-pc-e2e — يبدأ من أوزان البداية
-2026-12-18 23:45:16Z جولة تدريب: preset base mb 1 acc 1 ساعات 0.3
-2026-12-18 23:50:03Z رُفع last.pt
-2026-12-18 23:50:06Z رُفع nawa_lm.npz
-2026-12-18 23:50:06Z رُفع status.json
-2026-12-18 23:50:07Z رُفع tokenizer.json
-
-جولة 2 rc 0 خطوة بعدها 6
-== worker.log
-2026-12-18 23:50:06Z رُفع nawa_lm.npz
-2026-12-18 23:50:06Z رُفع status.json
-2026-12-18 23:50:07Z رُفع tokenizer.json
-2026-12-18 23:50:11Z جولة تدريب: preset base mb 1 acc 1 ساعات 0.3
-2026-12-18 23:54:51Z رُفع last.pt
-2026-12-18 23:54:53Z رُفع nawa_lm.npz
-2026-12-18 23:54:54Z رُفع status.json
-2026-12-18 23:54:54Z رُفع tokenizer.json
-
-مُسح القرص المحلي: يجب أن تُستعاد نقطة الحفظ من Hugging Face
-/home/runner/work/dhad/dhad/tools/pc/worker.py:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
-  line = datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M:%SZ ') + ' '.join(str(x) for x in a)
-2026-12-18 23:55:03Z استُعيدت نقطة الحفظ من kaledgmal/nawa-pc-e2e
-2026-12-18 23:55:03Z جولة تدريب: preset base mb 1 acc 1 ساعات 0.3
-Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
-New Data Upload               : |          |  0.00B /  0.00B            [A
-
-  .../pc-e2e/home/ckpt/last.pt:   0%|          |  551kB /  975MB            [A[A
-
-  .../pc-e2e/home/ckpt/last.pt:   0%|          |  551kB /  975MB            [A[AProcessing Files (0 / 1)      :   0%|          |  551kB /  975MB, 54.2kB/s  
-New Data Upload               :   0%|          |  551kB /  201MB, 54.2kB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:   0%|          | 2.20MB /  975MB            [A[AProcessing Files (0 / 1)      :   0%|          | 2.20MB /  975MB,  216kB/s  
-New Data Upload               :   1%|          | 2.20MB /  201MB,  216kB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:   1%|          | 8.81MB /  975MB            [A[AProcessing Files (0 / 1)      :   1%|          | 8.81MB /  975MB,  861kB/s  
-New Data Upload               :   4%|▍         | 8.81MB /  201MB,  861kB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:   2%|▏         | 16.5MB /  975MB            [A[AProcessing Files (0 / 1)      :   2%|▏         | 16.5MB /  975MB, 1.61MB/s  
-New Data Upload               :   8%|▊         | 16.5MB /  201MB, 1.61MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:   3%|▎         | 29.8MB /  975MB            [A[AProcessing Files (0 / 1)      :   3%|▎         | 29.8MB /  975MB, 2.88MB/s  
-New Data Upload               :  15%|█▍        | 29.8MB /  201MB, 2.88MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:   4%|▍         | 41.3MB /  975MB            [A[AProcessing Files (0 / 1)      :   4%|▍         | 41.3MB /  975MB, 3.97MB/s  
-New Data Upload               :  21%|██        | 41.3MB /  201MB, 3.97MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:   6%|▌         | 55.7MB /  975MB            [A[AProcessing Files (0 / 1)      :   6%|▌         | 55.7MB /  975MB, 5.32MB/s  
-New Data Upload               :  28%|██▊       | 55.7MB /  201MB, 5.32MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:   7%|▋         | 66.1MB /  975MB            [A[AProcessing Files (0 / 1)      :   7%|▋         | 66.1MB /  975MB, 6.28MB/s  
-New Data Upload               :  33%|███▎      | 66.1MB /  201MB, 6.28MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:   8%|▊         | 80.5MB /  975MB            [A[AProcessing Files (0 / 1)      :   8%|▊         | 80.5MB /  975MB, 7.60MB/s  
-New Data Upload               :  40%|████      | 80.5MB /  201MB, 7.60MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  10%|▉         | 93.7MB /  975MB            [A[AProcessing Files (0 / 1)      :  10%|▉         | 93.7MB /  975MB, 8.80MB/s  
-New Data Upload               :  47%|████▋     | 93.7MB /  201MB, 8.80MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  11%|█         |  103MB /  975MB            [A[AProcessing Files (0 / 1)      :  11%|█         |  103MB /  975MB, 9.59MB/s  
-New Data Upload               :  51%|█████     |  103MB /  201MB, 9.59MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  12%|█▏        |  112MB /  975MB            [A[AProcessing Files (0 / 1)      :  12%|█▏        |  112MB /  975MB, 10.4MB/s  
-New Data Upload               :  56%|█████▌    |  112MB /  201MB, 10.4MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  13%|█▎        |  126MB /  975MB            [A[AProcessing Files (0 / 1)      :  13%|█▎        |  126MB /  975MB, 11.6MB/s  
-New Data Upload               :  47%|████▋     |  126MB /  268MB, 11.6MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  14%|█▍        |  137MB /  975MB            [A[AProcessing Files (0 / 1)      :  14%|█▍        |  137MB /  975MB, 12.6MB/s  
-New Data Upload               :  51%|█████     |  137MB /  268MB, 12.6MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  15%|█▌        |  149MB /  975MB            [A[AProcessing Files (0 / 1)      :  15%|█▌        |  149MB /  975MB, 13.6MB/s  
-New Data Upload               :  56%|█████▌    |  149MB /  268MB, 13.6MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  17%|█▋        |  164MB /  975MB            [A[AProcessing Files (0 / 1)      :  17%|█▋        |  164MB /  975MB, 14.8MB/s  
-New Data Upload               :  61%|██████    |  164MB /  268MB, 14.8MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  18%|█▊        |  179MB /  975MB            [A[AProcessing Files (0 / 1)      :  18%|█▊        |  179MB /  975MB, 16.1MB/s  
-New Data Upload               :  67%|██████▋   |  179MB /  268MB, 16.1MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  19%|█▉        |  188MB /  975MB            [A[AProcessing Files (0 / 1)      :  19%|█▉        |  188MB /  975MB, 16.8MB/s  
-New Data Upload               :  56%|█████▌    |  188MB /  335MB, 16.8MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  21%|██        |  200MB /  975MB            [A[AProcessing Files (0 / 1)      :  21%|██        |  200MB /  975MB, 17.8MB/s  
-New Data Upload               :  60%|█████▉    |  200MB /  335MB, 17.8MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  21%|██▏       |  208MB /  975MB            [A[AProcessing Files (0 / 1)      :  21%|██▏       |  208MB /  975MB, 18.4MB/s  
-New Data Upload               :  62%|██████▏   |  208MB /  335MB, 18.4MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  23%|██▎       |  223MB /  975MB            [A[AProcessing Files (0 / 1)      :  23%|██▎       |  223MB /  975MB, 19.6MB/s  
-New Data Upload               :  55%|█████▌    |  223MB /  402MB, 19.6MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  25%|██▍       |  243MB /  975MB            [A[AProcessing Files (0 / 1)      :  25%|██▍       |  243MB /  975MB, 21.3MB/s  
-New Data Upload               :  60%|██████    |  243MB /  402MB, 21.3MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  27%|██▋       |  262MB /  975MB            [A[AProcessing Files (0 / 1)      :  27%|██▋       |  262MB /  975MB, 22.8MB/s  
-New Data Upload               :  65%|██████▌   |  262MB /  402MB, 22.8MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  29%|██▉       |  285MB /  975MB            [A[AProcessing Files (0 / 1)      :  29%|██▉       |  285MB /  975MB, 24.7MB/s  
-New Data Upload               :  61%|██████    |  285MB /  469MB, 24.7MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  32%|███▏      |  314MB /  975MB            [A[AProcessing Files (0 / 1)      :  32%|███▏      |  314MB /  975MB, 27.2MB/s  
-New Data Upload               :  67%|██████▋   |  314MB /  469MB, 27.2MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  34%|███▍      |  335MB /  975MB            [A[AProcessing Files (0 / 1)      :  34%|███▍      |  335MB /  975MB, 28.9MB/s  
-New Data Upload               :  71%|███████▏  |  335MB /  469MB, 28.9MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  36%|███▌      |  347MB /  975MB            [A[AProcessing Files (0 / 1)      :  36%|███▌      |  347MB /  975MB, 29.7MB/s  
-New Data Upload               :  74%|███████▍  |  347MB /  469MB, 29.7MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  37%|███▋      |  360MB /  975MB            [A[AProcessing Files (0 / 1)      :  37%|███▋      |  360MB /  975MB, 30.6MB/s  
-New Data Upload               :  77%|███████▋  |  360MB /  469MB, 30.6MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  38%|███▊      |  373MB /  975MB            [A[AProcessing Files (0 / 1)      :  38%|███▊      |  373MB /  975MB, 31.6MB/s  
-New Data Upload               :  70%|██████▉   |  373MB /  536MB, 31.6MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  40%|████      |  393MB /  975MB            [A[AProcessing Files (0 / 1)      :  40%|████      |  393MB /  975MB, 33.1MB/s  
-New Data Upload               :  73%|███████▎  |  393MB /  536MB, 33.1MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  43%|████▎     |  418MB /  975MB            [A[AProcessing Files (0 / 1)      :  43%|████▎     |  418MB /  975MB, 35.0MB/s  
-New Data Upload               :  69%|██████▉   |  418MB /  603MB, 35.0MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  45%|████▌     |  442MB /  975MB            [A[AProcessing Files (0 / 1)      :  45%|████▌     |  442MB /  975MB, 36.9MB/s  
-New Data Upload               :  66%|██████▌   |  442MB /  670MB, 36.9MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  48%|████▊     |  469MB /  975MB            [A[AProcessing Files (0 / 1)      :  48%|████▊     |  469MB /  975MB, 39.0MB/s  
-New Data Upload               :  70%|██████▉   |  469MB /  670MB, 39.0MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  51%|█████     |  494MB /  975MB            [A[AProcessing Files (0 / 1)      :  51%|█████     |  494MB /  975MB, 41.0MB/s  
-New Data Upload               :  74%|███████▎  |  494MB /  670MB, 41.0MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  53%|█████▎    |  517MB /  975MB            [A[AProcessing Files (0 / 1)      :  53%|█████▎    |  517MB /  975MB, 42.6MB/s  
-New Data Upload               :  70%|███████   |  517MB /  737MB, 42.6MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  55%|█████▍    |  536MB /  975MB            [A[AProcessing Files (0 / 1)      :  55%|█████▍    |  536MB /  975MB, 43.9MB/s  
-New Data Upload               :  67%|██████▋   |  536MB /  805MB, 43.9MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  58%|█████▊    |  565MB /  975MB            [A[AProcessing Files (0 / 1)      :  58%|█████▊    |  565MB /  975MB, 46.1MB/s  
-New Data Upload               :  70%|███████   |  565MB /  805MB, 46.1MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  62%|██████▏   |  601MB /  975MB            [A[AProcessing Files (0 / 1)      :  62%|██████▏   |  601MB /  975MB, 49.0MB/s  
-New Data Upload               :  75%|███████▍  |  601MB /  805MB, 49.0MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  66%|██████▌   |  639MB /  975MB            [A[AProcessing Files (0 / 1)      :  66%|██████▌   |  639MB /  975MB, 51.9MB/s  
-New Data Upload               :  73%|███████▎  |  639MB /  872MB, 51.9MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  69%|██████▊   |  670MB /  975MB            [A[AProcessing Files (0 / 1)      :  69%|██████▊   |  670MB /  975MB, 54.3MB/s  
-New Data Upload               :  77%|███████▋  |  670MB /  872MB, 54.3MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  73%|███████▎  |  710MB /  975MB            [A[AProcessing Files (0 / 1)      :  73%|███████▎  |  710MB /  975MB, 57.4MB/s  
-New Data Upload               :  76%|███████▌  |  710MB /  939MB, 57.4MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  77%|███████▋  |  750MB /  975MB            [A[AProcessing Files (0 / 1)      :  77%|███████▋  |  750MB /  975MB, 60.4MB/s  
-New Data Upload               :  80%|███████▉  |  750MB /  939MB, 60.4MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  79%|███████▉  |  770MB /  975MB            [A[AProcessing Files (0 / 1)      :  79%|███████▉  |  770MB /  975MB, 61.7MB/s  
-New Data Upload               :  82%|████████▏ |  770MB /  939MB, 61.7MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  81%|████████  |  789MB /  975MB            [A[AProcessing Files (0 / 1)      :  81%|████████  |  789MB /  975MB, 62.7MB/s  
-New Data Upload               :  84%|████████▍ |  789MB /  939MB, 62.7MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  83%|████████▎ |  811MB /  975MB            [A[AProcessing Files (0 / 1)      :  83%|████████▎ |  811MB /  975MB, 64.2MB/s  
-New Data Upload               :  86%|████████▋ |  811MB /  939MB, 64.2MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  86%|████████▌ |  834MB /  975MB            [A[AProcessing Files (0 / 1)      :  86%|████████▌ |  834MB /  975MB, 65.6MB/s  
-New Data Upload               :  86%|████████▌ |  834MB /  975MB, 65.6MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  89%|████████▉ |  867MB /  975MB            [A[AProcessing Files (0 / 1)      :  89%|████████▉ |  867MB /  975MB, 68.0MB/s  
-New Data Upload               :  89%|████████▉ |  867MB /  975MB, 68.0MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  92%|█████████▏|  896MB /  975MB            [A[AProcessing Files (0 / 1)      :  92%|█████████▏|  896MB /  975MB, 69.9MB/s  
-New Data Upload               :  92%|█████████▏|  896MB /  975MB, 69.9MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  95%|█████████▍|  923MB /  975MB            [A[AProcessing Files (0 / 1)      :  95%|█████████▍|  923MB /  975MB, 71.7MB/s  
-New Data Upload               :  95%|█████████▍|  923MB /  975MB, 71.7MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  96%|█████████▋|  940MB /  975MB            [A[AProcessing Files (0 / 1)      :  96%|█████████▋|  940MB /  975MB, 72.6MB/s  
-New Data Upload               :  96%|█████████▋|  940MB /  975MB, 72.6MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  97%|█████████▋|  949MB /  975MB            [A[AProcessing Files (0 / 1)      :  97%|█████████▋|  949MB /  975MB, 72.7MB/s  
-New Data Upload               :  97%|█████████▋|  949MB /  975MB, 72.7MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  98%|█████████▊|  952MB /  975MB            [A[AProcessing Files (0 / 1)      :  98%|█████████▊|  952MB /  975MB, 72.3MB/s  
-New Data Upload               :  98%|█████████▊|  952MB /  975MB, 72.3MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  98%|█████████▊|  955MB /  975MB            [A[AProcessing Files (0 / 1)      :  98%|█████████▊|  955MB /  975MB, 71.9MB/s  
-New Data Upload               :  98%|█████████▊|  955MB /  975MB, 71.9MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  98%|█████████▊|  958MB /  975MB            [A[AProcessing Files (0 / 1)      :  98%|█████████▊|  958MB /  975MB, 71.6MB/s  
-New Data Upload               :  98%|█████████▊|  958MB /  975MB, 71.6MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  99%|█████████▊|  961MB /  975MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▊|  961MB /  975MB, 71.2MB/s  
-New Data Upload               :  99%|█████████▊|  961MB /  975MB, 71.2MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  99%|█████████▉|  964MB /  975MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▉|  964MB /  975MB, 70.8MB/s  
-New Data Upload               :  99%|█████████▉|  964MB /  975MB, 70.8MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  99%|█████████▉|  967MB /  975MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▉|  967MB /  975MB, 70.5MB/s  
-New Data Upload               :  99%|█████████▉|  967MB /  975MB, 70.5MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt:  99%|█████████▉|  970MB /  975MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▉|  970MB /  975MB, 70.1MB/s  
-New Data Upload               :  99%|█████████▉|  970MB /  975MB, 70.1MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  973MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  973MB /  975MB, 69.8MB/s  
-New Data Upload               : 100%|█████████▉|  973MB /  975MB, 69.8MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 69.3MB/s  
-New Data Upload               : 100%|█████████▉|  975MB /  975MB, 69.3MB/s  [A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            [A[AProcessing Files (1 / 1)      : 100%|██████████|  975MB /  975MB, 63.1MB/s  
-New Data Upload               : 100%|██████████|  975MB /  975MB, 63.1MB/s  [A
-
-
-Validating                    :           |   0%            [A[A[A
-
-
-Validating                    :           |   0%            [A[A[A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            [A[A
-
-
-Validating                    :           |   0%            [A[A[A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            [A[A
-
-
-Validating                    :           |   0%            [A[A[A
-
-  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            [A[A
-
-
-Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████|  975MB /  975MB, 61.5MB/s  
-New Data Upload               : 100%|██████████|  975MB /  975MB, 61.5MB/s  
-Validating                    : ██████████| 100%            
-  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            
-2026-12-18 23:59:44Z رُفع last.pt
-Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
-New Data Upload               : |          |  0.00B /  0.00B            [A
-
-  ...e2e/home/ckpt/nawa_lm.npz:  15%|█▍        | 63.9MB /  438MB            [A[A
-
-  ...e2e/home/ckpt/nawa_lm.npz:  15%|█▍        | 63.9MB /  438MB            [A[AProcessing Files (0 / 1)      :  15%|█▍        | 63.9MB /  438MB,   ???B/s  
-
-  ...e2e/home/ckpt/nawa_lm.npz:  42%|████▏     |  182MB /  438MB            [A[AProcessing Files (0 / 1)      :  42%|████▏     |  182MB /  438MB,   ???B/s  
-
-  ...e2e/home/ckpt/nawa_lm.npz:  67%|██████▋   |  292MB /  438MB            [A[AProcessing Files (0 / 1)      :  67%|██████▋   |  292MB /  438MB, 28.8MB/s  
-
-  ...e2e/home/ckpt/nawa_lm.npz:  94%|█████████▎|  410MB /  438MB            [A[AProcessing Files (0 / 1)      :  94%|█████████▎|  410MB /  438MB, 40.1MB/s  
-
-  ...e2e/home/ckpt/nawa_lm.npz:  99%|█████████▊|  432MB /  438MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▊|  432MB /  438MB, 41.9MB/s  
-
-  ...e2e/home/ckpt/nawa_lm.npz:  99%|█████████▊|  432MB /  438MB            [A[A
-
-  ...e2e/home/ckpt/nawa_lm.npz:  99%|█████████▊|  432MB /  438MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▊|  432MB /  438MB, 41.1MB/s  
-New Data Upload               :   9%|▊         |  556kB / 6.40MB, 54.4kB/s  [A
-
-  ...e2e/home/ckpt/nawa_lm.npz:  99%|█████████▉|  433MB /  438MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▉|  433MB /  438MB, 40.8MB/s  
-New Data Upload               :  17%|█▋        | 1.11MB / 6.40MB,  108kB/s  [A
-
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  437MB /  438MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  437MB /  438MB, 40.7MB/s  
-New Data Upload               :  78%|███████▊  | 5.00MB / 6.40MB,  486kB/s  [A
-
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  438MB /  438MB, 40.5MB/s  
-New Data Upload               : 100%|█████████▉| 6.40MB / 6.40MB,  617kB/s  [A
-
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[A
-
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[A
-
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[A
-
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[A
-
-  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            [A[AProcessing Files (1 / 1)      : 100%|██████████|  438MB /  438MB, 38.6MB/s  
-New Data Upload               : 100%|██████████| 6.40MB / 6.40MB,  588kB/s  [A
-
-
-Validating                    :           |   0%            [A[A[A
 
 
 Validating                    :           |   0%            [A[A[A
@@ -882,25 +339,617 @@ No files have been modified since last commit. Skipping to prevent empty commit.
 
 
 Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████|  438MB /  438MB, 38.0MB/s  
-New Data Upload               : 100%|██████████| 6.40MB / 6.40MB,  579kB/s  
+New Data Upload               : 100%|██████████| 7.01MB / 7.01MB,  633kB/s  
 Validating                    : ██████████| 100%            
   ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            
-2026-12-18 23:59:46Z رُفع nawa_lm.npz
-2026-12-18 23:59:47Z رُفع status.json
+2026-12-19 05:14:53Z رُفع nawa_lm.npz
+2026-12-19 05:14:53Z رُفع status.json
+2026-12-19 05:14:54Z رُفع tokenizer.json
+/home/runner/work/dhad/dhad/tools/pc/worker.py:163: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  g = gpu(); st = dict(extra, at=datetime.datetime.utcnow().isoformat() + 'Z', gpu=(g[0] if g else None), vram_gb=(round(g[1], 1) if g else None), step=local_step(), host=platform.node()[:20])
+جولة 1 rc 0 خطوة بعدها 3
+/home/runner/work/dhad/dhad/tools/pc/worker.py:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  line = datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M:%SZ ') + ' '.join(str(x) for x in a)
+2026-12-19 05:14:58Z جولة تدريب: preset base mb 1 acc 1 ساعات 0.3
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  .../pc-e2e/home/ckpt/last.pt:   0%|          |  551kB /  975MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt:   0%|          |  551kB /  975MB            [A[AProcessing Files (0 / 1)      :   0%|          |  551kB /  975MB, 54.1kB/s  
+New Data Upload               :   0%|          |  551kB /  201MB, 54.1kB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:   0%|          | 1.65MB /  975MB            [A[AProcessing Files (0 / 1)      :   0%|          | 1.65MB /  975MB,  161kB/s  
+New Data Upload               :   1%|          | 1.65MB /  201MB,  161kB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:   1%|          | 6.06MB /  975MB            [A[AProcessing Files (0 / 1)      :   1%|          | 6.06MB /  975MB,  590kB/s  
+New Data Upload               :   3%|▎         | 6.06MB /  201MB,  590kB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:   2%|▏         | 18.2MB /  975MB            [A[AProcessing Files (0 / 1)      :   2%|▏         | 18.2MB /  975MB, 1.76MB/s  
+New Data Upload               :   9%|▉         | 18.2MB /  201MB, 1.76MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:   3%|▎         | 31.4MB /  975MB            [A[AProcessing Files (0 / 1)      :   3%|▎         | 31.4MB /  975MB, 3.03MB/s  
+New Data Upload               :  16%|█▌        | 31.4MB /  201MB, 3.03MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:   5%|▌         | 50.7MB /  975MB            [A[AProcessing Files (0 / 1)      :   5%|▌         | 50.7MB /  975MB, 4.87MB/s  
+New Data Upload               :  25%|██▌       | 50.7MB /  201MB, 4.87MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:   7%|▋         | 66.1MB /  975MB            [A[AProcessing Files (0 / 1)      :   7%|▋         | 66.1MB /  975MB, 6.31MB/s  
+New Data Upload               :  33%|███▎      | 66.1MB /  201MB, 6.31MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:   9%|▊         | 83.7MB /  975MB            [A[AProcessing Files (0 / 1)      :   9%|▊         | 83.7MB /  975MB, 7.95MB/s  
+New Data Upload               :  42%|████▏     | 83.7MB /  201MB, 7.95MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  10%|█         | 99.0MB /  975MB            [A[AProcessing Files (0 / 1)      :  10%|█         | 99.0MB /  975MB, 9.34MB/s  
+New Data Upload               :  49%|████▉     | 99.0MB /  201MB, 9.34MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  11%|█         |  106MB /  975MB            [A[AProcessing Files (0 / 1)      :  11%|█         |  106MB /  975MB, 9.88MB/s  
+New Data Upload               :  53%|█████▎    |  106MB /  201MB, 9.88MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  11%|█▏        |  111MB /  975MB            [A[AProcessing Files (0 / 1)      :  11%|█▏        |  111MB /  975MB, 10.3MB/s  
+New Data Upload               :  55%|█████▍    |  111MB /  201MB, 10.3MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  13%|█▎        |  123MB /  975MB            [A[AProcessing Files (0 / 1)      :  13%|█▎        |  123MB /  975MB, 11.3MB/s  
+New Data Upload               :  46%|████▌     |  123MB /  268MB, 11.3MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  14%|█▍        |  138MB /  975MB            [A[AProcessing Files (0 / 1)      :  14%|█▍        |  138MB /  975MB, 12.7MB/s  
+New Data Upload               :  52%|█████▏    |  138MB /  268MB, 12.7MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  16%|█▌        |  157MB /  975MB            [A[AProcessing Files (0 / 1)      :  16%|█▌        |  157MB /  975MB, 14.4MB/s  
+New Data Upload               :  59%|█████▊    |  157MB /  268MB, 14.4MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  18%|█▊        |  173MB /  975MB            [A[AProcessing Files (0 / 1)      :  18%|█▊        |  173MB /  975MB, 15.7MB/s  
+New Data Upload               :  65%|██████▍   |  173MB /  268MB, 15.7MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  19%|█▉        |  185MB /  975MB            [A[AProcessing Files (0 / 1)      :  19%|█▉        |  185MB /  975MB, 16.7MB/s  
+New Data Upload               :  69%|██████▉   |  185MB /  268MB, 16.7MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  21%|██        |  202MB /  975MB            [A[AProcessing Files (0 / 1)      :  21%|██        |  202MB /  975MB, 18.1MB/s  
+New Data Upload               :  60%|██████    |  202MB /  335MB, 18.1MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  22%|██▏       |  213MB /  975MB            [A[AProcessing Files (0 / 1)      :  22%|██▏       |  213MB /  975MB, 19.0MB/s  
+New Data Upload               :  63%|██████▎   |  213MB /  335MB, 19.0MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  22%|██▏       |  218MB /  975MB            [A[AProcessing Files (0 / 1)      :  22%|██▏       |  218MB /  975MB, 19.3MB/s  
+New Data Upload               :  65%|██████▌   |  218MB /  335MB, 19.3MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  24%|██▍       |  237MB /  975MB            [A[AProcessing Files (0 / 1)      :  24%|██▍       |  237MB /  975MB, 20.9MB/s  
+New Data Upload               :  59%|█████▉    |  237MB /  402MB, 20.9MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  26%|██▌       |  254MB /  975MB            [A[AProcessing Files (0 / 1)      :  26%|██▌       |  254MB /  975MB, 22.3MB/s  
+New Data Upload               :  63%|██████▎   |  254MB /  402MB, 22.3MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  28%|██▊       |  274MB /  975MB            [A[AProcessing Files (0 / 1)      :  28%|██▊       |  274MB /  975MB, 23.9MB/s  
+New Data Upload               :  58%|█████▊    |  274MB /  469MB, 23.9MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  30%|██▉       |  291MB /  975MB            [A[AProcessing Files (0 / 1)      :  30%|██▉       |  291MB /  975MB, 25.3MB/s  
+New Data Upload               :  62%|██████▏   |  291MB /  469MB, 25.3MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  32%|███▏      |  310MB /  975MB            [A[AProcessing Files (0 / 1)      :  32%|███▏      |  310MB /  975MB, 26.8MB/s  
+New Data Upload               :  66%|██████▌   |  310MB /  469MB, 26.8MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  34%|███▍      |  329MB /  975MB            [A[AProcessing Files (0 / 1)      :  34%|███▍      |  329MB /  975MB, 28.3MB/s  
+New Data Upload               :  70%|███████   |  329MB /  469MB, 28.3MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  36%|███▌      |  346MB /  975MB            [A[AProcessing Files (0 / 1)      :  36%|███▌      |  346MB /  975MB, 29.6MB/s  
+New Data Upload               :  74%|███████▍  |  346MB /  469MB, 29.6MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  37%|███▋      |  363MB /  975MB            [A[AProcessing Files (0 / 1)      :  37%|███▋      |  363MB /  975MB, 30.9MB/s  
+New Data Upload               :  68%|██████▊   |  363MB /  537MB, 30.9MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  39%|███▉      |  381MB /  975MB            [A[AProcessing Files (0 / 1)      :  39%|███▉      |  381MB /  975MB, 32.2MB/s  
+New Data Upload               :  63%|██████▎   |  381MB /  604MB, 32.2MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  41%|████      |  401MB /  975MB            [A[AProcessing Files (0 / 1)      :  41%|████      |  401MB /  975MB, 33.8MB/s  
+New Data Upload               :  66%|██████▋   |  401MB /  604MB, 33.8MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  44%|████▎     |  425MB /  975MB            [A[AProcessing Files (0 / 1)      :  44%|████▎     |  425MB /  975MB, 35.7MB/s  
+New Data Upload               :  63%|██████▎   |  425MB /  671MB, 35.7MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  46%|████▋     |  452MB /  975MB            [A[AProcessing Files (0 / 1)      :  46%|████▋     |  452MB /  975MB, 37.7MB/s  
+New Data Upload               :  67%|██████▋   |  452MB /  671MB, 37.7MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  49%|████▊     |  475MB /  975MB            [A[AProcessing Files (0 / 1)      :  49%|████▊     |  475MB /  975MB, 39.5MB/s  
+New Data Upload               :  71%|███████   |  475MB /  671MB, 39.5MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  50%|█████     |  492MB /  975MB            [A[AProcessing Files (0 / 1)      :  50%|█████     |  492MB /  975MB, 40.7MB/s  
+New Data Upload               :  73%|███████▎  |  492MB /  671MB, 40.7MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  53%|█████▎    |  520MB /  975MB            [A[AProcessing Files (0 / 1)      :  53%|█████▎    |  520MB /  975MB, 42.9MB/s  
+New Data Upload               :  71%|███████   |  520MB /  738MB, 42.9MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  56%|█████▋    |  549MB /  975MB            [A[AProcessing Files (0 / 1)      :  56%|█████▋    |  549MB /  975MB, 45.1MB/s  
+New Data Upload               :  74%|███████▍  |  549MB /  738MB, 45.1MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  59%|█████▉    |  578MB /  975MB            [A[AProcessing Files (0 / 1)      :  59%|█████▉    |  578MB /  975MB, 47.3MB/s  
+New Data Upload               :  72%|███████▏  |  578MB /  805MB, 47.3MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  62%|██████▏   |  605MB /  975MB            [A[AProcessing Files (0 / 1)      :  62%|██████▏   |  605MB /  975MB, 49.3MB/s  
+New Data Upload               :  75%|███████▌  |  605MB /  805MB, 49.3MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  65%|██████▌   |  638MB /  975MB            [A[AProcessing Files (0 / 1)      :  65%|██████▌   |  638MB /  975MB, 51.8MB/s  
+New Data Upload               :  79%|███████▉  |  638MB /  805MB, 51.8MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  68%|██████▊   |  666MB /  975MB            [A[AProcessing Files (0 / 1)      :  68%|██████▊   |  666MB /  975MB, 53.8MB/s  
+New Data Upload               :  76%|███████▋  |  666MB /  872MB, 53.8MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  72%|███████▏  |  698MB /  975MB            [A[AProcessing Files (0 / 1)      :  72%|███████▏  |  698MB /  975MB, 56.2MB/s  
+New Data Upload               :  74%|███████▍  |  698MB /  939MB, 56.2MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  74%|███████▍  |  726MB /  975MB            [A[AProcessing Files (0 / 1)      :  74%|███████▍  |  726MB /  975MB, 58.2MB/s  
+New Data Upload               :  77%|███████▋  |  726MB /  939MB, 58.2MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  78%|███████▊  |  755MB /  975MB            [A[AProcessing Files (0 / 1)      :  78%|███████▊  |  755MB /  975MB, 60.3MB/s  
+New Data Upload               :  80%|████████  |  755MB /  939MB, 60.3MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  81%|████████  |  789MB /  975MB            [A[AProcessing Files (0 / 1)      :  81%|████████  |  789MB /  975MB, 62.8MB/s  
+New Data Upload               :  81%|████████  |  789MB /  975MB, 62.8MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  84%|████████▍ |  819MB /  975MB            [A[AProcessing Files (0 / 1)      :  84%|████████▍ |  819MB /  975MB, 64.8MB/s  
+New Data Upload               :  84%|████████▍ |  819MB /  975MB, 64.8MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  88%|████████▊ |  860MB /  975MB            [A[AProcessing Files (0 / 1)      :  88%|████████▊ |  860MB /  975MB, 67.9MB/s  
+New Data Upload               :  88%|████████▊ |  860MB /  975MB, 67.9MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  92%|█████████▏|  895MB /  975MB            [A[AProcessing Files (0 / 1)      :  92%|█████████▏|  895MB /  975MB, 70.4MB/s  
+New Data Upload               :  92%|█████████▏|  895MB /  975MB, 70.4MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  95%|█████████▌|  931MB /  975MB            [A[AProcessing Files (0 / 1)      :  95%|█████████▌|  931MB /  975MB, 72.9MB/s  
+New Data Upload               :  95%|█████████▌|  931MB /  975MB, 72.9MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  98%|█████████▊|  954MB /  975MB            [A[AProcessing Files (0 / 1)      :  98%|█████████▊|  954MB /  975MB, 74.3MB/s  
+New Data Upload               :  98%|█████████▊|  954MB /  975MB, 74.3MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  99%|█████████▉|  966MB /  975MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▉|  966MB /  975MB, 74.7MB/s  
+New Data Upload               :  99%|█████████▉|  966MB /  975MB, 74.7MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  972MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  972MB /  975MB, 74.5MB/s  
+New Data Upload               : 100%|█████████▉|  972MB /  975MB, 74.5MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 74.1MB/s  
+New Data Upload               : 100%|█████████▉|  975MB /  975MB, 74.1MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 70.9MB/s  
+New Data Upload               : 100%|█████████▉|  975MB /  975MB, 70.9MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 69.1MB/s  
+New Data Upload               : 100%|█████████▉|  975MB /  975MB, 69.1MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            [A[AProcessing Files (1 / 1)      : 100%|██████████|  975MB /  975MB, 67.9MB/s  
+New Data Upload               : 100%|██████████|  975MB /  975MB, 67.9MB/s  [A
+
+
+Validating                    :           |   0%            [A[A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████|  975MB /  975MB, 65.3MB/s  
+New Data Upload               : 100%|██████████|  975MB /  975MB, 65.3MB/s  
+Validating                    : ██████████| 100%            
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            
+/home/runner/work/dhad/dhad/tools/pc/worker.py:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  line = datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M:%SZ ') + ' '.join(str(x) for x in a)
+2026-12-19 05:20:12Z رُفع last.pt
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...e2e/home/ckpt/nawa_lm.npz:  11%|█         | 47.9MB /  438MB            [A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz:  11%|█         | 47.9MB /  438MB            [A[AProcessing Files (0 / 1)      :  11%|█         | 47.9MB /  438MB,   ???B/s  
+
+  ...e2e/home/ckpt/nawa_lm.npz:  34%|███▍      |  151MB /  438MB            [A[AProcessing Files (0 / 1)      :  34%|███▍      |  151MB /  438MB,   ???B/s  
+
+  ...e2e/home/ckpt/nawa_lm.npz:  58%|█████▊    |  252MB /  438MB            [A[AProcessing Files (0 / 1)      :  58%|█████▊    |  252MB /  438MB, 24.8MB/s  
+
+  ...e2e/home/ckpt/nawa_lm.npz:  79%|███████▉  |  347MB /  438MB            [A[AProcessing Files (0 / 1)      :  79%|███████▉  |  347MB /  438MB, 33.9MB/s  
+
+  ...e2e/home/ckpt/nawa_lm.npz:  98%|█████████▊|  431MB /  438MB            [A[AProcessing Files (0 / 1)      :  98%|█████████▊|  431MB /  438MB, 41.9MB/s  
+
+  ...e2e/home/ckpt/nawa_lm.npz:  98%|█████████▊|  431MB /  438MB            [A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz:  98%|█████████▊|  431MB /  438MB            [A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz:  99%|█████████▊|  432MB /  438MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▊|  432MB /  438MB, 40.7MB/s  
+New Data Upload               :   8%|▊         |  555kB / 7.10MB, 54.2kB/s  [A
+
+  ...e2e/home/ckpt/nawa_lm.npz:  99%|█████████▉|  433MB /  438MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▉|  433MB /  438MB, 40.4MB/s  
+New Data Upload               :  23%|██▎       | 1.66MB / 7.10MB,  162kB/s  [A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  438MB /  438MB, 40.6MB/s  
+New Data Upload               : 100%|█████████▉| 7.10MB / 7.10MB,  688kB/s  [A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            [A[AProcessing Files (1 / 1)      : 100%|██████████|  438MB /  438MB, 38.3MB/s  
+New Data Upload               : 100%|██████████| 7.10MB / 7.10MB,  649kB/s  [A
+
+
+Validating                    :           |   0%            [A[A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████|  438MB /  438MB, 37.3MB/s  
+New Data Upload               : 100%|██████████| 7.10MB / 7.10MB,  632kB/s  
+Validating                    : ██████████| 100%            
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            
+2026-12-19 05:20:14Z رُفع nawa_lm.npz
+2026-12-19 05:20:15Z رُفع status.json
 No files have been modified since last commit. Skipping to prevent empty commit.
-2026-12-18 23:59:47Z رُفع tokenizer.json
-/home/runner/work/dhad/dhad/tools/pc/worker.py:94: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+2026-12-19 05:20:15Z رُفع tokenizer.json
+/home/runner/work/dhad/dhad/tools/pc/worker.py:163: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  g = gpu(); st = dict(extra, at=datetime.datetime.utcnow().isoformat() + 'Z', gpu=(g[0] if g else None), vram_gb=(round(g[1], 1) if g else None), step=local_step(), host=platform.node()[:20])
+== worker.log
+2026-12-19 05:08:53Z لا نقطة حفظ سابقة في kaledgmal/nawa-pc-e2e — يبدأ من أوزان البداية
+2026-12-19 05:08:53Z جولة تدريب: preset base mb 1 acc 1 ساعات 0.3
+2026-12-19 05:14:51Z رُفع last.pt
+2026-12-19 05:14:53Z رُفع nawa_lm.npz
+2026-12-19 05:14:53Z رُفع status.json
+2026-12-19 05:14:54Z رُفع tokenizer.json
+
+جولة 2 rc 0 خطوة بعدها 6
+== worker.log
+2026-12-19 05:14:53Z رُفع nawa_lm.npz
+2026-12-19 05:14:53Z رُفع status.json
+2026-12-19 05:14:54Z رُفع tokenizer.json
+2026-12-19 05:14:58Z جولة تدريب: preset base mb 1 acc 1 ساعات 0.3
+2026-12-19 05:20:12Z رُفع last.pt
+2026-12-19 05:20:14Z رُفع nawa_lm.npz
+2026-12-19 05:20:15Z رُفع status.json
+2026-12-19 05:20:15Z رُفع tokenizer.json
+
+مُسح القرص المحلي: يجب أن تُستعاد نقطة الحفظ من Hugging Face
+/home/runner/work/dhad/dhad/tools/pc/worker.py:13: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  line = datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M:%SZ ') + ' '.join(str(x) for x in a)
+2026-12-19 05:20:26Z استُعيدت نقطة الحفظ من kaledgmal/nawa-pc-e2e
+2026-12-19 05:20:26Z جولة تدريب: preset base mb 1 acc 1 ساعات 0.3
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  .../pc-e2e/home/ckpt/last.pt:   0%|          |  551kB /  975MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt:   0%|          |  551kB /  975MB            [A[AProcessing Files (0 / 1)      :   0%|          |  551kB /  975MB, 54.1kB/s  
+New Data Upload               :   0%|          |  551kB /  201MB, 54.1kB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:   0%|          | 3.86MB /  975MB            [A[AProcessing Files (0 / 1)      :   0%|          | 3.86MB /  975MB,  377kB/s  
+New Data Upload               :   2%|▏         | 3.86MB /  201MB,  377kB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:   1%|          | 8.82MB /  975MB            [A[AProcessing Files (0 / 1)      :   1%|          | 8.82MB /  975MB,  858kB/s  
+New Data Upload               :   4%|▍         | 8.82MB /  201MB,  858kB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:   2%|▏         | 20.9MB /  975MB            [A[AProcessing Files (0 / 1)      :   2%|▏         | 20.9MB /  975MB, 2.03MB/s  
+New Data Upload               :  10%|█         | 20.9MB /  201MB, 2.03MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:   4%|▍         | 41.3MB /  975MB            [A[AProcessing Files (0 / 1)      :   4%|▍         | 41.3MB /  975MB, 3.99MB/s  
+New Data Upload               :  21%|██        | 41.3MB /  201MB, 3.99MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:   6%|▌         | 60.1MB /  975MB            [A[AProcessing Files (0 / 1)      :   6%|▌         | 60.1MB /  975MB, 5.77MB/s  
+New Data Upload               :  30%|██▉       | 60.1MB /  201MB, 5.77MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:   8%|▊         | 81.6MB /  975MB            [A[AProcessing Files (0 / 1)      :   8%|▊         | 81.6MB /  975MB, 7.78MB/s  
+New Data Upload               :  41%|████      | 81.6MB /  201MB, 7.78MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  10%|█         | 99.2MB /  975MB            [A[AProcessing Files (0 / 1)      :  10%|█         | 99.2MB /  975MB, 9.41MB/s  
+New Data Upload               :  49%|████▉     | 99.2MB /  201MB, 9.41MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  12%|█▏        |  121MB /  975MB            [A[AProcessing Files (0 / 1)      :  12%|█▏        |  121MB /  975MB, 11.4MB/s  
+New Data Upload               :  60%|██████    |  121MB /  201MB, 11.4MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  14%|█▎        |  133MB /  975MB            [A[AProcessing Files (0 / 1)      :  14%|█▎        |  133MB /  975MB, 12.5MB/s  
+New Data Upload               :  66%|██████▌   |  133MB /  201MB, 12.5MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  14%|█▍        |  134MB /  975MB            [A[AProcessing Files (0 / 1)      :  14%|█▍        |  134MB /  975MB, 12.4MB/s  
+New Data Upload               :  67%|██████▋   |  134MB /  201MB, 12.4MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  14%|█▍        |  135MB /  975MB            [A[AProcessing Files (0 / 1)      :  14%|█▍        |  135MB /  975MB, 12.4MB/s  
+New Data Upload               :  67%|██████▋   |  135MB /  201MB, 12.4MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  15%|█▍        |  144MB /  975MB            [A[AProcessing Files (0 / 1)      :  15%|█▍        |  144MB /  975MB, 13.1MB/s  
+New Data Upload               :  54%|█████▎    |  144MB /  268MB, 13.1MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  16%|█▌        |  153MB /  975MB            [A[AProcessing Files (0 / 1)      :  16%|█▌        |  153MB /  975MB, 13.9MB/s  
+New Data Upload               :  57%|█████▋    |  153MB /  268MB, 13.9MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  17%|█▋        |  162MB /  975MB            [A[AProcessing Files (0 / 1)      :  17%|█▋        |  162MB /  975MB, 14.6MB/s  
+New Data Upload               :  61%|██████    |  162MB /  268MB, 14.6MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  17%|█▋        |  169MB /  975MB            [A[AProcessing Files (0 / 1)      :  17%|█▋        |  169MB /  975MB, 15.1MB/s  
+New Data Upload               :  63%|██████▎   |  169MB /  268MB, 15.1MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  18%|█▊        |  179MB /  975MB            [A[AProcessing Files (0 / 1)      :  18%|█▊        |  179MB /  975MB, 15.9MB/s  
+New Data Upload               :  67%|██████▋   |  179MB /  268MB, 15.9MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  20%|██        |  197MB /  975MB            [A[AProcessing Files (0 / 1)      :  20%|██        |  197MB /  975MB, 17.4MB/s  
+New Data Upload               :  59%|█████▊    |  197MB /  335MB, 17.4MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  22%|██▏       |  216MB /  975MB            [A[AProcessing Files (0 / 1)      :  22%|██▏       |  216MB /  975MB, 19.1MB/s  
+New Data Upload               :  65%|██████▍   |  216MB /  335MB, 19.1MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  24%|██▍       |  232MB /  975MB            [A[AProcessing Files (0 / 1)      :  24%|██▍       |  232MB /  975MB, 20.4MB/s  
+New Data Upload               :  69%|██████▉   |  232MB /  335MB, 20.4MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  26%|██▌       |  251MB /  975MB            [A[AProcessing Files (0 / 1)      :  26%|██▌       |  251MB /  975MB, 21.9MB/s  
+New Data Upload               :  62%|██████▏   |  251MB /  402MB, 21.9MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  28%|██▊       |  272MB /  975MB            [A[AProcessing Files (0 / 1)      :  28%|██▊       |  272MB /  975MB, 23.7MB/s  
+New Data Upload               :  68%|██████▊   |  272MB /  402MB, 23.7MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  30%|██▉       |  292MB /  975MB            [A[AProcessing Files (0 / 1)      :  30%|██▉       |  292MB /  975MB, 25.4MB/s  
+New Data Upload               :  62%|██████▏   |  292MB /  469MB, 25.4MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  32%|███▏      |  309MB /  975MB            [A[AProcessing Files (0 / 1)      :  32%|███▏      |  309MB /  975MB, 26.6MB/s  
+New Data Upload               :  66%|██████▌   |  309MB /  469MB, 26.6MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  34%|███▍      |  331MB /  975MB            [A[AProcessing Files (0 / 1)      :  34%|███▍      |  331MB /  975MB, 28.4MB/s  
+New Data Upload               :  62%|██████▏   |  331MB /  536MB, 28.4MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  37%|███▋      |  359MB /  975MB            [A[AProcessing Files (0 / 1)      :  37%|███▋      |  359MB /  975MB, 30.7MB/s  
+New Data Upload               :  67%|██████▋   |  359MB /  536MB, 30.7MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  40%|███▉      |  389MB /  975MB            [A[AProcessing Files (0 / 1)      :  40%|███▉      |  389MB /  975MB, 33.2MB/s  
+New Data Upload               :  72%|███████▏  |  389MB /  536MB, 33.2MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  43%|████▎     |  417MB /  975MB            [A[AProcessing Files (0 / 1)      :  43%|████▎     |  417MB /  975MB, 35.4MB/s  
+New Data Upload               :  78%|███████▊  |  417MB /  536MB, 35.4MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  45%|████▌     |  443MB /  975MB            [A[AProcessing Files (0 / 1)      :  45%|████▌     |  443MB /  975MB, 37.5MB/s  
+New Data Upload               :  83%|████████▎ |  443MB /  536MB, 37.5MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  48%|████▊     |  468MB /  975MB            [A[AProcessing Files (0 / 1)      :  48%|████▊     |  468MB /  975MB, 39.5MB/s  
+New Data Upload               :  78%|███████▊  |  468MB /  604MB, 39.5MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  50%|████▉     |  485MB /  975MB            [A[AProcessing Files (0 / 1)      :  50%|████▉     |  485MB /  975MB, 40.6MB/s  
+New Data Upload               :  72%|███████▏  |  485MB /  671MB, 40.6MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  51%|█████     |  499MB /  975MB            [A[AProcessing Files (0 / 1)      :  51%|█████     |  499MB /  975MB, 41.5MB/s  
+New Data Upload               :  74%|███████▍  |  499MB /  671MB, 41.5MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  52%|█████▏    |  512MB /  975MB            [A[AProcessing Files (0 / 1)      :  52%|█████▏    |  512MB /  975MB, 42.3MB/s  
+New Data Upload               :  76%|███████▋  |  512MB /  671MB, 42.3MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  54%|█████▍    |  529MB /  975MB            [A[AProcessing Files (0 / 1)      :  54%|█████▍    |  529MB /  975MB, 43.5MB/s  
+New Data Upload               :  79%|███████▉  |  529MB /  671MB, 43.5MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  57%|█████▋    |  554MB /  975MB            [A[AProcessing Files (0 / 1)      :  57%|█████▋    |  554MB /  975MB, 45.3MB/s  
+New Data Upload               :  75%|███████▌  |  554MB /  738MB, 45.3MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  60%|██████    |  586MB /  975MB            [A[AProcessing Files (0 / 1)      :  60%|██████    |  586MB /  975MB, 47.8MB/s  
+New Data Upload               :  73%|███████▎  |  586MB /  805MB, 47.8MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  64%|██████▍   |  623MB /  975MB            [A[AProcessing Files (0 / 1)      :  64%|██████▍   |  623MB /  975MB, 50.7MB/s  
+New Data Upload               :  77%|███████▋  |  623MB /  805MB, 50.7MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  67%|██████▋   |  654MB /  975MB            [A[AProcessing Files (0 / 1)      :  67%|██████▋   |  654MB /  975MB, 53.0MB/s  
+New Data Upload               :  81%|████████▏ |  654MB /  805MB, 53.0MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  71%|███████   |  693MB /  975MB            [A[AProcessing Files (0 / 1)      :  71%|███████   |  693MB /  975MB, 56.0MB/s  
+New Data Upload               :  79%|███████▉  |  693MB /  872MB, 56.0MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  75%|███████▍  |  729MB /  975MB            [A[AProcessing Files (0 / 1)      :  75%|███████▍  |  729MB /  975MB, 58.7MB/s  
+New Data Upload               :  84%|████████▎ |  729MB /  872MB, 58.7MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  78%|███████▊  |  763MB /  975MB            [A[AProcessing Files (0 / 1)      :  78%|███████▊  |  763MB /  975MB, 61.2MB/s  
+New Data Upload               :  81%|████████  |  763MB /  939MB, 61.2MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  81%|████████  |  791MB /  975MB            [A[AProcessing Files (0 / 1)      :  81%|████████  |  791MB /  975MB, 63.2MB/s  
+New Data Upload               :  84%|████████▍ |  791MB /  939MB, 63.2MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  84%|████████▍ |  821MB /  975MB            [A[AProcessing Files (0 / 1)      :  84%|████████▍ |  821MB /  975MB, 65.3MB/s  
+New Data Upload               :  84%|████████▍ |  821MB /  975MB, 65.3MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  88%|████████▊ |  856MB /  975MB            [A[AProcessing Files (0 / 1)      :  88%|████████▊ |  856MB /  975MB, 67.8MB/s  
+New Data Upload               :  88%|████████▊ |  856MB /  975MB, 67.8MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  92%|█████████▏|  893MB /  975MB            [A[AProcessing Files (0 / 1)      :  92%|█████████▏|  893MB /  975MB, 70.5MB/s  
+New Data Upload               :  92%|█████████▏|  893MB /  975MB, 70.5MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  95%|█████████▌|  931MB /  975MB            [A[AProcessing Files (0 / 1)      :  95%|█████████▌|  931MB /  975MB, 73.2MB/s  
+New Data Upload               :  95%|█████████▌|  931MB /  975MB, 73.2MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  98%|█████████▊|  954MB /  975MB            [A[AProcessing Files (0 / 1)      :  98%|█████████▊|  954MB /  975MB, 74.6MB/s  
+New Data Upload               :  98%|█████████▊|  954MB /  975MB, 74.6MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt:  99%|█████████▉|  968MB /  975MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▉|  968MB /  975MB, 75.2MB/s  
+New Data Upload               :  99%|█████████▉|  968MB /  975MB, 75.2MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 75.1MB/s  
+New Data Upload               : 100%|█████████▉|  975MB /  975MB, 75.1MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 74.4MB/s  
+New Data Upload               : 100%|█████████▉|  975MB /  975MB, 74.4MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 73.8MB/s  
+New Data Upload               : 100%|█████████▉|  975MB /  975MB, 73.8MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 73.1MB/s  
+New Data Upload               : 100%|█████████▉|  975MB /  975MB, 73.1MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 72.5MB/s  
+New Data Upload               : 100%|█████████▉|  975MB /  975MB, 72.5MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 70.0MB/s  
+New Data Upload               : 100%|█████████▉|  975MB /  975MB, 70.0MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|█████████▉|  975MB /  975MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  975MB /  975MB, 68.8MB/s  
+New Data Upload               : 100%|█████████▉|  975MB /  975MB, 68.8MB/s  [A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            [A[AProcessing Files (1 / 1)      : 100%|██████████|  975MB /  975MB, 68.2MB/s  
+New Data Upload               : 100%|██████████|  975MB /  975MB, 68.2MB/s  [A
+
+
+Validating                    :           |   0%            [A[A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[A
+
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████|  975MB /  975MB, 66.3MB/s  
+New Data Upload               : 100%|██████████|  975MB /  975MB, 66.3MB/s  
+Validating                    : ██████████| 100%            
+  .../pc-e2e/home/ckpt/last.pt: 100%|██████████|  975MB /  975MB            
+2026-12-19 05:25:47Z رُفع last.pt
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  ...e2e/home/ckpt/nawa_lm.npz:   7%|▋         | 31.9MB /  438MB            [A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz:   7%|▋         | 31.9MB /  438MB            [A[AProcessing Files (0 / 1)      :   7%|▋         | 31.9MB /  438MB,   ???B/s  
+
+  ...e2e/home/ckpt/nawa_lm.npz:  36%|███▌      |  158MB /  438MB            [A[AProcessing Files (0 / 1)      :  36%|███▌      |  158MB /  438MB,   ???B/s  
+
+  ...e2e/home/ckpt/nawa_lm.npz:  58%|█████▊    |  252MB /  438MB            [A[AProcessing Files (0 / 1)      :  58%|█████▊    |  252MB /  438MB, 24.9MB/s  
+
+  ...e2e/home/ckpt/nawa_lm.npz:  81%|████████  |  354MB /  438MB            [A[AProcessing Files (0 / 1)      :  81%|████████  |  354MB /  438MB, 34.7MB/s  
+
+  ...e2e/home/ckpt/nawa_lm.npz:  98%|█████████▊|  431MB /  438MB            [A[AProcessing Files (0 / 1)      :  98%|█████████▊|  431MB /  438MB, 41.9MB/s  
+
+  ...e2e/home/ckpt/nawa_lm.npz:  98%|█████████▊|  431MB /  438MB            [A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz:  98%|█████████▊|  431MB /  438MB            [A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz:  98%|█████████▊|  431MB /  438MB            [A[AProcessing Files (0 / 1)      :  98%|█████████▊|  431MB /  438MB, 40.7MB/s  
+New Data Upload               :   7%|▋         |  555kB / 7.46MB, 54.2kB/s  [A
+
+  ...e2e/home/ckpt/nawa_lm.npz:  99%|█████████▊|  432MB /  438MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▊|  432MB /  438MB, 40.4MB/s  
+New Data Upload               :  15%|█▍        | 1.11MB / 7.46MB,  108kB/s  [A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  436MB /  438MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  436MB /  438MB, 40.4MB/s  
+New Data Upload               :  74%|███████▍  | 5.55MB / 7.46MB,  538kB/s  [A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉|  438MB /  438MB, 40.2MB/s  
+New Data Upload               : 100%|█████████▉| 7.46MB / 7.46MB,  717kB/s  [A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|█████████▉|  438MB /  438MB            [A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            [A[AProcessing Files (1 / 1)      : 100%|██████████|  438MB /  438MB, 37.9MB/s  
+New Data Upload               : 100%|██████████| 7.46MB / 7.46MB,  677kB/s  [A
+
+
+Validating                    :           |   0%            [A[A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████|  438MB /  438MB, 37.3MB/s  
+New Data Upload               : 100%|██████████| 7.46MB / 7.46MB,  665kB/s  
+Validating                    : ██████████| 100%            
+  ...e2e/home/ckpt/nawa_lm.npz: 100%|██████████|  438MB /  438MB            
+2026-12-19 05:25:49Z رُفع nawa_lm.npz
+2026-12-19 05:25:49Z رُفع status.json
+No files have been modified since last commit. Skipping to prevent empty commit.
+2026-12-19 05:25:50Z رُفع tokenizer.json
+/home/runner/work/dhad/dhad/tools/pc/worker.py:163: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   g = gpu(); st = dict(extra, at=datetime.datetime.utcnow().isoformat() + 'Z', gpu=(g[0] if g else None), vram_gb=(round(g[1], 1) if g else None), step=local_step(), host=platform.node()[:20])
 جولة 3 rc 0 خطوة بعدها 9
 == worker.log
-2026-12-18 23:54:54Z رُفع status.json
-2026-12-18 23:54:54Z رُفع tokenizer.json
-2026-12-18 23:55:03Z استُعيدت نقطة الحفظ من kaledgmal/nawa-pc-e2e
-2026-12-18 23:55:03Z جولة تدريب: preset base mb 1 acc 1 ساعات 0.3
-2026-12-18 23:59:44Z رُفع last.pt
-2026-12-18 23:59:46Z رُفع nawa_lm.npz
-2026-12-18 23:59:47Z رُفع status.json
-2026-12-18 23:59:47Z رُفع tokenizer.json
+2026-12-19 05:20:15Z رُفع status.json
+2026-12-19 05:20:15Z رُفع tokenizer.json
+2026-12-19 05:20:26Z استُعيدت نقطة الحفظ من kaledgmal/nawa-pc-e2e
+2026-12-19 05:20:26Z جولة تدريب: preset base mb 1 acc 1 ساعات 0.3
+2026-12-19 05:25:47Z رُفع last.pt
+2026-12-19 05:25:49Z رُفع nawa_lm.npz
+2026-12-19 05:25:49Z رُفع status.json
+2026-12-19 05:25:50Z رُفع tokenizer.json
 
 نتيجة العامل: نجح [(1, 0, 3), (2, 0, 6), (3, 0, 9)]
 ملفات المستودع التجريبي: ['.gitattributes', 'last.pt', 'nawa_lm.npz', 'pc-status.json', 'status.json', 'tokenizer.json']
