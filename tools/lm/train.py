@@ -45,7 +45,12 @@ if not tp and os.environ.get('INIT_REPO'):
 if not tp and SFT: print('وضع الضبط بلا مجزّئ البداية (INIT_REPO بلا tokenizer.json): يُرفض؛ كان يُنتج نموذج بايتات (مفردات ٢٥٨) من الصفر بدل الضبط', flush=True); sys.exit(5)
 if tp: tok = Tokenizer.from_file(tp); print('مجزّئ مستأنف', tok.get_vocab_size(), flush=True)
 else:
-    tok = Tokenizer(models.BPE()); tok.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False); tok.decoder = decoders.ByteLevel()
+    tok = Tokenizer(models.BPE()); tok.decoder = decoders.ByteLevel()
+    if os.environ.get('TOK_WORDSPLIT') == '1':   # للنص المشكول: تعبير GPT-2 الافتراضي لا يعدّ الحركات (\p{M}) حروفًا فيقسم الكلمة عند كل حركة (قيس: ١٫٤١ رمز/حرف بدل ٠٫٤٧، التجربة ١٢)
+        from tokenizers import Regex
+        _W = "[\\p{L}\\p{M}\\x{E000}-\\x{F8FF}]"
+        tok.pre_tokenizer = pre_tokenizers.Sequence([pre_tokenizers.Split(Regex(" ?" + _W + "+| ?\\p{N}+| ?[^\\s\\p{L}\\p{M}\\p{N}\\x{E000}-\\x{F8FF}]+|\\s+(?!\\S)|\\s+"), 'isolated'), pre_tokenizers.ByteLevel(add_prefix_space=False, use_regex=False)])
+    else: tok.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
     def sample():
         rnd = random.Random(1); n = 0
         for name in manifest:
