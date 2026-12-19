@@ -21,28 +21,6 @@
     "station": "train"
    },
    "tries": 3,
-   "dispatched": "2026-12-01T09:45:01Z",
-   "result": "failed"
-  },
-  {
-   "id": "L1-train",
-   "workflow": "train.yml",
-   "inputs": {
-    "preset": "base",
-    "hours": "4.5",
-    "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH",
-    "wiki_docs": "100000",
-    "muon": "1",
-    "steps": "200000",
-    "lib": "ilal",
-    "init_repo": "kaledgmal/nawa-lm-base-muon",
-    "hf_repo": "kaledgmal/nawa-L1"
-   },
-   "ladder": {
-    "level": 1,
-    "station": "train"
-   },
-   "tries": 3,
    "dispatched": "2026-12-01T17:53:14Z",
    "result": "failed"
   },
@@ -555,46 +533,65 @@
    "dispatched": "2026-12-19T09:22:35Z",
    "tries": 1,
    "result": "ok"
+  },
+  {
+   "id": "L3-eval",
+   "workflow": "train.yml",
+   "inputs": {
+    "preset": "base",
+    "hours": "0.3",
+    "init_repo": "kaledgmal/nawa-L3r",
+    "hf_repo": "kaledgmal/nawa-eval",
+    "sft": "1",
+    "lab": "/kaggle/working/dhad/tools/lab/e9_sft_eval.py"
+   },
+   "ladder": {
+    "level": 3,
+    "station": "eval"
+   },
+   "dispatched": "2026-12-19T12:41:12Z",
+   "tries": 1,
+   "result": "ok"
   }
  ],
  "perpetual": {
-  "id": "L3-eval",
+  "id": "L3-train",
   "workflow": "train.yml",
   "inputs": {
    "preset": "base",
-   "hours": "0.3",
-   "init_repo": "kaledgmal/nawa-L3r",
-   "hf_repo": "kaledgmal/nawa-eval",
-   "sft": "1",
-   "lab": "/kaggle/working/dhad/tools/lab/e9_sft_eval.py"
+   "hours": "3",
+   "muon": "1",
+   "sft": "grounded",
+   "init_repo": "kaledgmal/nawa-L2",
+   "hf_repo": "kaledgmal/nawa-L3r"
   },
   "ladder": {
    "level": 3,
-   "station": "eval"
+   "station": "train"
   }
  },
  "running": {
-  "id": "L3-eval",
+  "id": "L3-train",
   "workflow": "train.yml",
   "inputs": {
    "preset": "base",
-   "hours": "0.3",
-   "init_repo": "kaledgmal/nawa-L3r",
-   "hf_repo": "kaledgmal/nawa-eval",
-   "sft": "1",
-   "lab": "/kaggle/working/dhad/tools/lab/e9_sft_eval.py"
+   "hours": "3",
+   "muon": "1",
+   "sft": "grounded",
+   "init_repo": "kaledgmal/nawa-L2",
+   "hf_repo": "kaledgmal/nawa-L3r"
   },
   "ladder": {
    "level": 3,
-   "station": "eval"
+   "station": "train"
   },
-  "dispatched": "2026-12-19T12:41:12Z",
+  "dispatched": "2026-12-19T13:14:46Z",
   "tries": 1
  },
  "fails": 0,
  "ladder": {
   "level": 3,
-  "station": "eval",
+  "station": "train",
   "features": [
    "sft_mode"
   ],
@@ -743,6 +740,25 @@
      "sft_faithful=0.7333<0.9"
     ],
     "t": "2026-12-19T09:22:35Z"
+   },
+   {
+    "level": 3,
+    "ok": false,
+    "metrics": {
+     "val_loss": 0.4033779529482126,
+     "sft_faithful": 0.7433,
+     "sft_responded": 0.93,
+     "sft_source_ok": 0.9133,
+     "sft_abstained": 0.2233
+    },
+    "thresholds": {
+     "sft_faithful_min": 0.9,
+     "sft_responded_min": 0.8
+    },
+    "why": [
+     "sft_faithful=0.7433<0.9"
+    ],
+    "t": "2026-12-19T13:14:46Z"
    }
   ],
   "thresholds": {
@@ -750,7 +766,7 @@
    "sft_responded_min": 0.8
   },
   "attempts": {
-   "3": 4
+   "3": 5
   },
   "best": {
    "val_loss": 3.5453153038024903
@@ -761,7 +777,7 @@
   "stuck": {
    "level": 3,
    "why": [
-    "sft_faithful=0.7333<0.9"
+    "sft_faithful=0.7433<0.9"
    ]
   }
  },
