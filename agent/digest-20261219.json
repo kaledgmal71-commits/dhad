@@ -1,32 +1,32 @@
 [
  {
-  "title": "Joint Discrete Diffusion",
-  "why_for_us": "يتيح توليد نصوص متعددة بالتوازي مما يقلل تكلفة التدريب والضبط للنماذج العربية الكبيرة",
-  "action": "استكشاف الكود المفتوح وتطبيقه على مجموعة بيانات عربية لتقليل زمن التدريب",
-  "url": "https://huggingface.co/papers/2612.29437"
+  "title": "Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety",
+  "why_for_us": "يساعد في تعزيز حصانة النموذج ضد المحاولات الخبيثة لاستدراجه، وهو أمر حيوي لضبط النماذج الشرعية.",
+  "action": "استخدام منهجية اللعب الذاتي العدائي لاختبار وتحسين أمان النموذج.",
+  "url": "https://huggingface.co/papers/2612.23707"
  },
  {
-  "title": "Geometric Decomposition of Reasoning Logic in Latent Spaces",
-  "why_for_us": "يساعد على تحسين قدرة النموذج على تتبع خطوات الاستدلال وتقييم الإسناد في النصوص الشرعية",
-  "action": "دمج التقنية في مرحلة ما بعد التدريب لتقليل الهلوسة وتحسين دقة الاستدلال الشرعي",
-  "url": "https://huggingface.co/papers/2612.28819"
- },
- {
-  "title": "SceneCompiler: Build Less, See Better for Token-Efficient Spatial Reasoning over Videos",
-  "why_for_us": "يقلل عدد الرموز المطلوبة للمعالجة البصرية، ما يدعم تطوير وكلاء متعدد الوسائط يدعم العربية بتكلفة منخفضة",
-  "action": "تطبيق النموذج لتوليد تمثيلات بصرية مختصرة للشرح الفقهي بالفيديو",
-  "url": "https://huggingface.co/papers/2612.26210"
- },
- {
-  "title": "A^2-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models",
-  "why_for_us": "يوفر نماذج عالمية قادرة على توقع عواقب الأفعال، ما يدعم بناء مهارات حوارية للوكيل الشرعي تتعامل مع سيناريوهات متعددة",
-  "action": "تدريب نسخة مخصصة على سيناريوهات استشارة فقهية لتوليد ردود منطقية ومتسقة",
-  "url": "https://huggingface.co/papers/2612.28528"
+  "title": "Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis",
+  "why_for_us": "تمكين الوكلاء من البحث خارج بيانات التدريب يعزز دقة الإجابات في المسائل الشرعية المعقدة.",
+  "action": "تطوير وكلاء بحث قادرين على التحقق من المصادر الموثوقة لتقليل الهلوسة.",
+  "url": "https://huggingface.co/papers/2612.28290"
  },
  {
   "title": "FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation",
-  "why_for_us": "يقدم معياراً لتقييم صدق المخرجات اللغوية في السياق الديني، ما يساعد على قياس مدى انحراف النموذج عن النصوص الشرعية",
-  "action": "استخدام مجموعة الاختبار لتقييم نماذجنا وتحديد نقاط الضعف في الإسناد والهلوسة",
+  "why_for_us": "يوفر إطارًا لتقييم الأمانة (Faithfulness) في توليد النصوص، وهو جوهري لضمان دقة النقل الشرعي.",
+  "action": "تبني معايير مشابهة لقياس مدى التزام النموذج بالنصوص الأصلية (الكتاب والسنة).",
   "url": "https://huggingface.co/papers/2612.28814"
+ },
+ {
+  "title": "Geometric Decomposition of Reasoning Logic in Latent Spaces",
+  "why_for_us": "تحليل منطق الاستدلال في الفضاء الكامن يساعد في فهم كيفية وصول النموذج للاستنباط الفقهي.",
+  "action": "دراسة تفكيك الاستدلال لتحسين شفافية وتفسيرية استنباطات النموذج.",
+  "url": "https://huggingface.co/papers/2612.28819"
+ },
+ {
+  "title": "In-Context Learning as a Rehearsal of Recovery for Depth Pruning",
+  "why_for_us": "تقنيات تقليم النماذج (Pruning) تساهم في تقليل تكلفة التشغيل وجعل النماذج أخف وأسرع.",
+  "action": "تجربة تقليم طبقات المحولات مع استخدام التعلم السياقي للحفاظ على جودة الأداء.",
+  "url": "https://huggingface.co/papers/2612.29360"
  }
 ]
