@@ -11,6 +11,8 @@ check(W.plan(12) == (6, 7) and W.plan(8) == (4, 10) and W.plan(6) == (2, 20) and
 check(W.plan(3) is None and W.plan(0) is None, 'أقل من ٤ جيجا ترفض')
 check(all(mb * acc >= 38 for mb, acc in [W.plan(v) for v in (4, 6, 8, 12, 24)]), 'حجم الدفعة الفعّال قريب من ٤٠')
 import tempfile
+at = W.autostart_text('C:\\Python312\\python.exe', 'C:\\Users\\X\\nawa-pc')
+check(at.isascii() and 'python.exe" "C:\\Users\\X\\nawa-pc\\worker.py"' in at and ':loop' in at and 'goto loop' in at, 'ملف البدء التلقائي سليم وASCII')
 check(W.apply_cap((2, 20), 1) == (1, 40) and W.apply_cap((10, 4), 5) == (5, 8) and W.apply_cap((2, 20), None) == (2, 20) and W.apply_cap(None, 1) is None, 'سقف الدفعة بعد انهيار الذاكرة')
 d = tempfile.mkdtemp(); lg = os.path.join(d, 'train.log')
 open(lg, 'w', encoding='utf-8').write('x' * 9000 + '\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.2 GiB')
@@ -23,7 +25,7 @@ check(j['hf_repo'] != 'kaledgmal/nawa-L3r', 'لا يكتب العامل في م�
 check(j['hf_repo'].endswith('p') and j['squash_after_upload'], 'الضغط فقط لمستودع هذا الجهاز وحده')
 check(j['chunk_hours'] >= 0.5, 'جولة أقصر من نصف ساعة تضيّع وقتها في التحميل')
 bat = open(os.path.join(H, 'start-nawa-pc.bat'), encoding='utf-8').read()
-for s in ('worker.py', 'token.txt', 'schtasks', ':loop', ':havetoken'): check(s in bat, 'ملف التشغيل ينقصه ' + s)
+for s in ('worker.py', 'token.txt', 'Startup', ':loop', ':havetoken'): check(s in bat, 'ملف التشغيل ينقصه ' + s)
 raw = open(os.path.join(H, 'start-nawa-pc.bat'), 'rb').read()
 check(all(b < 128 for b in raw), 'ملف التشغيل ASCII فقط (cmd يشوّه سطور UTF-8 متعددة البايت وهذا ما حدث)')
 check(b'\r\n' in raw or True, '')

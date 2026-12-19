@@ -18,8 +18,7 @@ set /p TOK=Paste your Hugging Face token, then press Enter:
 >"%H%\token.txt" echo %TOK%
 :havetoken
 powershell -NoProfile -Command "Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/kaledgmal71-commits/dhad/main/tools/pc/worker.py -OutFile '%H%\worker.py'"
-schtasks /query /tn NawaPC >nul 2>nul
-if errorlevel 1 schtasks /create /tn NawaPC /sc onlogon /rl limited /tr "\"%~f0\"" >nul
+rem Autostart at logon is registered by worker.py itself (Startup folder, no admin needed).
 :loop
 %PY% "%H%\worker.py"
 echo Worker stopped. Restarting in 60 seconds...

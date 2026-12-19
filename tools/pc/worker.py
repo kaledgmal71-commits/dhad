@@ -44,6 +44,22 @@ def gpu():
         n, m = [x.strip() for x in o.rsplit(',', 1)]; return n, float(m) / 1024
     except Exception: return None
 
+def autostart_text(pyexe, home):
+    """ملف بدء تلقائي عند تسجيل الدخول (مجلد Startup لا يحتاج صلاحية مدير، بخلاف schtasks). ASCII فقط."""
+    w = home + '\\worker.py'
+    return ('@echo off\r\ncd /d "' + home + '"\r\n'
+            'powershell -NoProfile -Command "Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/kaledgmal71-commits/dhad/main/tools/pc/worker.py -OutFile \'' + w + '\'"\r\n'
+            ':loop\r\n"' + pyexe + '" "' + w + '"\r\ntimeout /t 60 /nobreak >nul\r\ngoto loop\r\n')
+
+def ensure_autostart():
+    if platform.system() != 'Windows' or not os.environ.get('APPDATA'): return
+    try:
+        d = os.path.join(os.environ['APPDATA'], 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Startup'); p = os.path.join(d, 'nawa-pc.bat')
+        txt = autostart_text(sys.executable, HOME)
+        if not os.path.exists(p) or open(p, 'rb').read().decode('ascii', 'ignore') != txt:
+            open(p, 'wb').write(txt.encode('ascii', 'ignore')); log('سُجّل البدء التلقائي عند تسجيل الدخول')
+    except Exception as e: log('تعذّر تسجيل البدء التلقائي:', repr(e)[:120])
+
 def keep_awake():
     if platform.system() == 'Windows':
         try: ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)   # يمنع نوم النظام ما دام العامل يعمل، دون تغيير إعدادات الطاقة
@@ -162,6 +178,7 @@ def main():
     if not once and '--no-setup' not in sys.argv:
         ensure_libs()
         if not ensure_torch(): log('تعذّر تثبيت torch بدعم البطاقة؛ حدّث تعريف NVIDIA ثم أعد التشغيل'); time.sleep(3600)
+    if not once: ensure_autostart()
     fails = 0
     while True:
         try: rc = cycle(once, allow_cpu)
