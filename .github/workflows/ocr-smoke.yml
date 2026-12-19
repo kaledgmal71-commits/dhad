@@ -1,0 +1,40 @@
+name: ocr-smoke
+# اختبار قارئ أسطر OCR على معالج GitHub قبل أي تدريب على Kaggle: الرسم بخطوط عربية حقيقية، عدد المعاملات، وتدريب مصغّر تنزل خسارته وتُقاس CER على خط محجوز.
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: خطوط عربية
+        run: |
+          sudo apt-get update -qq
+          for p in fonts-hosny-amiri fonts-noto-core fonts-kacst fonts-sil-scheherazade fonts-arabeyes fonts-freefont-ttf; do sudo apt-get install -y -qq $p || echo "تعذّر $p"; done
+          fc-list :lang=ar family | sort -u | head -30
+      - run: pip -q install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip -q install numpy pillow
+      - run: python3 -c "from PIL import features; print('raqm', features.check('raqm'))"
+      - run: python3 tools/ocr/test_ocr.py
+      - name: حجم النموذج الكامل
+        run: |
+          cd tools/ocr && python3 -c "
+          import atomic as A, model as M
+          m = M.LineReader(len(A.CHARS)); n = M.nparams(m); print('معاملات النموذج الكامل', n, 'فئات', len(A.CHARS))
+          assert 9e6 < n < 14e6, n"
+      - name: تدريب مصغّر
+        run: |
+          STEPS=200 MB=16 D=128 L=2 H=4 FF=512 EVAL_EVERY=100 EVAL_N=64 NUM_WORKERS=2 OUT=/tmp/ocr python3 tools/ocr/train.py 2>&1 | tee /tmp/ocr.log
+          python3 - <<'PY'
+          import json, re
+          log = open('/tmp/ocr.log', encoding='utf-8').read()
+          ls = [float(m) for m in re.findall(r'خسارة ([0-9.]+)', log)]
+          print('الخسارة أول/آخر', ls[0], ls[-1])
+          assert ls[-1] < ls[0] * 0.8, 'الخسارة لم تنزل'
+          r = json.load(open('/tmp/ocr/result.json')); print(r['hist'])
+          assert r['hist'], 'لا تقييم'
+          PY
