@@ -33,5 +33,6 @@ import re
 check(not re.search(r'if [^\n]*\(\s*$', bat, re.M), 'لا كتل أقواس (يتوسّع %TOK% قبل أن يُقرأ)')
 check('hf_' not in bat, 'لا توكن داخل ملف التشغيل')
 tr = open(os.path.join(H, '..', 'lm', 'train.py'), encoding='utf-8').read()
+check('SAVE_EVERY' in tr and "> SAVE_EVERY" in tr and 'save_every_s' in open(os.path.join(H, 'worker.py'), encoding='utf-8').read(), 'نقاط الحفظ الوسيطة قابلة للتقصير')
 check("NO_UPLOAD" in tr and "None if NO_UPLOAD else hf_get('last.pt')" in tr, 'train.py يفقد وضع الجهاز الشخصي')
 print('نجح' if not fail else 'فشل: ' + ' | '.join(fail)); sys.exit(1 if fail else 0)

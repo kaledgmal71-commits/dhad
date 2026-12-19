@@ -143,7 +143,7 @@ def upload(api, repo, squash):
 def chunk(job, tok, mb, acc):
     env = dict(os.environ, DATA=os.path.join(HOME, 'data'), OUT=OUT, PRESET=job['preset'], HOURS=str(job['chunk_hours']), HF_TOKEN=tok, HF_REPO=job['hf_repo'],
                MUON=str(job.get('muon', '')), SFT=('1' if job.get('sft') else ''), INIT_REPO=job.get('init_repo', ''), MAX_STEPS=str(job.get('max_steps', '') or ''),
-               MB=str(mb), ACC=str(acc), NO_UPLOAD='1', PYTHONIOENCODING='utf-8')
+               MB=str(mb), ACC=str(acc), NO_UPLOAD='1', SAVE_EVERY=str(job.get('save_every_s', 600)), PYTHONIOENCODING='utf-8')
     if os.environ.get('NAWA_PC_MAXSTEPS'): env['MAX_STEPS'] = os.environ['NAWA_PC_MAXSTEPS']
     if not job.get('sft'): env.pop('SFT', None)
     os.makedirs(env['DATA'], exist_ok=True); os.makedirs(OUT, exist_ok=True)

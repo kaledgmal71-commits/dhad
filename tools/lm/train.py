@@ -21,6 +21,7 @@ def hf_get(name):
     except Exception: return None
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hf_io import Uploader
+SAVE_EVERY = int(os.environ.get('SAVE_EVERY') or 2700)   # ثوانٍ بين نقاط الحفظ الوسيطة (الحاسوب الشخصي يقصّرها فيكلّف الإيقاف للعب دقائق لا ساعة)
 NO_UPLOAD = os.environ.get('NO_UPLOAD') == '1'   # جهاز شخصي: نقاط الحفظ محلية والعامل يرفعها دوريًّا (كل رفع نسخة LFS جديدة تُحسب من الحصة)
 UP = Uploader(None if NO_UPLOAD else api, HF_REPO)   # يوقف التدريب بعد فشلين متتاليين لرفع ملف حرج ويفشل التشغيل إن لم تُرفع الأوزان (كان يُعدّ ناجحًا وتضيع الساعات)
 def hf_put(path, name=None): return UP.put(path, name)
@@ -222,7 +223,7 @@ while step < CFG['steps'] and (time.time() - T0) < budget:
     if step % 250 == 0:
         vx = evaluate(); print(f"تحقق {step}: خسارة {vx:.3f}", flush=True)
         if finite(vx) and params_finite(): snap = take_snap(); snap_step = step
-    if time.time() - t_ck > 2700: save('mid'); t_ck = time.time()
+    if time.time() - t_ck > SAVE_EVERY: save('mid'); t_ck = time.time()
 if EVAL_ONLY:
     exec(open(os.environ['LAB'], encoding='utf8').read()); sys.exit(0)
 vl = evaluate(50)
