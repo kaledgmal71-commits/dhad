@@ -1,0 +1,9 @@
+أعمدة: ['book_id', 'shamela_id', 'title_ar', 'book_type', 'book_type_label', 'category_id', 'category_name_ar', 'main_author_id', 'main_author_name_ar', 'main_author_death_hijri', 'main_author_death_hijri_text', 'authors_text', 'hijri_era', 'printed', 'is_hidden', 'parent_id', 'group_id', 'version_major', 'version_minor', 'betaka_text', 'meta', 'volume_count_observed', 'has_multi_part', 'authors_json'] صفوف: 8589
+{"book_id": "5251", "shamela_id": "16953", "title_ar": "المسند المصنف المعلل", "book_type": "1", "book_type_label": "كتاب", "category_id": "6", "category_name_ar": "كتب السنة", "main_author_id": "208", "main_author_name_ar": "مجموعة من المؤلفين", "main_author_death_hijri": "99999", "main_author_death_hijri_text": "None", "authors_text": "208", "hijri_era": "99999", "printed": "True", "is_hidden": "False", "parent_id": "None", "group_id": "None", "version_major": "2", "version_minor": "0", "betaka_text": "الكتاب: المسند المصنف المعلل\rالمؤلف: بشار عواد معروف - السيد أبو المعاطي النوري [ت ١٤٠١ هـ]- محمد مهدي المسلمي - أحمد عب", "meta": "{\"date\": \"04101442\", \"min_ver\": 2}", "volume_count_observed": "40", "has_multi_part": "True", "authors_json": "[{\"author_id\": 208, \"role\": \"author\", \"name_ar\": \"مجموعة من المؤلفين\", \"death_hijri\": 99999, \"death_hijri_text\": null}]"}
+ملفات الكتاب 5251 4 ['06__كتب-السنة/5251__المسند-المصنف-المعلل/book_metadata.json', '06__كتب-السنة/5251__المسند-المصنف-المعلل/manifest.json', '06__كتب-السنة/5251__المسند-المصنف-المعلل/pages.jsonl', '06__كتب-السنة/5251__المسند-المصنف-المعلل/toc.jsonl']
+--- هل في مكتبة نواة الحالية؟
+fiqh 567 كتابًا؛ مطابق: 0 []
+hadith 848 كتابًا؛ مطابق: 0 []
+tafsir 347 كتابًا؛ مطابق: 0 []
+rijal 268 كتابًا؛ مطابق: 0 []
+lugha 518 كتابًا؛ مطابق: 0 []
