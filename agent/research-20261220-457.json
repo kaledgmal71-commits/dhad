@@ -1,0 +1,25 @@
+{
+ "item": "ز١ سياسة الرفض",
+ "status": "⬜",
+ "queries": [
+  "Arabic legal language datasets",
+  "Islamic jurisprudence text corpora",
+  "Arabic religious policy documents"
+ ],
+ "items": [
+  {
+   "title": "On Post-Hoc Dimensionality Reduction of Text Embeddings",
+   "why_for_us": "يساعدنا في تحسين كفاءة تخزين وسرعة استرجاع المتجهات النصية لنصوصنا الشرعية واللغوية الضخمة.",
+   "first_step": "تحميل الورقة وتحليل خوارزميات تقليل الأبعاد المقترحة لتطبيقها على نماذج التضمين الحالية.",
+   "risk": "احتمالية فقدان جزء من الدقة الدلالية للنصوص الدقيقة عند ضغط الأبعاد.",
+   "url": "https://arxiv.org/abs/2612.29450v1"
+  },
+  {
+   "title": "RankGPO: Efficient Reward Alignment for Video Flow Models via Listwise Ranking",
+   "why_for_us": "يوفر إطارًا فعالًا لضبط النماذج التوليدية (الفيديو) لضمان توافق المحتوى مع المعايير الشرعية واللغوية.",
+   "first_step": "دراسة منهجية الترتيب القائمة (Listwise Ranking) وتجربتها على عينة من مخرجات النماذج لتقييم جودتها.",
+   "risk": "تعقيد عملية التنفيذ والحاجة إلى موارد حوسبية إضافية لتدريب نموذج المكافأة.",
+   "url": "https://arxiv.org/abs/2612.29448v1"
+  }
+ ]
+}

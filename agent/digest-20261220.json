@@ -1,0 +1,32 @@
+[
+ {
+  "title": "Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety",
+  "why_for_us": "يساعد في تعزيز أمان النموذج ومنع الهلوسة أو الاستجابة لطلبات ضارة قد تسيء للمحتوى الشرعي.",
+  "action": "استخدام تقنيات التحصين ضد الهجمات التنافسية لتحسين موثوقية النموذج في الإجابة على الفتاوى.",
+  "url": "https://huggingface.co/papers/2612.23707"
+ },
+ {
+  "title": "Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis",
+  "why_for_us": "تطوير وكلاء قادرون على البحث في المصادر الشرعية الموثوقة وتجاوز حدود بيانات التدريب.",
+  "action": "بناء وكلاء بحث ذكي لتدقيق النصوص الشرعية عبر مصادر إلكترونية موثوقة.",
+  "url": "https://huggingface.co/papers/2612.28290"
+ },
+ {
+  "title": "FEAL: The First Exam for Agentic Laboratories",
+  "why_for_us": "يوفر إطارًا لتقييم قدرة الوكلاء على الاستنتاج العلمي المنهجي، وهو ما يشابه استنباط الأحكام الشرعية.",
+  "action": "تبني معايير FEAL لتقييم أداء الوكلاء في المهام الفقهية المعقدة.",
+  "url": "https://huggingface.co/papers/2612.25628"
+ },
+ {
+  "title": "Geometric Decomposition of Reasoning Logic in Latent Spaces",
+  "why_for_us": "تحسين عمليات الاستنتاج (Reasoning) داخل النموذج، مما يعزز دقة الربط بين النصوص.",
+  "action": "دراسة تطبيق التفكير الكامن (Latent CoT) لتقليل الهلوسة في الاستدلال الفقهي.",
+  "url": "https://huggingface.co/papers/2612.28819"
+ },
+ {
+  "title": "In-Context Learning as a Rehearsal of Recovery for Depth Pruning",
+  "why_for_us": "تقنية لتقليل حجم النماذج (Pruning) مع الحفاظ على الأداء، مما يقلل تكاليف التشغيل.",
+  "action": "استخدام تقنيات تقليم النماذج لضغط نموذج ضاد وجعله أخف وأسرع مع الحفاظ على التخصص.",
+  "url": "https://huggingface.co/papers/2612.29360"
+ }
+]
