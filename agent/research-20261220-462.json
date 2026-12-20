@@ -1,0 +1,46 @@
+{
+ "item": "أن **تكتب نواة دروسًا**",
+ "status": "⬜",
+ "queries": [
+  "Arabic legal language corpus",
+  "Islamic jurisprudence lesson texts",
+  "Arabic religious education datasets"
+ ],
+ "items": [
+  {
+   "title": "On Post-Hoc Dimensionality Reduction of Text Embeddings",
+   "why_for_us": "يساعدنا في ضغط تمثيلات النصوص لتقليل تكاليف التخزين والمعالجة مع الحفاظ على كفاءة البحث الدلالي.",
+   "first_step": "تطبيق خوارزمية تقليل الأبعاد على المتجهات النصية المخزنة حاليًا في قاعدة بيانات نواة.",
+   "risk": "احتمالية فقدان جزء من دقة المعلومات الدلالية عند ضغط الأبعاد بشكل مفرط.",
+   "url": "https://arxiv.org/abs/2612.29450v1"
+  },
+  {
+   "title": "Joint Discrete Diffusion",
+   "why_for_us": "يُحسن من جودة توليد النصوص المتوازية، وهو أمر جوهري لتسريع استجابة النماذج اللغوية في مشروعنا.",
+   "first_step": "دراسة آلية توزيع التوكنات المشترك (JoDD) وتجربتها على عينة من النصوص العربية.",
+   "risk": "تعقيد عملية التدريب مقارنة بنماذج التوليد التسلسلي التقليدية.",
+   "url": "https://arxiv.org/abs/2612.29437v1"
+  },
+  {
+   "title": "Self-Sparsifying Representations in Joint-Embedding Predictive Architectures",
+   "why_for_us": "يوفر تحكمًا دقيقًا في تشتت التمثيلات، مما يرفع من كفاءة التعلم في البنى التنبؤية (JEPA).",
+   "first_step": "دمج تقنية Rectified LpJEPA في هيكلية النماذج التنبؤية الخاصة بنواة.",
+   "risk": "انخفاض الأداء عند محاولة الوصول إلى مستويات عالية جدًا من التشتت (Sparsity).",
+   "url": "https://arxiv.org/abs/2612.29447v1"
+  },
+  {
+   "title": "What Your Policy Cannot See: Robot Data Curation via Observability Estimation",
+   "why_for_us": "يساعدنا في تصفية وتحسين جودة البيانات المستخدمة في تدريب النماذج، مما يضمن تعلمًا أدق.",
+   "first_step": "تطبيق إطار عمل FOCUS لتقييم جودة بيانات التدريب المتاحة لدينا واختيار الأنسب منها.",
+   "risk": "تطلب حسابات مكثفة لتقدير القابلية للملاحظة (Observability) في مجموعات البيانات الضخمة.",
+   "url": "https://arxiv.org/abs/2612.29411v1"
+  },
+  {
+   "title": "RankGPO: Efficient Reward Alignment for Video Flow Models via Listwise Ranking",
+   "why_for_us": "يُقدم أسلوبًا فعالًا لمواءمة النماذج مع الأهداف، وهو ما نحتاجه لضبط سلوك النماذج وفق المعايير الشرعية.",
+   "first_step": "تجربة خوارزمية RankGPO كبديل لعمليات المواءمة التقليدية في نماذجنا.",
+   "risk": "صعوبة توسيع نطاق الخوارزمية لتشمل مهام معقدة خارج نطاق نماذج الفيديو.",
+   "url": "https://arxiv.org/abs/2612.29448v1"
+  }
+ ]
+}
