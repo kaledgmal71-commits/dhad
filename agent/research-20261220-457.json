@@ -2,24 +2,31 @@
  "item": "ز١ سياسة الرفض",
  "status": "⬜",
  "queries": [
-  "Arabic legal language datasets",
-  "Islamic jurisprudence text corpora",
-  "Arabic religious policy documents"
+  "Islamic language policy",
+  "Arabic linguistic guidelines",
+  "Sharia language standards"
  ],
  "items": [
   {
+   "title": "khalid-sha/arabic-ai-pronunciation",
+   "why_for_us": "يعزز دقة النطق العربي في أنظمة الذكاء الاصطناعي، وهو جوهري لمشروع نواة (ضاد) لضمان سلامة اللغة.",
+   "first_step": "تحليل قواعد التشكيل والمعالجة الأولية المذكورة في المستودع لدمجها في خط أنابيب معالجة النصوص.",
+   "risk": "تنوع اللهجات العربية قد يجعل القواعد العامة غير كافية لبعض السياقات.",
+   "url": "https://github.com/khalid-sha/arabic-ai-pronunciation"
+  },
+  {
    "title": "On Post-Hoc Dimensionality Reduction of Text Embeddings",
-   "why_for_us": "يساعدنا في تحسين كفاءة تخزين وسرعة استرجاع المتجهات النصية لنصوصنا الشرعية واللغوية الضخمة.",
-   "first_step": "تحميل الورقة وتحليل خوارزميات تقليل الأبعاد المقترحة لتطبيقها على نماذج التضمين الحالية.",
-   "risk": "احتمالية فقدان جزء من الدقة الدلالية للنصوص الدقيقة عند ضغط الأبعاد.",
+   "why_for_us": "يساعد في تحسين كفاءة تخزين وسرعة استرجاع النصوص في مشروع نواة (ضاد) عبر تقليل أبعاد المتجهات.",
+   "first_step": "تجربة خوارزمية تقليل الأبعاد على مجموعة بيانات نصية عربية صغيرة لقياس أثرها على دقة البحث.",
+   "risk": "احتمالية فقدان جزء من المعلومات الدلالية الدقيقة عند ضغط المتجهات.",
    "url": "https://arxiv.org/abs/2612.29450v1"
   },
   {
-   "title": "RankGPO: Efficient Reward Alignment for Video Flow Models via Listwise Ranking",
-   "why_for_us": "يوفر إطارًا فعالًا لضبط النماذج التوليدية (الفيديو) لضمان توافق المحتوى مع المعايير الشرعية واللغوية.",
-   "first_step": "دراسة منهجية الترتيب القائمة (Listwise Ranking) وتجربتها على عينة من مخرجات النماذج لتقييم جودتها.",
-   "risk": "تعقيد عملية التنفيذ والحاجة إلى موارد حوسبية إضافية لتدريب نموذج المكافأة.",
-   "url": "https://arxiv.org/abs/2612.29448v1"
+   "title": "Comparing different physics fields using statistical linguistics",
+   "why_for_us": "يوفر منهجية إحصائية لغوية لتحليل تطور المصطلحات العلمية، مما يخدم أهداف نواة (ضاد) في بناء قاعدة معرفية شرعية ولغوية.",
+   "first_step": "تطبيق أدوات التحليل اللغوي الإحصائي على عينة من النصوص التراثية أو العلمية لتقييم بنيتها.",
+   "risk": "اختلاف طبيعة النصوص التراثية العربية عن النصوص العلمية الحديثة قد يتطلب تعديل النماذج.",
+   "url": "https://arxiv.org/abs/2612.28830v1"
   }
  ]
 }
