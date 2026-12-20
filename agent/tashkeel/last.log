@@ -2,37 +2,30 @@
 استئناف من نقطة الحفظ في kaledgmal/nawa-dia-lex
 $ /home/runner/work/dhad/dhad/tools/dia_train.py /tmp/tashkeel/data.npz /tmp/tashkeel/ckpt --resume /tmp/tashkeel/ckpt --minutes 300.0 --lr 3e-4 --batch 32 --T 128 --val /tmp/tashkeel/val.txt
 params 10668687 cfg {'vocab': 40, 'classes': 15, 'd': 384, 'layers': 6, 'heads': 6, 'ff': 1536, 'maxlen': 256} gpu False
-step 200 loss 0.2387 t 626s val_hadith_der 0.1928 val_fiqh_der 0.1746
-step 400 loss 0.2813 t 1321s val_hadith_der 0.1941 val_fiqh_der 0.1697
-step 600 loss 0.2677 t 2019s val_hadith_der 0.1974 val_fiqh_der 0.1727
-step 800 loss 0.2743 t 2710s val_hadith_der 0.1993 val_fiqh_der 0.1670
-step 1000 loss 0.3204 t 3402s val_hadith_der 0.1932 val_fiqh_der 0.1678
-step 1200 loss 0.3070 t 4093s val_hadith_der 0.1962 val_fiqh_der 0.1629
-step 1400 loss 0.3577 t 4788s val_hadith_der 0.1940 val_fiqh_der 0.1687
-step 1600 loss 0.3323 t 5493s val_hadith_der 0.1867 val_fiqh_der 0.1604
-step 1800 loss 0.3876 t 6172s val_hadith_der 0.1853 val_fiqh_der 0.1591
-step 2000 loss 0.3769 t 6876s val_hadith_der 0.1819 val_fiqh_der 0.1587
-step 2200 loss 0.3456 t 7560s val_hadith_der 0.1823 val_fiqh_der 0.1559
-step 2400 loss 0.3860 t 8238s val_hadith_der 0.1783 val_fiqh_der 0.1573
-step 2600 loss 0.3985 t 8903s val_hadith_der 0.1791 val_fiqh_der 0.1536
-step 2800 loss 0.3625 t 9568s val_hadith_der 0.1784 val_fiqh_der 0.1530
-step 3000 loss 0.3577 t 10242s val_hadith_der 0.1785 val_fiqh_der 0.1504
-step 3200 loss 0.3496 t 10924s val_hadith_der 0.1772 val_fiqh_der 0.1516
-step 3400 loss 0.3808 t 11600s val_hadith_der 0.1740 val_fiqh_der 0.1506
-step 3600 loss 0.3605 t 12276s val_hadith_der 0.1735 val_fiqh_der 0.1514
-step 3800 loss 0.3640 t 12961s val_hadith_der 0.1741 val_fiqh_der 0.1481
-step 4000 loss 0.4220 t 13642s val_hadith_der 0.1735 val_fiqh_der 0.1486
-step 4200 loss 0.3439 t 14312s val_hadith_der 0.1732 val_fiqh_der 0.1498
-step 4400 loss 0.3828 t 14980s val_hadith_der 0.1722 val_fiqh_der 0.1486
-step 4600 loss 0.3386 t 15644s val_hadith_der 0.1732 val_fiqh_der 0.1479
-step 4800 loss 0.3421 t 16310s val_hadith_der 0.1724 val_fiqh_der 0.1474
-step 5000 loss 0.3321 t 16965s val_hadith_der 0.1723 val_fiqh_der 0.1478
-step 5200 loss 0.3523 t 17618s val_hadith_der 0.1722 val_fiqh_der 0.1476
+step 200 loss 0.2405 t 800s val_hadith_der 0.2100 val_fiqh_der 0.1819
+step 400 loss 0.2851 t 1704s val_hadith_der 0.2031 val_fiqh_der 0.1740
+step 600 loss 0.2480 t 2618s val_hadith_der 0.1963 val_fiqh_der 0.1698
+step 800 loss 0.2664 t 3545s val_hadith_der 0.1978 val_fiqh_der 0.1675
+step 1000 loss 0.2932 t 4473s val_hadith_der 0.1953 val_fiqh_der 0.1673
+step 1200 loss 0.2756 t 5390s val_hadith_der 0.1989 val_fiqh_der 0.1648
+step 1400 loss 0.3165 t 6327s val_hadith_der 0.1954 val_fiqh_der 0.1698
+step 1600 loss 0.2919 t 7251s val_hadith_der 0.1953 val_fiqh_der 0.1688
+step 1800 loss 0.3358 t 8180s val_hadith_der 0.1931 val_fiqh_der 0.1628
+step 2000 loss 0.3229 t 9099s val_hadith_der 0.1922 val_fiqh_der 0.1630
+step 2200 loss 0.2943 t 10025s val_hadith_der 0.1865 val_fiqh_der 0.1604
+step 2400 loss 0.3325 t 10932s val_hadith_der 0.1840 val_fiqh_der 0.1604
+step 2600 loss 0.3634 t 11831s val_hadith_der 0.1837 val_fiqh_der 0.1582
+step 2800 loss 0.3243 t 12734s val_hadith_der 0.1835 val_fiqh_der 0.1570
+step 3000 loss 0.3275 t 13646s val_hadith_der 0.1824 val_fiqh_der 0.1547
+step 3200 loss 0.3191 t 14556s val_hadith_der 0.1805 val_fiqh_der 0.1562
+step 3400 loss 0.3520 t 15457s val_hadith_der 0.1808 val_fiqh_der 0.1548
+step 3600 loss 0.3386 t 16361s val_hadith_der 0.1796 val_fiqh_der 0.1544
+step 3800 loss 0.3462 t 17260s val_hadith_der 0.1787 val_fiqh_der 0.1541
 done
 {
- "t": "2026-12-20T07:23:28Z",
+ "t": "2026-12-20T12:28:58Z",
  "minutes": 300.0,
- "runs": 6,
+ "runs": 7,
  "heldout_der_noend_base": {
   "قم": 0.3984,
   "تج": 0.2865,
@@ -46,49 +39,69 @@ done
   "مف": 0.2066
  },
  "heldout_der_noend_new": {
-  "قم": 0.1814,
-  "تج": 0.1684,
-  "مق": 0.0569,
-  "نه": 0.1743,
-  "لس": 0.1362,
-  "ته": 0.2285,
-  "أص": 0.1543,
-  "مح": 0.2505,
-  "عص": 0.2984,
-  "مف": 0.1818
+  "قم": 0.1803,
+  "تج": 0.1785,
+  "مق": 0.062,
+  "نه": 0.1806,
+  "لس": 0.1422,
+  "ته": 0.2342,
+  "أص": 0.156,
+  "مح": 0.2585,
+  "عص": 0.3052,
+  "مف": 0.1915
  },
  "macro_base": 0.2426,
- "macro_new": 0.1831,
- "forgetting_ref_agreement": 0.6753,
+ "macro_new": 0.1889,
+ "forgetting_ref_agreement": 0.6883,
  "gate": {
   "der_max": 0.1
  },
  "gate_passed": false
 }
 Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
-New Data Upload               : |          |  0.00B /  0.00B            [AProcessing Files (0 / 0)      : 100%|█████████▉| 10.5MB / 10.5MB,   ???B/s  
-New Data Upload               : 100%|█████████▉| 10.5MB / 10.5MB,   ???B/s  [AProcessing Files (0 / 0)      : 100%|██████████| 10.5MB / 10.5MB,  998kB/s  
-New Data Upload               : 100%|██████████| 10.5MB / 10.5MB,  998kB/s  [A
+New Data Upload               : |          |  0.00B /  0.00B            [AProcessing Files (0 / 0)      :   5%|▍         |  524kB / 10.5MB, 51.8kB/s  
+New Data Upload               :   5%|▍         |  524kB / 10.5MB, 51.8kB/s  [AProcessing Files (0 / 0)      :  45%|████▍     | 4.72MB / 10.5MB,  464kB/s  
+New Data Upload               :  45%|████▍     | 4.72MB / 10.5MB,  464kB/s  [AProcessing Files (0 / 0)      : 100%|█████████▉| 10.5MB / 10.5MB, 1.03MB/s  
+New Data Upload               : 100%|█████████▉| 10.5MB / 10.5MB, 1.03MB/s  [AProcessing Files (0 / 0)      : 100%|██████████| 10.5MB / 10.5MB,  978kB/s  
+New Data Upload               : 100%|██████████| 10.5MB / 10.5MB,  978kB/s  [A
 
 Validating                    :           |   0%            [A[A
 
-Validating                    : ██████████| 100%            [A[AProcessing Files (0 / 0)      : 100%|██████████| 10.5MB / 10.5MB,  998kB/s  
-New Data Upload               : 100%|██████████| 10.5MB / 10.5MB,  998kB/s  
+Validating                    :           |   0%            [A[A
+
+Validating                    : ██████████| 100%            [A[A
+
+Validating                    : ██████████| 100%            [A[AProcessing Files (0 / 0)      : 100%|██████████| 10.5MB / 10.5MB,  955kB/s  
+New Data Upload               : 100%|██████████| 10.5MB / 10.5MB,  955kB/s  
 Validating                    : ██████████| 100%            
 فحص الرفع المسبق نجح kaledgmal/nawa-dia-lex
 Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
 New Data Upload               : |          |  0.00B /  0.00B            [A
 
-  /tmp/tashkeel/ckpt.npz      :   1%|▏         |  556kB / 42.7MB            [A[A
+  /tmp/tashkeel/ckpt.npz      :   1%|▏         |  557kB / 42.7MB            [A[A
 
-  /tmp/tashkeel/ckpt.npz      :   1%|▏         |  556kB / 42.7MB            [A[AProcessing Files (0 / 1)      :   1%|▏         |  556kB / 42.7MB,   ???B/s  
-New Data Upload               :   1%|▏         |  556kB / 42.7MB,   ???B/s  [A
+  /tmp/tashkeel/ckpt.npz      :   1%|▏         |  557kB / 42.7MB            [A[AProcessing Files (0 / 1)      :   1%|▏         |  557kB / 42.7MB, 55.0kB/s  
+New Data Upload               :   1%|▏         |  557kB / 42.7MB, 55.0kB/s  [A
 
-  /tmp/tashkeel/ckpt.npz      :  78%|███████▊  | 33.4MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  78%|███████▊  | 33.4MB / 42.7MB,   ???B/s  
-New Data Upload               :  78%|███████▊  | 33.4MB / 42.7MB,   ???B/s  [A
+  /tmp/tashkeel/ckpt.npz      :   4%|▍         | 1.67MB / 42.7MB            [A[AProcessing Files (0 / 1)      :   4%|▍         | 1.67MB / 42.7MB,  164kB/s  
+New Data Upload               :   4%|▍         | 1.67MB / 42.7MB,  164kB/s  [A
 
-  /tmp/tashkeel/ckpt.npz      : 100%|█████████▉| 42.7MB / 42.7MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 42.7MB / 42.7MB, 4.21MB/s  
-New Data Upload               : 100%|█████████▉| 42.7MB / 42.7MB, 4.21MB/s  [A
+  /tmp/tashkeel/ckpt.npz      :  13%|█▎        | 5.57MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  13%|█▎        | 5.57MB / 42.7MB,  545kB/s  
+New Data Upload               :  13%|█▎        | 5.57MB / 42.7MB,  545kB/s  [A
+
+  /tmp/tashkeel/ckpt.npz      :  35%|███▌      | 15.0MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  35%|███▌      | 15.0MB / 42.7MB, 1.47MB/s  
+New Data Upload               :  35%|███▌      | 15.0MB / 42.7MB, 1.47MB/s  [A
+
+  /tmp/tashkeel/ckpt.npz      :  53%|█████▎    | 22.8MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  53%|█████▎    | 22.8MB / 42.7MB, 2.21MB/s  
+New Data Upload               :  53%|█████▎    | 22.8MB / 42.7MB, 2.21MB/s  [A
+
+  /tmp/tashkeel/ckpt.npz      :  76%|███████▌  | 32.3MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  76%|███████▌  | 32.3MB / 42.7MB, 3.11MB/s  
+New Data Upload               :  76%|███████▌  | 32.3MB / 42.7MB, 3.11MB/s  [A
+
+  /tmp/tashkeel/ckpt.npz      : 100%|█████████▉| 42.7MB / 42.7MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 42.7MB / 42.7MB, 4.09MB/s  
+New Data Upload               : 100%|█████████▉| 42.7MB / 42.7MB, 4.09MB/s  [A
+
+  /tmp/tashkeel/ckpt.npz      : 100%|█████████▉| 42.7MB / 42.7MB            [A[A
 
   /tmp/tashkeel/ckpt.npz      : 100%|█████████▉| 42.7MB / 42.7MB            [A[A
 
@@ -102,12 +115,8 @@ done
 
   /tmp/tashkeel/ckpt.npz      : 100%|█████████▉| 42.7MB / 42.7MB            [A[A
 
-  /tmp/tashkeel/ckpt.npz      : 100%|█████████▉| 42.7MB / 42.7MB            [A[A
-
-  /tmp/tashkeel/ckpt.npz      : 100%|█████████▉| 42.7MB / 42.7MB            [A[A
-
-  /tmp/tashkeel/ckpt.npz      : 100%|██████████| 42.7MB / 42.7MB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 42.7MB / 42.7MB, 3.85MB/s  
-New Data Upload               : 100%|██████████| 42.7MB / 42.7MB, 3.85MB/s  [A
+  /tmp/tashkeel/ckpt.npz      : 100%|██████████| 42.7MB / 42.7MB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 42.7MB / 42.7MB, 3.79MB/s  
+New Data Upload               : 100%|██████████| 42.7MB / 42.7MB, 3.79MB/s  [A
 
 
 Validating                    :           |   0%            [A[A[A
@@ -118,34 +127,16 @@ done
   /tmp/tashkeel/ckpt.npz      : 100%|██████████| 42.7MB / 42.7MB            [A[A
 
 
-Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████| 42.7MB / 42.7MB, 3.84MB/s  
-New Data Upload               : 100%|██████████| 42.7MB / 42.7MB, 3.84MB/s  
+Validating                    : ██████████| 100%            [A[A[A
+
+  /tmp/tashkeel/ckpt.npz      : 100%|██████████| 42.7MB / 42.7MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████| 42.7MB / 42.7MB, 3.75MB/s  
+New Data Upload               : 100%|██████████| 42.7MB / 42.7MB, 3.75MB/s  
 Validating                    : ██████████| 100%            
   /tmp/tashkeel/ckpt.npz      : 100%|██████████| 42.7MB / 42.7MB            
 رُفع ckpt.npz
 No files have been modified since last commit. Skipping to prevent empty commit.
 رُفع ckpt.json
-Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
-New Data Upload               : |          |  0.00B /  0.00B            [A
-
-  /tmp/tashkeel/ckpt.npz      : 100%|██████████| 42.7MB / 42.7MB            [A[A
-
-  /tmp/tashkeel/ckpt.npz      : 100%|██████████| 42.7MB / 42.7MB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 42.7MB / 42.7MB,   ???B/s  
-
-
-Validating                    :           |   0%            [A[A[A
-
-
-Validating                    :           |   0%            [A[A[A
-
-  /tmp/tashkeel/ckpt.npz      : 100%|██████████| 42.7MB / 42.7MB            [A[A
-
-
-Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████| 42.7MB / 42.7MB, 4.24MB/s  
-New Data Upload               : |          |  0.00B /  0.00B,  0.00B/s  
-Validating                    : ██████████| 100%            
-  /tmp/tashkeel/ckpt.npz      : 100%|██████████| 42.7MB / 42.7MB            
-رُفع best.npz
-No files have been modified since last commit. Skipping to prevent empty commit.
-رُفع best.json
 رُفع state.json
