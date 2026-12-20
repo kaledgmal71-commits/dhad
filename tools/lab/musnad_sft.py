@@ -8,7 +8,11 @@ a = HfApi(token=T)
 if not a.dataset_info(R).private: print('المستودع عام؛ لا عمل'); sys.exit(3)
 root = '/tmp/book/b'; shutil.rmtree('/tmp/book', ignore_errors=True); os.makedirs(root)
 pg = hf_hub_download(R, PFX + '.pages.jsonl.gz', repo_type='dataset', token=T)
-with gzip.open(pg, 'rt', encoding='utf8') as f, open(root + '/pages.jsonl', 'w', encoding='utf8') as g: shutil.copyfileobj(f, g)
+MARK = re.compile(r'⦗[٠-٩0-9]+⦘|\(¬[٠-٩0-9]+\)')   # علامات صفحة وإحالات حواشٍ تحريرية، لا من نص الكتاب
+with gzip.open(pg, 'rt', encoding='utf8') as f, open(root + '/pages.jsonl', 'w', encoding='utf8') as g:
+    for l in f:
+        if not l.strip(): continue
+        d = json.loads(l); d['body'] = re.sub(r' {2,}', ' ', MARK.sub('', d.get('body') or '')); g.write(json.dumps(d, ensure_ascii=False) + '\n')
 shutil.copy(hf_hub_download(R, PFX + '.meta.json', repo_type='dataset', token=T), root + '/book_metadata.json')
 def run(c):
     print('$', ' '.join(c), flush=True); r = subprocess.run(c, capture_output=True, text=True); print((r.stdout + r.stderr)[-600:], flush=True)
@@ -16,6 +20,7 @@ def run(c):
 os.makedirs('/tmp/o', exist_ok=True)
 run([sys.executable, 'tools/corpus/shamela_to_db.py', '/tmp/book', '/tmp/o/s.db'])
 run([sys.executable, 'tools/corpus/convert_idx.py', '/tmp/o/s.db', '/tmp/o', 'musnad'])
+os.environ['NO_GUILLEMETS'] = '1'
 run([sys.executable, 'tools/lm/sft_build.py', '/tmp/o', '/tmp/o/musnad_sft.jsonl', 'musnad', str(N), '/tmp/o/musnad_sft_held.jsonl'])
 rows = [json.loads(l) for l in open('/tmp/o/musnad_sft.jsonl', encoding='utf8')]
 print('أمثلة:', len(rows), collections.Counter(r['task'] for r in rows), flush=True)

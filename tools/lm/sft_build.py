@@ -10,6 +10,7 @@ from sft_data import render, short, ws, ABSTAIN
 src, out, shard, n = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
 hold_out = sys.argv[5] if len(sys.argv) > 5 else None
 W = int(os.environ.get('WORDS') or 75)
+NOQ = os.environ.get('NO_GUILLEMETS') == '1'
 rnd = random.Random(20261129 + sum(map(ord, shard)))
 cix = open(f'{src}/nawa_{shard}.cix', 'rb').read(); chk = open(f'{src}/nawa_{shard}.chk', 'rb')
 N = len(cix) // 4 - 1; offs = struct.unpack('<%dI' % (N + 1), cix)
@@ -44,6 +45,7 @@ def make(pool_held):
     if len(gw) < 12: return None
     b = rnd.randint(0, max(0, len(gw) - L)); span = gw[b:b + L]
     if len(span) < 10: return None
+    if NOQ and re.search('[«»]', ' '.join(span)): return None   # نص يحوي علامات اقتباس يلتبس بغلاف الجواب «…»
     if task == 'locate':
         k = rnd.randint(4, 7); ka = rnd.randint(0, len(span) - k); key = ' '.join(span[ka:ka + k])
         if count(key, joined) != 1: return None
