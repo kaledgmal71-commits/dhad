@@ -1,34 +1,34 @@
-kaledgmal/nawa-lm                        كلي 16.10 GB | الحالي 0.91 GB | قديم 15.20 GB | نسخ 34 لملفات 3
-      last.pt نسخ 26 حجم كلي 14.94 GB
-      nawa_lm.npz نسخ 7 حجم كلي 1.11 GB
-kaledgmal/nawa-lm-base                   كلي 16.21 GB | الحالي 1.75 GB | قديم 14.46 GB | نسخ 13 لملفات 2
-      last.pt نسخ 12 حجم كلي 15.77 GB
+kaledgmal/nawa-lm                        كلي 1.76 GB | الحالي 0.91 GB | قديم 0.86 GB | نسخ 5 لملفات 3
+      last.pt نسخ 2 حجم كلي 1.28 GB
+      nawa_lm.npz نسخ 2 حجم كلي 0.43 GB
+kaledgmal/nawa-lm-base                   كلي 3.07 GB | الحالي 1.75 GB | قديم 1.31 GB | نسخ 3 لملفات 2
+      last.pt نسخ 2 حجم كلي 2.63 GB
       nawa_lm.npz نسخ 1 حجم كلي 0.44 GB
-kaledgmal/nawa-lm-lab                    كلي 1.17 GB | الحالي 0.73 GB | قديم 0.45 GB | نسخ 5 لملفات 2
-      last.pt نسخ 3 حجم كلي 0.79 GB
+kaledgmal/nawa-lm-lab                    كلي 1.11 GB | الحالي 0.73 GB | قديم 0.38 GB | نسخ 4 لملفات 2
+      last.pt نسخ 2 حجم كلي 0.73 GB
       nawa_lm.npz نسخ 2 حجم كلي 0.38 GB
-kaledgmal/nawa-lm-base-muon              كلي 18.86 GB | الحالي 1.41 GB | قديم 17.45 GB | نسخ 21 لملفات 2
-      last.pt نسخ 18 حجم كلي 17.54 GB
-      nawa_lm.npz نسخ 3 حجم كلي 1.31 GB
-kaledgmal/nawa-L1                        كلي 6.29 GB | الحالي 1.41 GB | قديم 4.87 GB | نسخ 7 لملفات 2
-      last.pt نسخ 6 حجم كلي 5.85 GB
+kaledgmal/nawa-lm-base-muon              كلي 2.83 GB | الحالي 1.41 GB | قديم 1.41 GB | نسخ 4 لملفات 2
+      last.pt نسخ 2 حجم كلي 1.95 GB
+      nawa_lm.npz نسخ 2 حجم كلي 0.88 GB
+kaledgmal/nawa-L1                        كلي 2.39 GB | الحالي 1.41 GB | قديم 0.97 GB | نسخ 3 لملفات 2
+      last.pt نسخ 2 حجم كلي 1.95 GB
       nawa_lm.npz نسخ 1 حجم كلي 0.44 GB
-kaledgmal/nawa-L2                        كلي 5.31 GB | الحالي 1.41 GB | قديم 3.90 GB | نسخ 6 لملفات 2
-      last.pt نسخ 5 حجم كلي 4.87 GB
+kaledgmal/nawa-L2                        كلي 2.39 GB | الحالي 1.41 GB | قديم 0.97 GB | نسخ 3 لملفات 2
+      last.pt نسخ 2 حجم كلي 1.95 GB
       nawa_lm.npz نسخ 1 حجم كلي 0.44 GB
 kaledgmal/nawa-L3                        كلي 1.02 GB | الحالي 1.02 GB | قديم 0.00 GB | نسخ 2 لملفات 2
       last.pt نسخ 1 حجم كلي 0.68 GB
       nawa_lm.npz نسخ 1 حجم كلي 0.34 GB
 kaledgmal/nawa-eval                      كلي 0.00 GB | الحالي 0.00 GB | قديم 0.00 GB | نسخ 0 لملفات 0
-kaledgmal/nawa-L3r                       كلي 30.46 GB | الحالي 1.42 GB | قديم 29.04 GB | نسخ 45 لملفات 3
-      last.pt نسخ 28 حجم كلي 27.29 GB
-      nawa_lm.npz نسخ 7 حجم كلي 3.07 GB
+kaledgmal/nawa-L3r                       كلي 2.84 GB | الحالي 1.42 GB | قديم 1.41 GB | نسخ 5 لملفات 3
+      last.pt نسخ 2 حجم كلي 1.95 GB
+      nawa_lm.npz نسخ 2 حجم كلي 0.88 GB
 kaledgmal/nawa-dia                       كلي 0.05 GB | الحالي 0.05 GB | قديم 0.00 GB | نسخ 2 لملفات 2
       ckpt.npz نسخ 1 حجم كلي 0.04 GB
       .preflight نسخ 1 حجم كلي 0.01 GB
-kaledgmal/nawa-dia-lex                   كلي 0.21 GB | الحالي 0.05 GB | قديم 0.16 GB | نسخ 8 لملفات 2
-      ckpt.npz نسخ 4 حجم كلي 0.17 GB
-      .preflight نسخ 4 حجم كلي 0.04 GB
+kaledgmal/nawa-dia-lex                   كلي 0.27 GB | الحالي 0.05 GB | قديم 0.21 GB | نسخ 10 لملفات 2
+      ckpt.npz نسخ 5 حجم كلي 0.21 GB
+      .preflight نسخ 5 حجم كلي 0.05 GB
 kaledgmal/nawa-L3p                       كلي 1.41 GB | الحالي 1.41 GB | قديم 0.00 GB | نسخ 2 لملفات 2
       last.pt نسخ 1 حجم كلي 0.97 GB
       nawa_lm.npz نسخ 1 حجم كلي 0.44 GB
@@ -42,4 +42,4 @@ kaledgmal/nawa-sft                       كلي 0.83 GB | الحالي 0.58 GB |
       sft.jsonl نسخ 2 حجم كلي 0.83 GB
 kaledgmal/aljami-derived                 كلي 0.01 GB | الحالي 0.01 GB | قديم 0.00 GB | نسخ 1 لملفات 1
       narrators_full.jsonl نسخ 1 حجم كلي 0.01 GB
-المجموع الخاص (LFS): كلي 99.67 GB | الحالي 13.91 GB | قديم قابل للاستعادة 85.76 GB
+المجموع الخاص (LFS): كلي 21.69 GB | الحالي 13.91 GB | قديم قابل للاستعادة 7.78 GB
