@@ -3,7 +3,7 @@
 import os, sys, json, gzip, re, collections
 from huggingface_hub import hf_hub_download, HfApi
 T = os.environ.get('HF_TOKEN'); D = 'AuthenticIlm/Shamela4_Full_DB'
-BD = os.environ.get('BOOK_DIR', '06__كتب-السنة/5251__المسند-المصنف-المعلل'); DST = os.environ.get('DST', 'kaledgmal/nawa-data')
+BD = os.environ.get('BOOK_DIR', '06__كتب-السنة/5251__المسند-المصنف-المعلل'); DST = os.environ.get('DST', 'kaledgmal/nawa-books-private')
 OUT = os.environ.get('OUT_NAME', 'shamela4/musnad_musannaf_mualal_5251')
 a = HfApi(token=T)
 fs = {n: hf_hub_download(D, BD + '/' + n, repo_type='dataset', token=T) for n in ('book_metadata.json', 'pages.jsonl', 'toc.jsonl')}
