@@ -1,0 +1,46 @@
+{
+ "item": "نموذج توليدي حقيقي (ت٢)",
+ "status": "⬜",
+ "queries": [
+  "Islamic language corpus",
+  "Arabic legal text dataset",
+  "Sharia law NLP models"
+ ],
+ "items": [
+  {
+   "title": "omran-intelligence/saudi-real-estate-law-qa",
+   "why_for_us": "يوفر قاعدة معرفية موثقة ومطابقة للنصوص الرسمية، مما يعزز دقة النماذج في المجال الشرعي والقانوني السعودي.",
+   "first_step": "استخراج الأسئلة والأجوبة وتنسيقها لتكون بيانات تدريبية لضبط دقيق (Fine-tuning) للنماذج اللغوية.",
+   "risk": "محدودية النطاق في العقارات فقط، مما يتطلب توسيع المصادر لتغطية فروع شرعية أخرى.",
+   "url": "https://github.com/omran-intelligence/saudi-real-estate-law-qa"
+  },
+  {
+   "title": "Bayanat-Labs/license-check",
+   "why_for_us": "يساعد في ضمان الامتثال القانوني عند استخدام البيانات والمصادر المفتوحة في مشروع ضاد، تجنباً لانتهاك حقوق الملكية.",
+   "first_step": "دمج الأداة في خط أنابيب معالجة البيانات (Data Pipeline) للتحقق من توافق رخص البيانات المستخدمة.",
+   "risk": "طبيعة الأداة استرشادية ولا تغني عن الاستشارة القانونية المتخصصة في صياغة العقود.",
+   "url": "https://github.com/Bayanat-Labs/license-check"
+  },
+  {
+   "title": "Tahsen77/Digital-Store",
+   "why_for_us": "يدعم تعزيز قدرات الترجمة التقنية والقانونية بين العربية والألمانية، مما يخدم أهداف التعدد اللغوي في المشروع.",
+   "first_step": "تقييم جودة البيانات ومطابقتها للمعايير اللغوية المعتمدة في نواة ضاد.",
+   "risk": "احتمالية وجود أخطاء في الترجمة الآلية ضمن مجموعات البيانات التي لم تُراجع بشرياً.",
+   "url": "https://github.com/Tahsen77/Digital-Store"
+  },
+  {
+   "title": "On Post-Hoc Dimensionality Reduction of Text Embeddings",
+   "why_for_us": "يساهم في تحسين كفاءة تخزين وسرعة استرجاع النصوص (Embeddings) في البيئات ذات الموارد المحدودة.",
+   "first_step": "تجربة تقنيات تقليل الأبعاد على المتجهات النصية العربية لتقييم الحفاظ على الدلالة.",
+   "risk": "فقدان جزء من الدقة الدلالية عند تقليل الأبعاد بشكل مفرط.",
+   "url": "https://arxiv.org/abs/2612.29450v1"
+  },
+  {
+   "title": "Self-Sparsifying Representations in Joint-Embedding Predictive Architectures",
+   "why_for_us": "يوفر رؤى تقنية حول كفاءة التمثيل (Sparsity) في البنيات التنبؤية، مما يساعد في تحسين كفاءة النماذج.",
+   "first_step": "دراسة إمكانية تطبيق مبدأ التناثر (Sparsity) في نماذج اللغة العربية لتقليل استهلاك الموارد.",
+   "risk": "تعقيد التنفيذ الرياضي والحاجة إلى ضبط دقيق لمعاملات التحسين.",
+   "url": "https://arxiv.org/abs/2612.29447v1"
+  }
+ ]
+}
