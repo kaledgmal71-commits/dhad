@@ -1,0 +1,294 @@
+$ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python3 tools/corpus/shamela_to_db.py /tmp/book /tmp/o/s.db
+books 1 hidden skipped 0 chunks 32775
+
+$ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python3 tools/corpus/convert_idx.py /tmp/o/s.db /tmp/o musnad
+chk 21320 KB
+cix 131 KB
+pst 2889 KB
+lex 1337 KB
+dir 65 KB
+DONE musnad chunks 32775 tokens 57984 B 16384 7 s
+
+$ /opt/hostedtoolcache/Python/3.12.16/x64/bin/python3 tools/lm/sft_build.py /tmp/o /tmp/o/musnad_sft.jsonl musnad 12000 /tmp/o/musnad_sft_held.jsonl
+musnad rows 12000 held 480 {'locate': 4248, 'attribute': 2552, 'continue': 2805, 'abstain': 2395}
+
+أمثلة: 12000 Counter({'locate': 4248, 'continue': 2805, 'attribute': 2552, 'abstain': 2395})
+عيّنة locate:  شاء الله، فنسي، فطاف عليهن، فلم تات منهن امرأة، إلا امرأة جاءت بشق غلام، فقال النبي ﷺ: والذي نفسي بيده، لو قال: إن
+[2] المسند المصنف المعلل: عن تراض» (¬١). ⦗١٣٩⦘ - وفي رواية: «عن يحيى بن أيوب، قال: كان أَبو زُرعَة إذا بايع رجلا خيره، قال: ثم يقول: خيرني، ويقول: سمعت أبا هريرة يقول: قال رسول الله ﷺ: لا يفترقن اثنان إلا عن تراض» (¬٢). أخرجه أحمد (١٠٩٣٥) قال: حدثنا محمد بن عبد الله بن الزبير. و «أَبو داود» (٣٤٥٨) قال: حدثنا محمد بن حاتم الجرجرائي، قال: مروان الفزاري أخبرنا. و «التِّرمِذي» (١٢٤٨) قال: حدثنا نصر بن علي (¬٣)، قال: حدثنا
+<|سؤال|>
+أين ورد قولهم: «قال رسول الله ﷺ: لا»؟
+<|جواب|>
+«قال رسول الله ﷺ: لا يفترقن اثنان إلا عن تراض» (¬٢). أخرجه أحمد (١٠٩٣٥) قال: حدثنا محمد بن عبد الله» — [2]
+إحالات «عنوان» (رقم): 41675 مصدرًا مختلفًا: 349 [('الكبرى', 7882), ('ابن حِبَّان', 4549), ('أَبو يَعلى', 3747), ('أَبو داود', 3196), ('العلل', 2846), ('التِّرمِذي', 2634), ('ابن ماجة', 2627), ('ابن خزيمة', 1755), ('الدَّارِمي', 1407), ('علل الحديث', 1197), ('ابن أبي شيبة', 1138), ('عَبد بن حُميد', 1042)]
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  /tmp/o/musnad_sft.jsonl     :   5%|▍         | 1.37MB / 29.0MB            [A[A
+
+  /tmp/o/musnad_sft.jsonl     :   5%|▍         | 1.37MB / 29.0MB            [A[AProcessing Files (0 / 1)      :   5%|▍         | 1.37MB / 29.0MB,  134kB/s  
+New Data Upload               :   5%|▍         | 1.37MB / 29.0MB,  134kB/s  [A
+
+  /tmp/o/musnad_sft.jsonl     :   5%|▍         | 1.37MB / 29.0MB            [A[A
+
+  /tmp/o/musnad_sft.jsonl     :   5%|▍         | 1.37MB / 29.0MB            [A[A
+
+  /tmp/o/musnad_sft.jsonl     :   5%|▍         | 1.37MB / 29.0MB            [A[A
+
+  /tmp/o/musnad_sft.jsonl     :   9%|▉         | 2.74MB / 29.0MB            [A[AProcessing Files (0 / 1)      :   9%|▉         | 2.74MB / 29.0MB,  261kB/s  
+New Data Upload               :   9%|▉         | 2.74MB / 29.0MB,  261kB/s  [A
+
+  /tmp/o/musnad_sft.jsonl     :  28%|██▊       | 8.21MB / 29.0MB            [A[AProcessing Files (0 / 1)      :  28%|██▊       | 8.21MB / 29.0MB,  787kB/s  
+New Data Upload               :  28%|██▊       | 8.21MB / 29.0MB,  787kB/s  [A
+
+  /tmp/o/musnad_sft.jsonl     :  42%|████▏     | 12.3MB / 29.0MB            [A[AProcessing Files (0 / 1)      :  42%|████▏     | 12.3MB / 29.0MB, 1.18MB/s  
+New Data Upload               :  42%|████▏     | 12.3MB / 29.0MB, 1.18MB/s  [A
+
+  /tmp/o/musnad_sft.jsonl     :  61%|██████▏   | 17.8MB / 29.0MB            [A[AProcessing Files (0 / 1)      :  61%|██████▏   | 17.8MB / 29.0MB, 1.69MB/s  
+New Data Upload               :  61%|██████▏   | 17.8MB / 29.0MB, 1.69MB/s  [A
+
+  /tmp/o/musnad_sft.jsonl     :  90%|████████▉ | 26.0MB / 29.0MB            [A[AProcessing Files (0 / 1)      :  90%|████████▉ | 26.0MB / 29.0MB, 2.46MB/s  
+New Data Upload               :  90%|████████▉ | 26.0MB / 29.0MB, 2.46MB/s  [A
+
+  /tmp/o/musnad_sft.jsonl     : 100%|█████████▉| 29.0MB / 29.0MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 29.0MB / 29.0MB, 2.72MB/s  
+New Data Upload               : 100%|█████████▉| 29.0MB / 29.0MB, 2.72MB/s  [A
+
+  /tmp/o/musnad_sft.jsonl     : 100%|█████████▉| 29.0MB / 29.0MB            [A[A
+
+  /tmp/o/musnad_sft.jsonl     : 100%|█████████▉| 29.0MB / 29.0MB            [A[A
+
+  /tmp/o/musnad_sft.jsonl     : 100%|█████████▉| 29.0MB / 29.0MB            [A[A
+
+  /tmp/o/musnad_sft.jsonl     : 100%|█████████▉| 29.0MB / 29.0MB            [A[A
+
+  /tmp/o/musnad_sft.jsonl     : 100%|█████████▉| 29.0MB / 29.0MB            [A[A
+
+  /tmp/o/musnad_sft.jsonl     : 100%|██████████| 29.0MB / 29.0MB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 29.0MB / 29.0MB, 2.57MB/s  
+New Data Upload               : 100%|██████████| 29.0MB / 29.0MB, 2.57MB/s  [A
+
+
+Validating                    :           |   0%            [A[A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  /tmp/o/musnad_sft.jsonl     : 100%|██████████| 29.0MB / 29.0MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  /tmp/o/musnad_sft.jsonl     : 100%|██████████| 29.0MB / 29.0MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[A
+
+  /tmp/o/musnad_sft.jsonl     : 100%|██████████| 29.0MB / 29.0MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████| 29.0MB / 29.0MB, 2.52MB/s  
+New Data Upload               : 100%|██████████| 29.0MB / 29.0MB, 2.52MB/s  
+Validating                    : ██████████| 100%            
+  /tmp/o/musnad_sft.jsonl     : 100%|██████████| 29.0MB / 29.0MB            
+رُفع musnad_sft.jsonl 28991562
+رُفع musnad_sft_held.jsonl 1110552
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  /tmp/o/nawa_musnad.cix      : 100%|██████████|  131kB /  131kB            [A[A
+
+  /tmp/o/nawa_musnad.cix      : 100%|██████████|  131kB /  131kB            [A[AProcessing Files (1 / 1)      : 100%|██████████|  131kB /  131kB, 12.9kB/s  
+New Data Upload               : 100%|██████████|  131kB /  131kB, 12.9kB/s  [A
+
+  /tmp/o/nawa_musnad.cix      : 100%|██████████|  131kB /  131kB            [A[A
+
+  /tmp/o/nawa_musnad.cix      : 100%|██████████|  131kB /  131kB            [A[A
+
+  /tmp/o/nawa_musnad.cix      : 100%|██████████|  131kB /  131kB            [A[A
+
+  /tmp/o/nawa_musnad.cix      : 100%|██████████|  131kB /  131kB            [A[A
+
+  /tmp/o/nawa_musnad.cix      : 100%|██████████|  131kB /  131kB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  /tmp/o/nawa_musnad.cix      : 100%|██████████|  131kB /  131kB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[A
+
+  /tmp/o/nawa_musnad.cix      : 100%|██████████|  131kB /  131kB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████|  131kB /  131kB, 12.1kB/s  
+New Data Upload               : 100%|██████████|  131kB /  131kB, 12.1kB/s  
+Validating                    : ██████████| 100%            
+  /tmp/o/nawa_musnad.cix      : 100%|██████████|  131kB /  131kB            
+رُفع nawa_musnad.cix 131104
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  /tmp/o/nawa_musnad.chk      :   3%|▎         |  595kB / 21.3MB            [A[A
+
+  /tmp/o/nawa_musnad.chk      :   3%|▎         |  595kB / 21.3MB            [A[AProcessing Files (0 / 1)      :   3%|▎         |  595kB / 21.3MB, 58.2kB/s  
+New Data Upload               :   3%|▎         |  595kB / 21.3MB, 58.2kB/s  [A
+
+  /tmp/o/nawa_musnad.chk      :   3%|▎         |  595kB / 21.3MB            [A[A
+
+  /tmp/o/nawa_musnad.chk      :   3%|▎         |  595kB / 21.3MB            [A[A
+
+  /tmp/o/nawa_musnad.chk      :  17%|█▋        | 3.57MB / 21.3MB            [A[AProcessing Files (0 / 1)      :  17%|█▋        | 3.57MB / 21.3MB,  345kB/s  
+New Data Upload               :  17%|█▋        | 3.57MB / 21.3MB,  345kB/s  [A
+
+  /tmp/o/nawa_musnad.chk      :  25%|██▌       | 5.35MB / 21.3MB            [A[AProcessing Files (0 / 1)      :  25%|██▌       | 5.35MB / 21.3MB,  515kB/s  
+New Data Upload               :  25%|██▌       | 5.35MB / 21.3MB,  515kB/s  [A
+
+  /tmp/o/nawa_musnad.chk      :  36%|███▋      | 7.73MB / 21.3MB            [A[AProcessing Files (0 / 1)      :  36%|███▋      | 7.73MB / 21.3MB,  739kB/s  
+New Data Upload               :  36%|███▋      | 7.73MB / 21.3MB,  739kB/s  [A
+
+  /tmp/o/nawa_musnad.chk      :  53%|█████▎    | 11.3MB / 21.3MB            [A[AProcessing Files (0 / 1)      :  53%|█████▎    | 11.3MB / 21.3MB, 1.08MB/s  
+New Data Upload               :  53%|█████▎    | 11.3MB / 21.3MB, 1.08MB/s  [A
+
+  /tmp/o/nawa_musnad.chk      :  61%|██████▏   | 13.1MB / 21.3MB            [A[AProcessing Files (0 / 1)      :  61%|██████▏   | 13.1MB / 21.3MB, 1.24MB/s  
+New Data Upload               :  61%|██████▏   | 13.1MB / 21.3MB, 1.24MB/s  [A
+
+  /tmp/o/nawa_musnad.chk      :  75%|███████▌  | 16.1MB / 21.3MB            [A[AProcessing Files (0 / 1)      :  75%|███████▌  | 16.1MB / 21.3MB, 1.51MB/s  
+New Data Upload               :  75%|███████▌  | 16.1MB / 21.3MB, 1.51MB/s  [A
+
+  /tmp/o/nawa_musnad.chk      :  92%|█████████▏| 19.6MB / 21.3MB            [A[AProcessing Files (0 / 1)      :  92%|█████████▏| 19.6MB / 21.3MB, 1.84MB/s  
+New Data Upload               :  92%|█████████▏| 19.6MB / 21.3MB, 1.84MB/s  [A
+
+  /tmp/o/nawa_musnad.chk      : 100%|█████████▉| 21.3MB / 21.3MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 21.3MB / 21.3MB, 1.98MB/s  
+New Data Upload               : 100%|█████████▉| 21.3MB / 21.3MB, 1.98MB/s  [A
+
+  /tmp/o/nawa_musnad.chk      : 100%|█████████▉| 21.3MB / 21.3MB            [A[A
+
+  /tmp/o/nawa_musnad.chk      : 100%|█████████▉| 21.3MB / 21.3MB            [A[A
+
+  /tmp/o/nawa_musnad.chk      : 100%|█████████▉| 21.3MB / 21.3MB            [A[A
+
+  /tmp/o/nawa_musnad.chk      : 100%|█████████▉| 21.3MB / 21.3MB            [A[A
+
+  /tmp/o/nawa_musnad.chk      : 100%|█████████▉| 21.3MB / 21.3MB            [A[A
+
+  /tmp/o/nawa_musnad.chk      : 100%|█████████▉| 21.3MB / 21.3MB            [A[A
+
+  /tmp/o/nawa_musnad.chk      : 100%|█████████▉| 21.3MB / 21.3MB            [A[A
+
+  /tmp/o/nawa_musnad.chk      : 100%|██████████| 21.3MB / 21.3MB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 21.3MB / 21.3MB, 1.83MB/s  
+New Data Upload               : 100%|██████████| 21.3MB / 21.3MB, 1.83MB/s  [A
+
+
+Validating                    :           |   0%            [A[A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  /tmp/o/nawa_musnad.chk      : 100%|██████████| 21.3MB / 21.3MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  /tmp/o/nawa_musnad.chk      : 100%|██████████| 21.3MB / 21.3MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[A
+
+  /tmp/o/nawa_musnad.chk      : 100%|██████████| 21.3MB / 21.3MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████| 21.3MB / 21.3MB, 1.80MB/s  
+New Data Upload               : 100%|██████████| 21.3MB / 21.3MB, 1.80MB/s  
+Validating                    : ██████████| 100%            
+  /tmp/o/nawa_musnad.chk      : 100%|██████████| 21.3MB / 21.3MB            
+رُفع nawa_musnad.chk 21320606
+رُفع nawa_musnad.dir 65556
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  /tmp/o/nawa_musnad.lex      :  63%|██████▎   |  846kB / 1.34MB            [A[A
+
+  /tmp/o/nawa_musnad.lex      :  63%|██████▎   |  846kB / 1.34MB            [A[AProcessing Files (0 / 1)      :  63%|██████▎   |  846kB / 1.34MB, 83.1kB/s  
+New Data Upload               :  63%|██████▎   |  846kB / 1.34MB, 83.1kB/s  [A
+
+  /tmp/o/nawa_musnad.lex      : 100%|█████████▉| 1.34MB / 1.34MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 1.34MB / 1.34MB,  130kB/s  
+New Data Upload               : 100%|█████████▉| 1.34MB / 1.34MB,  130kB/s  [A
+
+  /tmp/o/nawa_musnad.lex      : 100%|█████████▉| 1.34MB / 1.34MB            [A[A
+
+  /tmp/o/nawa_musnad.lex      : 100%|█████████▉| 1.34MB / 1.34MB            [A[A
+
+  /tmp/o/nawa_musnad.lex      : 100%|█████████▉| 1.34MB / 1.34MB            [A[A
+
+  /tmp/o/nawa_musnad.lex      : 100%|█████████▉| 1.34MB / 1.34MB            [A[A
+
+  /tmp/o/nawa_musnad.lex      : 100%|██████████| 1.34MB / 1.34MB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 1.34MB / 1.34MB,  124kB/s  
+New Data Upload               : 100%|██████████| 1.34MB / 1.34MB,  124kB/s  [A
+
+
+Validating                    :           |   0%            [A[A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  /tmp/o/nawa_musnad.lex      : 100%|██████████| 1.34MB / 1.34MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  /tmp/o/nawa_musnad.lex      : 100%|██████████| 1.34MB / 1.34MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████| 1.34MB / 1.34MB,  122kB/s  
+New Data Upload               : 100%|██████████| 1.34MB / 1.34MB,  122kB/s  
+Validating                    : ██████████| 100%            
+  /tmp/o/nawa_musnad.lex      : 100%|██████████| 1.34MB / 1.34MB            
+رُفع nawa_musnad.lex 1337904
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  /tmp/o/nawa_musnad.pst      :  21%|██▏       |  619kB / 2.89MB            [A[A
+
+  /tmp/o/nawa_musnad.pst      :  21%|██▏       |  619kB / 2.89MB            [A[AProcessing Files (0 / 1)      :  21%|██▏       |  619kB / 2.89MB, 60.8kB/s  
+New Data Upload               :  21%|██▏       |  619kB / 2.89MB, 60.8kB/s  [A
+
+  /tmp/o/nawa_musnad.pst      :  21%|██▏       |  619kB / 2.89MB            [A[A
+
+  /tmp/o/nawa_musnad.pst      :  43%|████▎     | 1.24MB / 2.89MB            [A[AProcessing Files (0 / 1)      :  43%|████▎     | 1.24MB / 2.89MB,  120kB/s  
+New Data Upload               :  43%|████▎     | 1.24MB / 2.89MB,  120kB/s  [A
+
+  /tmp/o/nawa_musnad.pst      : 100%|█████████▉| 2.89MB / 2.89MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 2.89MB / 2.89MB,  280kB/s  
+New Data Upload               : 100%|█████████▉| 2.89MB / 2.89MB,  280kB/s  [A
+
+  /tmp/o/nawa_musnad.pst      : 100%|█████████▉| 2.89MB / 2.89MB            [A[A
+
+  /tmp/o/nawa_musnad.pst      : 100%|█████████▉| 2.89MB / 2.89MB            [A[A
+
+  /tmp/o/nawa_musnad.pst      : 100%|█████████▉| 2.89MB / 2.89MB            [A[A
+
+  /tmp/o/nawa_musnad.pst      : 100%|█████████▉| 2.89MB / 2.89MB            [A[A
+
+  /tmp/o/nawa_musnad.pst      : 100%|██████████| 2.89MB / 2.89MB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 2.89MB / 2.89MB,  266kB/s  
+New Data Upload               : 100%|██████████| 2.89MB / 2.89MB,  266kB/s  [A
+
+
+Validating                    :           |   0%            [A[A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  /tmp/o/nawa_musnad.pst      : 100%|██████████| 2.89MB / 2.89MB            [A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  /tmp/o/nawa_musnad.pst      : 100%|██████████| 2.89MB / 2.89MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████| 2.89MB / 2.89MB,  261kB/s  
+New Data Upload               : 100%|██████████| 2.89MB / 2.89MB,  261kB/s  
+Validating                    : ██████████| 100%            
+  /tmp/o/nawa_musnad.pst      : 100%|██████████| 2.89MB / 2.89MB            
+رُفع nawa_musnad.pst 2889908
