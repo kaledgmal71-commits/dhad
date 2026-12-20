@@ -7,6 +7,7 @@ from sft_data import QTAG, ATAG, ws
 MARK = re.compile(r'⦗[٠-٩0-9]+⦘|\(¬[٠-٩0-9]+\)')   # علامات صفحة وإحالات حواشٍ تحريرية
 HEAD = re.compile(r'(?m)^\s*([٠-٩]{1,5})\s*-\s+(?=\S)')
 STEM_W, ROUTE_W, HUKM_W = 110, 230, 230
+XREF = re.compile(r'(?:\s*[-–])?\s*(?:انظر|وانظر|راجع)[^.]{0,120}?(?:الحديث|الأحاديث|الأحاديث) رقم[^.]*\.')   # إحالة إلى رقم حديث آخر في الكتاب لا معنى لها خارجه
 def entries(pages):
     tx = '\n'.join(MARK.sub('', p.get('body') or '') for p in pages)
     parts = HEAD.split(tx)   # [قبل، رقم، نص، رقم، نص…]
@@ -30,7 +31,7 @@ def rows(pages):
         sw = stem.split()
         if len(sw) < 8 or len(sw) > STEM_W: continue
         out = []
-        rw = routes.split()
+        routes, fawaid = ws(XREF.sub(' ', routes)), ws(XREF.sub(' ', fawaid)); rw = routes.split()
         if len(rw) >= 20 and 'الحديث رقم' not in routes: out.append(('takhrij', 'خرّج الحديث: ' + stem, cut(rw, ROUTE_W)))
         fw = fawaid.split()
         if len(fw) >= 12 and 'الحديث رقم' not in fawaid: out.append(('ilal', 'ما حكم الحديث وعلّته؟ ' + stem, cut(fw, HUKM_W)))
