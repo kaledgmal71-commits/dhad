@@ -3,25 +3,6 @@
  "jobs": [],
  "done": [
   {
-   "id": "L2-eval",
-   "workflow": "train.yml",
-   "inputs": {
-    "preset": "base",
-    "hours": "0.1",
-    "centuries": "0300AH",
-    "init_repo": "kaledgmal/nawa-L2",
-    "hf_repo": "kaledgmal/nawa-lm-lab",
-    "lab": "/kaggle/working/dhad/tools/lab/e5_nb1.py"
-   },
-   "ladder": {
-    "level": 2,
-    "station": "eval"
-   },
-   "dispatched": "2026-12-06T09:06:48Z",
-   "tries": 1,
-   "result": "ok"
-  },
-  {
    "id": "L3-data-1",
    "workflow": "ingest-par.yml",
    "inputs": {},
@@ -555,46 +536,65 @@
    "dispatched": "2026-12-21T01:15:01Z",
    "tries": 1,
    "result": "ok"
+  },
+  {
+   "id": "L3-train",
+   "workflow": "train.yml",
+   "inputs": {
+    "preset": "base",
+    "hours": "3",
+    "muon": "1",
+    "sft": "grounded",
+    "init_repo": "kaledgmal/nawa-L2",
+    "hf_repo": "kaledgmal/nawa-L3r"
+   },
+   "ladder": {
+    "level": 3,
+    "station": "train"
+   },
+   "dispatched": "2026-12-21T01:27:16Z",
+   "tries": 1,
+   "result": "ok"
   }
  ],
  "perpetual": {
-  "id": "L3-train",
+  "id": "L3-eval",
   "workflow": "train.yml",
   "inputs": {
    "preset": "base",
-   "hours": "3",
-   "muon": "1",
-   "sft": "grounded",
-   "init_repo": "kaledgmal/nawa-L2",
-   "hf_repo": "kaledgmal/nawa-L3r"
+   "hours": "0.3",
+   "init_repo": "kaledgmal/nawa-L3r",
+   "hf_repo": "kaledgmal/nawa-eval",
+   "sft": "1",
+   "lab": "/kaggle/working/dhad/tools/lab/e9_sft_eval.py"
   },
   "ladder": {
    "level": 3,
-   "station": "train"
+   "station": "eval"
   }
  },
  "running": {
-  "id": "L3-train",
+  "id": "L3-eval",
   "workflow": "train.yml",
   "inputs": {
    "preset": "base",
-   "hours": "3",
-   "muon": "1",
-   "sft": "grounded",
-   "init_repo": "kaledgmal/nawa-L2",
-   "hf_repo": "kaledgmal/nawa-L3r"
+   "hours": "0.3",
+   "init_repo": "kaledgmal/nawa-L3r",
+   "hf_repo": "kaledgmal/nawa-eval",
+   "sft": "1",
+   "lab": "/kaggle/working/dhad/tools/lab/e9_sft_eval.py"
   },
   "ladder": {
    "level": 3,
-   "station": "train"
+   "station": "eval"
   },
-  "dispatched": "2026-12-21T01:27:16Z",
+  "dispatched": "2026-12-21T04:30:36Z",
   "tries": 1
  },
  "fails": 0,
  "ladder": {
   "level": 3,
-  "station": "train",
+  "station": "eval",
   "features": [
    "sft_mode"
   ],
