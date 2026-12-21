@@ -58,5 +58,15 @@
    "site/assets/nawa.js",
    "window\\.showDirectoryPicker\\s*\\("
   ]
+ ],
+ "G6": [
+  [
+   "site/assets/nawa.js",
+   "var x = el\\('button', '', '×'\\);"
+  ],
+  [
+   "site/assets/nawa.js",
+   "var gb = el\\('button', '', 'منح الوصول'\\);"
+  ]
  ]
 }
