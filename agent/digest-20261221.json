@@ -1,32 +1,32 @@
 [
  {
-  "title": "Accounting for Seed Noise in Language Model Pretraining: From Checkpoint Spread to Proxy Recipe Rankings",
-  "why_for_us": "يساعد في فهم تأثير الضجيج في التدريب المسبق، مما يقلل تكلفة التجارب للوصول إلى وصفة تدريب مثالية للنموذج العربي.",
-  "action": "استخدام منهجية اختيار الوصفات لتقليل تكاليف تدريب نواة.",
-  "url": "https://huggingface.co/papers/2612.30317"
+  "title": "Spinning Straw into Gold: Small Amounts of Synthetic Derivations Improve Reasoning in Instruction-Tuned Models",
+  "why_for_us": "يظهر أن إضافة بيانات توليدية قليلة تحسّن قدرات الاستدلال؛ يمكننا استعمال هذه التقنية لتقليل تكلفة توليد بيانات تدريب عربية للحديث والشريعة",
+  "action": "تجربة توليد بيانات توجيهية عربية قليلة باستخدام نموذج صغير ثم دمجها في مرحلة fine‑tuning",
+  "url": "https://huggingface.co/papers/2612.04365"
  },
  {
   "title": "Weight Averaging Silently Drops Exclusive Knowledge: Retention and Allocation in Language Model Merging",
-  "why_for_us": "ضروري لضمان عدم ضياع المعارف الشرعية التخصصية عند دمج النماذج (Model Merging).",
-  "action": "تحليل تقنيات دمج النماذج لتجنب فقدان المعلومات الدقيقة في العلوم الشرعية.",
+  "why_for_us": "يوضح أن دمج أوزان نماذج متخصصة قد يفتقد للمعرفة الحصرية؛ مهم لتقييم دمج نموذج عام مع نموذج متخصص في الفقه دون فقدان المعرفة الشرعية",
+  "action": "إجراء تجارب دمج وزن بين نموذج عربي عام ونموذج فقه متخصص مع قياس فقدان المعلومات باستخدام أسئلة إسناد",
   "url": "https://huggingface.co/papers/2612.30467"
  },
  {
   "title": "CoTWatch: Activation Oracles as Chain-of-Thought Monitors",
-  "why_for_us": "يساعد في مراقبة استدلال النموذج وتقليل الهلوسة عبر فحص تفعيلاته أثناء التفكير.",
-  "action": "تطوير نظام مراقبة لعمليات الاستدلال في المسائل الشرعية لضمان الدقة.",
+  "why_for_us": "يمكن استعمال مراقبة سلاسل التفكير لاكتشاف هلوسة النموذج عند توليد الأحاديث أو الفتاوى؛ يدعم تقييم الإسناد والموثوقية",
+  "action": "تدريب Oracle بسيط على تنشيطات نموذج عربي لتحديد متى يخرج عن سلسلة منطقية صحيحة وإعلام المستخدم",
   "url": "https://huggingface.co/papers/2612.30946"
  },
  {
   "title": "SelfLoop-RL: Separating Accuracy Gains from Token Savings in Looped Language Models",
-  "why_for_us": "يسمح بتحسين دقة النموذج في الاستدلال الشرعي مع تقليل تكلفة الاستنتاج.",
-  "action": "تجربة تقنيات الاستدلال الحلقي لتحسين أداء النموذج في الإجابة عن المسائل الفقهية.",
+  "why_for_us": "تقنية تقليل عدد الرموز مع الحفاظ على الدقة تساعد على خفض تكلفة تشغيل نموذج عربي كبير في بيئات محدودة الموارد",
+  "action": "تطبيق SelfLoop‑RL على نموذج عربي متوسط الحجم لتقليل استهلاك الـtokens أثناء الاستجواب الشرعي",
   "url": "https://huggingface.co/papers/2612.28220"
  },
  {
   "title": "TurboReflect: Infrastructure Optimization for Efficient Agentic Reflection",
-  "why_for_us": "تحسين كفاءة البنية التحتية للوكلاء الذين يراجعون إجاباتهم، وهو أمر حيوي لضمان صحة الإسناد.",
-  "action": "دمج آليات الانعكاس (Reflection) في وكلاء نواة لتدقيق المراجع الشرعية.",
+  "why_for_us": "تحسين بنية الانعكاس الوكيلية يرفع موثوقية النموذج عند مراجعة الأجوبة الشرعية وتدقيق الإسناد قبل الإخراج",
+  "action": "دمج آلية TurboReflect في حلقة إرجاع تلقائي لتدقيق الأجوبة الشرعية قبل تسليمها للمستخدم",
   "url": "https://huggingface.co/papers/2612.27680"
  }
 ]

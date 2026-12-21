@@ -1,0 +1,46 @@
+{
+ "item": "وصف صفحة نواة (العنوان/الوصف)",
+ "status": "⬜ ينتظر قرارك",
+ "queries": [
+  "Arabic legal terminology",
+  "Sharia law metadata schema",
+  "Nucleus project page description"
+ ],
+ "items": [
+  {
+   "title": "Turkish‑Arabic Legal Dictionary (repo)",
+   "why_for_us": "يوفر قاعدة مصطلحات قانونية ثنائية اللغة يمكن استخدامها لتطوير معجم قانوني مجاني في مشروع نواة.",
+   "first_step": "استنساخ المستودع https://github.com/abduhasan2801-creator/Turkish-Arabic-Legel-Dict-onary وتحليل هيكلية ملفات القاموس.",
+   "risk": "قد تكون بعض المصطلحات غير محدثة أو غير متطابقة مع القوانين العربية الحديثة.",
+   "url": "https://github.com/abduhasan2801-creator/Turkish-Arabic-Legel-Dict-onary"
+  },
+  {
+   "title": "ahd‑legal‑dictionary (repo)",
+   "why_for_us": "يضم مجموعة أوسع من المصطلحات القانونية تشمل الدستورية والجنائية والمدنية، ما يدعم تغطية شاملة للمعجم.",
+   "first_step": "تحميل المستودع https://github.com/abduhasan2801-creator/ahd-legal-dictionary ومراجعة ملفات الـ JSON/CSV المتاحة.",
+   "risk": "قد تحتاج إلى تعديل الترميزات لتتوافق مع نظام الترميز المستخدم في نواة.",
+   "url": "https://github.com/abduhasan2801-creator/ahd-legal-dictionary"
+  },
+  {
+   "title": "Automatic Transliteration of Aljamiado (paper)",
+   "why_for_us": "يقدم خوارزمية تحويل النص العربي إلى لاتيني يمكن الاستفادة منها لتطوير أداة تحويل النصوص القانونية العربية إلى صيغ قابلة للبحث.",
+   "first_step": "قراءة الورقة https://arxiv.org/abs/2612.30986v1 وتحديد النموذج البرمجي المفتوح المصدر إذا كان مرفقًا.",
+   "risk": "الورقة قد لا تتضمن كودًا جاهزًا؛ قد يتطلب إعادة تنفيذ الخوارزمية من الصفر.",
+   "url": "https://arxiv.org/abs/2612.30986v1"
+  },
+  {
+   "title": "Pore‑scale agent (paper)",
+   "why_for_us": "يوضح إطار عمل للوكيل القائم على نماذج اللغة الكبيرة لتنسيق سير عمل علمي متعدد الخطوات، ما يمكن تكييفه لتنسيق عمليات بناء القاموس وتحديثه تلقائيًا.",
+   "first_step": "دراسة الورقة https://arxiv.org/abs/2612.31102v1 واستخراج مبادئ التصميم للوكيل.",
+   "risk": "يتطلب بيئة حوسبة عالية الأداء وقد لا تكون متاحة بسهولة للمشروع الصغير.",
+   "url": "https://arxiv.org/abs/2612.31102v1"
+  },
+  {
+   "title": "kanuni‑sozluk‑2026 (repo)",
+   "why_for_us": "يحتوي على أحدث نسخة من القاموس القانوني الثنائي اللغة مع تحسينات في التغطية والهيكلة، ما يسرّع عملية دمجه في نواة.",
+   "first_step": "استنساخ المستودع https://github.com/abduhasan2801-creator/kanuni-sozluk-2026 وفحص ملفات البيانات للملاءمة مع قاعدة البيانات المستهدفة.",
+   "risk": "قد تكون بعض الملفات مملوكة أو تتطلب تراخيص خاصة إذا تم تعديلها بعد عام 2026.",
+   "url": "https://github.com/abduhasan2801-creator/kanuni-sozluk-2026"
+  }
+ ]
+}
