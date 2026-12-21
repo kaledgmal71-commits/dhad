@@ -1,5 +1,5 @@
 # اختبار حارس NaN في train.py على معالج بتدريب مصغّر حقيقي (PRESET=smoke) مع حقن NaN متعمَّد. يحتاج torch وtokenizers.
-import os, sys, subprocess, tempfile, json, random
+import shutil, os, sys, subprocess, tempfile, json, random
 HERE = os.path.dirname(os.path.abspath(__file__)); ok = bad = 0
 def t(c, m):
     global ok, bad
@@ -32,4 +32,18 @@ if rc == 0 and rc2 == 0:
     a, b = toks(out0), toks(out1); ea, eb = a.encode(sample), b.encode(sample)
     t(len(eb.ids) * 2 < len(ea.ids), 'التجزئة بالكلمة تقلّل رموز الكلمة المشكولة إلى النصف فأقل (%d مقابل %d)' % (len(eb.ids), len(ea.ids)))
     t(b.decode(eb.ids) == sample, 'فكّ التجزئة بالكلمة عكوس على المشكول')
+# مسار الضبط (SFT) مع الأمثلة الإضافية، بلا شبكة: لم يكن للحارس اختبار لهذا المسار (HUB_LOCAL يقرأ الملفات من مجلد محلي)
+from sft_data import render, QTAG, ATAG
+rc0, o0, out_s = run(10 ** 9, 0)
+hub = tempfile.mkdtemp()
+if rc0 == 0:
+    for f in ('tokenizer.json', 'last.pt'): shutil.copy(out_s + '/' + f, hub + '/' + f)
+    g = [dict(task='locate', shard='x', text=render([('كتاب', 'قال النبي صلى الله عليه وسلم إنما الأعمال بالنيات وإنما لكل امرئ ما نوى')], 'أين ورد قولهم: «إنما الأعمال بالنيات»؟') + '«إنما الأعمال بالنيات» — [1]') for _ in range(60)]
+    open(hub + '/sft.jsonl', 'w', encoding='utf8').write('\n'.join(json.dumps(r, ensure_ascii=False) for r in g) + '\n')
+    ex = [dict(task='takhrij', shard='takhrij', text=QTAG + '\nخرّج الحديث: عن عمر قال: «إنما الأعمال بالنيات»%d\n' % i + ATAG + '\nأخرجه البخاري (١) ومسلم (١٩٠٧)') for i in range(40)]
+    open(hub + '/extra.jsonl', 'w', encoding='utf8').write('\n'.join(json.dumps(r, ensure_ascii=False) for r in ex) + '\n')
+    rc, o, _ = run(10 ** 9, 0, {'SFT': '1', 'HUB_LOCAL': hub, 'INIT_REPO': 'u/init', 'SFT_REPO': 'u/sft', 'SFT_EXTRA': 'u/books:extra.jsonl'})
+    t(rc == 0 and 'أمثلة الضبط' in o and 'أمثلة إضافية دخلت التدريب 40' in o and 'نهاية التشغيل' in o, 'الضبط مع الأمثلة الإضافية يكتمل ويدخلها (rc=%s)\n%s' % (rc, o[-700:]))
+    rc, o, _ = run(10 ** 9, 0, {'SFT': '1', 'HUB_LOCAL': hub, 'INIT_REPO': 'u/init', 'SFT_REPO': 'u/sft', 'SFT_EXTRA': 'u/books:غائب.jsonl'})
+    t(rc == 0 and 'تعذّر تحميل الأمثلة الإضافية' in o and 'أمثلة إضافية دخلت التدريب 0' in o, 'غياب الأمثلة الإضافية يُبلَّغ عنه ولا يوقف الضبط (rc=%s)\n%s' % (rc, o[-500:]))
 print('نجح', ok, 'فشل', bad); sys.exit(1 if bad else 0)

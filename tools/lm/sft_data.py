@@ -105,3 +105,20 @@ def eval_heldout(gen, rows, n=300):
         items.append((r['task'], judge(r['task'], pr, an, gen(pr))))
         if len(items) >= n: break
     return summarize(items)
+
+
+DEFAULT_EXTRA = 'kaledgmal/nawa-books-private:musnad/musnad_sft.jsonl,kaledgmal/nawa-books-private:musnad/takhrij_sft.jsonl'
+
+def extra_rows(spec, fetch, log=print):
+    """أمثلة ضبط إضافية من ملفات في مستودعات أخرى: spec = «مستودع:مسار» مفصولة بفواصل؛ fetch(مستودع، مسار)→ملف محلي.
+    تفشل بصمت منبَّهة (لا توقف التدريب): تُطبع رسالة واضحة بدل أن يمضي التدريب دون أن يُعرَف أن الأمثلة غابت."""
+    for item in [x.strip() for x in (spec or '').split(',') if x.strip()]:
+        repo, _, path = item.partition(':'); n = bad = 0
+        try:
+            for ln in open(fetch(repo, path), encoding='utf8'):
+                try: r = json.loads(ln); split_text(r['text'])
+                except Exception: bad += 1; continue
+                n += 1; yield r
+        except Exception as e:
+            log('تعذّر تحميل الأمثلة الإضافية %s: %r' % (item, e)); continue
+        log('أمثلة إضافية %s: %d صالحة، %d مرفوضة' % (item, n, bad))

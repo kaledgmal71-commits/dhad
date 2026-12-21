@@ -16,6 +16,12 @@ api = None
 if HF_TOKEN:
     from huggingface_hub import HfApi, hf_hub_download
     api = HfApi(token=HF_TOKEN); api.create_repo(HF_REPO, private=True, exist_ok=True)
+HUB_LOCAL = os.environ.get('HUB_LOCAL')   # حارس الاختبار بلا شبكة: ملفات «المستودعات» من مجلد محلي (مستودع الأوزان الجاري لا يُقرأ منه فلا استئناف)
+if HUB_LOCAL:
+    def hf_hub_download(rp, fp, **k):
+        p = os.path.join(HUB_LOCAL, fp)
+        if rp == HF_REPO or not os.path.exists(p): raise FileNotFoundError(rp + '/' + fp)
+        return p
 def hf_get(name):
     try: return hf_hub_download(HF_REPO, name, token=HF_TOKEN, local_dir=OUT)
     except Exception: return None
@@ -39,7 +45,7 @@ def docs(name):
 tp = hf_get('tokenizer.json') or (OUT + '/tokenizer.json' if os.path.exists(OUT + '/tokenizer.json') else None)
 if not tp and os.environ.get('INIT_REPO'):
     try:
-        from huggingface_hub import hf_hub_download as _h; tp = _h(os.environ['INIT_REPO'], 'tokenizer.json', token=HF_TOKEN, local_dir=OUT); print('مجزّئ من', os.environ['INIT_REPO'], flush=True)
+        _h = hf_hub_download if 'hf_hub_download' in globals() else __import__('huggingface_hub').hf_hub_download; tp = _h(os.environ['INIT_REPO'], 'tokenizer.json', token=HF_TOKEN, local_dir=OUT); print('مجزّئ من', os.environ['INIT_REPO'], flush=True)
         if not EVAL_ONLY: hf_put(tp)   # يخصّ مستودع المستوى فيكفي نفسه: بلا مجزّئ يفشل التقييم اللاحق (exit 5)
     except Exception as e: print('تعذّر مجزّئ البداية', e, flush=True)
 if not tp and SFT: print('وضع الضبط بلا مجزّئ البداية (INIT_REPO بلا tokenizer.json): يُرفض؛ كان يُنتج نموذج بايتات (مفردات ٢٥٨) من الصفر بدل الضبط', flush=True); sys.exit(5)
@@ -74,6 +80,14 @@ if SFT:
         if ex is None: drop += 1; continue
         (val if zlib.crc32(pr[-80:].encode()) % 100 == 0 else train).append(ex); kept += 1
         if kept >= (3000 if EVAL_ONLY else int(os.environ.get('SFT_MAX') or 400000)): break
+    if not EVAL_ONLY:   # أمثلة التخريج وضبط المسند المسنود (مستودع خاص)؛ SFT_EXTRA فارغ صراحةً يعطّلها
+        from sft_data import extra_rows, DEFAULT_EXTRA
+        n0 = len(train)
+        for r in extra_rows(os.environ.get('SFT_EXTRA', DEFAULT_EXTRA), lambda rp, fp: hf_hub_download(rp, fp, repo_type='dataset', token=HF_TOKEN, local_dir=OUT + '/sft_extra')):
+            pr, an = split_text(r['text']); ex = mask_example(tok.encode(pr).ids, tok.encode(an).ids, EOS, CFG['T'])
+            if ex is None: drop += 1; continue
+            (val if zlib.crc32(pr[-80:].encode()) % 100 == 0 else train).append(ex); kept += 1
+        print('أمثلة إضافية دخلت التدريب', len(train) - n0, flush=True)
     assert train, 'لا أمثلة ضبط: صيغة sft.jsonl لا تطابق sft_data (المطلوب {task, shard, text} من sft_build.py؛ أعد تشغيل sft-build.yml)'
     val = val or train[:64]
     print('أمثلة الضبط', len(train), 'تحقق', len(val), 'مُسقَط لطوله', drop, flush=True)
