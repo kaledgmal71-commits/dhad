@@ -1,0 +1,46 @@
+{
+ "item": "خط الإنتاج البحثي (مسودة ← تفكيك ← بحث ويب ← إعادة صياغة مقالًا/ورقة تحكيم)",
+ "status": "⬜",
+ "queries": [
+  "research paper templates",
+  "Islamic studies datasets",
+  "Arabic scholarly article corpus"
+ ],
+ "items": [
+  {
+   "title": "Research-Paper-Reading-Template",
+   "why_for_us": "يوفر هيكلًا تنظيميًا لتدوين ملاحظات الأبحاث، مما يسهل عملية التفكيك والتحليل لمشروع نواة.",
+   "first_step": "تحميل القالب ودمجه في بيئة العمل الخاصة بك (مثل Obsidian أو Notion).",
+   "risk": "قد يتطلب تعديل القالب ليتناسب مع متطلبات اللغة العربية والعلوم الشرعية.",
+   "url": "https://github.com/KaleabTessera/Research-Paper-Reading-Template"
+  },
+  {
+   "title": "paper_template",
+   "why_for_us": "يختصر الوقت في إعداد هيكلية الأوراق البحثية، مما يسرع مرحلة إعادة الصياغة.",
+   "first_step": "استنساخ المستودع والبدء بملء الأقسام الأساسية للورقة.",
+   "risk": "قد لا يدعم القالب تنسيقات الخطوط العربية أو اتجاه الكتابة من اليمين لليسار بشكل تلقائي.",
+   "url": "https://github.com/rdahis/paper_template"
+  },
+  {
+   "title": "academic-project-astro-template",
+   "why_for_us": "يساعد في بناء واجهة عرض احترافية لعرض مخرجات البحث للجمهور.",
+   "first_step": "إعداد بيئة Astro المحلية وتخصيص بيانات المشروع.",
+   "risk": "تعقيد تقنيات الويب قد يعيق الباحث غير المتخصص في البرمجة.",
+   "url": "https://github.com/RomanHauksson/academic-project-astro-template"
+  },
+  {
+   "title": "claude-emotion-prompting",
+   "why_for_us": "يُحسن من جودة التفاعل مع نماذج اللغة في صياغة المحتوى البحثي.",
+   "first_step": "تجربة المطالبات (Prompts) المذكورة في المستودع مع مهام إعادة الصياغة.",
+   "risk": "اعتماد الأداء على استجابة النموذج للغة العربية، والتي قد تختلف عن الإنجليزية.",
+   "url": "https://github.com/OuterSpacee/claude-emotion-prompting"
+  },
+  {
+   "title": "MENA_Public_Opinion",
+   "why_for_us": "يوفر مرجعًا ومنهجية لتحليل البيانات الاجتماعية في المنطقة العربية.",
+   "first_step": "الاطلاع على أكواد R لفهم كيفية معالجة البيانات المتاحة.",
+   "risk": "الحاجة إلى مهارات إحصائية متقدمة لاستخدام البيانات بكفاءة.",
+   "url": "https://github.com/amirabdulreda/MENA_Public_Opinion"
+  }
+ ]
+}
