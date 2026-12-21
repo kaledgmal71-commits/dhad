@@ -1,32 +1,32 @@
 [
  {
   "title": "Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety",
-  "why_for_us": "يساعد في تعزيز أمان النموذج عند التعامل مع مدخلات خادعة، وهو أمر حيوي لضبط النماذج الشرعية.",
-  "action": "دراسة منهجية التقييم العدائي لرفع مستوى حصانة النموذج ضد المحاولات التي تهدف لاستخراج إجابات غير دقيقة.",
+  "why_for_us": "يساعد في تطوير آليات أمان للنموذج الشرعي لتقليل الهلوسة ومنع التلاعب في الحوارات الطويلة.",
+  "action": "دراسة منهجية المواجهة الذاتية لتعزيز حصانة النموذج ضد الاستدراج.",
   "url": "https://huggingface.co/papers/2612.23707"
  },
  {
   "title": "Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis",
-  "why_for_us": "يدعم قدرة الوكلاء على البحث والتحقق من المصادر خارج بيانات التدريب، مما يقلل الهلوسة في المسائل الفقهية.",
-  "action": "استغلال تقنيات البحث الموسع لتعزيز دقة الإجابات الشرعية بالاستناد إلى المصادر الأصلية.",
+  "why_for_us": "يدعم قدرة الوكلاء على البحث والتحقق من المصادر، وهو أمر حيوي لربط الفتاوى والعلوم الشرعية بمصادرها الأصلية.",
+  "action": "استخدام تقنيات البحث المدعوم بالسياسات لتعزيز دقة الإسناد.",
   "url": "https://huggingface.co/papers/2612.28290"
  },
  {
-  "title": "FEAL: The First Exam for Agentic Laboratories",
-  "why_for_us": "يوفر إطارًا لتقييم أداء الوكلاء في المهام العلمية، ويمكن استلهام منهجية التقييم منه لقياس دقة استنباط الأحكام.",
-  "action": "تطوير معيار تقييم خاص (Benchmark) لقياس مهارات الوكيل في التعامل مع النصوص التراثية.",
-  "url": "https://huggingface.co/papers/2612.25628"
+  "title": "Recursive Task Evolution: Learner-Guided Task Construction for Terminal Agents",
+  "why_for_us": "يسمح بتوسيع نطاق المهام التدريبية للوكلاء بتكلفة أقل عبر توليد مهام متطورة ذاتيًا.",
+  "action": "تطبيق منهجية تطور المهام لتدريب وكلاء ذكاء اصطناعي متخصصين في تصنيف النصوص الشرعية.",
+  "url": "https://huggingface.co/papers/2612.10994"
  },
  {
-  "title": "Geometric Decomposition of Reasoning Logic in Latent Spaces",
-  "why_for_us": "يساهم في فهم وتحسين سلاسل التفكير (CoT) داخل النماذج، مما يساعد في تتبع منطق الاستدلال الفقهي.",
-  "action": "تحليل مسارات التفكير في الفضاء الكامن لتحسين شفافية استدلال النموذج.",
-  "url": "https://huggingface.co/papers/2612.28819"
+  "title": "Ageval: Composable and Durable Framework for Evaluating Long-Running Agents",
+  "why_for_us": "يوفر إطار عمل لتقييم الوكلاء الذين ينفذون مهام طويلة، مما يضمن استمرارية الدقة في الاستدلال الشرعي.",
+  "action": "اعتماد إطار Ageval لتقييم أداء الوكلاء في المهام الفقهية المركبة.",
+  "url": "https://huggingface.co/papers/2612.28044"
  },
  {
-  "title": "In-Context Learning as a Rehearsal of Recovery for Depth Pruning",
-  "why_for_us": "يوفر تقنيات لتقليص حجم النماذج (Pruning) مع الحفاظ على الأداء، مما يقلل تكاليف التشغيل والتدريب.",
-  "action": "تطبيق تقنيات تقليص عمق النموذج لجعله أخف وأسرع دون التأثير على جودة المعرفة التخصصية.",
-  "url": "https://huggingface.co/papers/2612.29360"
+  "title": "vHarness: Formally Verifying AI Agent Harnesses via a Microkernel Architecture",
+  "why_for_us": "يوفر بيئة آمنة للتحقق الصوري من أداء الوكلاء، مما يقلل من مخاطر تنفيذ الأوامر الخاطئة.",
+  "action": "استكشاف معمارية vHarness لضبط أمان الوكيل عند التعامل مع النصوص الشرعية الحساسة.",
+  "url": "https://huggingface.co/papers/2612.20556"
  }
 ]
