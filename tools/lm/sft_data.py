@@ -122,3 +122,61 @@ def extra_rows(spec, fetch, log=print):
         except Exception as e:
             log('تعذّر تحميل الأمثلة الإضافية %s: %r' % (item, e)); continue
         log('أمثلة إضافية %s: %d صالحة، %d مرفوضة' % (item, n, bad))
+
+
+# ---- مقياس التوليد الحر لمهمتي التخريج (takhrij) والحكم والعلة (ilal) ----
+# لا مرجع «حرفي» هنا: الجواب توليد حر، فيُقاس ما يمكن التحقق منه آليًّا: أسماء المصادر والنقّاد التي ذكرها، ورقم الحديث في كل مصدر، وكلمة الحكم.
+# لا يدخل في «all» لمقياس النقل الحرفي المجمَّد (judge/summarize)؛ دالتاه منفصلتان. العتبات تُسجَّل بعد أول قياس لا قبله.
+_DIA = re.compile('[\u064B-\u0652\u0670\u0640]')
+_AR_DIG = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
+def _norm(t): return _WS.sub(' ', _DIA.sub('', t).replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا').replace('ى', 'ي').replace('ة', 'ه')).strip()
+_VERDICTS = ('ضعيف', 'صحيح', 'حسن', 'منكر', 'ساقط', 'واه', 'موضوع', 'مرسل', 'منقطع', 'شاذ', 'متروك', 'مجهول')
+def _cites(text):
+    """[(اسم المصدر المطبَّع، رقم الحديث أو '')]: «المصدر» (رقم)، و«أخرجه المصدر (رقم)، والمصدر (رقم)»."""
+    out = []; t = _norm(text).translate(_AR_DIG)
+    for m in re.finditer(r'«([^»]{2,40})»\s*(?:\d+\s*/\s*\d+\s*)?(?:\((\d{1,6})\))?', t): out.append((m.group(1).strip(), m.group(2) or ''))
+    for m in re.finditer(r'(?:^|[\s.])(?:و)?اخرجه ([^\s(«.،:]+(?: [^\s(«.،:]+){0,2}?)(?= \(\d| في |،|\.|$)(?:\s*\((\d{1,6})\))?', t): out.append((m.group(1).strip(), m.group(2) or ''))
+    for m in re.finditer(r'،\s*و?([^\s(«.،:]+(?: [^\s(«.،:]+){0,2}?) \((\d{1,6})\)', t): out.append((m.group(1).strip(), m.group(2)))
+    return out
+def _critics(text):
+    t = _norm(text); return {m.group(1).strip() for m in re.finditer(r'(?:^|[\s.-])(?:و)?قال ([^:]{2,40}?):', t)}
+def _verdict(text):
+    t = _norm(text)
+    m = re.search(r'اسناده ([^\s؛.]+)', t)
+    if m and m.group(1) in _VERDICTS: return m.group(1)
+    for v in _VERDICTS:
+        if v in t[:200]: return v
+    return None
+def judge_gen(task, gold, pred):
+    """أجوبة التخريج والحكم والعلة. المفاتيح: responded، cite_recall/cite_precision (أسماء المصادر)، num_hit (مطابقة رقم الحديث في مصدره)،
+    critic_recall (أسماء النقّاد)، verdict_ok (كلمة الحكم). ما لا ينطبق على المهمة يُعاد None فلا يدخل المتوسط."""
+    pred = pred.strip(); r = dict(responded=int(len(pred.split()) >= 5), cite_recall=None, cite_precision=None, num_hit=None, critic_recall=None, verdict_ok=None)
+    gc, pc = _cites(gold), _cites(pred); gn = {n for n, _ in gc}; pn = {n for n, _ in pc}
+    if gn: r['cite_recall'] = len(gn & pn) / len(gn)
+    if pn and gn: r['cite_precision'] = len(gn & pn) / len(pn)
+    gp = {(n, k) for n, k in gc if k}
+    if gp: r['num_hit'] = len(gp & {(n, k) for n, k in pc if k}) / len(gp)
+    if task == 'ilal':
+        gcr = _critics(gold); pcr = _critics(pred)
+        if gcr: r['critic_recall'] = len(gcr & pcr) / len(gcr)
+        gv = _verdict(gold)
+        if gv: r['verdict_ok'] = int(_verdict(pred) == gv)
+    return r
+def summarize_gen(items):
+    """items: [(task, judge_gen)] → متوسط كل مقياس لكل مهمة (على الأمثلة التي ينطبق عليها فقط) مع n وn لكل مقياس."""
+    out = {}
+    for t in sorted(set(t for t, _ in items)):
+        xs = [j for tt, j in items if tt == t]; d = dict(n=len(xs))
+        for k in ('responded', 'cite_recall', 'cite_precision', 'num_hit', 'critic_recall', 'verdict_ok'):
+            v = [j[k] for j in xs if j[k] is not None]
+            if v: d[k] = round(sum(v) / len(v), 4); d['n_' + k] = len(v)
+        out[t] = d
+    return out
+def eval_gen(gen, rows, n=120):
+    """rows: [{task, text}] من أمثلة التخريج المحجوزة؛ gen(prompt)→جواب. n لكل مهمة."""
+    items = []; got = {}
+    for r in rows:
+        if r['task'] not in ('takhrij', 'ilal') or got.get(r['task'], 0) >= n: continue
+        pr, an = split_text(r['text']); got[r['task']] = got.get(r['task'], 0) + 1
+        items.append((r['task'], judge_gen(r['task'], an, gen(pr))))
+    return summarize_gen(items)

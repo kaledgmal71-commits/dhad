@@ -82,4 +82,18 @@ _rows = list(extra_rows('r:a.jsonl,r:غائب.jsonl', lambda rp, fp: _f if fp ==
 check(len(_rows) == 1 and any('1 صالحة، 2 مرفوضة' in m for m in _log) and any('تعذّر تحميل' in m for m in _log), 'أمثلة إضافية: صالح واحد، رفض التالف، تبليغ عن المفقود (%s)' % _log)
 check(list(extra_rows('', None)) == [], 'مواصفة فارغة تعطّل الأمثلة الإضافية')
 check('takhrij_sft.jsonl' in DEFAULT_EXTRA and 'musnad_sft.jsonl' in DEFAULT_EXTRA, 'المسار الافتراضي يضم التخريج وضبط المسند')
+# مقياس التخريج والحكم والعلة: التوليد الحر يُقاس بما يُتحقَّق منه آليًّا (مصادر، أرقام، نقّاد، كلمة الحكم)
+from sft_data import judge_gen, eval_gen, split_text as _sp, QTAG as _Q, ATAG as _A
+_gt = 'أخرجه ابن ماجة (٤٢١)، والتِّرمِذي (٥٧) عن محمد بن بشار. و «عبد الله بن أحمد» ٥/ ١٣٦ (٢١٥٥٨) قال: حدثني محمد بن المثنى. و «ابن خزيمة» (١٢٢) قال: حدثنا محمد بن بشار.'
+_gi = 'قلنا: إِسناده ضعيفٌ؛ قال عباس بن محمد الدُّوري: سمعت يحيى بن مَعين يقول: خارجة بن مصعب، ليس بثقة. «تاريخه» (١٧٢٦). - وقال البخاري: خارجة تركه وكيع. «التاريخ الكبير» ٣/ ٢٠٥.'
+j = judge_gen('takhrij', _gt, _gt); check(j['cite_recall'] == 1 and j['cite_precision'] == 1 and j['num_hit'] == 1 and j['responded'] == 1, 'تخريج مطابق للمرجع يحصل على الكمال (%s)' % j)
+j = judge_gen('takhrij', _gt, _gt.replace('٤٢١', '٩٩٩').replace('٥٧', '٨٨')); check(j['cite_recall'] == 1 and j['num_hit'] < 1, 'أسماء المصادر صحيحة بأرقام خاطئة: يُعاقَب الرقم لا الاسم (%s)' % j)
+j = judge_gen('takhrij', _gt, 'أخرجه مسلم (٥٠) والنسائي (٦٠) عن فلان بن فلان في الصحيح'); check(j['cite_recall'] == 0 and j['cite_precision'] == 0, 'مصادر غير المرجع: استدعاء ودقة صفر (%s)' % j)
+j = judge_gen('ilal', _gi, _gi); check(j['critic_recall'] == 1 and j['verdict_ok'] == 1 and j['cite_recall'] == 1, 'حكم وعلة مطابقان (%s)' % j)
+j = judge_gen('ilal', _gi, _gi.replace('ضعيفٌ', 'صحيحٌ')); check(j['verdict_ok'] == 0 and j['critic_recall'] == 1, 'كلمة حكم مخالفة تُحسب خطأ (%s)' % j)
+j = judge_gen('ilal', _gi, ''); check(j['responded'] == 0 and j['critic_recall'] == 0, 'جواب فارغ لا يُعدّ إجابة (%s)' % j)
+_rows = [{'task': 'takhrij', 'shard': 'takhrij', 'text': _Q + '\nخرّج\n' + _A + '\n' + _gt}, {'task': 'ilal', 'shard': 'takhrij', 'text': _Q + '\nحكم\n' + _A + '\n' + _gi}]
+_ref = {_sp(r['text'])[0]: _sp(r['text'])[1] for r in _rows}
+_E1 = eval_gen(lambda pr: _ref[pr], _rows); _E0 = eval_gen(lambda pr: '', _rows)
+check(_E1['takhrij']['cite_recall'] == 1 and _E1['ilal']['verdict_ok'] == 1 and _E0['takhrij']['responded'] == 0, 'eval_gen: مولِّد المرجع كامل والفارغ صفر')
 print('نجح' if not fail else 'فشل %d' % len(fail)); sys.exit(1 if fail else 0)

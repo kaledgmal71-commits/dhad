@@ -32,7 +32,7 @@ NO_UPLOAD = os.environ.get('NO_UPLOAD') == '1'   # جهاز شخصي: نقاط �
 UP = Uploader(None if NO_UPLOAD else api, HF_REPO)   # يوقف التدريب بعد فشلين متتاليين لرفع ملف حرج ويفشل التشغيل إن لم تُرفع الأوزان (كان يُعدّ ناجحًا وتضيع الساعات)
 def hf_put(path, name=None): return UP.put(path, name)
 # ١) المجزّئ: يُستأنف من المستودع إن وُجد وإلا يُدرَّب من متننا (BPE بايتي)
-EVAL_ONLY = os.path.basename(os.environ.get('LAB', '')) in ('e9_sft_eval.py', 'e10_constrained_eval.py')   # تقييم بلا تدريب ولا حفظ
+EVAL_ONLY = os.path.basename(os.environ.get('LAB', '')) in ('e9_sft_eval.py', 'e10_constrained_eval.py', 'e11_takhrij_eval.py')   # تقييم بلا تدريب ولا حفظ
 if not EVAL_ONLY and not UP.preflight(): print('حصة التخزين ممتلئة أو المستودع لا يقبل الرفع؛ يُرفض التدريب قبل أن يبدأ', flush=True); sys.exit(6)
 SFT = os.environ.get('SFT') == '1'   # وضع الضبط: الخسارة على الجواب فقط من بيانات nawa-sft، بدءًا من أوزان INIT_REPO ومجزّئه
 manifest = {} if SFT else json.load(open(DATA + '/manifest.json', encoding='utf8'))
