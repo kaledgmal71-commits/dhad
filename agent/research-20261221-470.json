@@ -1,0 +1,46 @@
+{
+ "item": "تشغيل H٢ المحجوزة (مرة واحدة) بعد إصلاح الفئات",
+ "status": "⬜",
+ "queries": [
+  "reserved H2 activation",
+  "single-use H2 fix",
+  "category repair H2"
+ ],
+ "items": [
+  {
+   "title": "FireWatch: Dense Spatiotemporal Survival Prediction of Wildfires",
+   "why_for_us": "يخدم نموذج التنبؤ المكاني والزماني أهداف مشروع نواة في معالجة البيانات الضخمة للتنبؤ بالمخاطر البيئية.",
+   "first_step": "تحليل معمارية الـ Spatiotemporal transformer المذكورة في الورقة لتقييم ملاءمتها لبياناتنا.",
+   "risk": "الحاجة إلى بيانات تدريب ضخمة وعالية الجودة قد لا تكون متاحة في النطاق المحلي.",
+   "url": "https://arxiv.org/abs/2612.31316v1"
+  },
+  {
+   "title": "Delta3R: Delta Memory for Streaming 3D Reconstruction",
+   "why_for_us": "يوفر تقنية فعالة لإعادة البناء ثلاثي الأبعاد مع استهلاك محدود للذاكرة، وهو أمر حيوي لتطبيقاتنا البرمجية.",
+   "first_step": "دراسة آلية الـ Delta Memory لتقليل تكلفة الحوسبة لكل إطار (per-frame computation).",
+   "risk": "تعقيد تنفيذ خوارزميات إعادة البناء في الوقت الفعلي على أجهزة بموارد محدودة.",
+   "url": "https://arxiv.org/abs/2612.31363v1"
+  },
+  {
+   "title": "A Multi-Compartment Pickup and Delivery Problem: Parallel and Reinforcement Learning-Guided ALNS Approach",
+   "why_for_us": "يساعد في تحسين لوجستيات التوزيع والعمليات التي تتطلب إدارة موارد متعددة الأقسام.",
+   "first_step": "تطبيق خوارزمية ALNS الموجهة بالتعلم التعزيزي على نموذج تجريبي للمسارات.",
+   "risk": "صعوبة ضبط المعاملات في خوارزميات التعلم التعزيزي لتناسب قيود الواقع.",
+   "url": "https://arxiv.org/abs/2612.31324v1"
+  },
+  {
+   "title": "WEAVE: Warp Every Angle via 3D Geometry for Reference-Guided Image Completion",
+   "why_for_us": "يعزز قدرات معالجة الصور واستكمال البيانات البصرية المفقودة بدقة هندسية.",
+   "first_step": "اختبار فعالية الربط بين الصور المرجعية والهندسة ثلاثية الأبعاد في بيئة تطوير مفتوحة.",
+   "risk": "الحاجة إلى توافر زوايا رؤية متعددة (auxiliary views) بجودة عالية.",
+   "url": "https://arxiv.org/abs/2612.31360v1"
+  },
+  {
+   "title": "Pairwise encounter rates between range-resident animals with interdependent movement",
+   "why_for_us": "يوفر نموذجاً رياضياً (Ornstein-Uhlenbeck) لتحليل حركة الكيانات في نطاق جغرافي محدد.",
+   "first_step": "نمذجة البيانات الحركية المتاحة لدينا باستخدام عملية OU المطورة في الورقة.",
+   "risk": "افتراضات النموذج قد لا تنطبق على جميع أنماط الحركة غير المنتظمة.",
+   "url": "https://arxiv.org/abs/2612.31318v1"
+  }
+ ]
+}

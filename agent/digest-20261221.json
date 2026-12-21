@@ -1,32 +1,32 @@
 [
  {
   "title": "Spinning Straw into Gold: Small Amounts of Synthetic Derivations Improve Reasoning in Instruction-Tuned Models",
-  "why_for_us": "يظهر أن إضافة بيانات توليدية قليلة تحسّن قدرات الاستدلال؛ يمكننا استعمال هذه التقنية لتقليل تكلفة توليد بيانات تدريب عربية للحديث والشريعة",
-  "action": "تجربة توليد بيانات توجيهية عربية قليلة باستخدام نموذج صغير ثم دمجها في مرحلة fine‑tuning",
+  "why_for_us": "يوضح كيف يمكن تحسين نماذج التعليمات ببيانات توليدية قليلة، ما يساعد على تقليل تكلفة تدريب نموذج عربي متخصص في الشريعة دون الحاجة إلى مجموعات بيانات ضخمة.",
+  "action": "تجربة توليد مجموعة صغيرة من البيانات الاصطناعية بالعربية (مثال: أسئلة فقهية) واستخدامها لتدريب أو ضبط نموذج مفتوح.",
   "url": "https://huggingface.co/papers/2612.04365"
  },
  {
-  "title": "Weight Averaging Silently Drops Exclusive Knowledge: Retention and Allocation in Language Model Merging",
-  "why_for_us": "يوضح أن دمج أوزان نماذج متخصصة قد يفتقد للمعرفة الحصرية؛ مهم لتقييم دمج نموذج عام مع نموذج متخصص في الفقه دون فقدان المعرفة الشرعية",
-  "action": "إجراء تجارب دمج وزن بين نموذج عربي عام ونموذج فقه متخصص مع قياس فقدان المعلومات باستخدام أسئلة إسناد",
-  "url": "https://huggingface.co/papers/2612.30467"
- },
- {
-  "title": "CoTWatch: Activation Oracles as Chain-of-Thought Monitors",
-  "why_for_us": "يمكن استعمال مراقبة سلاسل التفكير لاكتشاف هلوسة النموذج عند توليد الأحاديث أو الفتاوى؛ يدعم تقييم الإسناد والموثوقية",
-  "action": "تدريب Oracle بسيط على تنشيطات نموذج عربي لتحديد متى يخرج عن سلسلة منطقية صحيحة وإعلام المستخدم",
-  "url": "https://huggingface.co/papers/2612.30946"
- },
- {
   "title": "SelfLoop-RL: Separating Accuracy Gains from Token Savings in Looped Language Models",
-  "why_for_us": "تقنية تقليل عدد الرموز مع الحفاظ على الدقة تساعد على خفض تكلفة تشغيل نموذج عربي كبير في بيئات محدودة الموارد",
-  "action": "تطبيق SelfLoop‑RL على نموذج عربي متوسط الحجم لتقليل استهلاك الـtokens أثناء الاستجواب الشرعي",
+  "why_for_us": "تقنية تقليل عدد الرموز أثناء الاستدلال تعزز كفاءة النماذج العربية على الأجهزة ذات الموارد المحدودة، وهو مهم لتشغيل النموذج في بيئات محلية.",
+  "action": "تطبيق آلية Self‑Loop على نموذج عربي مفتوح لتقليل استهلاك الذاكرة وتحسين السرعة.",
   "url": "https://huggingface.co/papers/2612.28220"
  },
  {
   "title": "TurboReflect: Infrastructure Optimization for Efficient Agentic Reflection",
-  "why_for_us": "تحسين بنية الانعكاس الوكيلية يرفع موثوقية النموذج عند مراجعة الأجوبة الشرعية وتدقيق الإسناد قبل الإخراج",
-  "action": "دمج آلية TurboReflect في حلقة إرجاع تلقائي لتدقيق الأجوبة الشرعية قبل تسليمها للمستخدم",
+  "why_for_us": "تحسين عملية التفكير العاكس للوكيل يحد من الهلوسة ويزيد من موثوقية إجابات الفقه، مما يناسب تقييم الإسناد والحد من الأخطاء.",
+  "action": "دمج آلية TurboReflect في دورة توليد الردود لتقييم وتعديل الإجابات قبل الإخراج النهائي.",
   "url": "https://huggingface.co/papers/2612.27680"
+ },
+ {
+  "title": "CoTWatch: Activation Oracles as Chain-of-Thought Monitors",
+  "why_for_us": "يمكن مراقبة سلسلة التفكير للنموذج لتحديد نقاط الهلوسة أو الأخطاء في استدلال الفقه، وبالتالي تحسين جودة الإسناد.",
+  "action": "تدريب Activation Oracle على نصوص عربية فقهية واستخدامه كمرقّب أثناء الاستدلال.",
+  "url": "https://huggingface.co/papers/2612.30946"
+ },
+ {
+  "title": "Weight Averaging Silently Drops Exclusive Knowledge: Retention and Allocation in Language Model Merging",
+  "why_for_us": "تحذير من فقدان المعرفة المتخصصة عند دمج نماذج عربية متعددة؛ مهم للحفاظ على تفاصيل الفقه الدقيقة.",
+  "action": "تطبيق أساليب دمج وزن متحكم فيها (مثل LoRA) بدلاً من المتوسط البسيط للحفاظ على المعرفة الفقهية.",
+  "url": "https://huggingface.co/papers/2612.30467"
  }
 ]
