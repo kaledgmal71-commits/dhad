@@ -1,32 +1,32 @@
 [
  {
-  "title": "ActionMeshV2: Self-Supervised 3D Shape Factorization for Long 4D Generation",
-  "why_for_us": "يقدِّم نهجًا ذاتيًا لتقسيم الأشكال ثلاثية الأبعاد، ما يمكن توظيفه في إنشاء مشاهد ثلاثية الأبعاد للحديث عن الأحاديث ومواقعها الجغرافية، مع تقليل الحاجة إلى بيانات مشروطة.",
-  "action": "استكشاف الكود المفتوح على HuggingFace وتكييفه لتوليد تمثيلات 3D عربية تدعم أوصافًا نصية عربية.",
-  "url": "https://huggingface.co/papers/2612.29558"
+  "title": "Accounting for Seed Noise in Language Model Pretraining: From Checkpoint Spread to Proxy Recipe Rankings",
+  "why_for_us": "يساعد في فهم تأثير الضجيج في التدريب المسبق، مما يقلل تكلفة التجارب للوصول إلى وصفة تدريب مثالية للنموذج العربي.",
+  "action": "استخدام منهجية اختيار الوصفات لتقليل تكاليف تدريب نواة.",
+  "url": "https://huggingface.co/papers/2612.30317"
  },
  {
-  "title": "ExecWorld: Sim-Ready World Modeling from Embodied Videos via Task-Execution Feedback",
-  "why_for_us": "يساعد على بناء نماذج عالمية جاهزة للمحاكاة من فيديوهات تمثيلية، ما يتيح تدريب وكلاء قادرين على تنفيذ أوامر شرعية في بيئات افتراضية.",
-  "action": "تجربة النموذج مع فيديوهات عربية تتضمن تنفيذ طقوس أو عبادات، ثم تعديل آلية التغذية الراجعة لتدعم النصوص العربية.",
-  "url": "https://huggingface.co/papers/2612.31059"
+  "title": "Weight Averaging Silently Drops Exclusive Knowledge: Retention and Allocation in Language Model Merging",
+  "why_for_us": "ضروري لضمان عدم ضياع المعارف الشرعية التخصصية عند دمج النماذج (Model Merging).",
+  "action": "تحليل تقنيات دمج النماذج لتجنب فقدان المعلومات الدقيقة في العلوم الشرعية.",
+  "url": "https://huggingface.co/papers/2612.30467"
  },
  {
-  "title": "Native-RUA: Learning to Use Robots Beyond Action Policies",
-  "why_for_us": "يُظهر كيفية تمكين الروبوتات من تعديل خططها عند تغير المشهد، وهو مهم لتصميم وكلاء قادرين على تصحيح الأخطاء في تفسير النصوص الشرعية.",
-  "action": "دمج النموذج مع مكتبة عربية للروبوتات (مثل ROS بالعربي) وتدريبه على سيناريوهات فقهية تتطلب تعديل الخطط.",
-  "url": "https://huggingface.co/papers/2612.28879"
+  "title": "CoTWatch: Activation Oracles as Chain-of-Thought Monitors",
+  "why_for_us": "يساعد في مراقبة استدلال النموذج وتقليل الهلوسة عبر فحص تفعيلاته أثناء التفكير.",
+  "action": "تطوير نظام مراقبة لعمليات الاستدلال في المسائل الشرعية لضمان الدقة.",
+  "url": "https://huggingface.co/papers/2612.30946"
  },
  {
   "title": "SelfLoop-RL: Separating Accuracy Gains from Token Savings in Looped Language Models",
-  "why_for_us": "يُظهر تحسين الدقة مع تقليل عدد الرموز، ما يقلل تكلفة التدريب وضبط النماذج العربية الضخمة.",
-  "action": "تطبيق تقنية SelfLoop على نموذج لغوي عربي (مثل AraGPT) لتقليل استهلاك الذاكرة وتحسين جودة الإسناد.",
+  "why_for_us": "يسمح بتحسين دقة النموذج في الاستدلال الشرعي مع تقليل تكلفة الاستنتاج.",
+  "action": "تجربة تقنيات الاستدلال الحلقي لتحسين أداء النموذج في الإجابة عن المسائل الفقهية.",
   "url": "https://huggingface.co/papers/2612.28220"
  },
  {
   "title": "TurboReflect: Infrastructure Optimization for Efficient Agentic Reflection",
-  "why_for_us": "تحسين بنية الانعكاس الوكائي يساعد على تقليل الهلوسة وتأكيد صحة الإجابات الشرعية قبل الإخراج.",
-  "action": "إدماج آلية TurboReflect في نظام الردود الشرعية لتوليد مراجعات داخلية قبل إظهار النتيجة للمستخدم.",
+  "why_for_us": "تحسين كفاءة البنية التحتية للوكلاء الذين يراجعون إجاباتهم، وهو أمر حيوي لضمان صحة الإسناد.",
+  "action": "دمج آليات الانعكاس (Reflection) في وكلاء نواة لتدقيق المراجع الشرعية.",
   "url": "https://huggingface.co/papers/2612.27680"
  }
 ]
