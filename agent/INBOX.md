@@ -1,10 +1,10 @@
 # صندوق وارد المشرف — 20261221
 
 ## بحث موثَّق لبنود الجرد
+- agent/research-20261221-471.json
 - agent/research-20261221-470.json
 - agent/research-20261221-469.json
 - agent/research-20261221-467.json
-- agent/research-20261221-466.json
 
 ## مستجدات
 - agent/digest-20261221.json
@@ -14,6 +14,6 @@
 
 ## أسئلة اختبار مقترحة
 - agent/corpus-20261221-نحو_وإعراب.json
+- agent/corpus-20261221-عام.json
 - agent/corpus-20261221-ضاد_وبرمجة.json
 - agent/corpus-20261221-صرف_وتشكيل.json
-- agent/corpus-20261221-تفسير.json

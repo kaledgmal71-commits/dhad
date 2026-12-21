@@ -1,32 +1,32 @@
 [
  {
   "title": "Spinning Straw into Gold: Small Amounts of Synthetic Derivations Improve Reasoning in Instruction-Tuned Models",
-  "why_for_us": "يوضح كيف يمكن تحسين نماذج التعليمات ببيانات توليدية قليلة، ما يساعد على تقليل تكلفة تدريب نموذج عربي متخصص في الشريعة دون الحاجة إلى مجموعات بيانات ضخمة.",
-  "action": "تجربة توليد مجموعة صغيرة من البيانات الاصطناعية بالعربية (مثال: أسئلة فقهية) واستخدامها لتدريب أو ضبط نموذج مفتوح.",
+  "why_for_us": "يساعدنا في تحسين قدرات الاستدلال المنطقي في نموذج الشريعة باستخدام بيانات تركيبية محدودة، مما يوفر تكاليف التدريب.",
+  "action": "استخدام تقنيات الاشتقاق الاصطناعي لتعزيز جودة بيانات ضبط التعليمات (Instruction Tuning) في العلوم الشرعية.",
   "url": "https://huggingface.co/papers/2612.04365"
  },
  {
-  "title": "SelfLoop-RL: Separating Accuracy Gains from Token Savings in Looped Language Models",
-  "why_for_us": "تقنية تقليل عدد الرموز أثناء الاستدلال تعزز كفاءة النماذج العربية على الأجهزة ذات الموارد المحدودة، وهو مهم لتشغيل النموذج في بيئات محلية.",
-  "action": "تطبيق آلية Self‑Loop على نموذج عربي مفتوح لتقليل استهلاك الذاكرة وتحسين السرعة.",
-  "url": "https://huggingface.co/papers/2612.28220"
- },
- {
-  "title": "TurboReflect: Infrastructure Optimization for Efficient Agentic Reflection",
-  "why_for_us": "تحسين عملية التفكير العاكس للوكيل يحد من الهلوسة ويزيد من موثوقية إجابات الفقه، مما يناسب تقييم الإسناد والحد من الأخطاء.",
-  "action": "دمج آلية TurboReflect في دورة توليد الردود لتقييم وتعديل الإجابات قبل الإخراج النهائي.",
-  "url": "https://huggingface.co/papers/2612.27680"
- },
- {
   "title": "CoTWatch: Activation Oracles as Chain-of-Thought Monitors",
-  "why_for_us": "يمكن مراقبة سلسلة التفكير للنموذج لتحديد نقاط الهلوسة أو الأخطاء في استدلال الفقه، وبالتالي تحسين جودة الإسناد.",
-  "action": "تدريب Activation Oracle على نصوص عربية فقهية واستخدامه كمرقّب أثناء الاستدلال.",
+  "why_for_us": "يوفر أداة لمراقبة سلسلة الأفكار (CoT)، وهو أمر حيوي لتقليل الهلوسة وضمان دقة الفتاوى والأحكام المستنبطة.",
+  "action": "دمج آليات مراقبة التنشيط للتحقق من سلامة مسار الاستدلال في النموذج أثناء توليد الإجابات الشرعية.",
   "url": "https://huggingface.co/papers/2612.30946"
  },
  {
   "title": "Weight Averaging Silently Drops Exclusive Knowledge: Retention and Allocation in Language Model Merging",
-  "why_for_us": "تحذير من فقدان المعرفة المتخصصة عند دمج نماذج عربية متعددة؛ مهم للحفاظ على تفاصيل الفقه الدقيقة.",
-  "action": "تطبيق أساليب دمج وزن متحكم فيها (مثل LoRA) بدلاً من المتوسط البسيط للحفاظ على المعرفة الفقهية.",
+  "why_for_us": "كشف مخاطر دمج النماذج؛ حيث قد يؤدي دمج الأوزان إلى فقدان المعارف التخصصية الدقيقة (مثل مصطلحات الحديث).",
+  "action": "اعتماد استراتيجيات دمج تحافظ على المعرفة التخصصية الشرعية بدلاً من متوسط الأوزان البسيط.",
   "url": "https://huggingface.co/papers/2612.30467"
+ },
+ {
+  "title": "TurboReflect: Infrastructure Optimization for Efficient Agentic Reflection",
+  "why_for_us": "تحسين كفاءة عملية 'التفكير' (Reflection) للوكلاء الأذكياء، مما يقلل التكلفة الحسابية عند مراجعة الإجابات.",
+  "action": "بناء بنية تحتية برمجية تدعم المراجعة الذاتية للنموذج لضمان توافق الإجابات مع القواعد الشرعية.",
+  "url": "https://huggingface.co/papers/2612.27680"
+ },
+ {
+  "title": "Accounting for Seed Noise in Language Model Pretraining: From Checkpoint Spread to Proxy Recipe Rankings",
+  "why_for_us": "يساعد في تحسين استقرار تدريب النماذج الصغيرة، وهو أمر جوهري عند بناء نموذج متخصص بموارد محدودة.",
+  "action": "تحليل تأثير الضجيج في بذور التدريب (Seed Noise) لضمان قابلية تكرار النتائج واستقرار أداء النموذج الشرعي.",
+  "url": "https://huggingface.co/papers/2612.30317"
  }
 ]
