@@ -1,0 +1,39 @@
+{
+ "item": "الويب والشبكات والأرشيف شريانًا رئيسيًّا",
+ "status": "◐",
+ "queries": [
+  "Web network archive",
+  "Digital linguistic resources",
+  "Arabic legal corpora"
+ ],
+ "items": [
+  {
+   "title": "omeka/omeka-s",
+   "why_for_us": "يوفر نظاماً لإدارة الأرشيف الرقمي والمخطوطات، مما يخدم حفظ التراث اللغوي والشرعي.",
+   "first_step": "تثبيت النظام على خادم محلي أو سحابي مجهز ببيئة PHP وMySQL.",
+   "risk": "تعقيد إعدادات الربط مع قواعد البيانات الكبيرة والحاجة لصيانة دورية.",
+   "url": "https://github.com/omeka/omeka-s"
+  },
+  {
+   "title": "agcovelo/linguistic-resource-processing",
+   "why_for_us": "يساعد في رقمنة وهيكلة الموارد اللغوية العربية، وهو أساس لبناء قواعد بيانات المعالجة الآلية.",
+   "first_step": "تحليل النصوص الخام وتجربة سكربتات التنسيق المرفقة في المستودع.",
+   "risk": "تفاوت جودة البيانات المدخلة والحاجة لتنظيف لغوي يدوي.",
+   "url": "https://github.com/agcovelo/linguistic-resource-processing"
+  },
+  {
+   "title": "Automatic Transliteration of Aljamiado (Spanish Ajami) Historical Documents",
+   "why_for_us": "يقدم منهجية تقنية للتعامل مع النصوص المكتوبة بالخط العربي بغير لغتها، مما يفيد في دراسة المخطوطات الأندلسية.",
+   "first_step": "الاطلاع على الورقة البحثية لفهم خوارزمية التعامل مع الحروف العربية غير المشكولة.",
+   "risk": "صعوبة معالجة الغموض في غياب الحركات والحدود بين الكلمات.",
+   "url": "https://arxiv.org/abs/2612.30986v1"
+  },
+  {
+   "title": "sardaralikhamosh/Burushaski",
+   "why_for_us": "مشروع بحثي تعاوني يجمع بين الحفظ الرقمي والتحليل الحاسوبي للغات، وهو نموذج تطبيقي للبحث اللغوي.",
+   "first_step": "استعراض الأدوات والسكربتات المستخدمة في التحليل اللغوي المرفقة.",
+   "risk": "اعتماد المشروع على أدوات برمجية قد تحتاج تحديثاً مستمراً لضمان التوافق.",
+   "url": "https://github.com/sardaralikhamosh/Burushaski"
+  }
+ ]
+}

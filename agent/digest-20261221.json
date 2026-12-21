@@ -1,32 +1,32 @@
 [
  {
-  "title": "Playing the Long Game: Adversarial Self-Play for Multi-Turn Safety",
-  "why_for_us": "يساعد في تطوير آليات أمان للنموذج الشرعي لتقليل الهلوسة ومنع التلاعب في الحوارات الطويلة.",
-  "action": "دراسة منهجية المواجهة الذاتية لتعزيز حصانة النموذج ضد الاستدراج.",
-  "url": "https://huggingface.co/papers/2612.23707"
+  "title": "ActionMeshV2: Self-Supervised 3D Shape Factorization for Long 4D Generation",
+  "why_for_us": "يقدِّم نهجًا ذاتيًا لتقسيم الأشكال ثلاثية الأبعاد، ما يمكن توظيفه في إنشاء مشاهد ثلاثية الأبعاد للحديث عن الأحاديث ومواقعها الجغرافية، مع تقليل الحاجة إلى بيانات مشروطة.",
+  "action": "استكشاف الكود المفتوح على HuggingFace وتكييفه لتوليد تمثيلات 3D عربية تدعم أوصافًا نصية عربية.",
+  "url": "https://huggingface.co/papers/2612.29558"
  },
  {
-  "title": "Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis",
-  "why_for_us": "يدعم قدرة الوكلاء على البحث والتحقق من المصادر، وهو أمر حيوي لربط الفتاوى والعلوم الشرعية بمصادرها الأصلية.",
-  "action": "استخدام تقنيات البحث المدعوم بالسياسات لتعزيز دقة الإسناد.",
-  "url": "https://huggingface.co/papers/2612.28290"
+  "title": "ExecWorld: Sim-Ready World Modeling from Embodied Videos via Task-Execution Feedback",
+  "why_for_us": "يساعد على بناء نماذج عالمية جاهزة للمحاكاة من فيديوهات تمثيلية، ما يتيح تدريب وكلاء قادرين على تنفيذ أوامر شرعية في بيئات افتراضية.",
+  "action": "تجربة النموذج مع فيديوهات عربية تتضمن تنفيذ طقوس أو عبادات، ثم تعديل آلية التغذية الراجعة لتدعم النصوص العربية.",
+  "url": "https://huggingface.co/papers/2612.31059"
  },
  {
-  "title": "Recursive Task Evolution: Learner-Guided Task Construction for Terminal Agents",
-  "why_for_us": "يسمح بتوسيع نطاق المهام التدريبية للوكلاء بتكلفة أقل عبر توليد مهام متطورة ذاتيًا.",
-  "action": "تطبيق منهجية تطور المهام لتدريب وكلاء ذكاء اصطناعي متخصصين في تصنيف النصوص الشرعية.",
-  "url": "https://huggingface.co/papers/2612.10994"
+  "title": "Native-RUA: Learning to Use Robots Beyond Action Policies",
+  "why_for_us": "يُظهر كيفية تمكين الروبوتات من تعديل خططها عند تغير المشهد، وهو مهم لتصميم وكلاء قادرين على تصحيح الأخطاء في تفسير النصوص الشرعية.",
+  "action": "دمج النموذج مع مكتبة عربية للروبوتات (مثل ROS بالعربي) وتدريبه على سيناريوهات فقهية تتطلب تعديل الخطط.",
+  "url": "https://huggingface.co/papers/2612.28879"
  },
  {
-  "title": "Ageval: Composable and Durable Framework for Evaluating Long-Running Agents",
-  "why_for_us": "يوفر إطار عمل لتقييم الوكلاء الذين ينفذون مهام طويلة، مما يضمن استمرارية الدقة في الاستدلال الشرعي.",
-  "action": "اعتماد إطار Ageval لتقييم أداء الوكلاء في المهام الفقهية المركبة.",
-  "url": "https://huggingface.co/papers/2612.28044"
+  "title": "SelfLoop-RL: Separating Accuracy Gains from Token Savings in Looped Language Models",
+  "why_for_us": "يُظهر تحسين الدقة مع تقليل عدد الرموز، ما يقلل تكلفة التدريب وضبط النماذج العربية الضخمة.",
+  "action": "تطبيق تقنية SelfLoop على نموذج لغوي عربي (مثل AraGPT) لتقليل استهلاك الذاكرة وتحسين جودة الإسناد.",
+  "url": "https://huggingface.co/papers/2612.28220"
  },
  {
-  "title": "vHarness: Formally Verifying AI Agent Harnesses via a Microkernel Architecture",
-  "why_for_us": "يوفر بيئة آمنة للتحقق الصوري من أداء الوكلاء، مما يقلل من مخاطر تنفيذ الأوامر الخاطئة.",
-  "action": "استكشاف معمارية vHarness لضبط أمان الوكيل عند التعامل مع النصوص الشرعية الحساسة.",
-  "url": "https://huggingface.co/papers/2612.20556"
+  "title": "TurboReflect: Infrastructure Optimization for Efficient Agentic Reflection",
+  "why_for_us": "تحسين بنية الانعكاس الوكائي يساعد على تقليل الهلوسة وتأكيد صحة الإجابات الشرعية قبل الإخراج.",
+  "action": "إدماج آلية TurboReflect في نظام الردود الشرعية لتوليد مراجعات داخلية قبل إظهار النتيجة للمستخدم.",
+  "url": "https://huggingface.co/papers/2612.27680"
  }
 ]
