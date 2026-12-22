@@ -2,38 +2,24 @@
  "item": "ثوابت نصية مقتبسة",
  "status": "⬜",
  "queries": [
-  "Arabic religious texts",
-  "Islamic language corpora",
-  "Qur'an and Hadith datasets"
+  "Arabic religious text corpus",
+  "Islamic legal terminology dataset",
+  "Classical Arabic Quranic annotations"
  ],
  "items": [
   {
-   "title": "IslamHouse-API/arabic-urdu-persian-dari-pashto-islam-quran-hadith-data-json-api",
-   "why_for_us": "يوفر قاعدة بيانات ضخمة ومصنفة للنصوص الشرعية (قرآن، حديث، فقه) بتنسيق JSON، مما يسهل بناء نماذج لغوية متخصصة.",
-   "first_step": "تحميل مستودع البيانات واستعراض هيكلية ملفات JSON لتقييم توافقها مع نظام 'ضاد'.",
-   "risk": "قد تحتاج البيانات إلى تدقيق لغوي أو تصحيح إسنادي لضمان مطابقتها للمصادر المعتمدة.",
-   "url": "https://github.com/IslamHouse-API/arabic-urdu-persian-dari-pashto-islam-quran-hadith-data-json-api"
-  },
-  {
-   "title": "salsama/Arabic-Information-Extraction-Corpus",
-   "why_for_us": "يحتوي على مدونة لغوية عربية محللة نحويًا تتضمن نصوصًا دينية، مما يفيد في تدريب نماذج ضاد على الاستخراج المعلوماتي.",
-   "first_step": "تحليل عينة من النصوص الدينية داخل المدونة لتقييم جودة الوسم النحوي.",
-   "risk": "محدودية حجم البيانات في التصنيف الديني مقارنة بالتصنيفات الأخرى.",
+   "title": "Arabic-Information-Extraction-Corpus",
+   "why_for_us": "يوفر مدونة لغوية عربية مصنفة موضوعياً (بما فيها الشريعة)، مما يساعد في تدريب نماذج استخراج المعلومات للنصوص الشرعية.",
+   "first_step": "تحميل البيانات من المستودع وتحليل هيكلية الملفات المتاحة للتحقق من جودة النصوص الشرعية.",
+   "risk": "محدودية حجم البيانات المتاحة قد لا تغطي التنوع اللغوي أو الاصطلاحي في النصوص الشرعية التراثية.",
    "url": "https://github.com/salsama/Arabic-Information-Extraction-Corpus"
   },
   {
-   "title": "AbdaullahAG/tawfeer-llm",
-   "why_for_us": "أداة متخصصة في تطبيع النصوص العربية (Normalization) وتحسين كفاءة النماذج اللغوية، بما في ذلك النصوص الشرعية والقانونية.",
-   "first_step": "دمج الأداة في خط أنابيب المعالجة الخاص بـ 'ضاد' لاختبار تأثيرها على جودة المدخلات.",
-   "risk": "احتمالية التأثير على دقة التشكيل أو الرسم العثماني للنصوص القرآنية إذا لم تُضبط الإعدادات بدقة.",
-   "url": "https://github.com/AbdaullahAG/tawfeer-llm"
-  },
-  {
-   "title": "TaufiqOf/Quran",
-   "why_for_us": "تطبيق مفتوح المصدر يجمع بين النص القرآني والتفاسير، يمكن استلهام هيكلية واجهة المستخدم منه لعرض نتائج الأبحاث الشرعية.",
-   "first_step": "دراسة الكود المصدري لفهم كيفية ربط التفاسير بالآيات برمجياً.",
-   "risk": "التطبيق موجه للمستخدم النهائي وليس كواجهة برمجة تطبيقات (API) جاهزة للدمج المباشر.",
-   "url": "https://github.com/TaufiqOf/Quran"
+   "title": "Identify Then Generate: Curriculum Reinforcement Learning with Preference Utility Gain for Personalized Text Generation",
+   "why_for_us": "يساعد في تطوير آلية لضبط مخرجات النموذج لتناسب تفضيلات المستخدمين في تعلم العلوم الشرعية.",
+   "first_step": "دراسة خوارزمية التعلم التعزيزي المقترحة وتطبيقها على مجموعة بيانات تجريبية صغيرة من الأسئلة والأجوبة الشرعية.",
+   "risk": "الحاجة إلى بيانات تفضيلات بشرية دقيقة وموثوقة لتدريب النموذج، وهي عملية مكلفة ومعقدة في المجال الشرعي.",
+   "url": "https://arxiv.org/abs/2612.31934v1"
   }
  ]
 }

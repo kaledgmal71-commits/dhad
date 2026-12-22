@@ -1,32 +1,32 @@
 [
  {
   "title": "Spinning Straw into Gold: Small Amounts of Synthetic Derivations Improve Reasoning in Instruction-Tuned Models",
-  "why_for_us": "يساعدنا في تحسين قدرات الاستدلال المنطقي لنواة باستخدام بيانات تركيبية محدودة، مما يقلل تكلفة التدريب.",
-  "action": "استخدام منهجية البيانات التركيبية لتعزيز جودة الاستدلال في النصوص الشرعية.",
+  "why_for_us": "يساعدنا في تحسين قدرات الاستدلال المنطقي والشرعي للنموذج باستخدام بيانات تركيبية محدودة، وهو أمر حيوي لبيانات الشريعة المحدودة.",
+  "action": "استخدام منهجية البيانات التركيبية لتعزيز جودة ضبط النماذج الصغيرة.",
   "url": "https://huggingface.co/papers/2612.04365"
  },
  {
   "title": "Weight Averaging Silently Drops Exclusive Knowledge: Retention and Allocation in Language Model Merging",
-  "why_for_us": "تنبيه مهم لمشروعنا عند دمج نماذج متخصصة في الحديث أو الفقه، لتجنب فقدان المعلومات الدقيقة أثناء الدمج.",
-  "action": "اختبار استراتيجيات دمج النماذج لضمان عدم ضياع المعارف الشرعية المتخصصة.",
+  "why_for_us": "ضروري لفهم كيفية دمج النماذج المتخصصة (مثل نموذج فقهي مع نموذج حديث) دون فقدان المعرفة الدقيقة.",
+  "action": "تطبيق تقنيات دمج النماذج مع مراعاة الحفاظ على المعرفة التخصصية.",
   "url": "https://huggingface.co/papers/2612.30467"
  },
  {
   "title": "CoTWatch: Activation Oracles as Chain-of-Thought Monitors",
-  "why_for_us": "يوفر أداة لمراقبة سلسلة التفكير، وهو أمر حيوي لتقليل الهلوسة في الاستنباط الشرعي.",
-  "action": "تطوير مراقب لتسلسلات التفكير في نموذج نواة لضمان صحة الاستدلال.",
+  "why_for_us": "يوفر أداة لمراقبة سلسلة التفكير، مما يساعد في كشف الهلوسة في الاستنباطات الشرعية.",
+  "action": "استكشاف مراقبة نشاط النموذج أثناء الاستدلال الشرعي لضمان صحة التسلسل المنطقي.",
   "url": "https://huggingface.co/papers/2612.30946"
  },
  {
-  "title": "Can Weight-Space Programming Replace GRPO for LLM Post-Training?",
-  "why_for_us": "يقدم بدائل فعالة لتقنيات الضبط (Post-Training) التي تعتمد على الموارد المكثفة.",
-  "action": "تقييم إمكانية تطبيق برمجة فضاء الأوزان كبديل موفر للموارد في ضبط النموذج.",
-  "url": "https://huggingface.co/papers/2612.25872"
+  "title": "TurboReflect: Infrastructure Optimization for Efficient Agentic Reflection",
+  "why_for_us": "تحسين كفاءة التفكير الذاتي للوكلاء، وهو أمر أساسي للنماذج التي تعمل بموارد مجانية ومحدودة.",
+  "action": "اعتماد بنية تحتية خفيفة لدعم التفكير التكراري في الردود الشرعية.",
+  "url": "https://huggingface.co/papers/2612.27680"
  },
  {
-  "title": "TurboReflect: Infrastructure Optimization for Efficient Agentic Reflection",
-  "why_for_us": "تحسين البنية التحتية لعمليات التفكير الذاتي للوكلاء، مما يرفع كفاءة الوكيل الشرعي في المراجعة الذاتية.",
-  "action": "دمج آليات الانعكاس الذاتي (Reflection) لتحسين دقة الإجابات الشرعية.",
-  "url": "https://huggingface.co/papers/2612.27680"
+  "title": "SelfLoop-RL: Separating Accuracy Gains from Token Savings in Looped Language Models",
+  "why_for_us": "يساعد في تحقيق توازن بين دقة الإجابة الشرعية وبين تقليل استهلاك الرموز (Tokens) لتوفير التكاليف.",
+  "action": "تحليل أداء النموذج في حلقات الاستدلال لتقليل التكلفة مع الحفاظ على الدقة.",
+  "url": "https://huggingface.co/papers/2612.28220"
  }
 ]
