@@ -41,7 +41,8 @@ def load_state(only=None):
 
 
 def pick(st, only):
-    cs = [s for s in REG['sources'] if (not only or s['id'] == only)]
+    cs = [s for s in REG['sources'] if (not only or s['id'] == only) and s.get('serve') != 'off']   # المصدر الموقوف لا يُجمع أبدًا
+    if not cs: print('لا مصدر مسموح بجمعه (serve=off)'); sys.exit(0)
     return min(cs, key=lambda s: st['sources'].get(s['id'], {}).get('docs_out', 0) / max(1, s.get('weight', 1)))
 
 
@@ -90,7 +91,7 @@ def main():
     else:
         def gen():
             for t in openiti_docs(s, ss['centuries_done']): cnt[0] += 1; yield t
-    out, stat = P.process(gen(), dd)
+    out, stat = P.process(gen(), dd, serve=s.get('serve', 'gated'))
     ts = dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%S'); shard = f"data/{s['id']}/{ts}.jsonl.gz"; sp = f'{WORK}/shard.jsonl.gz'
     with gzip.open(sp, 'wt', encoding='utf8') as f:
         for o in out: f.write(json.dumps({'text': o['text'], 'q': o['q'], 'src': s['id']}, ensure_ascii=False) + '\n')

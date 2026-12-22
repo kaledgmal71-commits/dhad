@@ -21,4 +21,10 @@ import random; random.seed(1); words = [''.join(random.choice('ابتثجحخد�
 big = ' '.join(words); big2 = big.replace(words[200], 'كلمةمختلفة', 1)
 d3 = P.Dedup(); out3, st3 = P.process([big, big2], d3); check(st3['out'] == 1 and st3['near_dup'] == 1, 'شبه تكرار: %s' % st3)
 check(len(set(P.doc_hash(x) for x in [doc, doc + ' ']))==1, 'البصمة تتجاهل الفراغ')
+# بوابة التخصص داخل process: خارج التخصص يُرفض عند gated ويمرّ عند domain
+import process as _P
+_sport = 'فاز الفريق بالمباراة أمس بهدفين مقابل هدف واحد في الشوط الثاني بعد أداء رائع من اللاعبين وحضور جماهيري كبير في الاستاد وتأهل الفريق إلى الدور القادم من البطولة وسط فرحة المشجعين ' * 4
+_o, _s = _P.process([_sport], _P.Dedup(), serve='gated'); check(_s['rej'].get('خارج التخصص') == 1 and not _o, 'gated يرفض الرياضة: %s' % _s)
+_o, _s = _P.process([_sport + ' '], _P.Dedup(), serve='domain'); check(_s['out'] == 1, 'domain يقبلها: %s' % _s)
+_o, _s = _P.process([_sport + '  '], _P.Dedup()); check(_s['out'] == 1, 'بلا serve: السلوك القديم %s' % _s)   # بلا serve: السلوك القديم
 print('نجح' if not fail else 'فشل %d' % len(fail)); sys.exit(1 if fail else 0)

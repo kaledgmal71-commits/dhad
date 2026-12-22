@@ -1,0 +1,42 @@
+name: select-domain
+# انتقاء ما يخدم التخصص من شظايا محطة البيانات الخام (بوابة tools/data/domain_gate.py) إلى sel/<src>/ في nawa-data، مع استئناف.
+# هذا هو العمل المنتج أثناء تهدئة GPU بدل استيعاب المزيد من الويب.
+on:
+  workflow_dispatch:
+    inputs:
+      sources: { description: 'مصادر مفصولة بفاصلة (فارغ = كل المصادر المنتقاة)', default: '' }
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { matrix: '${{ steps.m.outputs.matrix }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        env: { SRCS: '${{ inputs.sources }}' }
+        run: |
+          python3 - <<'PY' >> $GITHUB_OUTPUT
+          import json, os
+          ids = [s['id'] for s in json.load(open('tools/data/sources.json', encoding='utf8'))['sources'] if s.get('serve') == 'gated']
+          want = [x.strip() for x in os.environ.get('SRCS', '').split(',') if x.strip()]
+          print('matrix=' + json.dumps({'src': [i for i in ids if not want or i in want]}))
+          PY
+  select:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    concurrency: { group: 'select-${{ matrix.src }}', cancel-in-progress: false }
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip -q install huggingface_hub
+      - run: python3 tools/data/test_domain_gate.py && python3 tools/data/test_select_domain.py
+      - run: python3 tools/data/select_domain.py ${{ matrix.src }} --budget-min 320

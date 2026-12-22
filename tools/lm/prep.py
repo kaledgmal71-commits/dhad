@@ -114,8 +114,14 @@ if os.environ.get('HF_TOKEN') and os.environ.get('STATION', '1') == '1':
         reg = {x['id']: x for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'sources.json'), encoding='utf8'))['sources']}   # الأوزان والتراخيص من السجل لا من حالة قديمة
         raw = {f[5:] for f in allf if f.startswith('data/') and f.endswith('.jsonl.gz')}; prepd = {f[5:] for f in allf if f.startswith('prep/') and f.endswith('.jsonl.gz')}
         use = sorted(('prep/' + r) if r in prepd else ('data/' + r) for r in raw)   # المجهّزة أولى بالاستعمال؛ الخام احتياطًا
+        # سياسة المصدر (serve): off لا يدخل؛ gated لا يدخل منه إلا ما انتقته بوابة التخصص (sel/)؛ domain كما هو
+        sel = sorted(f[4:] for f in allf if f.startswith('sel/') and f.endswith('.jsonl.gz'))
         by = collections.defaultdict(list)
-        for f in use: by[f.split('/')[1]].append(f)
+        for f in use:
+            sv = reg.get(f.split('/')[1], {}).get('serve', 'gated')
+            if sv == 'domain': by[f.split('/')[1]].append(f)
+        for r in sel:
+            if reg.get(r.split('/')[0], {}).get('serve', 'gated') == 'gated': by[r.split('/')[0]].append('sel/' + r)
         for src, fs_ in by.items():
             meta = reg.get(src, {})
             w, f = writer('st_' + src, dict(license=meta.get('license', '?'), tag=meta.get('tag', 'station'), rep=int(meta.get('weight', 1)), source='kaledgmal/nawa-data:' + src, commercial_ok=meta.get('commercial_ok', False), cap_mb=int(os.environ.get('STATION_MB') or 300)))

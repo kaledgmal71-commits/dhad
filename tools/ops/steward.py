@@ -168,9 +168,13 @@ def tick():
     print('[%s] %s | Kaggle: %s' % (iso(t), note, ks.strip()[-60:]), flush=True)
     if job is None and 'تهدئة' in note and 'ladder' in q and q['ladder'].get('station') in ('train', 'eval'):
         # GPU محجوبة (حصة/فشل): لا يُترك المعالج عاطلًا؛ تستمر محطة البيانات ريثما تنقضي التهدئة (لا تمسّ الطابور)
-        # استيعاب المزيد من نصوص الويب العامة متوقف: عندنا ٢٦٦ مليار حرف وأكثرها لا يخدم التخصص ونموذجنا لا يستهلك عُشر معشارها؛ يبقى تجهيز ما استُوعب فقط
-        wf = 'prepare.yml'
-        r = sh('gh', 'workflow', 'run', wf, '--ref', 'main'); print(wf, 'أثناء التهدئة:', 'أُرسل' if not r.returncode else (r.stderr or r.stdout)[-120:], flush=True)
+        # لا استيعاب لنصوص ويب جديدة (٢٦٦ مليار حرف عندنا وأكثرها خارج التخصص)؛ العمل المنتج أثناء التهدئة انتقاء ما يخدم التخصص
+        # من الخام المجموع (select-domain.yml). لا يدخل في gh_runs عمدًا: انتقاؤه على معالج GitHub ولا يجوز أن يؤخّر إرسال التدريب.
+        p = sh('gh', 'run', 'list', '--workflow', 'select-domain.yml', '--limit', '1', '--json', 'status')
+        try: busy = bool(json.loads(p.stdout)) and json.loads(p.stdout)[0].get('status') in ('in_progress', 'queued', 'pending', 'waiting')
+        except Exception: busy = True
+        if not busy:
+            r = sh('gh', 'workflow', 'run', 'select-domain.yml', '--ref', 'main'); print('select-domain أثناء التهدئة:', 'أُرسل' if not r.returncode else (r.stderr or r.stdout)[-120:], flush=True)
     if q2 == q: return
     save(q2)
     if not publish('المناوب: ' + note): print('تعذّر دفع الطابور؛ أُعيد الحكم لاحقًا', flush=True); return

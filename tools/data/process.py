@@ -65,7 +65,13 @@ class Dedup:
         self.seen.add(h); self.new.append(h); return True
 
 
-def process(docs, dedup, min_q=0.5):
+def _gate():
+    import os, sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import domain_gate; return domain_gate
+
+
+def process(docs, dedup, min_q=0.5, serve=None):
     """مولِّد: (نص مقبول، درجة) ويحدّث إحصاءً. docs: نصوص خام."""
     st = {'in': 0, 'out': 0, 'chars_in': 0, 'chars_out': 0, 'rej': {}}
     out = []
@@ -73,6 +79,7 @@ def process(docs, dedup, min_q=0.5):
         st['in'] += 1; st['chars_in'] += len(raw or '')
         t = normalize(raw or ''); q, why = quality(t)
         if not why and q < min_q: why = 'درجة'
+        if not why and serve and serve != 'domain': why = _gate().passes(t, serve)[1]   # بوابة التخصص (حدّها ما قيس في domain_probe)
         if not why and not dedup.add(t): why = 'مكرر'
         if why: st['rej'][why] = st['rej'].get(why, 0) + 1; continue
         st['out'] += 1; st['chars_out'] += len(t); out.append({'text': t, 'q': q})
