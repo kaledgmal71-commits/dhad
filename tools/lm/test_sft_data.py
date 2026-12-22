@@ -95,6 +95,12 @@ j = judge_gen('ilal', _gi, _gi.replace('ضعيفٌ', 'صحيحٌ')); check(j['ve
 j = judge_gen('ilal', _gi, ''); check(j['responded'] == 0 and j['critic_recall'] == 0, 'جواب فارغ لا يُعدّ إجابة (%s)' % j)
 _rows = [{'task': 'takhrij', 'shard': 'takhrij', 'text': _Q + '\nخرّج\n' + _A + '\n' + _gt}, {'task': 'ilal', 'shard': 'takhrij', 'text': _Q + '\nحكم\n' + _A + '\n' + _gi}]
 _ref = {_sp(r['text'])[0]: _sp(r['text'])[1] for r in _rows}
+_gh = 'طبقته في التقريب: التاسعة. رتبته عند ابن حجر: ثقة عابد. وفاته: 220 هـ، وقيل: 221 هـ.'
+j = judge_gen('rawi_hukm', _gh, _gh); check(j['rank_ok'] == 1 and j['tabaqa_ok'] == 1 and j['death_ok'] == 1, 'حال الراوي مطابق (%s)' % j)
+j = judge_gen('rawi_hukm', _gh, 'طبقته في التقريب: العاشرة. رتبته عند ابن حجر: صدوق. وفاته: 220 هـ.'); check(j['rank_ok'] == 0 and j['tabaqa_ok'] == 0 and j['death_ok'] == 1, 'رتبة وطبقة خاطئتان ووفاة صحيحة (%s)' % j)
+_gj = '- وقال أبو حاتم الرازي: صدوق. «إكمال تهذيب الكمال (2/ 29)»\n- قال أبو داود: ثقة «تهذيب الكمال (2/ 301)»'
+j = judge_gen('rawi_jarh', _gj, _gj); check(j['critic_recall'] == 1 and j['src_recall'] == 1, 'أقوال النقاد مطابقة (%s)' % j)
+j = judge_gen('rawi_jarh', _gj, '- قال أبو داود: ثقة «تهذيب الكمال (2/ 301)»'); check(j['critic_recall'] == 0.5 and j['src_recall'] == 0.5, 'ناقد واحد من اثنين (%s)' % j)
 _E1 = eval_gen(lambda pr: _ref[pr], _rows); _E0 = eval_gen(lambda pr: '', _rows)
 check(_E1['takhrij']['cite_recall'] == 1 and _E1['ilal']['verdict_ok'] == 1 and _E0['takhrij']['responded'] == 0, 'eval_gen: مولِّد المرجع كامل والفارغ صفر')
 print('نجح' if not fail else 'فشل %d' % len(fail)); sys.exit(1 if fail else 0)

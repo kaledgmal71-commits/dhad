@@ -1,15 +1,16 @@
-# التجربة ١١ (داخل train.py بمتغير LAB): تقييم التخريج والحكم والعلة على المحجوز؛ يطبع «نتيجة التجربة ١١ {...}».
+# التجربة ١١ (داخل train.py بمتغير LAB): تقييم التخريج والحكم والعلة وحال الراوي وأقوال النقاد على المحجوز؛ يطبع «نتيجة التجربة ١١ {...}».
 # بلا تدريب ولا حفظ. التوليد الحر الجشع حتى MAXNEW رمزًا؛ المقاييس في sft_data.eval_gen (مصادر، أرقام، نقّاد، كلمة الحكم).
 # العتبات تُسجَّل بعد أول قياس لا قبله (docs/مقياس-التخريج.md).
 import json, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(os.environ['LAB'])), '..', 'lm'))
 from sft_data import eval_gen
 from huggingface_hub import hf_hub_download
-sp = hf_hub_download(os.environ.get('TAKHRIJ_REPO', 'kaledgmal/nawa-books-private'), os.environ.get('TAKHRIJ_HELD', 'musnad/takhrij_sft_held.jsonl'), repo_type='dataset', token=HF_TOKEN, local_dir=OUT + '/tk')
 rows = []
-for ln in open(sp, encoding='utf8'):
-    try: rows.append(json.loads(ln))
-    except Exception: pass
+for fp in os.environ.get('TAKHRIJ_HELD', 'musnad/takhrij_sft_held.jsonl,narrators/narrators_sft_held.jsonl').split(','):
+    sp = hf_hub_download(os.environ.get('TAKHRIJ_REPO', 'kaledgmal/nawa-books-private'), fp.strip(), repo_type='dataset', token=HF_TOKEN, local_dir=OUT + '/tk')
+    for ln in open(sp, encoding='utf8'):
+        try: rows.append(json.loads(ln))
+        except Exception: pass
 MAXNEW = int(os.environ.get('TAKHRIJ_MAXNEW') or 160)
 @torch.no_grad()
 def gen_ans(prompt):
