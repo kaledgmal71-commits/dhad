@@ -1,32 +1,32 @@
 [
  {
   "title": "Spinning Straw into Gold: Small Amounts of Synthetic Derivations Improve Reasoning in Instruction-Tuned Models",
-  "why_for_us": "يساعدنا في تحسين قدرات الاستدلال المنطقي والشرعي للنموذج باستخدام بيانات تركيبية محدودة، وهو أمر حيوي لبيانات الشريعة المحدودة.",
-  "action": "استخدام منهجية البيانات التركيبية لتعزيز جودة ضبط النماذج الصغيرة.",
+  "why_for_us": "يساعد في تحسين استدلال النموذج الشرعي باستخدام بيانات اصطناعية قليلة، مما يقلل تكلفة التدريب.",
+  "action": "استخدام منهجية الاشتقاقات الاصطناعية لتعزيز قدرة النموذج على الاستنباط الفقهي.",
   "url": "https://huggingface.co/papers/2612.04365"
  },
  {
-  "title": "Weight Averaging Silently Drops Exclusive Knowledge: Retention and Allocation in Language Model Merging",
-  "why_for_us": "ضروري لفهم كيفية دمج النماذج المتخصصة (مثل نموذج فقهي مع نموذج حديث) دون فقدان المعرفة الدقيقة.",
-  "action": "تطبيق تقنيات دمج النماذج مع مراعاة الحفاظ على المعرفة التخصصية.",
-  "url": "https://huggingface.co/papers/2612.30467"
+  "title": "Mind the Gap: Unraveling Cross-Modal Interference and Evidence Attribution in Omni Models",
+  "why_for_us": "يعالج مشكلة عزو الأدلة، وهو أمر جوهري في ربط النصوص الشرعية بمصادرها بدقة وتقليل الهلوسة.",
+  "action": "تطبيق تقنيات عزو الأدلة لضمان صحة الإسناد في إجابات النموذج.",
+  "url": "https://huggingface.co/papers/2612.19105"
  },
  {
   "title": "CoTWatch: Activation Oracles as Chain-of-Thought Monitors",
-  "why_for_us": "يوفر أداة لمراقبة سلسلة التفكير، مما يساعد في كشف الهلوسة في الاستنباطات الشرعية.",
-  "action": "استكشاف مراقبة نشاط النموذج أثناء الاستدلال الشرعي لضمان صحة التسلسل المنطقي.",
+  "why_for_us": "يوفر وسيلة لمراقبة سلسلة الأفكار (CoT) في النموذج، مما يساعد في كشف الأخطاء المنطقية في الاستنباط الشرعي.",
+  "action": "دمج آليات المراقبة لضمان سلامة مسار التفكير قبل تقديم الفتوى أو الحكم الشرعي.",
   "url": "https://huggingface.co/papers/2612.30946"
  },
  {
-  "title": "TurboReflect: Infrastructure Optimization for Efficient Agentic Reflection",
-  "why_for_us": "تحسين كفاءة التفكير الذاتي للوكلاء، وهو أمر أساسي للنماذج التي تعمل بموارد مجانية ومحدودة.",
-  "action": "اعتماد بنية تحتية خفيفة لدعم التفكير التكراري في الردود الشرعية.",
-  "url": "https://huggingface.co/papers/2612.27680"
+  "title": "Amnesic Orchestration: Multi-Model Agentic Mathematical Discovery on Small Token Budgets",
+  "why_for_us": "يقدم طريقة فعالة لإدارة الوكلاء بميزانية استهلاك محدودة، وهو ما يخدم أهداف نواة في التدريب بموارد مجانية.",
+  "action": "تبني نمط التنسيق متعدد النماذج لتقليل استهلاك الرموز (Tokens) في المهام البحثية.",
+  "url": "https://huggingface.co/papers/2612.29781"
  },
  {
-  "title": "SelfLoop-RL: Separating Accuracy Gains from Token Savings in Looped Language Models",
-  "why_for_us": "يساعد في تحقيق توازن بين دقة الإجابة الشرعية وبين تقليل استهلاك الرموز (Tokens) لتوفير التكاليف.",
-  "action": "تحليل أداء النموذج في حلقات الاستدلال لتقليل التكلفة مع الحفاظ على الدقة.",
-  "url": "https://huggingface.co/papers/2612.28220"
+  "title": "Weight Averaging Silently Drops Exclusive Knowledge: Retention and Allocation in Language Model Merging",
+  "why_for_us": "يحذر من فقدان المعرفة المتخصصة عند دمج النماذج، وهو أمر حيوي عند دمج المعارف الشرعية الدقيقة.",
+  "action": "اعتماد استراتيجيات دمج النماذج التي تحافظ على المعارف المتخصصة دون ضياع.",
+  "url": "https://huggingface.co/papers/2612.30467"
  }
 ]

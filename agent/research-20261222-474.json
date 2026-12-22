@@ -1,0 +1,39 @@
+{
+ "item": "إصلاح بتتبّع الخطأ لا بإعادة البناء من الوصف",
+ "status": "⬜",
+ "queries": [
+  "error tracking models",
+  "reconstruction avoidance data",
+  "description fix datasets"
+ ],
+ "items": [
+  {
+   "title": "VS-Code Bench: Evaluating Coding Agents as General-Purpose Visual Problem Solvers",
+   "why_for_us": "يساعدنا في تقييم قدرة وكلاء البرمجة على تتبع الأخطاء بصرياً، مما يدعم مبدأ إصلاح الأخطاء بدلاً من إعادة البناء.",
+   "first_step": "تحليل معيار التقييم (Benchmark) المذكور في الورقة لفهم كيفية عزل الأخطاء برمجياً.",
+   "risk": "تعقيد النماذج البصرية المعتمدة على الانتشار (Diffusion) قد يجعل تتبع المصدر غير دقيق.",
+   "url": "https://arxiv.org/abs/2612.34255v1"
+  },
+  {
+   "title": "Automated-Bug-Triaging-to-Developer",
+   "why_for_us": "يساهم في أتمتة تصنيف الأخطاء البرمجية، وهو جزء أساسي في سير عمل إصلاح الأخطاء بكفاءة.",
+   "first_step": "فحص هيكلية البيانات المستخدمة في تصنيف التقارير البرمجية.",
+   "risk": "اعتماد دقة التصنيف على جودة البيانات التاريخية المتاحة.",
+   "url": "https://github.com/saagarikha/Automated-Bug-Triaging-to-Developer"
+  },
+  {
+   "title": "MolErr2Fix",
+   "why_for_us": "يوفر نموذجاً عملياً لتحديد وتصحيح الأخطاء في الأوصاف، وهو تطبيق مباشر لمبدأ الإصلاح الموجه.",
+   "first_step": "استكشاف مجموعة البيانات المرجعية (Benchmark dataset) المرفقة في المستودع.",
+   "risk": "تخصص مجموعة البيانات في الأوصاف الكيميائية قد يتطلب تعديلاً لتناسب سياقات تقنية أخرى.",
+   "url": "https://github.com/HeinzVonHank/MolErr2Fix"
+  },
+  {
+   "title": "More Evidence to Build Than to Answer: The Sufficiency-Necessity Gap in Task Synthesis",
+   "why_for_us": "يساعدنا في فهم الفجوة بين بناء الحلول والإجابة على المهام، مما يعزز دقة تتبع الخطأ.",
+   "first_step": "قراءة منهجية توليف المهام المقترحة لتقليل التكرار في خطوات الحل.",
+   "risk": "صعوبة مطابقة المهام الاصطناعية مع بيئات العمل الحقيقية.",
+   "url": "https://arxiv.org/abs/2612.34262v1"
+  }
+ ]
+}
