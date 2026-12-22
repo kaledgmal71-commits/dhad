@@ -9,7 +9,11 @@ image = (modal.Image.debian_slim(python_version='3.12').apt_install('git', 'curl
          .pip_install('torch', 'numpy', 'tokenizers<1', 'datasets', 'huggingface_hub', 'zstandard'))
 GPU = os.environ.get('NAWA_MODAL_GPU', 'A10G')   # A10G: ٢٤ جيجابايت وbf16؛ أرخص منه T4 وأقوى A100
 
-@app.function(image=image, gpu=GPU, timeout=6 * 3600)
+# سر Modal يحمل HF_TOKEN (يُنشأ مرة واحدة في Modal)؛ اسمه في NAWA_MODAL_SECRET. غيابه يُبقي المسار القديم (HF_TOKEN داخل env من GitHub).
+SECRETS = [modal.Secret.from_name(os.environ['NAWA_MODAL_SECRET'])] if os.environ.get('NAWA_MODAL_SECRET') else []
+TIMEOUT = int(float(os.environ.get('NAWA_MODAL_HOURS', '6')) * 3600)
+
+@app.function(image=image, gpu=GPU, timeout=TIMEOUT, secrets=SECRETS)
 def run(env: dict):
     def sh(c):
         print('$', c.split('|')[0][:100], flush=True); subprocess.run(c, shell=True, check=True)
