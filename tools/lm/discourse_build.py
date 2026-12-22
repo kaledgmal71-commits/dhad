@@ -12,8 +12,8 @@ def cut(words, n):
     if len(words) <= n: return ' '.join(words)
     s = ' '.join(words[:n]); i = max(s.rfind('. '), s.rfind('؟ '), s.rfind('، '))
     return s[:i + 1].strip() if i > len(s) * .5 else s
-QM = re.compile(r'\((?:ما قولكم|ما قول|س|سؤال|السؤال)\)|(?:^|(?<=[.؟!] ))(?:وسئل|سئل|سُئل|وسُئل)\b')
-AM = re.compile(r'\((?:الجواب|ج)\)|(?:^|(?<= ))(?:فأجاب|الجواب:)')
+QM = re.compile(r'\((?:ما قولكم|ما قول|س|سؤال|السؤال)\)|(?:^|(?<=[.؟!] ))(?:وسئل|سئل|سُئل|وسُئل)\b|(?:^|(?<=[.؟!] ))(?:السؤال|س)\s*:\s*(?=[\u0621-\u064A])')
+AM = re.compile(r'\((?:الجواب|ج)\)|(?:^|(?<= ))(?:فأجاب|الجواب:)|(?<= )(?:الجواب|ج)\s*:\s*(?=[\u0621-\u064A])')
 def fatwa(text, title):
     qs = [(m.start(), m.end()) for m in QM.finditer(text)]; ans = [(m.start(), m.end()) for m in AM.finditer(text)]
     for i, (qs0, qe) in enumerate(qs):
