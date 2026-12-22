@@ -1,32 +1,32 @@
 [
  {
+  "title": "OmegaLoop: Towards Scalable Deep Looping in Language Models",
+  "why_for_us": "يساعد في زيادة عمق النماذج دون إضافة معلمات جديدة، مما يرفع كفاءة الاستدلال في النصوص الشرعية المعقدة بموارد محدودة.",
+  "action": "دراسة تقنيات التكرار لتقليل تكلفة التدريب والحفاظ على جودة الأداء.",
+  "url": "https://huggingface.co/papers/2612.35519"
+ },
+ {
   "title": "From Weight-Space Surgery to Contrastive Filtering: Post-Hoc Repair of LoRA Fine-Tuning Drift",
-  "why_for_us": "يساعدنا في تحسين ضبط النماذج (Fine-tuning) للمجالات الشرعية دون فقدان القدرات الاستدلالية العامة.",
-  "action": "استخدام تقنيات إصلاح الانجراف بعد ضبط نماذجنا الشرعية.",
+  "why_for_us": "يعالج مشكلة تدهور الاستدلال العام عند ضبط النماذج (Fine-tuning) في مجالات متخصصة كالشريعة.",
+  "action": "استخدام تقنيات إصلاح الانحراف للحفاظ على قدرات النموذج اللغوية أثناء التخصص.",
   "url": "https://huggingface.co/papers/2612.31817"
  },
  {
   "title": "ANCHOR Your Data: Grounded Synthetic Supervision with Unique Support for End-to-End Retrieval-Augmented Generation",
-  "why_for_us": "يعزز دقة الاسترجاع (RAG) في النصوص الشرعية، وهو أمر حيوي للحد من الهلوسة وضبط الإسناد.",
-  "action": "تطبيق منهجية ANCHOR لإنشاء بيانات تدريب تركيبية مؤصلة للمصادر الشرعية.",
+  "why_for_us": "يوفر منهجية لتعزيز دقة الإسناد في توليد النصوص (RAG)، وهو أمر حيوي لتقليل الهلوسة في الفتاوى والعلوم الشرعية.",
+  "action": "تطبيق إطار العمل لربط الإجابات بالمصادر الموثوقة لضمان دقة الإسناد.",
   "url": "https://huggingface.co/papers/2612.32148"
  },
  {
-  "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
-  "why_for_us": "تمكين الوكلاء من العمل الجماعي يسهل بناء أنظمة فحص وتدقيق شرعي متعددة الأدوار.",
-  "action": "بناء فرق وكلاء متخصصة (باحث، مدقق، محقق) لرفع جودة المخرجات.",
-  "url": "https://huggingface.co/papers/2612.34628"
+  "title": "Intellect-4",
+  "why_for_us": "يقدم رؤى حول تصميم بيانات ما بعد التدريب للوكلاء (Agents) التي تعمل لفترات طويلة، وهو مفيد لبناء وكيل شرعي ذكي.",
+  "action": "تحليل استراتيجيات تصميم البيانات المذكورة لتطوير قدرات الوكيل في المهام الشرعية.",
+  "url": "https://huggingface.co/papers/2612.35428"
  },
  {
-  "title": "Weight-Space Programming Doesn't Replace Thinking, But It Can Decide When to Think: Steerable Activation Nudge Decoding",
-  "why_for_us": "يساعد في توجيه النموذج ليعرف متى يحتاج إلى 'التفكير' (الاستدلال الشرعي) ومتى يجيب مباشرة.",
-  "action": "تجربة تقنيات التوجيه لتفعيل الاستدلال في المسائل الشرعية المعقدة.",
-  "url": "https://huggingface.co/papers/2612.35187"
- },
- {
-  "title": "Getting It Right, Under Constraint: Evaluating and Improving LLM Creativity",
-  "why_for_us": "يوفر إطارًا لتقييم النماذج في سياق القيود، وهو ما يشبه الالتزام بالضوابط الشرعية والأصولية.",
-  "action": "استخدام معايير التقييم المقترحة لقياس التزام النموذج بالضوابط الشرعية.",
-  "url": "https://huggingface.co/papers/2612.35267"
+  "title": "Don't Restart the Loop: Carrying State in Looped Diffusion Language Models",
+  "why_for_us": "يحسن من تماسك النصوص المولدة من خلال نقل الحالة في النماذج المتكررة، مما يسهم في إنتاج نصوص شرعية مترابطة.",
+  "action": "تجربة تقنية حمل الحالة (Carrying State) لتحسين جودة التوليد النصي الطويل.",
+  "url": "https://huggingface.co/papers/2612.24815"
  }
 ]
