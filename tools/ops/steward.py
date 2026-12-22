@@ -168,7 +168,8 @@ def tick():
     print('[%s] %s | Kaggle: %s' % (iso(t), note, ks.strip()[-60:]), flush=True)
     if job is None and 'تهدئة' in note and 'ladder' in q and q['ladder'].get('station') in ('train', 'eval'):
         # GPU محجوبة (حصة/فشل): لا يُترك المعالج عاطلًا؛ تستمر محطة البيانات ريثما تنقضي التهدئة (لا تمسّ الطابور)
-        wf = 'prepare.yml' if (t.hour // 3) % 2 else 'ingest-par.yml'   # تناوب كل ٣ ساعات بين تجهيز ما استُوعب واستيعاب المزيد
+        # استيعاب المزيد من نصوص الويب العامة متوقف: عندنا ٢٦٦ مليار حرف وأكثرها لا يخدم التخصص ونموذجنا لا يستهلك عُشر معشارها؛ يبقى تجهيز ما استُوعب فقط
+        wf = 'prepare.yml'
         r = sh('gh', 'workflow', 'run', wf, '--ref', 'main'); print(wf, 'أثناء التهدئة:', 'أُرسل' if not r.returncode else (r.stderr or r.stdout)[-120:], flush=True)
     if q2 == q: return
     save(q2)
