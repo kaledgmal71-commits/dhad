@@ -1,32 +1,32 @@
 [
  {
-  "title": "OmegaLoop: Towards Scalable Deep Looping in Language Models",
-  "why_for_us": "يسمح بزيادة عمق النماذج دون إضافة معلمات جديدة، مما يقلل تكلفة التدريب للمشروعات ذات الموارد المحدودة.",
-  "action": "دراسة إمكانية دمج تقنيات التكرار (Looping) في بنية النموذج لتعزيز الأداء الشرعي دون زيادة التكلفة الحسابية.",
-  "url": "https://huggingface.co/papers/2612.35519"
+  "title": "Turath-Nusantara: A Clean-Room Unicode 16.0 Benchmark and Neuro-Symbolic Toolkit for Kitab Kuning, Pegon, Jawi, and Pesantren Makna Gandul",
+  "why_for_us": "يخدم التراث الإسلامي المكتوب بالعربية غير المشكولة، ويوفر أدوات معيارية لضبط النماذج اللغوية في هذا النطاق.",
+  "action": "دراسة منهجية البناء والتقييم المتبعة في هذا البحث لتطبيقها على المخطوطات العربية.",
+  "url": "https://huggingface.co/papers/2612.34617"
  },
  {
   "title": "From Weight-Space Surgery to Contrastive Filtering: Post-Hoc Repair of LoRA Fine-Tuning Drift",
-  "why_for_us": "يعالج مشكلة تدهور الاستدلال العام عند ضبط النماذج (LoRA) على مجالات متخصصة، وهو أمر حيوي لضمان دقة النماذج في العلوم الشرعية.",
-  "action": "استخدام التقنية لإصلاح انحراف النموذج بعد الضبط الدقيق على نصوص التراث والحديث.",
+  "why_for_us": "يعالج مشكلة فقدان القدرات الاستدلالية العامة عند الضبط الدقيق (Fine-tuning)، وهو أمر حيوي لضمان جودة النماذج الشرعية.",
+  "action": "اختبار تقنيات الإصلاح المقترحة للحفاظ على كفاءة النموذج بعد تدريبه على بيانات شرعية.",
   "url": "https://huggingface.co/papers/2612.31817"
  },
  {
   "title": "ANCHOR Your Data: Grounded Synthetic Supervision with Unique Support for End-to-End Retrieval-Augmented Generation",
-  "why_for_us": "يوفر منهجية لإنشاء بيانات اصطناعية موثوقة ومدعومة بالمصادر، مما يقلل من هلوسة النموذج في الإجابات الفقهية.",
-  "action": "تطبيق إطار العمل لتعزيز دقة استرجاع النصوص الشرعية وربط الإجابات بمصادرها الأصلية.",
+  "why_for_us": "يوفر إطارًا لتعزيز دقة الاسترجاع (RAG) والحد من الهلوسة عبر بيانات اصطناعية موثقة، وهو جوهري في العلوم الشرعية.",
+  "action": "استخدام منهجية ANCHOR لإنشاء بيانات تدريبية موثوقة تعتمد على المصادر الشرعية الأصلية.",
   "url": "https://huggingface.co/papers/2612.32148"
  },
  {
-  "title": "Intellect-4",
-  "why_for_us": "يركز على التصميم المشترك لبيانات ما بعد التدريب والبيئات، وهو جوهري لبناء وكلاء أذكياء يتعاملون مع المهام الشرعية المعقدة.",
-  "action": "تحليل استراتيجيات تصميم البيانات المتبعة في هذا النموذج لتطوير بيئة تدريب وكلاء المشروع.",
-  "url": "https://huggingface.co/papers/2612.35428"
+  "title": "OmegaLoop: Towards Scalable Deep Looping in Language Models",
+  "why_for_us": "يقدم وسيلة لزيادة العمق الفعال للنماذج دون إضافة بارامترات، مما يقلل تكلفة الحوسبة في تدريب نماذج ضخمة.",
+  "action": "تقييم إمكانية دمج تقنيات التكرار (Looped Transformers) لرفع أداء النموذج العربي بموارد محدودة.",
+  "url": "https://huggingface.co/papers/2612.35519"
  },
  {
-  "title": "Hidden Positives: Why Code Retrieval Benchmarks Underestimate Model Quality",
-  "why_for_us": "يسلط الضوء على قصور مقاييس التقييم الحالية، وهو ما ينطبق على استرجاع النصوص الشرعية والحديثية.",
-  "action": "تطوير معايير تقييم خاصة بمشروع نواة تتجاوز المقاييس التقليدية لضمان جودة استرجاع النصوص التراثية.",
-  "url": "https://huggingface.co/papers/2612.33656"
+  "title": "Intellect-4",
+  "why_for_us": "يركز على تصميم البيانات والبيئات للوكلاء (Agents) الذين يعملون لفترات طويلة، وهو ضروري لبناء مساعد شرعي استدلالي.",
+  "action": "استلهام استراتيجيات تصميم بيانات ما بعد التدريب لتعزيز مهارات الوكيل الشرعي في تنفيذ المهام المعقدة.",
+  "url": "https://huggingface.co/papers/2612.35428"
  }
 ]
