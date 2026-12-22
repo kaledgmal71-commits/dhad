@@ -82,6 +82,7 @@ _rows = list(extra_rows('r:a.jsonl,r:غائب.jsonl', lambda rp, fp: _f if fp ==
 check(len(_rows) == 1 and any('1 صالحة، 2 مرفوضة' in m for m in _log) and any('تعذّر تحميل' in m for m in _log), 'أمثلة إضافية: صالح واحد، رفض التالف، تبليغ عن المفقود (%s)' % _log)
 check(list(extra_rows('', None)) == [], 'مواصفة فارغة تعطّل الأمثلة الإضافية')
 check('takhrij_sft.jsonl' in DEFAULT_EXTRA and 'musnad_sft.jsonl' in DEFAULT_EXTRA, 'المسار الافتراضي يضم التخريج وضبط المسند')
+check('narrators_sft.jsonl' in DEFAULT_EXTRA, 'المسار الافتراضي يضم حال الراوي وأقوال النقاد')
 # مقياس التخريج والحكم والعلة: التوليد الحر يُقاس بما يُتحقَّق منه آليًّا (مصادر، أرقام، نقّاد، كلمة الحكم)
 from sft_data import judge_gen, eval_gen, split_text as _sp, QTAG as _Q, ATAG as _A
 _gt = 'أخرجه ابن ماجة (٤٢١)، والتِّرمِذي (٥٧) عن محمد بن بشار. و «عبد الله بن أحمد» ٥/ ١٣٦ (٢١٥٥٨) قال: حدثني محمد بن المثنى. و «ابن خزيمة» (١٢٢) قال: حدثنا محمد بن بشار.'
