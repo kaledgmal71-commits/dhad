@@ -8,9 +8,8 @@ files = api.list_repo_files('kaledgmal/nawa-data', repo_type='dataset')
 bysrc = collections.defaultdict(list)
 for f in files:
     if f.startswith('data/') and f.endswith('.jsonl.gz'):
-        n = os.path.basename(f)
-        for s in ('wikipedia_arz', 'wikipedia_ar', 'wikisource_ar', 'fineweb2_arb', 'fineweb2_arz', 'c4_ar', 'openiti'):
-            if n.startswith(s + '-') or n.startswith(s + '_') or n.startswith(s + '.'): bysrc[s].append(f); break
+        parts = f.split('/')
+        if len(parts) >= 3: bysrc[parts[1]].append(f)
 print({k: len(v) for k, v in bysrc.items()}, flush=True)
 random.seed(7)
 for src, fl in sorted(bysrc.items()):
