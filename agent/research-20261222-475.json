@@ -1,0 +1,25 @@
+{
+ "item": "الألف الخنجرية وعلامات المصحف",
+ "status": "⬜",
+ "queries": [
+  "dagger alif variants",
+  "Quranic alif markings",
+  "manuscript alif glyphs"
+ ],
+ "items": [
+  {
+   "title": "Revisiting and Expanding Circuit Overlap Metrics via a Compositional Penguins Task",
+   "why_for_us": "يساعدنا في فهم آليات عمل النماذج اللغوية الكبيرة (LLMs) وتفسيرها، وهو أمر جوهري لتطوير نموذج 'ضاد' ليكون أكثر دقة وشفافية في معالجة اللغة العربية.",
+   "first_step": "تحليل منهجية 'Circuit Overlap' المذكورة في الورقة لتقييم مدى تداخل المكونات البرمجية عند معالجة مهام لغوية عربية مختلفة.",
+   "risk": "تعقيد القياسات الرياضية المذكورة قد يتطلب موارد حوسبية عالية لضبطها بما يتناسب مع بنية اللغة العربية.",
+   "url": "https://arxiv.org/abs/2612.35319v1"
+  },
+  {
+   "title": "Project MoMaInf: Towards Scaling and Standardizing Sandbox Infrastructure for Embodied Agents",
+   "why_for_us": "يوفر إطار عمل لتوحيد البنية التحتية للاختبار، مما يسهل علينا بناء بيئات تقييم معيارية لنماذجنا في التعامل مع المهام المعقدة.",
+   "first_step": "دراسة متطلبات البنية التحتية المقترحة لـ MoMaInf ومدى قابليتها للتطبيق في بيئة تطوير 'ضاد'.",
+   "risk": "احتمالية عدم توافق المعايير المقترحة مع الأدوات الحالية المستخدمة في تطوير النماذج اللغوية.",
+   "url": "https://arxiv.org/abs/2612.35350v1"
+  }
+ ]
+}

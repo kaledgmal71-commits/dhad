@@ -1,32 +1,32 @@
 [
  {
-  "title": "Spinning Straw into Gold: Small Amounts of Synthetic Derivations Improve Reasoning in Instruction-Tuned Models",
-  "why_for_us": "يساعد في تحسين استدلال النموذج الشرعي باستخدام بيانات اصطناعية قليلة، مما يقلل تكلفة التدريب.",
-  "action": "استخدام منهجية الاشتقاقات الاصطناعية لتعزيز قدرة النموذج على الاستنباط الفقهي.",
-  "url": "https://huggingface.co/papers/2612.04365"
+  "title": "Ichnia: From General to Medical Deep Research",
+  "why_for_us": "يساعد في تطوير آليات البحث العميق (Deep Research) التي يحتاجها مشروع نواة لجمع النصوص الشرعية وتدقيقها من مصادر متعددة.",
+  "action": "دراسة منهجية البحث التكراري لتقليل الهلوسة في الإجابات الشرعية.",
+  "url": "https://huggingface.co/papers/2612.34550"
+ },
+ {
+  "title": "Weight-Space Programming Doesn't Replace Thinking, But It Can Decide When to Think: Steerable Activation Nudge Decoding",
+  "why_for_us": "يوفر تقنيات للتحكم في استدلال النموذج، وهو أمر حيوي لضبط النماذج الشرعية بحيث تفرق بين المسائل القطعية والاجتهادية.",
+  "action": "اختبار تقنية التوجيه (Nudge Decoding) لتحسين دقة الاستدلال الفقهي.",
+  "url": "https://huggingface.co/papers/2612.35187"
+ },
+ {
+  "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
+  "why_for_us": "يدعم بناء فريق من الوكلاء (Agents) للقيام بمهام متخصصة، مثل وكيل للتحقق من الحديث وآخر لتخريجه، مما يرفع جودة المخرجات.",
+  "action": "تصميم نظام وكلاء متعددين (Multi-Agent System) لتدقيق النصوص الشرعية.",
+  "url": "https://huggingface.co/papers/2612.34628"
  },
  {
   "title": "Mind the Gap: Unraveling Cross-Modal Interference and Evidence Attribution in Omni Models",
-  "why_for_us": "يعالج مشكلة عزو الأدلة، وهو أمر جوهري في ربط النصوص الشرعية بمصادرها بدقة وتقليل الهلوسة.",
-  "action": "تطبيق تقنيات عزو الأدلة لضمان صحة الإسناد في إجابات النموذج.",
+  "why_for_us": "يعالج مشكلة عزو الأدلة (Evidence Attribution)، وهي ركيزة أساسية في العلوم الشرعية لضمان ربط كل حكم بدليله الصحيح.",
+  "action": "استخدام النتائج لتقليل التداخل في النماذج متعددة الوسائط عند التعامل مع النصوص العربية.",
   "url": "https://huggingface.co/papers/2612.19105"
  },
  {
-  "title": "CoTWatch: Activation Oracles as Chain-of-Thought Monitors",
-  "why_for_us": "يوفر وسيلة لمراقبة سلسلة الأفكار (CoT) في النموذج، مما يساعد في كشف الأخطاء المنطقية في الاستنباط الشرعي.",
-  "action": "دمج آليات المراقبة لضمان سلامة مسار التفكير قبل تقديم الفتوى أو الحكم الشرعي.",
-  "url": "https://huggingface.co/papers/2612.30946"
- },
- {
-  "title": "Amnesic Orchestration: Multi-Model Agentic Mathematical Discovery on Small Token Budgets",
-  "why_for_us": "يقدم طريقة فعالة لإدارة الوكلاء بميزانية استهلاك محدودة، وهو ما يخدم أهداف نواة في التدريب بموارد مجانية.",
-  "action": "تبني نمط التنسيق متعدد النماذج لتقليل استهلاك الرموز (Tokens) في المهام البحثية.",
-  "url": "https://huggingface.co/papers/2612.29781"
- },
- {
-  "title": "Weight Averaging Silently Drops Exclusive Knowledge: Retention and Allocation in Language Model Merging",
-  "why_for_us": "يحذر من فقدان المعرفة المتخصصة عند دمج النماذج، وهو أمر حيوي عند دمج المعارف الشرعية الدقيقة.",
-  "action": "اعتماد استراتيجيات دمج النماذج التي تحافظ على المعارف المتخصصة دون ضياع.",
-  "url": "https://huggingface.co/papers/2612.30467"
+  "title": "From Failures to Evolution: Behavioral Rubrics for Self-Evolving Agent Harnesses",
+  "why_for_us": "يساعد في بناء إطار عمل (Harness) يطوّر نفسه ذاتيًا بناءً على الأخطاء، مما يقلل تكاليف الضبط البشري المستمر.",
+  "action": "تطبيق معايير السلوك (Behavioral Rubrics) لتحسين أداء وكلاء مشروع نواة.",
+  "url": "https://huggingface.co/papers/2612.33053"
  }
 ]
