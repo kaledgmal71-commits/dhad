@@ -164,7 +164,7 @@ def judge_gen(task, gold, pred):
     if pn and gn: r['cite_precision'] = len(gn & pn) / len(pn)
     gp = {(n, k) for n, k in gc if k}
     if gp: r['num_hit'] = len(gp & {(n, k) for n, k in pc if k}) / len(gp)
-    if task in ('fatwa', 'tarjih'): r['f1'] = round(_f1(gold, pred), 4)
+    if task in ('fatwa', 'tarjih', 'ijaba'): r['f1'] = round(_f1(gold, pred), 4)
     if task == 'rawi_hukm':
         for k, lab in (('rank_ok', 'رتبته عند ابن حجر'), ('tabaqa_ok', 'طبقته في التقريب')):
             g = _field(gold, lab)
@@ -196,7 +196,7 @@ def eval_gen(gen, rows, n=120):
     """rows: [{task, text}] من أمثلة التخريج المحجوزة؛ gen(prompt)→جواب. n لكل مهمة."""
     items = []; got = {}
     for r in rows:
-        if r['task'] not in ('takhrij', 'ilal', 'rawi_hukm', 'rawi_jarh', 'fatwa', 'tarjih') or got.get(r['task'], 0) >= n: continue
+        if r['task'] not in ('takhrij', 'ilal', 'rawi_hukm', 'rawi_jarh', 'fatwa', 'tarjih', 'ijaba') or got.get(r['task'], 0) >= n: continue
         pr, an = split_text(r['text']); got[r['task']] = got.get(r['task'], 0) + 1
         items.append((r['task'], judge_gen(r['task'], an, gen(pr))))
     return summarize_gen(items)

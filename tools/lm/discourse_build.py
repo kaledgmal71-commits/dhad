@@ -39,6 +39,17 @@ def tarjih(text, title):
         c = ' '.join(ctx); a = s + (' ' + ss[i + 1] if i + 1 < len(ss) and len(s.split()) < 15 else '')
         if len(c.split()) < 25 or not DV.search(c) or any(x in c + a for x in '«»') or len(a.split()) > 70 or len(a.split()) < 4: continue
         yield dict(task='tarjih', shard='discourse', text=QTAG + '\nأكمل موضع الترجيح في هذا النص من «' + title + '»:\n' + c + '\n' + ATAG + '\n' + a)
+OBJ = re.compile(r'(?:فإن قيل|فإن قلت|فإن قال قائل|فإن اعترض|ولقائل أن يقول)\s*[:،]?\s*(?P<q>[^.؟]{15,350}[.؟])\s*(?P<a>(?:قلنا|قلت|فالجواب|والجواب|فنقول|فيقال)\s*[:،]?\s*[^.؟]{15,400}[.؟])')
+def ijaba(text, title):
+    for m in OBJ.finditer(text):
+        q, an = m.group('q').strip(), m.group('a').strip()
+        if not (5 <= len(q.split()) <= 80 and 8 <= len(an.split()) <= 120) or any(c in q + an for c in '«»') or re.search(r'مسألة\s*:|\d+\s*-\s', an): continue
+        st = max(0, m.start() - 420); pre = text[st:m.start()]
+        if st > 0:
+            i = min([j for j in (pre.find('. '), pre.find('؟ ')) if j >= 0] or [-2]); pre = pre[i + 2:]
+        ctx = pre.strip()
+        ctx = ' '.join(ctx.split()[-60:])
+        yield dict(task='ijaba', shard='discourse', text=QTAG + '\nأجب عن هذا الاعتراض كما أجاب صاحب «' + title + '»:\n' + (ctx + '\n' if len(ctx.split()) >= 10 else '') + 'فإن قيل: ' + q + '\n' + ATAG + '\n' + an)
 def rows(text, book_dir):
     t = clean(text); title = title_of(book_dir)
-    yield from fatwa(t, title); yield from tarjih(t, title)
+    yield from fatwa(t, title); yield from tarjih(t, title); yield from ijaba(t, title)

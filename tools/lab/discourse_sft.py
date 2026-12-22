@@ -6,8 +6,8 @@ sys.path.insert(0, 'tools/lm')
 import discourse_build as D
 T = os.environ.get('HF_TOKEN'); R = 'kaledgmal/nawa-books-private'; DS = 'AuthenticIlm/Shamela4_Full_DB'; a = HfApi(token=T)
 if not a.dataset_info(R).private: print('المستودع عام؛ لا عمل'); sys.exit(3)
-CATS = ['11__أصول-الفقه', '12__علوم-الفقه-والقواعد-الفقهية', '22__الفتاوى', '20__السياسة-الشرعية-والقضاء', '09__العلل-والسؤلات-الحديثية', '10__علوم-الحديث', '19__مسائل-فقهية', '18__الفقه-العام']
-KC = {'11': 120, '12': 58, '22': 65, '20': 60, '09': 78, '10': 80, '19': 120, '18': 80}; WIN = int(os.environ.get('WIN', 10)); CAP = int(os.environ.get('CAP', 300))
+CATS = ['11__أصول-الفقه', '12__علوم-الفقه-والقواعد-الفقهية', '22__الفتاوى', '20__السياسة-الشرعية-والقضاء', '09__العلل-والسؤلات-الحديثية', '10__علوم-الحديث', '19__مسائل-فقهية', '18__الفقه-العام', '13__المنطق', '01__العقيدة', '04__علوم-القرآن-وأصول-التفسير']
+KC = {'11': 120, '12': 58, '22': 65, '20': 60, '09': 78, '10': 80, '19': 120, '18': 80, '13': 11, '01': 100, '04': 80}; WIN = int(os.environ.get('WIN', 10)); CAP = int(os.environ.get('CAP', 300))
 random.seed(7); train, held = [], []; stat = collections.Counter()
 for cat in CATS:
     books = sorted({f.path.split('/')[1] for f in a.list_repo_tree(DS, path_in_repo=cat, repo_type='dataset') if hasattr(f, 'path') and '/' in f.path})
@@ -28,6 +28,6 @@ for name, rows in (('discourse_sft.jsonl', train), ('discourse_sft_held.jsonl', 
     with open('/tmp/d/' + name, 'w', encoding='utf8') as f:
         for r in rows: f.write(json.dumps(r, ensure_ascii=False) + '\n')
     a.upload_file(path_or_fileobj='/tmp/d/' + name, path_in_repo='discourse/' + name, repo_id=R, repo_type='dataset'); print('رُفع', name, flush=True)
-for t in ('fatwa', 'tarjih'):
+for t in ('fatwa', 'tarjih', 'ijaba'):
     x = next((x for x in train if x['task'] == t), None)
     if x: print('--- عيّنة', t); print(x['text'][:1100], flush=True)
