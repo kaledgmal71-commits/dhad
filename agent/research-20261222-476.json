@@ -1,0 +1,46 @@
+{
+ "item": "لوحة مفاتيح ذرية في المحرر",
+ "status": "⬜ (واجهة: تُعرض عليك أولًا)",
+ "queries": [
+  "Arabic religious keyboard layout",
+  "Islamic language editor symbols",
+  "Arabic script input models"
+ ],
+ "items": [
+  {
+   "title": "quran-pronunciation-learning-system",
+   "why_for_us": "يخدم هدف مشروع ضاد في تعليم تلاوة القرآن الكريم لغير الناطقين بالعربية تقنيًا.",
+   "first_step": "تحليل هيكلية البيانات في المستودع لفهم خوارزميات مطابقة الصوت مع النص القرآني.",
+   "risk": "قد تكون جودة خوارزميات معالجة الصوت المضمنة قديمة أو غير دقيقة في التمييز بين مخارج الحروف.",
+   "url": "https://github.com/mostafa-adel/quran-pronunciation-learning-system"
+  },
+  {
+   "title": "LLM Agents Can Beat Commercial EDA Tool from Scratch",
+   "why_for_us": "يفتح آفاقًا لأتمتة تصميم الدوائر الإلكترونية المادية التي قد تُستخدم في بناء عتاد خاص بمعالجة لغة ضاد.",
+   "first_step": "دراسة منهجية الوكلاء البرمجيين في توليد خوارزميات التخطيط والترصيف (Placement and Routing).",
+   "risk": "تعقيد أدوات التصميم الإلكتروني قد يتجاوز قدرة النماذج الحالية على تحقيق دقة التصنيع التجاري.",
+   "url": "https://arxiv.org/abs/2612.35488v1"
+  },
+  {
+   "title": "OmegaLoop: Towards Scalable Deep Looping in Language Models",
+   "why_for_us": "تطوير كفاءة النماذج اللغوية عبر تقنيات الحلقات (Looping) يقلل من تكلفة الموارد الحسابية للنماذج الضخمة.",
+   "first_step": "اختبار استقرار أداء النموذج عند زيادة عمق التكرار (Loop depth) في مهام الفهم اللغوي.",
+   "risk": "احتمالية حدوث تدهور في تماسك النص أو زيادة في وقت الاستجابة (Latency) عند التكرار الزائد.",
+   "url": "https://arxiv.org/abs/2612.35519v1"
+  },
+  {
+   "title": "StrideKV: Accelerating Batched Long-Context Decoding via Periodic Reuse of Retrieved KV Cache",
+   "why_for_us": "تحسين استرجاع ذاكرة KV يساعد في تسريع التعامل مع النصوص الطويلة، وهو أمر حيوي للمراجع الشرعية.",
+   "first_step": "تقييم أثر تقنية إعادة الاستخدام الدوري على سرعة الاستدلال في سياقات النصوص العربية الطويلة.",
+   "risk": "فقدان الدقة في الاسترجاع عند زيادة طول السياق بشكل مفرط أو عند محاولة ضغط الذاكرة.",
+   "url": "https://arxiv.org/abs/2612.35527v1"
+  },
+  {
+   "title": "Atlas: Persistent Spatial Memory for Map-Grounded World Generation",
+   "why_for_us": "تقنية الذاكرة المكانية المستمرة يمكن توظيفها في بناء بيئات تعليمية تفاعلية تحاكي المواقع التاريخية والجغرافية الإسلامية.",
+   "first_step": "تحليل كيفية دمج الذاكرة المكانية في نماذج التوليد لضمان اتساق البيئة عند العودة لنقطة سابقة.",
+   "risk": "تطلب موارد حوسبية عالية لضمان التناسق الدائم للبيئة المولدّة.",
+   "url": "https://arxiv.org/abs/2612.35528v1"
+  }
+ ]
+}

@@ -1,32 +1,32 @@
 [
  {
-  "title": "Ichnia: From General to Medical Deep Research",
-  "why_for_us": "يساعد في تطوير آليات البحث العميق (Deep Research) التي يحتاجها مشروع نواة لجمع النصوص الشرعية وتدقيقها من مصادر متعددة.",
-  "action": "دراسة منهجية البحث التكراري لتقليل الهلوسة في الإجابات الشرعية.",
-  "url": "https://huggingface.co/papers/2612.34550"
+  "title": "From Weight-Space Surgery to Contrastive Filtering: Post-Hoc Repair of LoRA Fine-Tuning Drift",
+  "why_for_us": "يساعدنا في تحسين ضبط النماذج (Fine-tuning) للمجالات الشرعية دون فقدان القدرات الاستدلالية العامة.",
+  "action": "استخدام تقنيات إصلاح الانجراف بعد ضبط نماذجنا الشرعية.",
+  "url": "https://huggingface.co/papers/2612.31817"
  },
  {
-  "title": "Weight-Space Programming Doesn't Replace Thinking, But It Can Decide When to Think: Steerable Activation Nudge Decoding",
-  "why_for_us": "يوفر تقنيات للتحكم في استدلال النموذج، وهو أمر حيوي لضبط النماذج الشرعية بحيث تفرق بين المسائل القطعية والاجتهادية.",
-  "action": "اختبار تقنية التوجيه (Nudge Decoding) لتحسين دقة الاستدلال الفقهي.",
-  "url": "https://huggingface.co/papers/2612.35187"
+  "title": "ANCHOR Your Data: Grounded Synthetic Supervision with Unique Support for End-to-End Retrieval-Augmented Generation",
+  "why_for_us": "يعزز دقة الاسترجاع (RAG) في النصوص الشرعية، وهو أمر حيوي للحد من الهلوسة وضبط الإسناد.",
+  "action": "تطبيق منهجية ANCHOR لإنشاء بيانات تدريب تركيبية مؤصلة للمصادر الشرعية.",
+  "url": "https://huggingface.co/papers/2612.32148"
  },
  {
   "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
-  "why_for_us": "يدعم بناء فريق من الوكلاء (Agents) للقيام بمهام متخصصة، مثل وكيل للتحقق من الحديث وآخر لتخريجه، مما يرفع جودة المخرجات.",
-  "action": "تصميم نظام وكلاء متعددين (Multi-Agent System) لتدقيق النصوص الشرعية.",
+  "why_for_us": "تمكين الوكلاء من العمل الجماعي يسهل بناء أنظمة فحص وتدقيق شرعي متعددة الأدوار.",
+  "action": "بناء فرق وكلاء متخصصة (باحث، مدقق، محقق) لرفع جودة المخرجات.",
   "url": "https://huggingface.co/papers/2612.34628"
  },
  {
-  "title": "Mind the Gap: Unraveling Cross-Modal Interference and Evidence Attribution in Omni Models",
-  "why_for_us": "يعالج مشكلة عزو الأدلة (Evidence Attribution)، وهي ركيزة أساسية في العلوم الشرعية لضمان ربط كل حكم بدليله الصحيح.",
-  "action": "استخدام النتائج لتقليل التداخل في النماذج متعددة الوسائط عند التعامل مع النصوص العربية.",
-  "url": "https://huggingface.co/papers/2612.19105"
+  "title": "Weight-Space Programming Doesn't Replace Thinking, But It Can Decide When to Think: Steerable Activation Nudge Decoding",
+  "why_for_us": "يساعد في توجيه النموذج ليعرف متى يحتاج إلى 'التفكير' (الاستدلال الشرعي) ومتى يجيب مباشرة.",
+  "action": "تجربة تقنيات التوجيه لتفعيل الاستدلال في المسائل الشرعية المعقدة.",
+  "url": "https://huggingface.co/papers/2612.35187"
  },
  {
-  "title": "From Failures to Evolution: Behavioral Rubrics for Self-Evolving Agent Harnesses",
-  "why_for_us": "يساعد في بناء إطار عمل (Harness) يطوّر نفسه ذاتيًا بناءً على الأخطاء، مما يقلل تكاليف الضبط البشري المستمر.",
-  "action": "تطبيق معايير السلوك (Behavioral Rubrics) لتحسين أداء وكلاء مشروع نواة.",
-  "url": "https://huggingface.co/papers/2612.33053"
+  "title": "Getting It Right, Under Constraint: Evaluating and Improving LLM Creativity",
+  "why_for_us": "يوفر إطارًا لتقييم النماذج في سياق القيود، وهو ما يشبه الالتزام بالضوابط الشرعية والأصولية.",
+  "action": "استخدام معايير التقييم المقترحة لقياس التزام النموذج بالضوابط الشرعية.",
+  "url": "https://huggingface.co/papers/2612.35267"
  }
 ]
