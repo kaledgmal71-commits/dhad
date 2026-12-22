@@ -2,7 +2,7 @@
 # المقاطع المسترجعة من المكتبة تُوضع في السياق، والجواب ينقل منها حرفيًا ويحيل برقم [ن]، أو يمتنع إن لم يجد.
 # (القياس NB-1 أثبت أن الأوزان الصغيرة لا تحفظ النصوص المنسوبة؛ فالتعلُّم المطلوب هو النقل من السياق لا الاستحضار.)
 # الملف بلا اعتماد على torch ولا tokenizers ليُختبر محليًّا.
-import json, re, random, zlib
+import json, re, random, zlib, collections
 OPEN, QTAG, ATAG = '<|مصادر|>', '<|سؤال|>', '<|جواب|>'
 ABSTAIN = 'لم أجد هذا النص في المصادر المعروضة.'
 _WS = re.compile(r'\s+')
@@ -107,7 +107,7 @@ def eval_heldout(gen, rows, n=300):
     return summarize(items)
 
 
-DEFAULT_EXTRA = 'kaledgmal/nawa-books-private:musnad/musnad_sft.jsonl,kaledgmal/nawa-books-private:musnad/takhrij_sft.jsonl,kaledgmal/nawa-books-private:narrators/narrators_sft.jsonl'
+DEFAULT_EXTRA = 'kaledgmal/nawa-books-private:musnad/musnad_sft.jsonl,kaledgmal/nawa-books-private:musnad/takhrij_sft.jsonl,kaledgmal/nawa-books-private:narrators/narrators_sft.jsonl,kaledgmal/nawa-books-private:discourse/discourse_sft.jsonl'
 
 def extra_rows(spec, fetch, log=print):
     """أمثلة ضبط إضافية من ملفات في مستودعات أخرى: spec = «مستودع:مسار» مفصولة بفواصل؛ fetch(مستودع، مسار)→ملف محلي.
@@ -151,15 +151,20 @@ def _field(text, label):
     m = re.search(re.escape(label) + r':\s*([^.\n]+?)\.', _norm(text)); return m.group(1).strip() if m else None
 def _titles(text):
     return {_norm(m.group(1)).strip() for m in re.finditer(r'«([^»(]+?) \(', text)}
+def _f1(gold, pred):
+    g = collections.Counter(_norm(gold).split()); q = collections.Counter(_norm(pred).split()); c = sum((g & q).values())
+    if not c: return 0.0
+    pr, rc = c / sum(q.values()), c / sum(g.values()); return 2 * pr * rc / (pr + rc)
 def judge_gen(task, gold, pred):
     """أجوبة التخريج والحكم والعلة. المفاتيح: responded، cite_recall/cite_precision (أسماء المصادر)، num_hit (مطابقة رقم الحديث في مصدره)،
     critic_recall (أسماء النقّاد)، verdict_ok (كلمة الحكم). ما لا ينطبق على المهمة يُعاد None فلا يدخل المتوسط."""
-    pred = pred.strip(); r = dict(responded=int(len(pred.split()) >= 5), cite_recall=None, cite_precision=None, num_hit=None, critic_recall=None, verdict_ok=None, rank_ok=None, tabaqa_ok=None, death_ok=None, src_recall=None)
+    pred = pred.strip(); r = dict(responded=int(len(pred.split()) >= 5), cite_recall=None, cite_precision=None, num_hit=None, critic_recall=None, verdict_ok=None, rank_ok=None, tabaqa_ok=None, death_ok=None, src_recall=None, f1=None)
     gc, pc = _cites(gold), _cites(pred); gn = {n for n, _ in gc}; pn = {n for n, _ in pc}
     if gn: r['cite_recall'] = len(gn & pn) / len(gn)
     if pn and gn: r['cite_precision'] = len(gn & pn) / len(pn)
     gp = {(n, k) for n, k in gc if k}
     if gp: r['num_hit'] = len(gp & {(n, k) for n, k in pc if k}) / len(gp)
+    if task in ('fatwa', 'tarjih'): r['f1'] = round(_f1(gold, pred), 4)
     if task == 'rawi_hukm':
         for k, lab in (('rank_ok', 'رتبته عند ابن حجر'), ('tabaqa_ok', 'طبقته في التقريب')):
             g = _field(gold, lab)
@@ -182,7 +187,7 @@ def summarize_gen(items):
     out = {}
     for t in sorted(set(t for t, _ in items)):
         xs = [j for tt, j in items if tt == t]; d = dict(n=len(xs))
-        for k in ('responded', 'cite_recall', 'cite_precision', 'num_hit', 'critic_recall', 'verdict_ok', 'rank_ok', 'tabaqa_ok', 'death_ok', 'src_recall'):
+        for k in ('responded', 'cite_recall', 'cite_precision', 'num_hit', 'critic_recall', 'verdict_ok', 'rank_ok', 'tabaqa_ok', 'death_ok', 'src_recall', 'f1'):
             v = [j[k] for j in xs if j[k] is not None]
             if v: d[k] = round(sum(v) / len(v), 4); d['n_' + k] = len(v)
         out[t] = d
@@ -191,7 +196,7 @@ def eval_gen(gen, rows, n=120):
     """rows: [{task, text}] من أمثلة التخريج المحجوزة؛ gen(prompt)→جواب. n لكل مهمة."""
     items = []; got = {}
     for r in rows:
-        if r['task'] not in ('takhrij', 'ilal', 'rawi_hukm', 'rawi_jarh') or got.get(r['task'], 0) >= n: continue
+        if r['task'] not in ('takhrij', 'ilal', 'rawi_hukm', 'rawi_jarh', 'fatwa', 'tarjih') or got.get(r['task'], 0) >= n: continue
         pr, an = split_text(r['text']); got[r['task']] = got.get(r['task'], 0) + 1
         items.append((r['task'], judge_gen(r['task'], an, gen(pr))))
     return summarize_gen(items)

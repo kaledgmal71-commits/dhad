@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(os.environ['LAB'
 from sft_data import eval_gen
 from huggingface_hub import hf_hub_download
 rows = []
-for fp in os.environ.get('TAKHRIJ_HELD', 'musnad/takhrij_sft_held.jsonl,narrators/narrators_sft_held.jsonl').split(','):
+for fp in os.environ.get('TAKHRIJ_HELD', 'musnad/takhrij_sft_held.jsonl,narrators/narrators_sft_held.jsonl,discourse/discourse_sft_held.jsonl').split(','):
     sp = hf_hub_download(os.environ.get('TAKHRIJ_REPO', 'kaledgmal/nawa-books-private'), fp.strip(), repo_type='dataset', token=HF_TOKEN, local_dir=OUT + '/tk')
     for ln in open(sp, encoding='utf8'):
         try: rows.append(json.loads(ln))

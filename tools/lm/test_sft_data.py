@@ -101,6 +101,9 @@ j = judge_gen('rawi_hukm', _gh, 'طبقته في التقريب: العاشرة.
 _gj = '- وقال أبو حاتم الرازي: صدوق. «إكمال تهذيب الكمال (2/ 29)»\n- قال أبو داود: ثقة «تهذيب الكمال (2/ 301)»'
 j = judge_gen('rawi_jarh', _gj, _gj); check(j['critic_recall'] == 1 and j['src_recall'] == 1, 'أقوال النقاد مطابقة (%s)' % j)
 j = judge_gen('rawi_jarh', _gj, '- قال أبو داود: ثقة «تهذيب الكمال (2/ 301)»'); check(j['critic_recall'] == 0.5 and j['src_recall'] == 0.5, 'ناقد واحد من اثنين (%s)' % j)
+j = judge_gen('tarjih', 'والأصح أنه لا بد من الإيجاب والقبول', 'والأصح أنه لا بد من الإيجاب والقبول'); check(j['f1'] == 1.0, 'f1 للترجيح المطابق')
+j = judge_gen('fatwa', 'ينتقض وضوؤه عند الحنابلة', 'لا ينتقض وضوؤه'); check(0 < j['f1'] < 1, 'f1 جزئي للفتوى (%s)' % j['f1'])
+check('discourse_sft.jsonl' in DEFAULT_EXTRA, 'المسار الافتراضي يضم أمثلة الخطاب')
 _E1 = eval_gen(lambda pr: _ref[pr], _rows); _E0 = eval_gen(lambda pr: '', _rows)
 check(_E1['takhrij']['cite_recall'] == 1 and _E1['ilal']['verdict_ok'] == 1 and _E0['takhrij']['responded'] == 0, 'eval_gen: مولِّد المرجع كامل والفارغ صفر')
 print('نجح' if not fail else 'فشل %d' % len(fail)); sys.exit(1 if fail else 0)
