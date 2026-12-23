@@ -107,7 +107,7 @@ def eval_heldout(gen, rows, n=300):
     return summarize(items)
 
 
-DEFAULT_EXTRA = 'kaledgmal/nawa-books-private:musnad/musnad_sft.jsonl,kaledgmal/nawa-books-private:musnad/takhrij_sft.jsonl,kaledgmal/nawa-books-private:narrators/narrators_sft.jsonl,kaledgmal/nawa-books-private:discourse/discourse_sft.jsonl'
+DEFAULT_EXTRA = 'kaledgmal/nawa-books-private:musnad/musnad_sft.jsonl,kaledgmal/nawa-books-private:musnad/takhrij_sft.jsonl,kaledgmal/nawa-books-private:narrators/narrators_sft.jsonl,kaledgmal/nawa-books-private:discourse/discourse_sft.jsonl,kaledgmal/nawa-books-private:lexicon/lexicon_sft.jsonl'
 
 def extra_rows(spec, fetch, log=print):
     """أمثلة ضبط إضافية من ملفات في مستودعات أخرى: spec = «مستودع:مسار» مفصولة بفواصل؛ fetch(مستودع، مسار)→ملف محلي.
