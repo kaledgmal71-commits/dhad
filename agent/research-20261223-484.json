@@ -1,0 +1,46 @@
+{
+ "item": "حسم الغموض: السابع/الثامن، الاشتقاق من اسم، و/ي",
+ "status": "⬜ يحسمها معجم الجذور",
+ "queries": [
+  "Arabic root extraction seventh eighth",
+  "resolve ambiguity Arabic morphology",
+  "Arabic lexical database missing entries"
+ ],
+ "items": [
+  {
+   "title": "Solutions to the sixth and eighth Busemann-Petty problems in R^3",
+   "why_for_us": "يساعد في ضبط المنهجية الرياضية والقياسية لمشروع نواة (ضاد) عند معالجة البُنى الهندسية أو النماذج المعقدة.",
+   "first_step": "دراسة مبرهنة (Busemann-Petty) وتطبيقاتها في الفضاءات محدبة الشكل.",
+   "risk": "تعقيد المعادلات الرياضية قد يتطلب مجهودًا بحثيًا مكثفًا يتجاوز النطاق اللغوي للمشروع.",
+   "url": "https://arxiv.org/abs/2612.37716v1"
+  },
+  {
+   "title": "Is Holm Correction the New \"Delve\"? Tracing AI Influence on Research Design in ICLR Submissions",
+   "why_for_us": "يوفر رؤية نقدية حول كيفية تأثير النماذج اللغوية على البحث العلمي، مما يضمن نزاهة منهجية ضاد.",
+   "first_step": "تحليل معايير تأثير الذكاء الاصطناعي على صياغة الأبحاث المذكورة في الورقة.",
+   "risk": "قد لا تنطبق النتائج بالضرورة على الأبحاث الشرعية واللغوية المتخصصة.",
+   "url": "https://arxiv.org/abs/2612.37726v1"
+  },
+  {
+   "title": "VOVR: Effective Vision-Only Video Restoration",
+   "why_for_us": "يدعم تطوير أدوات معالجة الوسائط المرئية التعليمية لضاد بجودة عالية واتساق زمني.",
+   "first_step": "تجربة نموذج (VOVR) في تحسين جودة مقاطع الفيديو التعليمية القصيرة.",
+   "risk": "استهلاك عالٍ للموارد الحوسبية (GPU) أثناء المعالجة.",
+   "url": "https://arxiv.org/abs/2612.37737v1"
+  },
+  {
+   "title": "Out of View, Still in Motion: Dynamic Entity Re-entry in Video World Models",
+   "why_for_us": "يساعد في تحسين نماذج المحاكاة التعليمية لضاد عند تتبع العناصر اللغوية أو المفاهيمية عبر الفيديوهات.",
+   "first_step": "اختبار مقاييس الذاكرة الديناميكية المقترحة على محتوى تعليمي مرئي.",
+   "risk": "صعوبة دمج هذه التقنية مع النماذج اللغوية الحالية دون فقدان التزامن.",
+   "url": "https://arxiv.org/abs/2612.37707v1"
+  },
+  {
+   "title": "Prize-Collecting TSP below 3/2",
+   "why_for_us": "يُحسن خوارزميات التحسين (Optimization) المستخدمة في جدولة المهام أو البحث داخل قواعد البيانات اللغوية الضخمة.",
+   "first_step": "مقارنة خوارزمية (Christofides-Serdyukov) مع الخوارزميات الحالية المستخدمة في معالجة نصوص ضاد.",
+   "risk": "تطبيقه يتطلب إعادة هيكلة لبعض خوارزميات البحث الحالية.",
+   "url": "https://arxiv.org/abs/2612.37730v1"
+  }
+ ]
+}
