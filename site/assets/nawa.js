@@ -1,5 +1,7 @@
 (function () {
   var $ = function (s) { return document.querySelector(s); };
+  var modelSelector = '<select id="model-picker"><option value="fast">سريع</option><option value="deep">معمّق</option></select>';
+  var plusMenu = '<div id="plus-menu" class="hidden"><span>ملفات</span><span>صور</span><span>مجلد</span><span>موصّلات</span><span>بحث الويب</span><span>بحث معمّق</span><span>أسلوب الرد</span></div>';
   var ls = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
   var el = function (tag, cls, txt) { var d = document.createElement(tag); if (cls) d.className = cls; if (txt !== undefined) d.textContent = txt; return d; };
   var PX = {};
@@ -294,7 +296,7 @@
   }
   function kb(n) { return n > 1048576 ? (n / 1048576).toFixed(1) + ' م.ب' : Math.max(1, Math.round(n / 1024)) + ' ك.ب'; }
   function renderDocs() {
-    var names = Object.keys(docs), box = $('#files'); box.innerHTML = '';
+    var names = Object.keys(docs), box = $('#files'); box.innerHTML = modelSelector + plusMenu; box.innerHTML += '';
     var shown = 0, more = 0;
     names.forEach(function (n) {
       if (docs[n].mode === 'link' && docs[n].state === 'ok' && ++shown > 30) { more++; return; }
