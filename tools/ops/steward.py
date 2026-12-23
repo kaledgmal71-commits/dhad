@@ -135,6 +135,17 @@ def ladder_step(q, q2, runs, ks, t):
     return q3, job, note + ' | ' + n3
 
 
+def select_skip(runs, now):
+    """هل يُترك الانتقاء هذه المرة؟ نعم إن كان آخر تشغيل لا يزال جاريًا، أو انتهى في أقل من ٨ دقائق (لم يجد خامًا جديدًا)
+    وعمره دون ٦ ساعات: لا فائدة من إعادته كل بضع دقائق وإحراق دقائق GitHub."""
+    if not runs: return False
+    r = runs[0]
+    if r.get('status') in ('in_progress', 'queued', 'pending', 'waiting'): return True
+    try:
+        a, b = parse(r['createdAt']), parse(r['updatedAt'])
+    except Exception: return False
+    return (b - a).total_seconds() < 480 and (now - b).total_seconds() < 6 * 3600
+
 def keepalive_due(runs, t, hours):
     """runs: تشغيلات سير عمل واحد [{status, createdAt}]. يُوقَظ إن لم يكن فيه تشغيل نشط وكان آخر إنشاء أقدم من hours (أو لا تشغيل)."""
     if any(r['status'] in ACTIVE_GH for r in runs): return False
@@ -170,8 +181,8 @@ def tick():
         # GPU محجوبة (حصة/فشل): لا يُترك المعالج عاطلًا؛ تستمر محطة البيانات ريثما تنقضي التهدئة (لا تمسّ الطابور)
         # لا استيعاب لنصوص ويب جديدة (٢٦٦ مليار حرف عندنا وأكثرها خارج التخصص)؛ العمل المنتج أثناء التهدئة انتقاء ما يخدم التخصص
         # من الخام المجموع (select-domain.yml). لا يدخل في gh_runs عمدًا: انتقاؤه على معالج GitHub ولا يجوز أن يؤخّر إرسال التدريب.
-        p = sh('gh', 'run', 'list', '--workflow', 'select-domain.yml', '--limit', '1', '--json', 'status')
-        try: busy = bool(json.loads(p.stdout)) and json.loads(p.stdout)[0].get('status') in ('in_progress', 'queued', 'pending', 'waiting')
+        p = sh('gh', 'run', 'list', '--workflow', 'select-domain.yml', '--limit', '1', '--json', 'status,createdAt,updatedAt')
+        try: busy = select_skip(json.loads(p.stdout), t)
         except Exception: busy = True
         if not busy:
             r = sh('gh', 'workflow', 'run', 'select-domain.yml', '--ref', 'main'); print('select-domain أثناء التهدئة:', 'أُرسل' if not r.returncode else (r.stderr or r.stdout)[-120:], flush=True)

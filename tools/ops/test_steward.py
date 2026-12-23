@@ -1,7 +1,7 @@
 # اختبار منطق المناوب (الدالة الصرفة decide) بلا شبكة. يفشل (خروج ≠ ٠) عند أي خلل.
 import os, sys, json, copy, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from steward import decide, backoff_min, iso, parse, keepalive_due
+from steward import decide, backoff_min, iso, parse, keepalive_due, select_skip
 fail = []
 def check(c, m):
     if not c: fail.append(m); print('✗', m)
@@ -63,4 +63,12 @@ check(q['done'][-1]['result'] == 'ok', 'تشغيل قديم لا يُحتسب')
 r_old = {'status': 'completed', 'createdAt': ago(5 * 60)}; r_new = {'status': 'completed', 'createdAt': ago(30)}; r_act = {'status': 'in_progress', 'createdAt': ago(600)}
 check(keepalive_due([r_old], T, 4) and keepalive_due([], T, 4), 'يُوقَظ بعد فجوة أو بلا تشغيل')
 check(not keepalive_due([r_new], T, 4) and not keepalive_due([r_old, r_act], T, 4) and not keepalive_due([r_new, r_old], T, 4), 'لا يُوقَظ إن كان حديثًا أو نشطًا')
+# انتقاء التخصص: لا يُعاد كل بضع دقائق حين لا يجد خامًا جديدًا
+def _sr(status, start_min, dur_s): return [dict(status=status, createdAt=iso(T - dt.timedelta(minutes=start_min)), updatedAt=iso(T - dt.timedelta(minutes=start_min) + dt.timedelta(seconds=dur_s)))]
+check(select_skip([], T) is False, 'لا تشغيل سابق: يُرسل')
+check(select_skip(_sr('in_progress', 5, 0), T) is True, 'تشغيل جارٍ: يُترك')
+check(select_skip(_sr('completed', 20, 180), T) is True, 'انتهى في ٣ دقائق قبل ٢٠ دقيقة: لا خام جديد، يُترك')
+check(select_skip(_sr('completed', 60 * 7, 180), T) is False, 'مضت ٦ ساعات: يُعاد للتحقق')
+check(select_skip(_sr('completed', 60 * 8, 3 * 3600), T) is False, 'تشغيل طويل (عمل فعلي): يُعاد فورًا بعد انتهائه')
+check(select_skip(_sr('completed', 400, 19000), T) is False, 'تشغيل بعمل فعلي ينتهي: يُعاد')
 print('نجح' if not fail else 'فشل %d' % len(fail)); sys.exit(1 if fail else 0)
