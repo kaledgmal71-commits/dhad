@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-22T23:59:17Z",
+ "updated": "2026-12-23T01:33:40Z",
  "totals": {
-  "docs": 92087894,
-  "chars": 267749905975,
+  "docs": 92090993,
+  "chars": 267783684159,
   "sources": 7
  },
  "sources": {
   "wikipedia_ar": {
    "docs_out": 1040634,
    "chars_out": 1585798506,
-   "runs": 125,
+   "runs": 126,
    "offset": 1219201,
    "license": "CC-BY-SA-3.0/GFDL",
    "commercial_ok": true
@@ -17,16 +17,16 @@
   "wikisource_ar": {
    "docs_out": 37169,
    "chars_out": 548588813,
-   "runs": 125,
+   "runs": 126,
    "offset": 38235,
    "license": "CC-BY-SA-3.0/GFDL",
    "commercial_ok": true
   },
   "fineweb2_arb": {
-   "docs_out": 47041250,
-   "chars_out": 133472129633,
-   "runs": 95,
-   "offset": 47200000,
+   "docs_out": 47044349,
+   "chars_out": 133505907817,
+   "runs": 96,
+   "offset": 47700000,
    "license": "ODC-By-1.0",
    "commercial_ok": true
   },
@@ -49,7 +49,7 @@
   "openiti": {
    "docs_out": 5986,
    "chars_out": 4994294788,
-   "runs": 124,
+   "runs": 125,
    "offset": 6422,
    "license": "CC-BY-NC-SA-4.0",
    "commercial_ok": false
@@ -64,56 +64,6 @@
   }
  },
  "log": [
-  {
-   "t": "2026-12-22T12:02:42Z",
-   "source": "wikisource_ar",
-   "read": 0,
-   "kept": 0,
-   "chars": 0,
-   "rejected": {},
-   "exact_dup": 0,
-   "near_dup": 0,
-   "minutes": 0.2
-  },
-  {
-   "t": "2026-12-22T13:33:43Z",
-   "source": "fineweb2_arb",
-   "read": 500000,
-   "kept": 498008,
-   "chars": 1382302798,
-   "rejected": {
-    "غير عربي": 1608,
-    "تكرار أسطر": 247,
-    "مكرر": 104,
-    "درجة": 32,
-    "رموز": 1
-   },
-   "exact_dup": 72,
-   "near_dup": 32,
-   "minutes": 91.5
-  },
-  {
-   "t": "2026-12-22T14:53:40Z",
-   "source": "openiti",
-   "read": 0,
-   "kept": 0,
-   "chars": 0,
-   "rejected": {},
-   "exact_dup": 0,
-   "near_dup": 0,
-   "minutes": 0.0
-  },
-  {
-   "t": "2026-12-22T14:53:51Z",
-   "source": "wikisource_ar",
-   "read": 0,
-   "kept": 0,
-   "chars": 0,
-   "rejected": {},
-   "exact_dup": 0,
-   "near_dup": 0,
-   "minutes": 0.2
-  },
   {
    "t": "2026-12-22T14:53:53Z",
    "source": "wikipedia_ar",
@@ -306,16 +256,63 @@
    "exact_dup": 75,
    "near_dup": 35,
    "minutes": 69.5
+  },
+  {
+   "t": "2026-12-23T00:02:07Z",
+   "source": "openiti",
+   "read": 0,
+   "kept": 0,
+   "chars": 0,
+   "rejected": {},
+   "exact_dup": 0,
+   "near_dup": 0,
+   "minutes": 0.0
+  },
+  {
+   "t": "2026-12-23T00:02:18Z",
+   "source": "wikipedia_ar",
+   "read": 0,
+   "kept": 0,
+   "chars": 0,
+   "rejected": {},
+   "exact_dup": 0,
+   "near_dup": 0,
+   "minutes": 0.3
+  },
+  {
+   "t": "2026-12-23T00:02:21Z",
+   "source": "wikisource_ar",
+   "read": 0,
+   "kept": 0,
+   "chars": 0,
+   "rejected": {},
+   "exact_dup": 0,
+   "near_dup": 0,
+   "minutes": 0.3
+  },
+  {
+   "t": "2026-12-23T00:47:57Z",
+   "source": "fineweb2_arb",
+   "read": 500000,
+   "kept": 3099,
+   "chars": 33778184,
+   "rejected": {
+    "خارج التخصص": 474380,
+    "عامية": 20251,
+    "غير عربي": 1948,
+    "تكرار أسطر": 263,
+    "درجة": 55,
+    "مكرر": 4
+   },
+   "exact_dup": 1,
+   "near_dup": 3,
+   "minutes": 45.7
   }
  ],
  "prep": {
-  "fineweb2_arb": {
-   "raw": 95,
-   "prepared": 95,
-   "docs": 41357011,
-   "chars": 116443099908,
-   "morph_cov": 0.1757,
-   "diacritic_ratio": 0.0053
+  "fineweb2_arz": {
+   "raw": 2,
+   "prepared": 2
   },
   "c4_ar": {
    "raw": 94,
@@ -325,25 +322,29 @@
    "morph_cov": 0.161,
    "diacritic_ratio": 0.0063
   },
-  "wikisource_ar": {
-   "raw": 1,
-   "prepared": 1
+  "fineweb2_arb": {
+   "raw": 96,
+   "prepared": 95,
+   "docs": 41357011,
+   "chars": 116443099908,
+   "morph_cov": 0.1757,
+   "diacritic_ratio": 0.0053
+  },
+  "wikipedia_arz": {
+   "raw": 4,
+   "prepared": 4
   },
   "openiti": {
    "raw": 9,
    "prepared": 9
   },
-  "fineweb2_arz": {
-   "raw": 2,
-   "prepared": 2
-  },
   "wikipedia_ar": {
    "raw": 4,
    "prepared": 4
   },
-  "wikipedia_arz": {
-   "raw": 4,
-   "prepared": 4
+  "wikisource_ar": {
+   "raw": 1,
+   "prepared": 1
   }
  },
  "workers": []
