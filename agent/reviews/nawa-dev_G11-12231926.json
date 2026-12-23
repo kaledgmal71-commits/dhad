@@ -1,0 +1,11 @@
+{
+ "verdict": "revise",
+ "risks": [
+  "Missing interface header definitions",
+  "Potential memory leak in buffer allocation",
+  "Violation of kernel coding style for exported symbols"
+ ],
+ "notes": "The submitted code introduces non-standard helper functions that are not part of the existing kernel API and fails to properly handle error codes in the return path.",
+ "branch": "nawa-dev/G11-12231926",
+ "at": "2026-12-23T19:26:50.147728Z"
+}
