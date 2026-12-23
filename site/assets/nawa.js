@@ -56,7 +56,7 @@
   }
   var ready = init();
   window.NawaCore = { call: call, ready: ready, init: init };
-  ready.then(restoreDocs, function () {});
+  ready.then(restoreDocs, function () { var badge = el('div','temp-badge','المحادثة غير محفوظة'); document.body.appendChild(badge); });
 
   // ===== ملفات المستخدم (تُحفظ في المتصفح فقط) =====
   var docs = {}, attached = {}, idb = null, queue = Promise.resolve();
