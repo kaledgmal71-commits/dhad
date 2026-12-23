@@ -1018,7 +1018,9 @@
   // اختصارات لوحة المفاتيح
   document.addEventListener('keydown', function (e) {
     var typing = /^(INPUT|TEXTAREA)$/.test((e.target.tagName || '')), mod = e.ctrlKey || e.metaKey;
-    if (mod && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#newchat').click(); drawer(false); }
+    if (mod && e.shiftKey && e.key.toLowerCase() === 'o') { e.preventDefault(); $('#newchat').click(); drawer(false); }
+    else if (mod && e.key.toLowerCase() === 'k') { e.preventDefault(); $('#search').focus(); }
+    else if (mod && e.shiftKey && e.key.toLowerCase() === 's') { e.preventDefault(); drawer(); }
     else if (e.key === 'Escape') { $('#menu').classList.remove('open'); $('#ov').classList.remove('open'); $('#sov').classList.remove('open'); $('#pov').classList.remove('open'); drawer(false); if (editIdx !== null) { cancelEdit(); inp.value = ''; grow(); } }
     else if (e.key === '/' && !typing && !mod) { e.preventDefault(); inp.focus(); }
     else if (e.key === 'ArrowUp' && e.target === inp && !inp.value && curConv) {
@@ -1168,7 +1170,7 @@
       b.appendChild(srow('مسح كل المحادثات', act('مسح', function () { if (!confirm('مسح كل المحادثات المحفوظة؟')) return; convs = []; saveConvs(); $('#newchat').click(); })));
     }],
     ['الاختصارات', function (b) {
-      [['Ctrl+K', 'محادثة جديدة'], ['/', 'الانتقال إلى الكتابة'], ['↑', 'تعديل آخر رسالة'], ['Esc', 'إغلاق']].forEach(function (k) { var v = el('kbd', '', k[0]); b.appendChild(srow(k[1], v)); });
+      [['Ctrl+Shift+O', 'محادثة جديدة'], ['Ctrl+K', 'البحث في المحادثات'], ['Ctrl+Shift+S', 'تبديل الشريط'], ['/', 'الانتقال إلى الكتابة'], ['↑', 'تعديل آخر رسالة'], ['Esc', 'إغلاق']].forEach(function (k) { var v = el('kbd', '', k[0]); b.appendChild(srow(k[1], v)); });
     }]
   ];
   var sov = el('div', 'ov'), sd = el('div', 'dlg sets'); sov.id = 'sov'; sd.setAttribute('role', 'dialog'); sd.setAttribute('aria-modal', 'true');
