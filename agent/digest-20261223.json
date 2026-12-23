@@ -1,32 +1,32 @@
 [
  {
-  "title": "Turath-Nusantara: A Clean-Room Unicode 16.0 Benchmark and Neuro-Symbolic Toolkit for Kitab Kuning, Pegon, Jawi, and Pesantren Makna Gandul",
-  "why_for_us": "يرتبط مباشرة بالتراث الإسلامي المخطوط، ويوفر أدوات لمعالجة النصوص العربية غير المشكولة، مما يخدم أهداف مشروع ضاد في حفظ التراث.",
-  "action": "دراسة منهجية 'Clean-Room' المتبعة في بناء معيار التراث الإسلامي للاستفادة منها في تقييم نماذجنا.",
-  "url": "https://huggingface.co/papers/2612.34617"
+  "title": "Agreement Is Not Alignment: Measuring Shared Divergence in LLM Judge Panels",
+  "why_for_us": "يساعد في تحسين منهجيات تقييم النماذج الشرعية وضبط دقة التحكيم في جودة الإجابات.",
+  "action": "استخدام المنهجية لتقييم مخرجات نموذج نواة لضمان توافقها مع القواعد الشرعية.",
+  "url": "https://huggingface.co/papers/2612.36354"
  },
  {
-  "title": "Looping Can Improve LLM Self-Assessment",
-  "why_for_us": "يساعد في تقليل الهلوسة عبر تحسين قدرة النموذج على التقييم الذاتي، وهو أمر حيوي لضبط نماذج العلوم الشرعية.",
-  "action": "تجربة تقنية التكرار (Looping) لتعزيز دقة النموذج في التحقق من صحة النصوص الشرعية المستخرجة.",
-  "url": "https://huggingface.co/papers/2612.36998"
+  "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+  "why_for_us": "تقنية فعالة لتدريب نماذج ضخمة بموارد محدودة عبر إدارة أفضل لذاكرة الخبراء.",
+  "action": "دراسة تطبيقها لتقليل تكلفة تشغيل نموذج نواة على أجهزة ذات موارد محدودة.",
+  "url": "https://huggingface.co/papers/2612.37744"
  },
  {
-  "title": "Benchmarking Multi-Teacher On-Policy Distillation for Practical Capability Consolidation",
-  "why_for_us": "يوفر وسيلة فعالة لدمج مهارات متعددة في نموذج واحد بتكلفة أقل، مما يناسب مواردنا المحدودة.",
-  "action": "استخدام تقنية التقطير (Distillation) لدمج معارف من نماذج لغوية أكبر في نموذج ضاد المتخصص.",
-  "url": "https://huggingface.co/papers/2612.36522"
- },
- {
-  "title": "Looking Is Not Using: Training-Free LLM Reranking via OV-Circuit Attribution",
-  "why_for_us": "يقدم طريقة لتقييم الإسناد (Attribution) دون الحاجة لتدريب إضافي، مما يضمن دقة استشهاد النموذج بالمصادر الشرعية.",
-  "action": "تطبيق تقنية إعادة الترتيب (Reranking) لضمان أن النصوص المسترجعة ذات صلة حقيقية بالاستعلام الشرعي.",
-  "url": "https://huggingface.co/papers/2612.34997"
+  "title": "Knowing That, Knowing How, Not Knowing When: Conditional Knowledge Failures in LLM Reasoning",
+  "why_for_us": "يعالج مشكلة الهلوسة في تطبيق القواعد الشرعية في غير محلها المناسب.",
+  "action": "تطوير اختبارات تقيس قدرة النموذج على تحديد سياق تطبيق الأحكام الشرعية بدقة.",
+  "url": "https://huggingface.co/papers/2612.28209"
  },
  {
   "title": "Contrastive Self-Distillation from User Feedback",
-  "why_for_us": "يسمح بتحسين النموذج استنادًا إلى تفاعلات المستخدمين، وهو مفيد لضبط أداء النموذج في الإجابة على الفتاوى والأسئلة الشرعية.",
-  "action": "استخدام التغذية الراجعة لتحسين مواءمة النموذج مع اللغة العربية الفصيحة والأسلوب الشرعي الرصين.",
+  "why_for_us": "طريقة لتحسين جودة النموذج عبر استغلال التغذية الراجعة دون الحاجة لبيانات ضخمة مصنفة يدويًا.",
+  "action": "استخدام التغذية الراجعة من المتخصصين لضبط النموذج في المسائل الشرعية الدقيقة.",
   "url": "https://huggingface.co/papers/2612.35151"
+ },
+ {
+  "title": "Looping Can Improve LLM Self-Assessment",
+  "why_for_us": "يعزز قدرة النموذج على مراجعة إجاباته وفحص صحتها قبل عرضها.",
+  "action": "دمج تقنية التقييم الذاتي التكراري لتقليل نسبة الخطأ في الاستنباط الشرعي.",
+  "url": "https://huggingface.co/papers/2612.36998"
  }
 ]
