@@ -1,0 +1,32 @@
+[
+ {
+  "title": "Turath-Nusantara: A Clean-Room Unicode 16.0 Benchmark and Neuro-Symbolic Toolkit for Kitab Kuning, Pegon, Jawi, and Pesantren Makna Gandul",
+  "why_for_us": "يخدم مباشرة هدف المشروع في معالجة التراث الإسلامي المكتوب بالعربية واللغات المرتبطة بها، ويوفر أدوات تقييم ونماذج رمزية.",
+  "action": "دراسة منهجية جمع البيانات وتصنيفها المتبعة في هذا البحث لتطبيقها على المخطوطات العربية.",
+  "url": "https://huggingface.co/papers/2612.34617"
+ },
+ {
+  "title": "From Weight-Space Surgery to Contrastive Filtering: Post-Hoc Repair of LoRA Fine-Tuning Drift",
+  "why_for_us": "يقدم تقنيات لضبط النماذج (Fine-tuning) بكفاءة مع الحفاظ على الاستدلال العام، وهو أمر حيوي لتدريب نماذج شرعية دون فقدان القدرات اللغوية.",
+  "action": "تجربة تقنيات إصلاح الانحراف في نماذج الضاد بعد عملية الضبط الدقيق (LoRA).",
+  "url": "https://huggingface.co/papers/2612.31817"
+ },
+ {
+  "title": "ANCHOR Your Data: Grounded Synthetic Supervision with Unique Support for End-to-End Retrieval-Augmented Generation",
+  "why_for_us": "يدعم تقليل الهلوسة في نماذج RAG عبر بيانات اصطناعية مؤصلة، وهو ركن أساسي في دقة الإجابات الشرعية.",
+  "action": "استخدام منهجية ANCHOR لإنشاء بيانات تدريب موثوقة تعتمد على المصادر الأصلية.",
+  "url": "https://huggingface.co/papers/2612.32148"
+ },
+ {
+  "title": "OmegaLoop: Towards Scalable Deep Looping in Language Models",
+  "why_for_us": "يوفر وسيلة لزيادة العمق الفعال للنماذج دون زيادة عدد المعلمات، مما يقلل تكلفة الحوسبة للنماذج الكبيرة.",
+  "action": "اختبار بنية Looped Transformer لرفع كفاءة النماذج العربية ضمن موارد محدودة.",
+  "url": "https://huggingface.co/papers/2612.35519"
+ },
+ {
+  "title": "Intellect-4",
+  "why_for_us": "نموذج مفتوح يركز على تصميم البيانات والبيئات للوكلاء، مما يساعد في تطوير وكلاء شرعيين قادرين على أداء مهام بحثية طويلة.",
+  "action": "تحليل معمارية التدريب المتبعة في Intellect-4 لتعزيز القدرات الاستنتاجية للوكلاء.",
+  "url": "https://huggingface.co/papers/2612.35428"
+ }
+]
