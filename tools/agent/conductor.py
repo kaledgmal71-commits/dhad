@@ -16,14 +16,20 @@ def sh(cmd, t=3000):
 def jl(path, default):
     try: return json.load(open(path, encoding='utf-8'))
     except Exception: return default
-def tries():
-    n = {}
+EPOCH = '2026-12-23'   # يطابق selfdev.EPOCH: ما قبله استُنفد بلا دمج فلا يُحسب
+def _log():
     try:
         for l in open(os.path.join(AD, 'selfdev-log.jsonl'), encoding='utf-8'):
-            r = json.loads(l)
-            if r.get('task'): n[r['task']] = n.get(r['task'], 0) + 1
-    except FileNotFoundError: pass
+            try: yield json.loads(l)
+            except Exception: continue
+    except FileNotFoundError: return
+def tries():
+    n = {}
+    for r in _log():
+        if r.get('task') and (r.get('at') or '') >= EPOCH and not str(r.get('result', '')).startswith('قُبل'): n[r['task']] = n.get(r['task'], 0) + 1
     return n
+def pending():
+    return {r['task'] for r in _log() if r.get('task') and (r.get('at') or '') >= EPOCH and str(r.get('result', '')).startswith('قُبل')}
 def health():
     # نداء حقيقي صغير لكل مزوّد عبر الوسيط العام؛ العطل يُسجَّل ولا يوقف المنسّق إن بقي مزوّد واحد سليم
     try:
@@ -73,8 +79,8 @@ def main():
         for t in q['tasks']:
             if not t.get('anchors') and prop.get(t['id']): t['anchors'] = prop[t['id']]
         json.dump(q, open('/tmp/queue.merged.json', 'w', encoding='utf-8'), ensure_ascii=False)
-        open_ids = {t['id'] for t in q['tasks']}; tr = tries()
-        ready = [t['id'] for t in q['tasks'] if t.get('anchors') and not (set(t['deps']) & open_ids) and tr.get(t['id'], 0) < 3][:MAX_TASKS]
+        open_ids = {t['id'] for t in q['tasks']}; tr = tries(); wait = pending()
+        ready = [t['id'] for t in q['tasks'] if t.get('anchors') and t['id'] not in wait and not (set(t['deps']) & open_ids) and tr.get(t['id'], 0) < 6][:MAX_TASKS]
         st['ready'] = ready
         for tid in ready:
             sh('git checkout -q -f main && git reset -q --hard origin/main')
