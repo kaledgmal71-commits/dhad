@@ -8,7 +8,7 @@ LF = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ladder.json')
 def load(): return json.load(open(LF, encoding='utf8'))
 
 
-def new_state(): return {'level': 1, 'station': 'data', 'data_done': 0, 'features': [], 'history': [], 'thresholds': {}, 'attempts': {}, 'best': {}}
+def new_state(): return {'level': 1, 'station': 'prep', 'data_done': 0, 'features': [], 'history': [], 'thresholds': {}, 'attempts': {}, 'best': {}}
 
 
 def level_def(spec, n):
@@ -39,7 +39,7 @@ def next_job(spec, st):
     """المهمة المطلوب إرسالها الآن، أو None إن لم يُفتح مستوى (فيستمر التدريب الدائم القديم)."""
     l, _ = open_level(spec, st)
     if l is None: return None
-    if l['id'] != st['level']: st['level'] = l['id']; st['station'] = 'data'; st['data_done'] = 0
+    if l['id'] != st['level']: st['level'] = l['id']; st['station'] = 'prep'; st['data_done'] = 0   # لا محطة استيعاب: عندنا فائض مجموع ينتقيه select-domain في الخلفية
     if st['station'] == 'prep':   # محطة التجهيز: عتاد نواة على الشظايا الخام قبل التدريب
         return {'id': 'L%d-prep' % l['id'], 'workflow': 'prepare.yml', 'inputs': {}, 'ladder': {'level': l['id'], 'station': 'prep'}}
     if st['station'] == 'data':   # محطة البيانات: جرعات استيعاب (المصدر الأقل استيعابًا بوزنه) قبل تدريب المستوى
@@ -141,7 +141,7 @@ def on_done(spec, st, item, metrics, t):
     ok, why = judge(st['thresholds'], metrics)
     st['history'].append({'level': lv, 'ok': ok, 'metrics': metrics, 'thresholds': st['thresholds'], 'why': why, 't': t})
     if ok:
-        st['best'] = metrics; st['last_repo'] = repo_of(spec, lv); st['level'] = lv + 1; st['station'] = 'data'; st['data_done'] = 0; st['attempts'] = {}
+        st['best'] = metrics; st['last_repo'] = repo_of(spec, lv); st['level'] = lv + 1; st['station'] = 'prep'; st['data_done'] = 0; st['attempts'] = {}
         nl, _ = open_level(spec, st); st['thresholds'] = register_thresholds(spec, metrics, nl)
         return st, 'نجح المستوى %d؛ ارتقاء إلى %d بعتبات %s' % (lv, lv + 1, json.dumps(st['thresholds'], ensure_ascii=False))
     n = st['attempts'].get(str(lv), 0) + 1; st['attempts'][str(lv)] = n; st['station'] = 'train'

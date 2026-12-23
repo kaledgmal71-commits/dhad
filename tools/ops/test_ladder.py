@@ -14,11 +14,8 @@ st, n = L.on_done(S, st, j, {}, 't'); j = L.next_job(S, st); check(st['station']
 # ٣) بلا عتبات مسجَّلة (الأساس): ينجح ويسجّل عتبات م٢ من مقاييسه
 m1 = {'val_loss': 2.0, 'pair_acc_Q': 0.99, 'pair_acc_H': 0.98}
 st, n = L.on_done(S, st, j, m1, 't'); check(st['level'] == 2 and st['thresholds'] == {'pair_acc_Q_min': 0.98, 'pair_acc_H_min': 0.97}, 'ارتقاء وتسجيل عتبات')
-# ٣ب) بعد الارتقاء تبدأ محطة البيانات (ingest-par.yml) ثم التدريب
-j = L.next_job(S, st); check(j['id'] == 'L2-data-1' and j['workflow'] == 'ingest-par.yml' and st['station'] == 'data', 'محطة البيانات أولًا')
-st, _ = L.on_done(S, st, j, {}, 't'); j = L.next_job(S, st); check(j['id'] == 'L2-data-2', 'جرعة ثانية')
-st, _ = L.on_done(S, st, j, {}, 't'); check(st['station'] == 'prep', 'بعد الجرعات إلى التجهيز')
-j = L.next_job(S, st); check(j['id'] == 'L2-prep' and j['workflow'] == 'prepare.yml', 'محطة التجهيز')
+# ٣ب) بعد الارتقاء يبدأ المستوى بالتجهيز مباشرة (لا استيعاب)، ثم التدريب
+j = L.next_job(S, st); check(j['id'] == 'L2-prep' and j['workflow'] == 'prepare.yml' and st['station'] == 'prep', 'المستوى يبدأ بالتجهيز')
 st, _ = L.on_done(S, st, j, {}, 't'); check(st['station'] == 'train', 'بعد التجهيز إلى التدريب')
 # ٤) المستوى ٢ مفتوح (لا ميزات مطلوبة)؛ وتدريبه يبدأ من أوزان م١
 j = L.next_job(S, st); check(j['id'] == 'L2-train' and j['inputs']['init_repo'] == 'kaledgmal/nawa-L1', 'م٢ يبدأ من م١')
@@ -28,7 +25,7 @@ st, n = L.on_done(S, st, je, {'val_loss': 1.99, 'pair_acc_Q': 0.97, 'pair_acc_H'
 # ٦) مقياس غائب = فشل
 ok, why = L.judge({'val_loss_max': 1.0}, {}); check(not ok and why, 'غياب القياس فشل')
 # ٧) مستوى يتوقف على ميزة غير مبنيّة يُتخطّى؛ ويُفتح حين تُضاف
-st2 = NS(); st2['level'] = 3; j = L.next_job(S, st2); check(j['id'] == 'L9-data-1' and st2['level'] == 9 and st2['station'] == 'data', 'تخطي المحجوب يبدأ ببياناته')
+st2 = NS(); st2['level'] = 3; j = L.next_job(S, st2); check(j['id'] == 'L9-prep' and st2['level'] == 9 and st2['station'] == 'prep', 'تخطي المحجوب يبدأ بتجهيزه')
 _, bl = L.open_level(S, {'level': 3, 'features': []}); check(bl[0]['needs'] == ['sft_mode'], 'المحجوب مدوَّن')
 st3 = NS(); st3['level'] = 3; st3['features'] = ['sft_mode']; check(L.next_job(S, st3)['id'] == 'L3-train', 'فتح بالميزة')
 # ٨) تعثّر بعد ٣ محاولات يُدوَّن للتدخل
