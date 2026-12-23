@@ -1,32 +1,32 @@
 [
  {
-  "title": "Plans, Not Positions: Discrete Step Codes as Compact, Editable Text Latents",
-  "why_for_us": "يقدم طريقة تمثيل نصية مضغوطة يمكن تعديلها، ما يسهل إنشاء نماذج لغوية عربية قابلة للتحكم وتوليد ردود دقيقة مع تقليل حجم النموذج.",
-  "action": "استكشاف الكود المفتوح وتكييفه لتوليد تمثيلات نصية عربية قابلة للتحرير في نماذجنا.",
-  "url": "https://huggingface.co/papers/2612.34680"
+  "title": "ZipSRAdamW: Masterless 4-Bit AdamW via Emb32/LN32 Protection, Zero-Division Preconditioner-Space Stochastic Rounding, and Single-Pass Fused Triton Kernels",
+  "why_for_us": "يقلل من متطلبات الذاكرة لتدريب النماذج الضخمة، مما يتيح تدريب نموذج 'ضاد' بموارد محدودة.",
+  "action": "استخدام تقنية الضغط لتحسين كفاءة تدريب النموذج على البيانات الشرعية.",
+  "url": "https://huggingface.co/papers/2612.32866"
  },
  {
   "title": "Context, Not Craft: Situational Context Outweighs Prompting Techniques in LLM Decision Support",
-  "why_for_us": "يؤكد أن تحسين السياق يحد من الهلوسة ويعزز موثوقية الإجابات، وهو أمر أساسي لتقييم الإسناد في الفقه.",
-  "action": "تطبيق استراتيجيات تحسين السياق في واجهة المستخدم للوكيل العربي وتقييم تأثيرها على جودة الإسناد.",
+  "why_for_us": "يؤكد أهمية السياق على هندسة الأوامر، وهو أمر جوهري عند التعامل مع النصوص الشرعية التي تتطلب دقة سياقية عالية.",
+  "action": "التركيز على إثراء سياق المدخلات بدلاً من الاعتماد الكلي على تقنيات التوجيه (Prompting).",
   "url": "https://huggingface.co/papers/2612.36623"
  },
  {
   "title": "Agreement Is Not Alignment: Measuring Shared Divergence in LLM Judge Panels",
-  "why_for_us": "يوفر إطارًا لقياس توافق القضاة الآليين، ما يساعد على تقييم مدى توافق النموذج العربي مع معايير الفقه.",
-  "action": "إنشاء لجنة من نماذج LLM عربية لاختبار توافق الإجابات مع قواعد الشريعة وتحديد نقاط الانحراف.",
+  "why_for_us": "يوفر منهجية لتقييم دقة النماذج، وهو ضروري لضبط جودة الإجابات الفقهية وتقليل الهلوسة.",
+  "action": "اعتماد معايير قياس التباعد لتقييم أداء نموذج 'ضاد' في مسائل الإسناد والتحقيق.",
   "url": "https://huggingface.co/papers/2612.36354"
  },
  {
-  "title": "Reinforcing Memory-Based Search Agents via Retained-State Credit Assignment",
-  "why_for_us": "يعزز قدرة الوكلاء على حفظ واسترجاع معلومات إسنادية طويلة، مما يقلل تشتت السياق في الحوارات الفقهية.",
-  "action": "دمج آلية الذاكرة المعززة في وكيلنا لتخزين السلاسل الإسنادية وتحسين استدعائها أثناء الحوار.",
-  "url": "https://huggingface.co/papers/2612.34425"
+  "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+  "why_for_us": "يسمح بتشغيل نماذج متنوعة الأحجام من نموذج واحد، مما يسهل نشر 'ضاد' في بيئات ذات قدرات حوسبية متفاوتة.",
+  "action": "دراسة هيكلية MoE المتداخلة لتقليل تكلفة الاستنتاج.",
+  "url": "https://huggingface.co/papers/2612.37744"
  },
  {
-  "title": "AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning",
-  "why_for_us": "يوضح طريقة ضبط نماذج متعددة الوسائط عبر تحسين عكسي، ما يمكننا من تدريب نماذج عربية تدعم النص والصوت مع تقليل التكلفة.",
-  "action": "تطبيق تقنية Fine‑Tuning العكسي على نموذج لغوي عربي مفتوح المصدر لدعم مهام إسناد صوتية/نصية.",
-  "url": "https://huggingface.co/papers/2612.31345"
+  "title": "A Gated MLP Is a Mixture of Rank-1 Experts",
+  "why_for_us": "يقدم رؤى حول كفاءة بنية النماذج، مما يساعد في تحسين معمارية 'ضاد' ليكون أكثر سرعة وتركيزاً.",
+  "action": "تحليل أداء طبقات Gated MLP في سياق اللغة العربية.",
+  "url": "https://huggingface.co/papers/2612.23584"
  }
 ]
