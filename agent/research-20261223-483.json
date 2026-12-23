@@ -2,45 +2,45 @@
  "item": "شواهد الاستعمال (صيغة ممكنة مقابل مستعملة)",
  "status": "⬜",
  "queries": [
-  "Arabic legal usage examples",
-  "Islamic terminology corpora",
-  "Arabic jurisprudence phrase patterns"
+  "Arabic usage examples",
+  "Islamic language corpora",
+  "Arabic linguistic datasets"
  ],
  "items": [
   {
-   "title": "Correlation structures in English through the lens of large language models",
-   "why_for_us": "يساعدنا في فهم البنية الإحصائية للغة العربية ومقارنتها بالإنجليزية لتطوير نماذج لغوية أكثر دقة.",
-   "first_step": "تحليل الإنتروبيا الشرطية للنصوص العربية باستخدام نماذج لغوية كبيرة لتقدير تعقيد اللغة.",
-   "risk": "الاختلاف الجوهري في الصرف والاشتقاق بين العربية والإنجليزية قد يتطلب تعديل المنهجية.",
-   "url": "https://arxiv.org/abs/2612.37392v1"
+   "title": "Quranic",
+   "why_for_us": "يوفر مورداً لغوياً شجرياً للنص القرآني، وهو أساس جوهري لبناء نموذج لغوي رصين في مشروع ضاد.",
+   "first_step": "تحميل البيانات واستكشاف هيكلية الأشجار اللغوية (Treebank) المتاحة في المستودع.",
+   "risk": "تعقيد التحليل النحوي للنصوص القرآنية قد يتطلب دقة عالية في المعالجة الآلية.",
+   "url": "https://github.com/NoorBayan/Quranic"
   },
   {
-   "title": "LAST: Towards Unifying Voice Conversion and Speaker Anonymization Across Languages",
-   "why_for_us": "يدعم بناء أدوات معالجة الكلام العربي التي تحافظ على الخصوصية وتدعم تعدد اللهجات.",
-   "first_step": "دراسة تقنيات فصل هوية المتحدث عن المحتوى اللغوي في البيانات الصوتية العربية.",
-   "risk": "ندرة البيانات الصوتية المسجلة بجودة عالية لمختلف اللهجات العربية.",
-   "url": "https://arxiv.org/abs/2612.37696v1"
+   "title": "Alexandria",
+   "why_for_us": "يساعد في تحسين قدرة النماذج على فهم التنوع اللهجي العربي، مما يعزز شمولية مشروع ضاد.",
+   "first_step": "تحليل عينات من مجموعة البيانات لتقييم التغطية اللهجية ومواءمتها مع أهداف المشروع.",
+   "risk": "التفاوت الكبير في خصائص اللهجات قد يؤثر على اتساق أداء النموذج.",
+   "url": "https://github.com/UBC-NLP/Alexandria"
   },
   {
-   "title": "BioSerenity-H1: Pretraining EEG Foundation Models with Entropy-Based Deep Clustering",
-   "why_for_us": "يوفر إطارًا لتعلم تمثيلات البيانات غير المصنفة، وهو أمر حيوي لقلة الموارد اللغوية المصنفة في العربية.",
-   "first_step": "تطبيق خوارزميات التجميع العميق (Deep Clustering) على مجموعات نصية عربية غير مصنفة.",
-   "risk": "تحتاج هذه النماذج إلى قدرات حوسبية عالية لتدريبها بشكل فعال.",
-   "url": "https://arxiv.org/abs/2612.37439v1"
+   "title": "Arabic_speech_code_switching",
+   "why_for_us": "يدعم فهم ظاهرة التبديل اللغوي في العربية، وهي مهارة ضرورية للتعامل مع واقع التخاطب المعاصر.",
+   "first_step": "دراسة منهجية الترميز (Annotation) المستخدمة على مستوى الكلمة في هذه البيانات.",
+   "risk": "صعوبة مطابقة الإشارات الصوتية مع النصوص المكتوبة بدقة عالية.",
+   "url": "https://github.com/qcri/Arabic_speech_code_switching"
   },
   {
-   "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
-   "why_for_us": "يسمح بتشغيل نماذج ضخمة على أجهزة ذات موارد محدودة، مما يسهل استخدام تقنياتنا في بيئات مختلفة.",
-   "first_step": "استكشاف هيكلية MoE لضغط النماذج اللغوية العربية الكبيرة.",
-   "risk": "تعقيد عملية التدريب وضمان توازن الخبراء (Experts) داخل النموذج.",
-   "url": "https://arxiv.org/abs/2612.37744v1"
+   "title": "Data-Structure-Project-Advanced--Dictionary-Management-System",
+   "why_for_us": "يقدم نموذجاً برمجياً عملياً لإدارة القواميس العربية باستخدام هياكل بيانات متقدمة (AVL trees).",
+   "first_step": "مراجعة خوارزميات البحث المستخدمة لضمان كفاءتها مع حجم المفردات العربية.",
+   "risk": "اعتماد النظام على هياكل بيانات جامدة قد لا يواكب تطورات اللغة وتغير دلالاتها.",
+   "url": "https://github.com/FadiZiadeh/Data-Structure-Project-Advanced--Dictionary-Management-System"
   },
   {
-   "title": "Cross-corpus prediction collapse in speech emotion recognition: a class-average shift, and what it implies for normalisation",
-   "why_for_us": "يساعد في معالجة مشكلة انحياز النماذج عند تطبيقها على لهجات أو سياقات كلامية عربية متنوعة.",
-   "first_step": "تحليل أسباب انحياز نماذج التعرف على المشاعر عند الانتقال من لهجة عربية إلى أخرى.",
-   "risk": "صعوبة الحصول على بيانات متنوعة اللهجات مصنفة عاطفيًا بشكل موحد.",
-   "url": "https://arxiv.org/abs/2612.37347v1"
+   "title": "arabic-text-normalizer-apify-examples",
+   "why_for_us": "يساعد في توحيد النصوص العربية (Normalizer)، وهو خطوة أولية لا غنى عنها في تنظيف البيانات.",
+   "first_step": "تجربة قواعد التوحيد المطبقة على عينات نصية متنوعة لتقييم أثرها على سلامة اللغة.",
+   "risk": "الإفراط في التوحيد قد يؤدي إلى فقدان بعض الخصائص الإملائية أو النحوية الهامة.",
+   "url": "https://github.com/aims1425-lab/arabic-text-normalizer-apify-examples"
   }
  ]
 }
