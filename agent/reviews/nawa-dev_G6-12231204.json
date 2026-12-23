@@ -1,0 +1,11 @@
+{
+ "verdict": "revise",
+ "risks": [
+  "Potential ABI instability",
+  "Missing error handling for kernel-space memory allocation",
+  "Violation of header inclusion constraints"
+ ],
+ "notes": "The patch introduces undocumented internal functions that bypass existing kernel interface safety checks. It must be refactored to use standard exported symbols to maintain ABI compatibility.",
+ "branch": "nawa-dev/G6-12231204",
+ "at": "2026-12-23T12:04:26.779676Z"
+}
