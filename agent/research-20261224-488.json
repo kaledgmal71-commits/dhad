@@ -1,0 +1,32 @@
+{
+ "item": "ش١",
+ "status": "متن موثَّق بالصفحات: فهرس (معرّف كتاب، جزء، صفحة، نص) من OpenITI",
+ "queries": [
+  "Arabic jurisprudence corpus",
+  "Islamic legal texts OpenITI",
+  "Sharia law manuscript metadata"
+ ],
+ "items": [
+  {
+   "title": "BR-Tax-Law: A Test Collection for Statutory Article Retrieval in Brazilian Portuguese",
+   "why_for_us": "يُعد نموذجًا منهجيًا لربط الأسئلة الشرعية بنصوص الكتب التراثية، وهو ما يخدم مشروع 'ضاد' في أتمتة الاستدلال النصي.",
+   "first_step": "تحليل هيكلية البيانات (Citation-derived pairs) وتطبيقها على عينة من نصوص الفقه الإسلامي.",
+   "risk": "اختلاف طبيعة اللغة القانونية البرتغالية عن اللغة العربية الفصحى التراثية قد يحد من دقة المطابقة.",
+   "url": "https://arxiv.org/abs/2612.37623v1"
+  },
+  {
+   "title": "VOVR: Effective Vision-Only Video Restoration",
+   "why_for_us": "يفيد في تحسين جودة المخطوطات المصورة أو الفيديوهات التعليمية التراثية المتضررة بصريًا.",
+   "first_step": "اختبار خوارزمية استعادة الفيديو على عينة من صور المخطوطات ذات الجودة المنخفضة.",
+   "risk": "قد تؤدي المعالجة الآلية إلى تشويه الخطوط العربية الدقيقة أو الزخارف في المخطوطات.",
+   "url": "https://arxiv.org/abs/2612.37737v1"
+  },
+  {
+   "title": "UniVA-Skill: A Full-Stack Agent Harness for Video Production Automation",
+   "why_for_us": "يساعد في أتمتة إنتاج محتوى مرئي تعليمي حول العلوم الشرعية بناءً على نصوص 'ضاد'.",
+   "first_step": "استكشاف واجهة البرمجة (API) الخاصة بالأداة لربطها بنصوص شرعية مختارة.",
+   "risk": "الحاجة إلى ضبط دقيق للمحتوى لضمان عدم خروجه عن السياق الشرعي أو الوقوع في أخطاء معرفية.",
+   "url": "https://arxiv.org/abs/2612.37753v1"
+  }
+ ]
+}
