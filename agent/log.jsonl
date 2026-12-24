@@ -262,3 +262,7 @@
 {"task": "research", "ok": true, "item": "ش٥", "n": 5, "cands": 16, "at": "2026-12-24T06:01:34.861859Z"}
 {"task": "corpus", "ok": true, "class": "نحو_وإعراب", "n": 20, "at": "2026-12-24T06:01:36.294934Z"}
 {"task": "inbox", "ok": true, "at": "2026-12-24T06:01:36.295179Z"}
+{"task": "digest", "ok": true, "n": 5, "at": "2026-12-24T10:25:43.821639Z"}
+{"task": "research", "ok": true, "item": "ش٦", "n": 5, "cands": 15, "at": "2026-12-24T10:25:50.339471Z"}
+{"task": "corpus", "ok": true, "class": "أصول_وعلوم", "n": 20, "at": "2026-12-24T10:25:51.589897Z"}
+{"task": "inbox", "ok": true, "at": "2026-12-24T10:25:51.590121Z"}

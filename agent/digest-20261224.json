@@ -1,32 +1,32 @@
 [
  {
   "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
-  "why_for_us": "يساعد في تطوير وكلاء أذكياء شرعيين يوازنون بين دقة الإجابة والالتزام بالضوابط الأمنية.",
-  "action": "دراسة منهجية موازنة القدرات والسلامة لتطبيقها على الوكلاء الشرعيين.",
+  "why_for_us": "يساعد في تطوير وكلاء ذكاء اصطناعي آمنين وقادرين على تنفيذ مهام طويلة الأمد، وهو أمر جوهري للبحث الشرعي المؤتمت.",
+  "action": "دراسة منهجية موازنة القدرات مع معايير السلامة لتقليل هلوسة النموذج.",
   "url": "https://huggingface.co/papers/2612.39625"
  },
  {
-  "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
-  "why_for_us": "ضروري لبناء ذاكرة طويلة الأمد للوكلاء الشرعيين لاستحضار النصوص والأحكام بدقة.",
-  "action": "استخدام تقنيات كتابة الذاكرة المخصصة لتحسين استرجاع المعلومات الشرعية.",
-  "url": "https://huggingface.co/papers/2612.37536"
+  "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
+  "why_for_us": "يعالج مشكلة النسيان الكارثي عند التدريب المتسلسل، مما يفيد في تحديث نموذج 'ضاد' ببيانات شرعية جديدة دون فقدان المعارف السابقة.",
+  "action": "تطبيق تقنيات الحفاظ على المعرفة أثناء الضبط الدقيق (Fine-tuning).",
+  "url": "https://huggingface.co/papers/2612.32044"
  },
  {
-  "title": "MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters",
-  "why_for_us": "يعزز كفاءة البحث في المصادر الشرعية والحديثية من خلال توحيد عمليات الاسترجاع والترتيب.",
-  "action": "تطبيق نموذج MAG لتحسين دقة استرجاع النصوص الحديثية والفقيهة.",
-  "url": "https://huggingface.co/papers/2612.37124"
+  "title": "Session Master Kit: Running a Long-Lived Autonomous Loop",
+  "why_for_us": "يوفر إطار عمل لإدارة جلسات الوكلاء الطويلة، مما يسهل عمليات البحث والتحليل في النصوص الشرعية الضخمة.",
+  "action": "تبني استراتيجيات إدارة الذاكرة والجلسات لضمان استمرارية عمل الوكيل.",
+  "url": "https://huggingface.co/papers/2612.39690"
  },
  {
-  "title": "ZipSRAdamW: Masterless 4-Bit AdamW via Emb32/LN32 Protection, Zero-Division Preconditioner-Space Stochastic Rounding, and Single-Pass Fused Triton Kernels",
-  "why_for_us": "يقلل تكلفة تدريب النماذج اللغوية الكبيرة بشكل معتبر، مما يدعم مواردنا المجانية.",
-  "action": "اعتماد تقنيات التحسين 4-bit AdamW لتقليل متطلبات الذاكرة أثناء الضبط الدقيق.",
-  "url": "https://huggingface.co/papers/2612.32866"
+  "title": "Memory as Program: Should Agents Run Their Experience Instead of Rereading It?",
+  "why_for_us": "يطور طريقة تفاعل الوكيل مع ذاكرته عبر البرمجة بدلاً من القراءة المتكررة، مما يعزز دقة استرجاع المعلومات العلمية.",
+  "action": "تجربة تحويل التجارب السابقة إلى برمجيات قابلة للتنفيذ لتحسين دقة الإجابة.",
+  "url": "https://huggingface.co/papers/2612.38570"
  },
  {
-  "title": "A Gated MLP Is a Mixture of Rank-1 Experts",
-  "why_for_us": "يقدم رؤية هيكلية لتحسين كفاءة النماذج (MoE) التي يمكن أن تسرع معالجة البيانات الشرعية.",
-  "action": "تحليل بنية الطبقات لتعزيز أداء النماذج العربية المتخصصة.",
-  "url": "https://huggingface.co/papers/2612.23584"
+  "title": "Confucius4-T3PO: simulTaneous Translation via pareTo Policy Optimization",
+  "why_for_us": "يساعد في الموازنة بين جودة الترجمة والسرعة، وهو مفيد إذا تضمن مشروع نواة أدوات لدعم اللغات في النصوص الشرعية.",
+  "action": "الاستفادة من تحسين السياسات (Policy Optimization) لضبط جودة مخرجات النموذج.",
+  "url": "https://huggingface.co/papers/2612.36232"
  }
 ]
