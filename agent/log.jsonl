@@ -274,3 +274,7 @@
 {"task": "research", "ok": true, "item": "ش٩", "n": 3, "cands": 10, "at": "2026-12-24T18:45:48.167621Z"}
 {"task": "corpus", "ok": true, "class": "حديث", "n": 20, "at": "2026-12-24T18:45:49.536504Z"}
 {"task": "inbox", "ok": true, "at": "2026-12-24T18:45:49.536888Z"}
+{"task": "digest", "ok": true, "n": 5, "at": "2026-12-24T23:00:38.053274Z"}
+{"task": "research", "ok": true, "item": "ش١٠", "n": 3, "cands": 8, "at": "2026-12-24T23:00:46.564731Z"}
+{"task": "corpus", "ok": true, "class": "صرف_وتشكيل", "n": 20, "at": "2026-12-24T23:00:47.575058Z"}
+{"task": "inbox", "ok": true, "at": "2026-12-24T23:00:47.575384Z"}
