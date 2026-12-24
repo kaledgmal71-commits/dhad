@@ -1,32 +1,32 @@
 [
  {
   "title": "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training",
-  "why_for_us": "يساعدنا في ضبط نماذج الشريعة دون فقدان المعلومات الحقيقية أو الوقوع في الهلوسة أثناء التدريب اللاحق.",
-  "action": "استخدام منهجية القياس لضمان الحفاظ على دقة المتون الشرعية بعد الضبط الدقيق.",
+  "why_for_us": "يساعدنا في ضبط نماذج الشريعة والحديث دون فقدان المعلومات الأساسية أو الوقوع في الهلوسة.",
+  "action": "استخدام منهجية القياس المذكورة لتقييم أداء النموذج بعد عملية الضبط الدقيق.",
   "url": "https://huggingface.co/papers/2612.38888"
  },
  {
+  "title": "Meta-Learning Adaptations for Pretrained Language Models",
+  "why_for_us": "يسمح للنموذج بتعلم مهام تصنيف جديدة (مثل تصنيف النصوص الشرعية) بكفاءة عالية وبأقل الموارد.",
+  "action": "تجربة تقنيات التعلم الفوقي لزيادة مرونة النموذج في التعامل مع نصوص فقهية متنوعة.",
+  "url": "https://huggingface.co/papers/2612.23287"
+ },
+ {
   "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
-  "why_for_us": "يعالج مشكلة النسيان الكارثي عند تحديث النماذج ببيانات شرعية جديدة بشكل متسلسل.",
-  "action": "تطبيق تقنية إسقاط الاتجاه المهيمن لضمان استمرارية المعرفة الشرعية في النماذج.",
+  "why_for_us": "يعالج مشكلة النسيان الكارثي عند تدريب النماذج على مهام متسلسلة، وهو أمر حيوي عند إضافة علوم شرعية جديدة.",
+  "action": "تطبيق تقنية إسقاط الاتجاه المهيمن للحفاظ على المعارف السابقة أثناء التدريب المستمر.",
   "url": "https://huggingface.co/papers/2612.32044"
  },
  {
-  "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
-  "why_for_us": "يوفر إطار عمل يوازن بين كفاءة الوكلاء وسلامة المخرجات، وهو أمر حيوي في الفتاوى والمسائل الشرعية.",
-  "action": "دراسة آليات الأمان المدمجة لتطوير وكيل شرعي موثوق.",
-  "url": "https://huggingface.co/papers/2612.39625"
- },
- {
   "title": "Memory as Program: Should Agents Run Their Experience Instead of Rereading It?",
-  "why_for_us": "يساعد في تحسين استرجاع المعلومات الشرعية عبر تحويل الخبرات إلى برامج بدلاً من القراءة المتكررة.",
-  "action": "تجربة استراتيجيات الذاكرة البرمجية لزيادة كفاءة استحضار النصوص الحديثية.",
+  "why_for_us": "تحسين قدرة وكلاء الذكاء الاصطناعي في مشروعنا على استرجاع المعارف الشرعية من خلال تجاربهم السابقة.",
+  "action": "استكشاف نمط 'الذاكرة كبرنامج' لتعزيز استجابات الوكلاء في الاستشارات الشرعية.",
   "url": "https://huggingface.co/papers/2612.38570"
  },
  {
-  "title": "Meta-Learning Adaptations for Pretrained Language Models",
-  "why_for_us": "يسمح بتكييف النماذج اللغوية مع مهام تصنيف شرعية جديدة باستخدام أمثلة قليلة وبكفاءة عالية.",
-  "action": "استخدام تقنيات التعلم التلوي لتسريع ضبط النموذج على علوم شرعية متخصصة.",
-  "url": "https://huggingface.co/papers/2612.23287"
+  "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+  "why_for_us": "يوفر إطارًا يجمع بين كفاءة الأداء ومعايير السلامة، وهو مطلب شرعي وعلمي عند بناء وكلاء ذكاء اصطناعي.",
+  "action": "دراسة منهجية الأمان المتبعة في Agent-Venus لضمان دقة وفتاوى الوكلاء الشرعيين.",
+  "url": "https://huggingface.co/papers/2612.39625"
  }
 ]

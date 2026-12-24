@@ -1,0 +1,32 @@
+{
+ "item": "ش٩",
+ "status": "بيانات «الجامع» (٣غ): طلب تصدير من صاحب المستودع لاستعمال شخصي",
+ "queries": [
+  "Sh9 data export",
+  "Arabic legal repository request",
+  "Personal use repository access"
+ ],
+ "items": [
+  {
+   "title": "qoomon/actions--access-token",
+   "why_for_us": "يساعدنا في أتمتة إدارة الصلاحيات للمستودعات البرمجية عبر رموز مؤقتة، مما يعزز أمن البيانات في مشروع ضاد.",
+   "first_step": "استبدال رموز الوصول الشخصية (PAT) بـ GitHub Application access tokens في سير عمل GitHub Actions الخاص بنا.",
+   "risk": "قد يتطلب تعديلًا في إعدادات الأذونات (Permissions) الخاصة بالتطبيقات في حساب GitHub.",
+   "url": "https://github.com/qoomon/actions--access-token"
+  },
+  {
+   "title": "Session Master Kit: Running a Long-Lived Autonomous Loop",
+   "why_for_us": "يوفر أداة تنسيق للحفاظ على سياق عمل الوكلاء الأذكياء لفترات طويلة، وهو أمر حيوي لمعالجة النصوص الشرعية الطويلة.",
+   "first_step": "تثبيت حزمة Session Master Kit ودمجها مع النماذج اللغوية المستخدمة في مشروع ضاد.",
+   "risk": "احتمالية استهلاك موارد حوسبية عالية عند الحفاظ على جلسات عمل طويلة ومستمرة.",
+   "url": "https://arxiv.org/abs/2612.39690v1"
+  },
+  {
+   "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
+   "why_for_us": "يقدم معيارًا لتقييم سلوك الوكلاء الأذكياء عند تعارض المساعدة مع الضرر، مما يضبط أخلاقيات التعامل مع طلبات المستخدمين.",
+   "first_step": "دراسة منهجية التقييم الواردة في الورقة وتطبيقها على وكلاء مشروع ضاد لضمان التزامهم بالضوابط الشرعية.",
+   "risk": "تعقيد موازنة المعايير الأخلاقية عند تضارب المصالح في البيئات الحية.",
+   "url": "https://arxiv.org/abs/2612.39754v1"
+  }
+ ]
+}
