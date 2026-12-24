@@ -1,32 +1,32 @@
 [
  {
-  "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
-  "why_for_us": "يساعد في تطوير وكلاء ذكاء اصطناعي آمنين وقادرين على تنفيذ مهام طويلة الأمد، وهو أمر جوهري للبحث الشرعي المؤتمت.",
-  "action": "دراسة منهجية موازنة القدرات مع معايير السلامة لتقليل هلوسة النموذج.",
-  "url": "https://huggingface.co/papers/2612.39625"
+  "title": "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training",
+  "why_for_us": "يساعدنا في ضبط نماذج الشريعة دون فقدان المعلومات الحقيقية أو الوقوع في الهلوسة أثناء التدريب اللاحق.",
+  "action": "استخدام منهجية القياس لضمان الحفاظ على دقة المتون الشرعية بعد الضبط الدقيق.",
+  "url": "https://huggingface.co/papers/2612.38888"
  },
  {
   "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
-  "why_for_us": "يعالج مشكلة النسيان الكارثي عند التدريب المتسلسل، مما يفيد في تحديث نموذج 'ضاد' ببيانات شرعية جديدة دون فقدان المعارف السابقة.",
-  "action": "تطبيق تقنيات الحفاظ على المعرفة أثناء الضبط الدقيق (Fine-tuning).",
+  "why_for_us": "يعالج مشكلة النسيان الكارثي عند تحديث النماذج ببيانات شرعية جديدة بشكل متسلسل.",
+  "action": "تطبيق تقنية إسقاط الاتجاه المهيمن لضمان استمرارية المعرفة الشرعية في النماذج.",
   "url": "https://huggingface.co/papers/2612.32044"
  },
  {
-  "title": "Session Master Kit: Running a Long-Lived Autonomous Loop",
-  "why_for_us": "يوفر إطار عمل لإدارة جلسات الوكلاء الطويلة، مما يسهل عمليات البحث والتحليل في النصوص الشرعية الضخمة.",
-  "action": "تبني استراتيجيات إدارة الذاكرة والجلسات لضمان استمرارية عمل الوكيل.",
-  "url": "https://huggingface.co/papers/2612.39690"
+  "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+  "why_for_us": "يوفر إطار عمل يوازن بين كفاءة الوكلاء وسلامة المخرجات، وهو أمر حيوي في الفتاوى والمسائل الشرعية.",
+  "action": "دراسة آليات الأمان المدمجة لتطوير وكيل شرعي موثوق.",
+  "url": "https://huggingface.co/papers/2612.39625"
  },
  {
   "title": "Memory as Program: Should Agents Run Their Experience Instead of Rereading It?",
-  "why_for_us": "يطور طريقة تفاعل الوكيل مع ذاكرته عبر البرمجة بدلاً من القراءة المتكررة، مما يعزز دقة استرجاع المعلومات العلمية.",
-  "action": "تجربة تحويل التجارب السابقة إلى برمجيات قابلة للتنفيذ لتحسين دقة الإجابة.",
+  "why_for_us": "يساعد في تحسين استرجاع المعلومات الشرعية عبر تحويل الخبرات إلى برامج بدلاً من القراءة المتكررة.",
+  "action": "تجربة استراتيجيات الذاكرة البرمجية لزيادة كفاءة استحضار النصوص الحديثية.",
   "url": "https://huggingface.co/papers/2612.38570"
  },
  {
-  "title": "Confucius4-T3PO: simulTaneous Translation via pareTo Policy Optimization",
-  "why_for_us": "يساعد في الموازنة بين جودة الترجمة والسرعة، وهو مفيد إذا تضمن مشروع نواة أدوات لدعم اللغات في النصوص الشرعية.",
-  "action": "الاستفادة من تحسين السياسات (Policy Optimization) لضبط جودة مخرجات النموذج.",
-  "url": "https://huggingface.co/papers/2612.36232"
+  "title": "Meta-Learning Adaptations for Pretrained Language Models",
+  "why_for_us": "يسمح بتكييف النماذج اللغوية مع مهام تصنيف شرعية جديدة باستخدام أمثلة قليلة وبكفاءة عالية.",
+  "action": "استخدام تقنيات التعلم التلوي لتسريع ضبط النموذج على علوم شرعية متخصصة.",
+  "url": "https://huggingface.co/papers/2612.23287"
  }
 ]

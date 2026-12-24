@@ -266,3 +266,7 @@
 {"task": "research", "ok": true, "item": "ش٦", "n": 5, "cands": 15, "at": "2026-12-24T10:25:50.339471Z"}
 {"task": "corpus", "ok": true, "class": "أصول_وعلوم", "n": 20, "at": "2026-12-24T10:25:51.589897Z"}
 {"task": "inbox", "ok": true, "at": "2026-12-24T10:25:51.590121Z"}
+{"task": "digest", "ok": true, "n": 5, "at": "2026-12-24T14:31:12.502259Z"}
+{"task": "research", "ok": true, "item": "ش٧", "n": 4, "cands": 8, "at": "2026-12-24T14:31:18.798033Z"}
+{"task": "corpus", "ok": true, "class": "تراجم_ورجال", "n": 20, "at": "2026-12-24T14:31:20.194991Z"}
+{"task": "inbox", "ok": true, "at": "2026-12-24T14:31:20.195295Z"}

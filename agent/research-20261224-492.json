@@ -1,0 +1,39 @@
+{
+ "item": "ش٧",
+ "status": "إسناد القول لقائله والتمييز بين المنقول والاستنباط",
+ "queries": [
+  "Islamic statement attribution",
+  "source versus inference",
+  "hadith citation analysis"
+ ],
+ "items": [
+  {
+   "title": "ResearchTree: Measuring the Research Horizon of Language Models",
+   "why_for_us": "يساعدنا في تقييم قدرة نموذجنا على إعادة بناء المعارف الشرعية واللغوية عبر تفكيك الأبحاث إلى مسائل ذرية.",
+   "first_step": "تحويل ورقة بحثية شرعية واحدة إلى شجرة مسائل (ResearchTree) لاختبار قدرة النموذج على الاستنتاج.",
+   "risk": "احتمالية تعثر النموذج في الربط المنطقي بين المسائل الفرعية والنتيجة الكلية.",
+   "url": "https://arxiv.org/abs/2612.39702v1"
+  },
+  {
+   "title": "sslcat/NeuralDebugger",
+   "why_for_us": "يوفر أداة مفتوحة المصدر لتصحيح أخطاء النموذج محلياً، وهو أمر حيوي لضبط استجابات النموذج في العلوم الشرعية.",
+   "first_step": "تثبيت الأداة وإعداد بيئة اختبار محلية لتصحيح مخرجات النموذج.",
+   "risk": "قد تتطلب الأداة موارد حوسبة عالية للتدريب الدقيق (LoRA) على نصوص ضخمة.",
+   "url": "https://github.com/sslcat/NeuralDebugger"
+  },
+  {
+   "title": "Which Observations Should AI Label? Optimal Query Strategy for Optimal Statistical Inference",
+   "why_for_us": "يساعدنا في اختيار أنفع البيانات لتعزيز دقة النموذج في العلوم الشرعية عند ندرة البيانات الموثوقة.",
+   "first_step": "تطبيق استراتيجية الاستعلام المثلى لتحديد عينة من النصوص الشرعية التي تحتاج إلى وسم بشري دقيق.",
+   "risk": "صعوبة تحديد معايير 'الاستدلال الإحصائي الأمثل' في سياق النصوص الشرعية النوعية.",
+   "url": "https://arxiv.org/abs/2612.39758v1"
+  },
+  {
+   "title": "Auditing language models trained to deny their behaviors: What statement likelihoods reveal",
+   "why_for_us": "يمنحنا منهجية 'الصندوق الأسود' للتحقق من سلوك النموذج دون الحاجة للوصول إلى الأوزان الداخلية.",
+   "first_step": "استخدام احتمالات الجمل (statement likelihoods) للكشف عن انحيازات النموذج في المسائل الشرعية الحساسة.",
+   "risk": "قد لا تكون الطريقة دقيقة بما يكفي لكشف الانحيازات المعقدة في النصوص التراثية.",
+   "url": "https://arxiv.org/abs/2612.39708v1"
+  }
+ ]
+}
