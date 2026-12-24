@@ -33,6 +33,12 @@ const P=[
 ['قرآن','اقرأ لي سورة الإخلاص'],
 ['تلخيص2','لخص لي الكتاب التالي في سطرين: كتاب الأمير لميكافيلي'],
 ['رد_عامي','ازاي اتعلم البرمجة من الصفر؟'],
+['تخريج1','خرّج لي حديث إنما الأعمال بالنيات'],
+['تخريج2','خرج لي هذا الحديث: من غشنا فليس منا'],
+['تخريج3','تخريج حديث كلمتان خفيفتان على اللسان'],
+['تخريج4','أين ورد حديث لا ضرر ولا ضرار؟'],
+['تخريج5','ما درجة حديث طلب العلم فريضة على كل مسلم؟'],
+['تخريج6','هل حديث الدين النصيحة صحيح؟ وأين أخرجه مسلم؟'],
 ];
 const LOCAL=new Set(['تشكيل','ضاد','قرآن']);
 const srv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);let f=path.join(D,u);if(u.endsWith('/'))f=path.join(f,'index.html');if(!fs.existsSync(f)){r.statusCode=404;return r.end();}r.setHeader('content-type',T[path.extname(f)]||'application/octet-stream');r.end(fs.readFileSync(f));});
