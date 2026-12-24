@@ -1,0 +1,46 @@
+{
+ "item": "ش٥",
+ "status": "استرجاع فوق المتن الجديد (BM25 ✅ + دلالي ◐)",
+ "queries": [
+  "Arabic legal text retrieval",
+  "BM25 semantic search Arabic",
+  "Islamic jurisprudence corpus"
+ ],
+ "items": [
+  {
+   "title": "AhmedTalima23/Arabic_Fiqh_RAG_Chatbot",
+   "why_for_us": "يوفر إطار عمل جاهزاً للربط بين النصوص الفقهية التراثية والذكاء الاصطناعي التوليدي، وهو جوهر مشروع ضاد.",
+   "first_step": "تحليل هيكلية البيانات في المستودع وتجربة دمج نصوص فقهية محددة ضمن نظام الاسترجاع الخاص به.",
+   "risk": "قد تكون جودة الاسترجاع محدودة بحجم البيانات المضمنة، مما يتطلب ضبطاً دقيقاً (Fine-tuning) للمضمنات (Embeddings).",
+   "url": "https://github.com/AhmedTalima23/Arabic_Fiqh_RAG_Chatbot"
+  },
+  {
+   "title": "3mo0o0ry2001/arabic-semantic-search",
+   "why_for_us": "يقدم معياراً (Benchmark) عملياً للمقارنة بين BM25 والمضمنات العربية، مما يساعدنا في اختيار الخوارزمية المثلى لمشروعنا.",
+   "first_step": "تشغيل أداة المقارنة على عينة من نصوصنا الشرعية لتقييم أداء الخوارزميات المختلفة.",
+   "risk": "الاعتماد على مقاييس تقنية قد لا يعكس بالضرورة دقة الفهم السياقي للمصطلحات الفقهية الدقيقة.",
+   "url": "https://github.com/3mo0o0ry2001/arabic-semantic-search"
+  },
+  {
+   "title": "Neji-khouja/tunisian-legal-ai",
+   "why_for_us": "يستخدم نظام استرجاع هجين (Hybrid) مع إعادة ترتيب (Reranking)، وهو الحل الأمثل لتعزيز دقة استرجاع النصوص الشرعية.",
+   "first_step": "دراسة آلية دمج الـ Cross-encoder في عملية إعادة الترتيب وتطبيقها على نصوصنا.",
+   "risk": "زيادة زمن الاستجابة (Latency) بسبب خطوة إعادة الترتيب الإضافية.",
+   "url": "https://github.com/Neji-khouja/tunisian-legal-ai"
+  },
+  {
+   "title": "Ai-Faris-Alamoudi/arabic-semantic-search",
+   "why_for_us": "يوفر مقارنة واضحة بين النماذج اللغوية المتعددة (E5) والأساليب التقليدية، مما يسهل عملية بناء قاعدة معرفية ضخمة.",
+   "first_step": "اختبار نموذج E5 متعدد اللغات على متوننا الشرعية لقياس مدى ملاءمته للمصطلحات العربية التراثية.",
+   "risk": "حساسية النماذج اللغوية للنصوص الفصحى القديمة قد تكون أقل من النصوص العصرية.",
+   "url": "https://github.com/Ai-Faris-Alamoudi/arabic-semantic-search"
+  },
+  {
+   "title": "namedummy568-stack/IslamicJurisprudenceCorpus",
+   "why_for_us": "يحتوي على مدونة نصية فقهية جاهزة يمكن استخدامها كبيانات تدريب أو قاعدة معرفية للنظام.",
+   "first_step": "التحقق من سلامة النصوص وتنسيقها لتتوافق مع متطلبات نظام الاسترجاع (RAG).",
+   "risk": "احتمالية وجود أخطاء في الرقمنة أو ضعف في التشكيل، مما قد يؤثر على نتائج البحث الدلالي.",
+   "url": "https://github.com/namedummy568-stack/IslamicJurisprudenceCorpus"
+  }
+ ]
+}

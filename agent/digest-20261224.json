@@ -1,32 +1,32 @@
 [
  {
-  "title": "ZipSRAdamW: Masterless 4-Bit AdamW via Emb32/LN32 Protection, Zero-Division Preconditioner-Space Stochastic Rounding, and Single-Pass Fused Triton Kernels",
-  "why_for_us": "يقلل من متطلبات الذاكرة لتدريب النماذج، مما يساعد مشروعنا في ضبط نماذج الشريعة بموارد حوسبية محدودة.",
-  "action": "دراسة إمكانية دمج هذا المحسن في خط أنابيب التدريب لتقليل تكلفة الضبط الدقيق.",
-  "url": "https://huggingface.co/papers/2612.32866"
+  "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+  "why_for_us": "يساعد في تطوير وكلاء أذكياء شرعيين يوازنون بين دقة الإجابة والالتزام بالضوابط الأمنية.",
+  "action": "دراسة منهجية موازنة القدرات والسلامة لتطبيقها على الوكلاء الشرعيين.",
+  "url": "https://huggingface.co/papers/2612.39625"
+ },
+ {
+  "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+  "why_for_us": "ضروري لبناء ذاكرة طويلة الأمد للوكلاء الشرعيين لاستحضار النصوص والأحكام بدقة.",
+  "action": "استخدام تقنيات كتابة الذاكرة المخصصة لتحسين استرجاع المعلومات الشرعية.",
+  "url": "https://huggingface.co/papers/2612.37536"
  },
  {
   "title": "MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters",
-  "why_for_us": "يعزز دقة استرجاع النصوص الشرعية والحديثية عبر دمج مهام الاسترجاع والترتيب، مما يقلل الهلوسة.",
-  "action": "اختبار فعالية هذا النهج في تحسين جودة الإجابات المستندة إلى المتون والكتب الشرعية.",
+  "why_for_us": "يعزز كفاءة البحث في المصادر الشرعية والحديثية من خلال توحيد عمليات الاسترجاع والترتيب.",
+  "action": "تطبيق نموذج MAG لتحسين دقة استرجاع النصوص الحديثية والفقيهة.",
   "url": "https://huggingface.co/papers/2612.37124"
  },
  {
-  "title": "Context, Not Craft: Situational Context Outweighs Prompting Techniques in LLM Decision Support",
-  "why_for_us": "يؤكد أهمية السياق المعرفي الدقيق في دعم اتخاذ القرار، وهو أمر جوهري في الفتاوى والمسائل الشرعية.",
-  "action": "التركيز على جودة البيانات السياقية بدلاً من الاعتماد المفرط على هندسة الأوامر (Prompt Engineering).",
-  "url": "https://huggingface.co/papers/2612.36623"
+  "title": "ZipSRAdamW: Masterless 4-Bit AdamW via Emb32/LN32 Protection, Zero-Division Preconditioner-Space Stochastic Rounding, and Single-Pass Fused Triton Kernels",
+  "why_for_us": "يقلل تكلفة تدريب النماذج اللغوية الكبيرة بشكل معتبر، مما يدعم مواردنا المجانية.",
+  "action": "اعتماد تقنيات التحسين 4-bit AdamW لتقليل متطلبات الذاكرة أثناء الضبط الدقيق.",
+  "url": "https://huggingface.co/papers/2612.32866"
  },
  {
-  "title": "Agreement Is Not Alignment: Measuring Shared Divergence in LLM Judge Panels",
-  "why_for_us": "يوفر منهجية لتقييم مدى دقة النماذج المحكّمة، وهو ضروري لضمان سلامة الاستنباط الشرعي وتجنب التناقض.",
-  "action": "استخدام هذه المنهجية لتقييم جودة النماذج التي ستتولى فحص مخرجات مشروع ضاد.",
-  "url": "https://huggingface.co/papers/2612.36354"
- },
- {
-  "title": "Plans, Not Positions: Discrete Step Codes as Compact, Editable Text Latents",
-  "why_for_us": "يساعد في بناء وكلاء قادرين على التفكير المنطقي المتسلسل، وهو ما نحتاجه في تتبع أسانيد الحديث.",
-  "action": "استكشاف إمكانية تمثيل خطوات الاستدلال الفقهي كرموز نصية قابلة للتحرير.",
-  "url": "https://huggingface.co/papers/2612.34680"
+  "title": "A Gated MLP Is a Mixture of Rank-1 Experts",
+  "why_for_us": "يقدم رؤية هيكلية لتحسين كفاءة النماذج (MoE) التي يمكن أن تسرع معالجة البيانات الشرعية.",
+  "action": "تحليل بنية الطبقات لتعزيز أداء النماذج العربية المتخصصة.",
+  "url": "https://huggingface.co/papers/2612.23584"
  }
 ]

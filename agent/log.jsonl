@@ -258,3 +258,7 @@
 {"task": "research", "ok": true, "item": "ش١", "n": 3, "cands": 6, "at": "2026-12-24T01:30:20.143413Z"}
 {"task": "corpus", "ok": true, "class": "قرآن", "n": 20, "at": "2026-12-24T01:30:21.644437Z"}
 {"task": "inbox", "ok": true, "at": "2026-12-24T01:30:21.644880Z"}
+{"task": "digest", "ok": true, "n": 5, "at": "2026-12-24T06:00:55.443468Z"}
+{"task": "research", "ok": true, "item": "ش٥", "n": 5, "cands": 16, "at": "2026-12-24T06:01:34.861859Z"}
+{"task": "corpus", "ok": true, "class": "نحو_وإعراب", "n": 20, "at": "2026-12-24T06:01:36.294934Z"}
+{"task": "inbox", "ok": true, "at": "2026-12-24T06:01:36.295179Z"}
