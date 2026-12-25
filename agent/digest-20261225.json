@@ -1,0 +1,32 @@
+[
+ {
+  "title": "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training",
+  "why_for_us": "يساعدنا في قياس ومعالجة فقدان المعلومات الشرعية أثناء عمليات الضبط الدقيق (Fine-tuning) للنموذج.",
+  "action": "استخدام منهجية البحث لتقييم أداء نموذج نواة بعد كل مرحلة تدريب لضمان ثبات الحقائق الشرعية.",
+  "url": "https://huggingface.co/papers/2612.38888"
+ },
+ {
+  "title": "Asynchronous RL Done Right: Balance the Nodes Before Bounding Staleness",
+  "why_for_us": "يوفر تقنية لتقليل وقت خمول وحدات المعالجة الرسومية، مما يقلل تكلفة التدريب.",
+  "action": "دراسة البنية التحتية المقترحة لتسريع تدريب نموذج نواة بموارد حوسبة محدودة.",
+  "url": "https://huggingface.co/papers/2612.39594"
+ },
+ {
+  "title": "Memory as Program: Should Agents Run Their Experience Instead of Rereading It?",
+  "why_for_us": "يعزز قدرة الوكلاء الأذكياء على استرجاع المعارف الشرعية بكفاءة دون الحاجة لإعادة قراءة كامل السياق.",
+  "action": "تطوير آلية ذاكرة للوكيل الشرعي تعتمد على تنفيذ الخبرات بدلًا من استرجاع النصوص الخام.",
+  "url": "https://huggingface.co/papers/2612.38570"
+ },
+ {
+  "title": "Polyphase Looped Language Models",
+  "why_for_us": "يقدم طريقة لتمثيل الحالة الكامنة للنموذج، مما قد يحسن فهم النصوص العربية المركبة.",
+  "action": "تجربة بنية النماذج الدورية لتحسين استدلال النموذج في النصوص الفقهية والحديثية.",
+  "url": "https://huggingface.co/papers/2612.39608"
+ },
+ {
+  "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
+  "why_for_us": "يعالج مشكلة النسيان الكارثي عند تدريب النماذج على مهام متسلسلة (مثل علوم الحديث ثم الفقه).",
+  "action": "تطبيق تقنية إسقاط الاتجاه السائد للحفاظ على المكتسبات المعرفية السابقة أثناء إضافة علوم شرعية جديدة.",
+  "url": "https://huggingface.co/papers/2612.32044"
+ }
+]

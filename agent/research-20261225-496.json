@@ -1,0 +1,32 @@
+{
+ "item": "ش١١",
+ "status": "ضبط موجَّه SFT على أمثلة موثَّقة مولَّدة آليًّا من المتن (استخراج، تلخيص، إسناد)",
+ "queries": [
+  "Arabic legal corpus extraction",
+  "Sharia text summarization models",
+  "Automated citation generation Arabic"
+ ],
+ "items": [
+  {
+   "title": "Busy Agents Act Like Humans: Embedding Psychology Experiments in Ordinary Work",
+   "why_for_us": "يساعدنا في اختبار قدرة نموذج 'ضاد' على التعامل مع المهام المتداخلة في سياق الاستخدام الحقيقي، وهو أمر جوهري لتقييم النماذج اللغوية في بيئة العمل الشرعي.",
+   "first_step": "تصميم سيناريوهات اختبار تدمج استفسارات شرعية مع مهام روتينية لقياس استمرارية التركيز.",
+   "risk": "احتمالية تداخل البيانات التدريبية السابقة للنموذج مع التجربة، مما قد يؤدي إلى نتائج مضللة.",
+   "url": "https://arxiv.org/abs/2612.39769v1"
+  },
+  {
+   "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
+   "why_for_us": "يساهم في وضع معايير لضبط التوازن بين 'النفع' و'السلامة' في الإجابات الشرعية، خاصة عند تعارض الفتاوى مع الضرر المحتمل.",
+   "first_step": "بناء مجموعة بيانات تجريبية تحتوي على أسئلة ذات أبعاد أخلاقية وشرعية متضاربة.",
+   "risk": "صعوبة وضع معايير موضوعية للضرر في السياق الشرعي مقارنة بالسياقات التقنية.",
+   "url": "https://arxiv.org/abs/2612.39754v1"
+  },
+  {
+   "title": "SolarWM-Lite: Less Is More for Interactive World Models",
+   "why_for_us": "يوفر إطار عمل تدريبي موفر للموارد (Lite) يمكن الاستفادة منه في ضبط النماذج اللغوية المتخصصة ببيانات أقل وتكلفة تدريبية منخفضة.",
+   "first_step": "تجربة إطار العمل على مجموعة بيانات نصية صغيرة لتقييم كفاءة الضبط الموجّه (SFT).",
+   "risk": "النموذج مصمم لنماذج الفيديو، لذا قد يحتاج تعديلات جوهرية ليتناسب مع البيانات النصية الشرعية.",
+   "url": "https://arxiv.org/abs/2612.39765v1"
+  }
+ ]
+}

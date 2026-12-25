@@ -278,3 +278,7 @@
 {"task": "research", "ok": true, "item": "ش١٠", "n": 3, "cands": 8, "at": "2026-12-24T23:00:46.564731Z"}
 {"task": "corpus", "ok": true, "class": "صرف_وتشكيل", "n": 20, "at": "2026-12-24T23:00:47.575058Z"}
 {"task": "inbox", "ok": true, "at": "2026-12-24T23:00:47.575384Z"}
+{"task": "digest", "ok": true, "n": 5, "at": "2026-12-25T01:21:47.007270Z"}
+{"task": "research", "ok": true, "item": "ش١١", "n": 3, "cands": 7, "at": "2026-12-25T01:21:53.077344Z"}
+{"task": "corpus", "ok": true, "class": "ضاد_وبرمجة", "n": 20, "at": "2026-12-25T01:21:54.351996Z"}
+{"task": "inbox", "ok": true, "at": "2026-12-25T01:21:54.352253Z"}
