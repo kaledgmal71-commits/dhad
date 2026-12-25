@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       base: { description: 'عنوان الموقع', default: 'https://dhad-lang-beta.vercel.app' }
+      script: { description: 'السكربت في tools/lab', default: 'live_e2e.js' }
 permissions:
   contents: write
 jobs:
@@ -15,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '20' }
       - run: npm i --no-save playwright && npx playwright install --with-deps chromium
-      - run: node tools/lab/live_e2e.js 2>&1 | tee /tmp/e2e.log
+      - run: node tools/lab/${{ inputs.script }} 2>&1 | tee /tmp/e2e.log
         env: { BASE: '${{ inputs.base }}', OUT: /tmp/e2e-out }
       - if: always()
         run: |
