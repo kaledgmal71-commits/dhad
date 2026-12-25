@@ -1,32 +1,32 @@
 [
  {
-  "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
-  "why_for_us": "يقلل من استهلاك الذاكرة في الاستدلال، مما يتيح تشغيل نماذج أكبر وأكثر دقة في بيئة محدودة الموارد.",
-  "action": "دراسة تطبيق هذه التقنية لخفض تكاليف الاستدلال لنماذجنا الشرعية.",
-  "url": "https://huggingface.co/papers/2612.40502"
+  "title": "Knowledge Distillation as Conditional Generation",
+  "why_for_us": "يتيح تقليل حجم النماذج العربية عبر نقل المعرفة من نموذج كبير إلى نموذج أصغر، ما يخفض تكلفة التدريب والتشغيل.",
+  "action": "تجربة أسلوب Knowledge Distillation على نموذج عربي مفتوح (مثل AraBERT) لتقليل عدد المعاملات مع الحفاظ على الدقة في مهام الفقه والحديث.",
+  "url": "https://huggingface.co/papers/2507.14503"
  },
  {
-  "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
-  "why_for_us": "يساعد في تأمين الوكلاء الذكاء الاصطناعي من الهجمات، وهو أمر حيوي عند بناء وكلاء لاسترجاع الفتاوى أو النصوص الشرعية.",
-  "action": "تبني بروتوكولات حماية تدفق المعلومات لمنع التلاعب بالمخرجات الشرعية.",
+  "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
+  "why_for_us": "يساعد على تحسين قدرة النموذج العربي على الاستدلال الذاتي وتقليل الهلوسة عبر تعلم من مخرجاته الخاصة أثناء التدريب.",
+  "action": "دمج Self‑Distillation في حلقة التدريب للنموذج العربي لتقوية الفهم السياقي للحديث وتقليل الأخطاء.",
+  "url": "https://huggingface.co/papers/2612.40749"
+ },
+ {
+  "title": "Language Models as Observers of Their Own Bias",
+  "why_for_us": "يوفر آلية لتقييم وتخفيف الانحياز في النموذج العربي، وهو أمر حاسم لضمان عدم تحريف النصوص الشرعية.",
+  "action": "تطبيق بروتوكول مراقبة الانحياز المقترح في الورقة على نموذجنا لتوليد تقارير دورية عن الانحياز.",
+  "url": "https://huggingface.co/papers/2612.34280"
+ },
+ {
+  "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Injection in Multi-Agent LLM Systems",
+  "why_for_us": "يُعنى بحماية الأنظمة المتعددة الوكلاء من هجمات حقن التعليمات، وهو مهم عند بناء وكيل شريعة يتفاعل مع أدوات خارجية.",
+  "action": "إدراج طبقة تحكم في تدفق المعلومات بين الوكلاء العرب لتقليل مخاطر حقن التعليمات الضارة.",
   "url": "https://huggingface.co/papers/2612.37946"
  },
  {
   "title": "SafeJev: Toward Scalable Monitoring through Question-Conditioned Activation Monitoring",
-  "why_for_us": "يوفر وسيلة لمراقبة سلوك النموذج والتحقق من التزامه بالضوابط الشرعية أثناء الاستدلال.",
-  "action": "تطوير نظام مراقبة يعتمد على تفعيل النموذج لضمان دقة الإجابات الفقهية.",
+  "why_for_us": "يوفر طريقة مراقبة سريعة لسلوك النموذج أثناء الاستجابة لأسئلة فقهية، ما يساعد على اكتشاف الهلوسة أو الأخطاء فوراً.",
+  "action": "تطوير وحدة مراقبة تستند إلى سؤال‑مُشروط لتتبع تنشيط النموذج العربي وإصدار تنبيهات عند خروج المخرجات عن النطاق الشرعي.",
   "url": "https://huggingface.co/papers/2612.37326"
- },
- {
-  "title": "Nesterov Policy Optimization",
-  "why_for_us": "يعزز قدرات الاستدلال المنطقي للنماذج الكبيرة عبر تحسين التعلم التعزيزي، وهو مفيد في تدريب نماذج تفهم الاستنباط الفقهي.",
-  "action": "استكشاف دمج خوارزمية التحسين هذه في مرحلة الضبط الدقيق للنماذج.",
-  "url": "https://huggingface.co/papers/2612.41057"
- },
- {
-  "title": "CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging",
-  "why_for_us": "يتيح دمج نماذج متخصصة دون الحاجة لإعادة التدريب المكلف، مما يسهل دمج خبرات شرعية متنوعة.",
-  "action": "تجربة دمج النماذج المتخصصة في العلوم الشرعية لإنتاج نموذج شامل وفعال.",
-  "url": "https://huggingface.co/papers/2612.38977"
  }
 ]

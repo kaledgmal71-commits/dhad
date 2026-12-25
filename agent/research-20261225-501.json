@@ -1,0 +1,39 @@
+{
+ "item": "ل٣",
+ "status": "دمج محلِّلات نواة (الصرف، التشكيل) في تجهيز بيانات النموذج",
+ "queries": [
+  "Arabic morphological datasets",
+  "Arabic diacritics corpora",
+  "Arabic lexical inflection resources"
+ ],
+ "items": [
+  {
+   "title": "Yarub_library",
+   "why_for_us": "يوفر أدوات معالجة لغوية مفتوحة المصدر تدعم التحليل الصرفي، مما يسرع بناء نواة (ضاد).",
+   "first_step": "استنساخ المستودع وتجربة دوال التحليل الصرفي على عينة من النصوص العربية.",
+   "risk": "قد يتطلب تحديث المكتبة لتتوافق مع معايير الأداء الحديثة في نماذج اللغة.",
+   "url": "https://github.com/baderalabdan/Yarub_library"
+  },
+  {
+   "title": "root-extraction-validation-data",
+   "why_for_us": "يُستخدم كقاعدة بيانات مرجعية لتقييم دقة استخراج الجذور، وهو أساس جوهري في الصرف العربي.",
+   "first_step": "تحميل البيانات ومقارنة مخرجات محلل الصرف الخاص بنواة مع البيانات المرجعية.",
+   "risk": "حجم البيانات المتاح قد يكون محدودًا مقارنة باحتياجات التدريب الضخمة.",
+   "url": "https://github.com/arabic-digital-humanities/root-extraction-validation-data"
+  },
+  {
+   "title": "data-generation",
+   "why_for_us": "يساعد في توليد بيانات تدريب اصطناعية قائمة على القواعد الصرفية، مما يعزز قدرة النموذج على فهم الاشتقاقات.",
+   "first_step": "تحليل كود توليد البيانات ودمجه في خط معالجة البيانات الخاص بنواة.",
+   "risk": "احتمالية وجود أخطاء في التوليد الآلي تتطلب مراجعة بشرية دورية.",
+   "url": "https://github.com/sameer843/data-generation"
+  },
+  {
+   "title": "Arabic-Text-Dialogue-Summarization",
+   "why_for_us": "يقدم نموذجًا عمليًا لدمج أدوات الصرف (مثل CAMeL Tools) في خط معالجة متكامل.",
+   "first_step": "دراسة خط المعالجة (Pipeline) المطبق في المشروع لمحاكاة دمج المحللات في نواة.",
+   "risk": "الاعتماد على مكتبات خارجية قد يزيد من تعقيد التبعيات في النظام.",
+   "url": "https://github.com/Moham-Amer/Arabic-Text-Dialogue-Summarization"
+  }
+ ]
+}
