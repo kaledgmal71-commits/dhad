@@ -4,22 +4,22 @@
  "queries": [
   "fatwa referral guidelines",
   "modern vs jurisprudential rulings",
-  "fatwa issuance standards"
+  "absolute vs referred opinions"
  ],
  "items": [
   {
-   "title": "Role-aware clinical question answering using Large Language Models in Intensive Care",
-   "why_for_us": "يخدم مبدأ «الإحالة لا الإفتاء المطلق» عبر تخصيص الإجابة بناءً على هوية السائل (طالب علم، عامي، متخصص)، مما يضبط مستوى الخطاب الشرعي.",
-   "first_step": "بناء مصفوفة تصنيف لمستخدمي النظام (مستفتين) لربط كل فئة بمستوى الإجابة الفقهية المناسبة.",
-   "risk": "احتمالية حدوث خلل في تحديد هوية المستخدم أو سوء تقدير مستوى الإجابة الملائم.",
-   "url": "https://arxiv.org/abs/2612.41123v1"
+   "title": "Beyond target-score optimization: safety-gated recursive self-improvement of clinical AI agents",
+   "why_for_us": "يؤسس لمنهجية ضبط ذاتي تمنع تضارب الفتاوى أو فساد الأصول عند التعديل، وهو ما يخدم مبدأ سلامة الفتوى في مشروع ضاد.",
+   "first_step": "تحديد القواعد الأصولية الثابتة التي لا تقبل التعديل الذاتي كمرجعية حاكمة (Safety-gating).",
+   "risk": "خطر التعديل الذاتي قد يؤدي إلى انحراف في الاستنباط إذا لم تكن الأصول مضبوطة بدقة.",
+   "url": "https://arxiv.org/abs/2612.41292v1"
   },
   {
-   "title": "Beyond target-score optimization: safety-gated recursive self-improvement of clinical AI agents",
-   "why_for_us": "يوفر إطارًا لضبط «سلامة الفتوى» ومنع التعديلات الذاتية للنموذج التي قد تؤدي إلى تضارب في الأحكام الشرعية.",
-   "first_step": "تطبيق بوابات أمان (safety-gated) على مخرجات النموذج الشرعية لمنع التناقض بين الفتاوى المتولدة.",
-   "risk": "صعوبة وضع معايير رياضية دقيقة لتقييم صحة الفتوى بما يضمن عدم إفساد الأحكام السابقة.",
-   "url": "https://arxiv.org/abs/2612.41292v1"
+   "title": "Role-aware clinical question answering using Large Language Models in Intensive Care: Dataset Development and Experimental Evaluation",
+   "why_for_us": "يساعد في تطبيق مبدأ 'الإحالة لا الإفتاء المطلق' عبر تخصيص الإجابة بناءً على صفة المستفتي ومستواه العلمي.",
+   "first_step": "بناء مصفوفة أدوار (طالب علم، عامي، متخصص) لتوجيه نوع الإجابة الفقهية.",
+   "risk": "صعوبة تصنيف مستوى المستفتي بدقة عبر المحادثة النصية فقط.",
+   "url": "https://arxiv.org/abs/2612.41123v1"
   }
  ]
 }

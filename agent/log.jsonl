@@ -290,3 +290,7 @@
 {"task": "research", "ok": true, "item": "ش١٤", "n": 2, "cands": 8, "at": "2026-12-25T09:33:26.942557Z"}
 {"task": "corpus", "ok": true, "class": "فقه", "n": 20, "at": "2026-12-25T09:33:27.773230Z"}
 {"task": "inbox", "ok": true, "at": "2026-12-25T09:33:27.773541Z"}
+{"task": "digest", "ok": true, "n": 5, "at": "2026-12-25T10:36:06.077133Z"}
+{"task": "research", "ok": true, "item": "ش١٤", "n": 2, "cands": 8, "at": "2026-12-25T10:36:09.716191Z"}
+{"task": "corpus", "ok": true, "class": "فقه", "n": 20, "at": "2026-12-25T10:36:10.848542Z"}
+{"task": "inbox", "ok": true, "at": "2026-12-25T10:36:10.849022Z"}

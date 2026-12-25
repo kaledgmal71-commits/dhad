@@ -1,32 +1,32 @@
 [
  {
-  "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
-  "why_for_us": "يساعد في تحسين قدرات الاستدلال المنطقي للنموذج، وهو أمر جوهري في فهم النصوص الشرعية المعقدة.",
-  "action": "استكشاف تقنيات التقطير الذاتي لتعزيز الاستدلال الاستنباطي في النموذج.",
-  "url": "https://huggingface.co/papers/2612.40749"
- },
- {
-  "title": "SafeJev: Toward Scalable Monitoring through Question-Conditioned Activation Monitoring",
-  "why_for_us": "يوفر آلية لمراقبة سلوك النموذج، مما يقلل من احتمالية الهلوسة أو تقديم فتاوى غير دقيقة.",
-  "action": "دمج أدوات مراقبة التنشيط للتحقق من صحة الإجابات الشرعية.",
-  "url": "https://huggingface.co/papers/2612.37326"
- },
- {
   "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
-  "why_for_us": "يقلل من تكلفة الذاكرة (KV Cache)، مما يسمح بمعالجة نصوص شرعية أطول (كالمتون والموسوعات) بموارد حاسوبية أقل.",
-  "action": "دراسة تطبيق تقنية ضغط الذاكرة لتحسين كفاءة الاستدلال في النصوص الطويلة.",
+  "why_for_us": "يقلل من استهلاك الذاكرة في الاستدلال، مما يتيح تشغيل نماذج أكبر وأكثر دقة في بيئة محدودة الموارد.",
+  "action": "دراسة تطبيق هذه التقنية لخفض تكاليف الاستدلال لنماذجنا الشرعية.",
   "url": "https://huggingface.co/papers/2612.40502"
  },
  {
+  "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
+  "why_for_us": "يساعد في تأمين الوكلاء الذكاء الاصطناعي من الهجمات، وهو أمر حيوي عند بناء وكلاء لاسترجاع الفتاوى أو النصوص الشرعية.",
+  "action": "تبني بروتوكولات حماية تدفق المعلومات لمنع التلاعب بالمخرجات الشرعية.",
+  "url": "https://huggingface.co/papers/2612.37946"
+ },
+ {
+  "title": "SafeJev: Toward Scalable Monitoring through Question-Conditioned Activation Monitoring",
+  "why_for_us": "يوفر وسيلة لمراقبة سلوك النموذج والتحقق من التزامه بالضوابط الشرعية أثناء الاستدلال.",
+  "action": "تطوير نظام مراقبة يعتمد على تفعيل النموذج لضمان دقة الإجابات الفقهية.",
+  "url": "https://huggingface.co/papers/2612.37326"
+ },
+ {
   "title": "Nesterov Policy Optimization",
-  "why_for_us": "يعزز قدرات التفكير من خلال التعلم المعزز بمكافآت قابلة للتحقق، وهو مفيد لضبط دقة النموذج في المسائل الفقهية.",
-  "action": "اختبار خوارزميات التحسين في مرحلة الضبط الدقيق (Fine-tuning).",
+  "why_for_us": "يعزز قدرات الاستدلال المنطقي للنماذج الكبيرة عبر تحسين التعلم التعزيزي، وهو مفيد في تدريب نماذج تفهم الاستنباط الفقهي.",
+  "action": "استكشاف دمج خوارزمية التحسين هذه في مرحلة الضبط الدقيق للنماذج.",
   "url": "https://huggingface.co/papers/2612.41057"
  },
  {
   "title": "CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging",
-  "why_for_us": "يسمح بدمج النماذج المتخصصة دون الحاجة لإعادة التدريب المكلف، مما يسهل دمج معارف حديثية وفقهية متنوعة.",
-  "action": "استخدام تقنيات دمج النماذج لتعزيز تخصص النموذج في العلوم الشرعية.",
+  "why_for_us": "يتيح دمج نماذج متخصصة دون الحاجة لإعادة التدريب المكلف، مما يسهل دمج خبرات شرعية متنوعة.",
+  "action": "تجربة دمج النماذج المتخصصة في العلوم الشرعية لإنتاج نموذج شامل وفعال.",
   "url": "https://huggingface.co/papers/2612.38977"
  }
 ]
