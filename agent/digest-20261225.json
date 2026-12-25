@@ -1,32 +1,32 @@
 [
  {
+  "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
+  "why_for_us": "يساعد في تحسين قدرات الاستدلال المنطقي للنموذج، وهو أمر جوهري في فهم النصوص الشرعية المعقدة.",
+  "action": "استكشاف تقنيات التقطير الذاتي لتعزيز الاستدلال الاستنباطي في النموذج.",
+  "url": "https://huggingface.co/papers/2612.40749"
+ },
+ {
+  "title": "SafeJev: Toward Scalable Monitoring through Question-Conditioned Activation Monitoring",
+  "why_for_us": "يوفر آلية لمراقبة سلوك النموذج، مما يقلل من احتمالية الهلوسة أو تقديم فتاوى غير دقيقة.",
+  "action": "دمج أدوات مراقبة التنشيط للتحقق من صحة الإجابات الشرعية.",
+  "url": "https://huggingface.co/papers/2612.37326"
+ },
+ {
+  "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+  "why_for_us": "يقلل من تكلفة الذاكرة (KV Cache)، مما يسمح بمعالجة نصوص شرعية أطول (كالمتون والموسوعات) بموارد حاسوبية أقل.",
+  "action": "دراسة تطبيق تقنية ضغط الذاكرة لتحسين كفاءة الاستدلال في النصوص الطويلة.",
+  "url": "https://huggingface.co/papers/2612.40502"
+ },
+ {
   "title": "Nesterov Policy Optimization",
-  "why_for_us": "تحسين قدرات الاستدلال المنطقي في النماذج اللغوية عبر تعزيز التعلم التعزيزي، وهو أمر جوهري في ضبط النماذج الشرعية.",
-  "action": "دراسة تطبيق خوارزميات التحسين هذه لتقليل هلوسة النموذج في استنباط الأحكام.",
+  "why_for_us": "يعزز قدرات التفكير من خلال التعلم المعزز بمكافآت قابلة للتحقق، وهو مفيد لضبط دقة النموذج في المسائل الفقهية.",
+  "action": "اختبار خوارزميات التحسين في مرحلة الضبط الدقيق (Fine-tuning).",
   "url": "https://huggingface.co/papers/2612.41057"
  },
  {
-  "title": "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training",
-  "why_for_us": "يساعد في ضبط التوازن بين التوافق مع تفضيلات المستخدم والحفاظ على دقة المعلومات الشرعية المكتسبة.",
-  "action": "استخدام منهجية القياس لضمان عدم فقدان النموذج للمعلومات الحديثية أثناء عملية الضبط الدقيق.",
-  "url": "https://huggingface.co/papers/2612.38888"
- },
- {
   "title": "CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging",
-  "why_for_us": "يتيح دمج نماذج متخصصة دون الحاجة لإعادة التدريب، مما يوفر موارد حوسبية كبيرة لمشروع نواة.",
-  "action": "تجربة دمج نماذج لغوية عربية عامة مع نماذج متخصصة في النصوص الشرعية.",
+  "why_for_us": "يسمح بدمج النماذج المتخصصة دون الحاجة لإعادة التدريب المكلف، مما يسهل دمج معارف حديثية وفقهية متنوعة.",
+  "action": "استخدام تقنيات دمج النماذج لتعزيز تخصص النموذج في العلوم الشرعية.",
   "url": "https://huggingface.co/papers/2612.38977"
- },
- {
-  "title": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
-  "why_for_us": "تحسين كفاءة الوكلاء (Agents) في تبادل المهام، وهو أمر حيوي لبناء نظام وكلاء متخصص في البحث الفقهي.",
-  "action": "استغلال تقنيات صياغة الحالة باللغة الطبيعية لتحسين تنسيق العمل بين وكلاء البحث والتخريج.",
-  "url": "https://huggingface.co/papers/2612.40097"
- },
- {
-  "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
-  "why_for_us": "يوفر إطارًا للتحسين الذاتي المتكرر، مما يسرع من تطوير النموذج بموارد محدودة.",
-  "action": "استكشاف إمكانية أتمتة دورة التحسين الذاتي للنموذج في مهام التدقيق اللغوي والشرعي.",
-  "url": "https://huggingface.co/papers/2612.39353"
  }
 ]
