@@ -1,0 +1,46 @@
+{
+ "item": "ل٤",
+ "status": "علل الحديث: ثلاثيات (حديث، جواب الناقد، جنس العلة) بشجرة أجناس العلل",
+ "queries": [
+  "Islamic hadith criticism models",
+  "Hadith defect classification taxonomy",
+  "Scholarly rebuttal and cause types"
+ ],
+ "items": [
+  {
+   "title": "Rethinking Scene Graphs in the Foundation Model Era",
+   "why_for_us": "يوفر إطارًا لتوسيع رسومات المشهد لتشمل حالات عالمية متغيرة، ما يدعم بناء نماذج تمثيل معرفة متكاملة للبيانات المتعددة الوسائط.",
+   "first_step": "تحميل الورقة من arXiv وقراءة القسم المتعلق بتمثيل العلاقات الزمنية لتحديد الخوارزميات القابلة للتطبيق.",
+   "risk": "يتطلب معرفة متقدمة بنماذج الأساس (foundation models) وربما يحتاج موارد حوسبة GPU لتجربة النماذج المقترحة.",
+   "url": "https://arxiv.org/abs/2612.41457v1"
+  },
+  {
+   "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+   "why_for_us": "يساعد على دمج استنتاج الفضاء ثلاثي الأبعاد مع نماذج اللغة الكبيرة، ما يتيح تطوير نظام قادر على الفهم المكاني في الوقت الحقيقي.",
+   "first_step": "استعراض الجزء المتعلق بآلية استخراج العمق ووضعية الكاميرا ثم تجربة الكود المرفق (إن وجد) على مجموعة بيانات بسيطة.",
+   "risk": "قد تكون الأدوات التجريبية غير مستقرة أو غير متوافقة مع بيئات الحوسبة المتاحة.",
+   "url": "https://arxiv.org/abs/2612.41456v1"
+  },
+  {
+   "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
+   "why_for_us": "يوفر طريقة لتعديل محتوى عوالم تم توليدها دون الحاجة لإعادة تدريب النموذج، ما يسرّع عمليات التخصيص في التطبيقات التفاعلية.",
+   "first_step": "تحليل الخوارزمية المقترحة لتعديل القطع المولدة وتطبيقها على نموذج عالمي مفتوح المصدر (مثل Stable Diffusion).",
+   "risk": "قد تعتمد الطريقة على بنى داخلية غير موثقة في نماذج أخرى، ما يحد من قابلية النقل.",
+   "url": "https://arxiv.org/abs/2612.41455v1"
+  },
+  {
+   "title": "Quantum optics with native excitations of a quantum magnet",
+   "why_for_us": "يقدم أسلوبًا لتوليد إثارة كمومية نظيفة يمكن استخدامها كمنصة تجريبية لدراسة التفاعلات الكمومية، ما قد يفيد مشاريع البحث في الحوسبة الكمومية.",
+   "first_step": "قراءة القسم المتعلق بـ Zeeman-ramp protocol وتحديد المتطلبات التجريبية (مثل السلاسل المغناطيسية).",
+   "risk": "تطبيق التجربة يتطلب معدات مختبرية متقدمة غير متوفرة في معظم البيئات التعليمية.",
+   "url": "https://arxiv.org/abs/2612.41438v1"
+  },
+  {
+   "title": "Discovery of Possibly Resonant Quasi Periodic Oscillations Using the XMM-Newton Observatory Data of Dwarf Nova Z Cha in Quiescence",
+   "why_for_us": "توفر منهجية لاكتشاف تذبذبات كوانتية في بيانات الفضاء، ما يمكن توظيفه في تحليل بيانات رصدية أخرى دون تكلفة إضافية.",
+   "first_step": "تحميل مجموعة البيانات العامة من XMM-Newton وتطبيق خوارزمية تحليل الطيف المذكورة في الورقة.",
+   "risk": "تحليل البيانات يتطلب معرفة متقدمة في الفلك عالي الطاقة وبرمجيات تحليل الطيف (مثل XSPEC).",
+   "url": "https://arxiv.org/abs/2612.41431v1"
+  }
+ ]
+}
