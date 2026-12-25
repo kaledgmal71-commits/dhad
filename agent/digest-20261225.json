@@ -1,32 +1,32 @@
 [
  {
+  "title": "Nesterov Policy Optimization",
+  "why_for_us": "تحسين قدرات الاستدلال المنطقي في النماذج اللغوية عبر تعزيز التعلم التعزيزي، وهو أمر جوهري في ضبط النماذج الشرعية.",
+  "action": "دراسة تطبيق خوارزميات التحسين هذه لتقليل هلوسة النموذج في استنباط الأحكام.",
+  "url": "https://huggingface.co/papers/2612.41057"
+ },
+ {
   "title": "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training",
-  "why_for_us": "يساعدنا في قياس ومعالجة فقدان المعلومات الشرعية أثناء عمليات الضبط الدقيق (Fine-tuning) للنموذج.",
-  "action": "استخدام منهجية البحث لتقييم أداء نموذج نواة بعد كل مرحلة تدريب لضمان ثبات الحقائق الشرعية.",
+  "why_for_us": "يساعد في ضبط التوازن بين التوافق مع تفضيلات المستخدم والحفاظ على دقة المعلومات الشرعية المكتسبة.",
+  "action": "استخدام منهجية القياس لضمان عدم فقدان النموذج للمعلومات الحديثية أثناء عملية الضبط الدقيق.",
   "url": "https://huggingface.co/papers/2612.38888"
  },
  {
-  "title": "Asynchronous RL Done Right: Balance the Nodes Before Bounding Staleness",
-  "why_for_us": "يوفر تقنية لتقليل وقت خمول وحدات المعالجة الرسومية، مما يقلل تكلفة التدريب.",
-  "action": "دراسة البنية التحتية المقترحة لتسريع تدريب نموذج نواة بموارد حوسبة محدودة.",
-  "url": "https://huggingface.co/papers/2612.39594"
+  "title": "CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging",
+  "why_for_us": "يتيح دمج نماذج متخصصة دون الحاجة لإعادة التدريب، مما يوفر موارد حوسبية كبيرة لمشروع نواة.",
+  "action": "تجربة دمج نماذج لغوية عربية عامة مع نماذج متخصصة في النصوص الشرعية.",
+  "url": "https://huggingface.co/papers/2612.38977"
  },
  {
-  "title": "Memory as Program: Should Agents Run Their Experience Instead of Rereading It?",
-  "why_for_us": "يعزز قدرة الوكلاء الأذكياء على استرجاع المعارف الشرعية بكفاءة دون الحاجة لإعادة قراءة كامل السياق.",
-  "action": "تطوير آلية ذاكرة للوكيل الشرعي تعتمد على تنفيذ الخبرات بدلًا من استرجاع النصوص الخام.",
-  "url": "https://huggingface.co/papers/2612.38570"
+  "title": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
+  "why_for_us": "تحسين كفاءة الوكلاء (Agents) في تبادل المهام، وهو أمر حيوي لبناء نظام وكلاء متخصص في البحث الفقهي.",
+  "action": "استغلال تقنيات صياغة الحالة باللغة الطبيعية لتحسين تنسيق العمل بين وكلاء البحث والتخريج.",
+  "url": "https://huggingface.co/papers/2612.40097"
  },
  {
-  "title": "Polyphase Looped Language Models",
-  "why_for_us": "يقدم طريقة لتمثيل الحالة الكامنة للنموذج، مما قد يحسن فهم النصوص العربية المركبة.",
-  "action": "تجربة بنية النماذج الدورية لتحسين استدلال النموذج في النصوص الفقهية والحديثية.",
-  "url": "https://huggingface.co/papers/2612.39608"
- },
- {
-  "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
-  "why_for_us": "يعالج مشكلة النسيان الكارثي عند تدريب النماذج على مهام متسلسلة (مثل علوم الحديث ثم الفقه).",
-  "action": "تطبيق تقنية إسقاط الاتجاه السائد للحفاظ على المكتسبات المعرفية السابقة أثناء إضافة علوم شرعية جديدة.",
-  "url": "https://huggingface.co/papers/2612.32044"
+  "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+  "why_for_us": "يوفر إطارًا للتحسين الذاتي المتكرر، مما يسرع من تطوير النموذج بموارد محدودة.",
+  "action": "استكشاف إمكانية أتمتة دورة التحسين الذاتي للنموذج في مهام التدقيق اللغوي والشرعي.",
+  "url": "https://huggingface.co/papers/2612.39353"
  }
 ]

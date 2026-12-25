@@ -282,3 +282,7 @@
 {"task": "research", "ok": true, "item": "ش١١", "n": 3, "cands": 7, "at": "2026-12-25T01:21:53.077344Z"}
 {"task": "corpus", "ok": true, "class": "ضاد_وبرمجة", "n": 20, "at": "2026-12-25T01:21:54.351996Z"}
 {"task": "inbox", "ok": true, "at": "2026-12-25T01:21:54.352253Z"}
+{"task": "digest", "ok": true, "n": 5, "at": "2026-12-25T05:30:40.262888Z"}
+{"task": "research", "ok": false, "why": "nodata", "item": "ش١٢", "at": "2026-12-25T05:30:56.950922Z"}
+{"task": "corpus", "ok": true, "class": "عام", "n": 20, "at": "2026-12-25T05:30:59.561006Z"}
+{"task": "inbox", "ok": true, "at": "2026-12-25T05:30:59.561450Z"}

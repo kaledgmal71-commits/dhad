@@ -13,7 +13,7 @@
 - agent/digest-20261222.json
 
 ## أسئلة اختبار مقترحة
+- agent/corpus-20261225-عام.json
 - agent/corpus-20261225-ضاد_وبرمجة.json
 - agent/corpus-20261224-نحو_وإعراب.json
 - agent/corpus-20261224-قرآن.json
-- agent/corpus-20261224-صرف_وتشكيل.json
