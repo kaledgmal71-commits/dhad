@@ -1,32 +1,32 @@
 [
  {
-  "title": "Knowledge Distillation as Conditional Generation",
-  "why_for_us": "يساعد في نقل المعارف الشرعية من نماذج ضخمة إلى نماذج أصغر وأكفأ لمشروع نواة.",
-  "action": "استكشاف تقنيات تقطير المعرفة لتقليل تكلفة الاستدلال.",
-  "url": "https://huggingface.co/papers/2507.14503"
- },
- {
   "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
-  "why_for_us": "يعزز قدرات الاستدلال المنطقي في النماذج، وهو أمر حيوي لضبط فهم النصوص الشرعية.",
-  "action": "تجربة تقنيات التقطير الذاتي لتحسين جودة الاستدلال.",
+  "why_for_us": "يساعد في تحسين قدرات الاستدلال المنطقي للنماذج، وهو أمر جوهري لفهم النصوص الشرعية المعقدة.",
+  "action": "استكشاف تقنيات التقطير الذاتي لتعزيز دقة النموذج في الاستنباط الفقهي.",
   "url": "https://huggingface.co/papers/2612.40749"
  },
  {
   "title": "Language Models as Observers of Their Own Bias",
-  "why_for_us": "ضروري لتقييم هلوسة النموذج وتحيزاته في الفتاوى والنصوص الدينية.",
-  "action": "بناء أدوات فحص ذاتي للتحقق من دقة المعلومات الشرعية.",
+  "why_for_us": "يوفر منهجية لتقييم تحيزات النموذج، مما يضمن دقة وموضوعية أكبر عند معالجة النصوص الدينية.",
+  "action": "تطبيق آليات المراقبة الذاتية للحد من الهلوسة وضمان سلامة المخرجات.",
   "url": "https://huggingface.co/papers/2612.34280"
  },
  {
+  "title": "Knowledge Distillation as Conditional Generation",
+  "why_for_us": "يقدم طريقة فعالة لنقل المعرفة من نماذج ضخمة إلى نماذج أصغر، مما يقلل تكلفة التدريب.",
+  "action": "استخدام التقطير المشروط لبناء نموذج متخصص خفيف وعالي الأداء.",
+  "url": "https://huggingface.co/papers/2507.14503"
+ },
+ {
   "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
-  "why_for_us": "يحمي أنظمة الوكلاء الشرعيين من هجمات حقن الأوامر التي قد تفسد المخرجات.",
-  "action": "تطبيق ضوابط تدفق المعلومات في وكلاء مشروع نواة.",
+  "why_for_us": "ضروري لحماية أنظمة الوكلاء من التلاعب (Prompt Injection) وضمان موثوقية استرجاع المعلومات.",
+  "action": "تضمين ضوابط تدفق المعلومات في تصميم وكلاء البحث في قواعد بيانات الحديث.",
   "url": "https://huggingface.co/papers/2612.37946"
  },
  {
   "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
-  "why_for_us": "يقلل من استهلاك الذاكرة عند معالجة النصوص الشرعية الطويلة (مثل كتب الحديث).",
-  "action": "اختبار تقنية ضغط الذاكرة المؤقتة لزيادة كفاءة معالجة السياق الطويل.",
+  "why_for_us": "يساهم في تحسين كفاءة الذاكرة عند معالجة سياقات طويلة، وهو أمر حيوي عند التعامل مع كتب التراث.",
+  "action": "تجربة تقنيات تحسين الذاكرة لتسريع الاستدلال في النموذج.",
   "url": "https://huggingface.co/papers/2612.40502"
  }
 ]
