@@ -60,7 +60,7 @@ def attempt(task, ctx, feedback):
         if feedback: prompt += '\n\nالمحاولة السابقة رُفضت لأن الاختبار أخفق في:\n%s\nأصلح هذه البنود مع الإبقاء على ما نجح، وأعد الملف كاملًا.' % feedback
         txt, why = agent.ask(prompt, 'أنت مهندس واجهات ويب محترف؛ تكتب صفحات HTML/CSS/JS نظيفة وصحيحة وتلتزم بالمواصفة حرفيًا.', json_out=False, tokens=8000)
         if not txt: return False, 'لا ردّ من النموذج: %s' % why, [], set()
-        m = re.search(r'```(?:html)?\s*\n(.*?)```', txt, re.S) or re.search(r'```(?:html)?\s*\n(.*)$', txt, re.S)
+        m = re.search(r'```(?:html)?\s*\n(.*)```', txt, re.S) or re.search(r'```(?:html)?\s*\n(.*)$', txt, re.S)   # حتى آخر سياج: الصفحة نفسها قد تحوي ``` في شيفرتها
         body = (m.group(1) if m else txt).strip()
         if '<html' not in body.lower() and '<!doctype' not in body.lower(): return False, 'الردّ ليس صفحة HTML كاملة', [], set()
         os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w', encoding='utf-8').write(body + '\n')
