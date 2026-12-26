@@ -57,7 +57,8 @@ def attempt(task, ctx, feedback):
     if task.get('create'):
         f = task['create']
         prompt = ('المهمة: %s\nالمطلوب: %s\n\nاكتب الملف كاملًا (%s) ملفًّا واحدًا مستقلًّا بلا مكتبات خارجية ولا خطوط خارجية. أعده كله داخل كتلة ```html واحدة بلا شرح قبلها أو بعدها.' % (task['title'], task['how'], f))
-        if feedback: prompt += '\n\nالمحاولة السابقة رُفضت لأن الاختبار أخفق في:\n%s\nأصلح هذه البنود مع الإبقاء على ما نجح، وأعد الملف كاملًا.' % feedback
+        if feedback and os.path.exists(f): prompt += '\n\nهذه صفحتك من المحاولة السابقة (نجحت فيها بنود كثيرة؛ لا تُعد كتابتها من الصفر):\n```html\n%s\n```\nرُفضت لأن الاختبار أخفق في البنود التالية فقط:\n%s\nعدّل الصفحة أعلاه لإصلاح هذه البنود وحدها دون كسر ما نجح، وأعد الملف كاملًا.' % (open(f, encoding='utf-8').read(), feedback)
+        elif feedback: prompt += '\n\nالمحاولة السابقة رُفضت لأن الاختبار أخفق في:\n%s' % feedback
         txt, why = agent.ask(prompt, 'أنت مهندس واجهات ويب محترف؛ تكتب صفحات HTML/CSS/JS نظيفة وصحيحة وتلتزم بالمواصفة حرفيًا.', json_out=False, tokens=8000)
         if not txt: return False, 'لا ردّ من النموذج: %s' % why, [], set()
         m = re.search(r'```(?:html)?\s*\n(.*)```', txt, re.S) or re.search(r'```(?:html)?\s*\n(.*)$', txt, re.S)   # حتى آخر سياج: الصفحة نفسها قد تحوي ``` في شيفرتها
