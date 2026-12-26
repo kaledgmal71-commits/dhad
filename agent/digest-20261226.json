@@ -1,0 +1,32 @@
+[
+ {
+  "title": "Knowledge Distillation as Conditional Generation",
+  "why_for_us": "يساعدنا في تطوير طرق فعالة لتقطير المعرفة الشرعية من نماذج ضخمة إلى نماذج أصغر وأرخص في التشغيل.",
+  "action": "دراسة تقنيات التقطير المشروطة لتحسين كفاءة النماذج المتخصصة.",
+  "url": "https://huggingface.co/papers/2507.14503"
+ },
+ {
+  "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
+  "why_for_us": "تقنية واعدة لتحسين قدرات الاستدلال المنطقي في النصوص الشرعية دون الحاجة لبيانات تعليمية ضخمة إضافية.",
+  "action": "تجربة تقنيات التقطير الذاتي لتعزيز دقة الاستنباط في نموذج ضاد.",
+  "url": "https://huggingface.co/papers/2612.40749"
+ },
+ {
+  "title": "Language Models as Observers of Their Own Bias",
+  "why_for_us": "ضروري لتقييم وتحجيم الهلوسة أو الانحياز في النصوص الشرعية والحديثية التي يولدها النموذج.",
+  "action": "تطبيق آليات المراقبة الذاتية لاكتشاف التحيزات في مخرجات النموذج.",
+  "url": "https://huggingface.co/papers/2612.34280"
+ },
+ {
+  "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+  "why_for_us": "يقلل من استهلاك الذاكرة أثناء الاستدلال، مما يسهل تشغيل النماذج في بيئات ذات موارد محدودة.",
+  "action": "اختبار تقنية ضغط الذاكرة لتحسين سرعة الاستجابة في الاستعلامات الشرعية الطويلة.",
+  "url": "https://huggingface.co/papers/2612.40502"
+ },
+ {
+  "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
+  "why_for_us": "يوفر إطارًا أمنيًا لحماية الأنظمة متعددة الوكلاء (مثل وكلاء البحث والتحقيق) من هجمات حقن الأوامر.",
+  "action": "استخدام ضوابط تدفق المعلومات لتأمين وكلاء مشروع نواة ضد التلاعب.",
+  "url": "https://huggingface.co/papers/2612.37946"
+ }
+]

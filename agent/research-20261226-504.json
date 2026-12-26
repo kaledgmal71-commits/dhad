@@ -1,0 +1,39 @@
+{
+ "item": "ل٦",
+ "status": "تبنّي مكوّنات المعمارية (GQA، نافذة محلية، MTP، softcap) بعد قياس كل منها",
+ "queries": [
+  "GQA architectural components",
+  "local window MTP softcap",
+  "measurements for GQA models"
+ ],
+ "items": [
+  {
+   "title": "Grouped-Query Attention (GQA)",
+   "why_for_us": "يقلل استهلاك الذاكرة ويزيد سرعة الاستنتاج، مما يجعله مثاليًا لتشغيل النموذج على موارد محدودة.",
+   "first_step": "تعديل طبقة الانتباه (Attention Layer) لتقسيم رؤوس المفاتيح والقيم (KV heads) إلى مجموعات أصغر.",
+   "risk": "قد يؤدي تقليل رؤوس الـ KV بشكل مفرط إلى انخفاض طفيف في دقة النموذج في المهام المعقدة.",
+   "url": "https://github.com/VrajPatel105/modern-llm-from-scratch"
+  },
+  {
+   "title": "Local Window Attention",
+   "why_for_us": "يسمح بمعالجة سياقات طويلة بتكلفة حسابية خطية بدلًا من تربيعية، وهو ضروري لمعالجة النصوص الطويلة.",
+   "first_step": "تطبيق قناع (Mask) على مصفوفة الانتباه بحيث لا يلتفت كل توكن إلا للتوكنات المجاورة في نافذة محددة.",
+   "risk": "فقدان القدرة على الربط البعيد بين أجزاء النص إذا لم يتم دمجه مع طبقات انتباه عالمية (Global Attention).",
+   "url": "https://github.com/HamzaElshafie/gpt-oss-20B"
+  },
+  {
+   "title": "Multi-Token Prediction (MTP)",
+   "why_for_us": "يحسن كفاءة التدريب من خلال التنبؤ بعدة توكنات في خطوة واحدة، مما يسرع عملية التعلم.",
+   "first_step": "تعديل رأس التنبؤ (Prediction Head) لإخراج متجهات لعدة توكنات متتالية بدلاً من توكن واحد.",
+   "risk": "زيادة تعقيد دالة الخسارة (Loss Function) والحاجة إلى ضبط موازنة الأوزان بين التنبؤات.",
+   "url": "https://github.com/Saurabh-66/LLM-pretraining-Open-AI-Parameter-Golf-Challenge"
+  },
+  {
+   "title": "Softcap (Logit Soft-capping)",
+   "why_for_us": "يمنع تضخم قيم الـ Logits، مما يساهم في استقرار التدريب وتجنب انفجار التدرجات (Gradient Explosion).",
+   "first_step": "إضافة دالة tanh مطبقة على الـ Logits قبل حساب الـ Softmax لتقييد القيم ضمن نطاق معين.",
+   "risk": "قد يؤدي إلى تقليل التباين في مخرجات النموذج إذا تم اختيار عامل التقييد بشكل غير دقيق.",
+   "url": "https://github.com/VrajPatel105/modern-llm-from-scratch"
+  }
+ ]
+}
