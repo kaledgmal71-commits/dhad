@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>نواة | محادثة</title>
+    <style>
+        :root{--bg:#faf9f5;--text:#2c2a27;--accent:#c0593a;--user-bg:#e8e6e1;--border:#dcdad5;--code-bg:#eee;}
+        @media (prefers-color-scheme:dark){:root{--bg:#1a1a1a;--text:#e0e0e0;--accent:#e67e60;--user-bg:#333;--border:#444;--code-bg:#2a2a2a;}}
+        html,body{margin:0;height:100dvh;font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);display:flex;overflow:hidden;}
+        
+        #hist{width:240px;border-left:1px solid var(--border);padding:10px;overflow-y:auto;flex-shrink:0;background:var(--bg);z-index:10;}
+        @media (max-width:600px){
+            #hist{position:absolute;top:0;right:-240px;height:100%;transition:0.3s;box-shadow:0 0 10px rgba(0,0,0,0.1);}
+            #hist.open{right:0;}
+        }
+        #menu{display:none;padding:10px;cursor:pointer;font-size:20px;}
+        @media (max-width:600px){#menu{display:block;}}
+        
+        main{flex:1;display:flex;flex-direction:column;min-width:0;align-items:center;}
+        #chat{flex:1;width:100%;max-width:800px;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:26px;}
+        .msg{max-width:90%;padding:10px 15px;border-radius:12px;line-height:1.6;}
+        .u{align-self:flex-end;background:var(--user-bg);}
+        .a{align-self:flex-start;width:100%;}
+        
+        .tx p{margin:0 0 26px 0;}
+        .tx ul, .tx ol{margin:0 0 26px 0;padding-right:20px;}
+        .tx pre{background:var(--code-bg);padding:12px;border-radius:6px;overflow-x:auto;direction:ltr;margin:0 0 26px 0;}
+        code{background:var(--code-bg);padding:2px 4px;border-radius:3px;font-family:monospace;}
+        
+        #input-area{width:100%;max-width:900px;padding:15px;display:flex;gap:10px;border-top:1px solid var(--border);box-sizing:border-box;}
+        textarea{flex:1;border:1px solid var(--border);border-radius:20px;padding:10px 15px;background:transparent;color:var(--text);outline:none;resize:none;min-height:40px;}
+        button{border:none;background:var(--accent);color:#fff;border-radius:50%;width:40px;height:40px;cursor:pointer;}
+        
+        .copy,.retry{display:inline-block;cursor:pointer;color:var(--accent);font-weight:bold;margin-top:5px;font-size:0.9em;text-decoration:underline;}
+    </style>
+</head>
+<body>
+    <div id="menu">☰</div>
+    <div id="hist"><button id="new" style="width:100%;border-radius:5px;padding:8px;">جديدة +</button></div>
+    <main>
+        <div id="chat"><div class="empty-msg">نواة</div></div>
+        <div id="input-area">
+            <textarea id="in" rows="1" placeholder="اكتب رسالتك..."></textarea>
+            <button id="send" disabled>➤</button>
+        </div>
+    </main>
+
+    <script>
+        const chatEl = document.getElementById('chat'), inputEl = document.getElementById('in'), sendBtn = document.getElementById('send');
+        let conversation = [];
+
+        function markdown(txt) {
+            let html = '', lines = txt.split('\n'), inCode = false, codeBuf = [];
+            for (let i = 0; i < lines.length; i++) {
+                let line = lines[i];
+                if (line.startsWith('```')) { 
+                    if (inCode) { html += `<pre>${codeBuf.join('\n')}</pre>`; inCode = false; codeBuf = []; } 
+                    else inCode = true; continue; 
+                }
+                if (inCode) { codeBuf.push(line.replace(/&/g, '&amp;').replace(/</g, '&lt;')); continue; }
+                if (!line.trim()) continue;
+                let hMatch = line.match(/^(#{1,6})\s+(.*)/);
+                if (hMatch) { html += `<h${hMatch[1].length + 1}>${hMatch[2]}</h${hMatch[1].length + 1}>`; continue; }
+                if (/^[-*]\s+/.test(line)) html += `<ul><li>${inline(line.replace(/^[-*]\s+/, ''))}</li></ul>`;
+                else if (/^\d+[.)]\s+/.test(line)) html += `<ol><li>${inline(line.replace(/^\d+[.)]\s+/, ''))}</li></ol>`;
+                else html += `<p>${inline(line.replace(/  $/gm, '<br>'))}</p>`;
+            }
+            return html;
+        }
+        function inline(s) { return s.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'); }
+
+        async function askAssistant(retry = 0) {
+            const {div, tx} = appendMessage('assistant', '', true);
+            try {
+                const resp = await fetch('/api/chat', { method: 'POST', body: JSON.stringify({ messages: [{role:'system',content:'أنت نواة، مساعد ذكي.'}, ...conversation] }) });
+                if (!resp.ok) throw new Error();
+                const reader = resp.body.getReader(); let full = '';
+                while (true) {
+                    const {done, value} = await reader.read();
+                    if (done) break;
+                    full += new TextDecoder().decode(value);
+                    tx.innerHTML = markdown(full);
+                }
+                conversation.push({role: 'assistant', content: full});
+                localStorage.setItem('chat', JSON.stringify(conversation));
+                const copy = document.createElement('span'); copy.className = 'copy'; copy.textContent = 'نسخ';
+                copy.onclick = () => navigator.clipboard.writeText(full);
+                div.appendChild(copy);
+            } catch (e) {
+                if (retry < 3) setTimeout(() => askAssistant(retry + 1), 500);
+                else { tx.innerHTML = '<p>تعذّر إكمال الرد</p>'; const btn = document.createElement('span'); btn.className = 'retry'; btn.textContent = 'حاول مجددًا'; btn.onclick = () => { div.remove(); askAssistant(); }; div.appendChild(btn); }
+            }
+        }
+
+        function appendMessage(role, text, isMd = false) {
+            document.querySelector('.empty-msg')?.remove();
+            const div = document.createElement('div'); div.className = 'msg ' + (role === 'user' ? 'u' : 'a');
+            const tx = document.createElement('div'); tx.className = 'tx';
+            tx.innerHTML = isMd ? markdown(text) : `<p>${text}</p>`;
+            div.appendChild(tx); chatEl.appendChild(div); chatEl.scrollTop = chatEl.scrollHeight;
+            return {div, tx};
+        }
+
+        sendBtn.onclick = () => {
+            const txt = inputEl.value.trim();
+            appendMessage('user', txt); conversation.push({role: 'user', content: txt});
+            inputEl.value = ''; sendBtn.disabled = true; askAssistant();
+        };
+
+        document.getElementById('menu').onclick = () => document.getElementById('hist').classList.toggle('open');
+        inputEl.oninput = () => sendBtn.disabled = !inputEl.value.trim();
+        document.getElementById('new').onclick = () => { conversation = []; chatEl.innerHTML = '<div class="empty-msg">نواة</div>'; localStorage.removeItem('chat'); };
+        try { conversation = JSON.parse(localStorage.getItem('chat') || '[]'); conversation.forEach(m => appendMessage(m.role, m.content, m.role === 'assistant')); } catch(e) {}
+    </script>
+</body>
+</html>
