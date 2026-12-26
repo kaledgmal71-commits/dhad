@@ -1,0 +1,46 @@
+{
+ "item": "ل٨",
+ "status": "توليد النموذج بأوزانه في المتصفح عبر nawa_lm.js مع المدقّق",
+ "queries": [
+  "Arabic legal language model",
+  "Nawa LM weights generation",
+  "browser-based model verification"
+ ],
+ "items": [
+  {
+   "title": "JustJoyful/ffwd-web",
+   "why_for_us": "يُقدم نموذجًا عمليًا لتشغيل نماذج لغوية صغيرة (0.6B) محليًا في المتصفح، وهو ما يطابق متطلبات تشغيل نواة (ضاد) محليًا.",
+   "first_step": "تحليل آلية تحويل الأوامر اللغوية إلى عمليات برمجية (FFmpeg) الموضحة في المستودع لمحاكاتها مع أدوات معالجة النصوص الشرعية.",
+   "risk": "محدودية قدرة النماذج الصغيرة (0.6B) على فهم التعقيدات الفقهية العميقة مقارنة بالنماذج الضخمة.",
+   "url": "https://github.com/JustJoyful/ffwd-web"
+  },
+  {
+   "title": "SBanditaDas/Face-Object-Gaze-Proctoring-Model",
+   "why_for_us": "يوضح كيفية استخدام TensorFlow.js لتنفيذ استدلال محلي بالكامل، مما يضمن خصوصية البيانات الحساسة.",
+   "first_step": "دراسة كيفية تحويل النماذج المدربة (TensorFlow/Keras) إلى تنسيق .js المتوافق مع المتصفح.",
+   "risk": "استهلاك عالٍ لموارد ذاكرة المتصفح (RAM) مما قد يؤدي إلى بطء في الأجهزة الضعيفة.",
+   "url": "https://github.com/SBanditaDas/Face-Object-Gaze-Proctoring-Model"
+  },
+  {
+   "title": "piterodml/Jsprove",
+   "why_for_us": "يوفر أدوات للتحقق (zkML) يمكن الاستفادة منها في ضمان صحة الاستنباطات الشرعية وتوثيقها.",
+   "first_step": "استكشاف إمكانية استخدام أدوات إثبات المعرفة الصفرية (Zero-knowledge) للتحقق من مخرجات النموذج.",
+   "risk": "تعقيد تقني عالٍ في الربط بين منطق الاستدلال الفقهي وبين متطلبات الحوسبة الموثوقة (zkML).",
+   "url": "https://github.com/piterodml/Jsprove"
+  },
+  {
+   "title": "marwaai/EgyLaw-GPT2-lora",
+   "why_for_us": "يعد مرجعًا ممتازًا لبيانات تدريب متخصصة في النصوص القانونية العربية التي تشترك مع النصوص الشرعية في الصياغة.",
+   "first_step": "تحليل هيكلية البيانات المستخدمة في ضبط النموذج (Fine-tuning) لتطوير مجموعة بيانات مشابهة للمتن الشرعي.",
+   "risk": "اعتماده على معمارية GPT-2 القديمة نسبيًا، مما يتطلب تحديثها لتناسب المعايير الحديثة.",
+   "url": "https://github.com/marwaai/EgyLaw-GPT2-lora"
+  },
+  {
+   "title": "abdokabouya/CSNER-AR",
+   "why_for_us": "يساعد في استخراج الكيانات (Named Entity Recognition) من النصوص القانونية، وهو أمر حيوي لتصنيف المصطلحات الشرعية.",
+   "first_step": "تطبيق إطار العمل على نصوص شرعية تجريبية لتقييم دقة استخراج الكيانات الفقهية.",
+   "risk": "الحاجة إلى ضبط دقيق (Fine-tuning) إضافي ليتوافق مع سياق المصطلحات الفقهية المغايرة للسياق القانوني الوضعي.",
+   "url": "https://github.com/abdokabouya/CSNER-AR"
+  }
+ ]
+}
