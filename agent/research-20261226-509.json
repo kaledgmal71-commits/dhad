@@ -1,0 +1,32 @@
+{
+ "item": "ك٤ حزم SDK وCLI",
+ "status": "⬜",
+ "queries": [
+  "Arabic SDK documentation",
+  "CLI usage examples",
+  "Legal language datasets"
+ ],
+ "items": [
+  {
+   "title": "IslamHouse-API/arabic-urdu-persian-dari-pashto-islam-quran-hadith-data-json-api",
+   "why_for_us": "يوفر قاعدة بيانات ضخمة ومجانية للمصادر الإسلامية بتنسيق JSON، مما يسهل بناء أدوات رقمية شرعية موثوقة.",
+   "first_step": "تحميل البيانات من المستودع والتحقق من توافق هيكلية JSON مع متطلبات التطبيق.",
+   "risk": "قد تحتاج البيانات إلى تدقيق لغوي أو مراجعة فنية لضمان دقة التشكيل والنصوص.",
+   "url": "https://github.com/IslamHouse-API/arabic-urdu-persian-dari-pashto-islam-quran-hadith-data-json-api"
+  },
+  {
+   "title": "benjait/mcp-typescript-sdk-arabic",
+   "why_for_us": "يوفر توثيقاً عربياً لـ MCP SDK، مما يدعم المطورين العرب في بناء واجهات ربط برمجية للذكاء الاصطناعي.",
+   "first_step": "قراءة التوثيق المتاح لفهم كيفية دمج MCP في بيئة العمل الحالية.",
+   "risk": "احتمالية تأخر التوثيق عن تحديثات النسخة الأصلية من SDK.",
+   "url": "https://github.com/benjait/mcp-typescript-sdk-arabic"
+  },
+  {
+   "title": "dsfsi/dsfsi-datasets",
+   "why_for_us": "يحتوي على مجموعات بيانات للغات متنوعة وتطبيقات NLP، مما يساعد في تطوير نماذج لغوية تدعم لغات إضافية بجانب العربية.",
+   "first_step": "استكشاف البيانات المتاحة وتقييم مدى ملاءمتها لمهام معالجة اللغات الطبيعية في المشروع.",
+   "risk": "تنوع اللغات قد يتطلب مجهوداً إضافياً في معالجة وتنسيق البيانات قبل استخدامها.",
+   "url": "https://github.com/dsfsi/dsfsi-datasets"
+  }
+ ]
+}
