@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>نواة - محادثة</title>
+    <style>
+        :root { --bg: #faf9f5; --text: #2d2a26; --accent: #c0593a; --user-bg: #e8e6e1; }
+        @media (prefers-color-scheme: dark) { 
+            :root { --bg: #1a1a1a; --text: #e0e0e0; --user-bg: #333; } 
+        }
+        body { font-family: system-ui; background: var(--bg); color: var(--text); margin: 0; display: flex; height: 100dvh; overflow: hidden; }
+        #hist { width: 200px; border-left: 1px solid #ccc; padding: 10px; overflow-y: auto; }
+        main { flex: 1; display: flex; flex-direction: column; position: relative; }
+        #chat { flex: 1; overflow-y: auto; padding: 20px; }
+        .msg { margin-bottom: 20px; padding: 10px; border-radius: 8px; max-width: 90%; }
+        .msg.u { background: var(--user-bg); align-self: flex-start; }
+        .msg.a { align-self: flex-start; width: 100%; }
+        .tx { white-space: pre-wrap; overflow-wrap: break-word; }
+        pre { background: #0002; padding: 10px; overflow-x: auto; direction: ltr; }
+        code { background: #0001; padding: 2px 4px; border-radius: 4px; }
+        #input-area { padding: 20px; display: flex; gap: 10px; }
+        textarea { flex: 1; border-radius: 20px; padding: 10px; border: 1px solid #ccc; resize: none; }
+        button { border-radius: 50%; width: 40px; height: 40px; border: none; background: var(--accent); color: white; cursor: pointer; }
+        button:disabled { background: #ccc; }
+        .copy, .retry { display: block; margin-top: 10px; font-size: 0.8em; cursor: pointer; color: var(--accent); background: none; border: 1px solid; width: auto; padding: 2px 8px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div id="hist"><button id="new">+</button></div>
+    <main>
+        <div id="chat"></div>
+        <div id="input-area">
+            <textarea id="in" rows="1"></textarea>
+            <button id="send" disabled>➤</button>
+        </div>
+    </main>
+
+    <script>
+        const chat = document.getElementById('chat'), input = document.getElementById('in'), send = document.getElementById('send'), hist = document.getElementById('hist');
+        let history = JSON.parse(localStorage.getItem('chat_data') || '[]');
+
+        const render = () => {
+            chat.innerHTML = '';
+            history.forEach((m, i) => {
+                const div = document.createElement('div');
+                div.className = `msg ${m.role === 'user' ? 'u' : 'a'}`;
+                div.innerHTML = `<div class="tx">${m.role === 'user' ? escapeHTML(m.content) : parseMD(m.content)}</div>`;
+                if (m.role === 'assistant' && m.content) {
+                    const btn = document.createElement('button'); btn.className = 'copy'; btn.innerText = 'نسخ';
+                    btn.onclick = () => navigator.clipboard.writeText(m.content);
+                    div.appendChild(btn);
+                }
+                chat.appendChild(div);
+            });
+            chat.scrollTop = chat.scrollHeight;
+        };
+
+        const escapeHTML = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+        
+        const parseMD = s => {
+            let html = escapeHTML(s);
+            html = html.replace(/
