@@ -1,412 +1,316 @@
 <!DOCTYPE html>
-<html dir="rtl" lang="ar">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <title>محادثة رقيقة</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <meta name="robots" content="noindex">
+    <title>نواة | محادثة</title>
     <style>
-        :root {
-            --bg: #faf9f5;
-            --txt: #222;
-            --accent: #c0593a;
-            --user-bg: #e0e0e0;
-            --radius: 0.8rem;
+        :root{
+            --bg:#faf9f5;
+            --text:#2c2a27;
+            --accent:#c0593a;
+            --user-bg:#e8e6e1;
+            --border:#dcdad5;
         }
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #1e1e1e;
-                --txt: #ddd;
-                --user-bg: #333;
+        @media (prefers-color-scheme:dark){
+            :root{
+                --bg:#1a1a1a;
+                --text:#e0e0e0;
+                --accent:#e67e60;
+                --user-bg:#333;
+                --border:#444;
             }
         }
-        *{box-sizing:border-box;margin:0;padding:0;}
-        html,body{height:100%;font-family:system-ui,sans-serif;background:var(--bg);color:var(--txt);}
+        html,body{
+            margin:0;
+            height:100%;
+            overflow-x:hidden;               /* منع أي تمرير أفقي */
+            font-family:system-ui,sans-serif;
+            background:var(--bg);
+            color:var(--text);
+        }
         body{
             display:flex;
-            flex-direction:column;
-            overflow-x:hidden;               /* منع التمرير الأفقي */
+            flex-direction:row;
         }
-        #main{
+        /* الشريط الجانبي */
+        #hist{
+            width:240px;
+            min-width:240px;
+            max-width:240px;
+            border-left:1px solid var(--border);
+            padding:10px;
+            overflow-y:auto;
+            box-sizing:border-box;
+            background:var(--bg);
+        }
+        /* إخفاء الشريط على الشاشات الضيقة */
+        @media (max-width:600px){
+            #hist{
+                display:none;
+            }
+        }
+        main{
             flex:1;
             display:flex;
-            min-height:0;                    /* لتقليل ارتفاع الحاوية الداخلية */
-        }
-        #hist{
-            width:14rem;
-            max-width:30%;
-            min-width:6rem;
-            background:#f0f0f0;
-            overflow-y:auto;
-            padding:0.5rem;
-            border-left:1px solid #ccc;
-        }
-        #hist button{
-            display:block;
-            width:100%;
-            text-align:right;
-            margin:0.3rem 0;
-            padding:0.4rem;
-            background:#fff;
-            border:1px solid #ccc;
-            border-radius:var(--radius);
-            cursor:pointer;
+            flex-direction:column;
+            height:100dvh;
         }
         #chat{
             flex:1;
+            overflow-y:auto;
+            padding:20px;
             display:flex;
             flex-direction:column;
-            overflow-y:auto;
-            padding:1rem;
-            gap:0.8rem;
-        }
-        .msg{
-            max-width:100%;
-            word-break:break-word;          /* منع التمرير الأفقي للنص */
-            overflow-wrap:break-word;
-        }
-        .msg.u .tx{
-            background:var(--user-bg);
-            padding:0.6rem 0.9rem;
-            border-radius:var(--radius);
-            display:inline-block;
-        }
-        .msg.a .tx{
-            line-height:1.5;
-        }
-        .msg a{
-            color:var(--accent);
-            text-decoration:none;
-        }
-        .msg strong{
-            font-weight:bold;
-        }
-        .msg code{
-            background:#f5f5f5;
-            padding:0.1rem 0.3rem;
-            border-radius:0.3rem;
-            font-family:monospace;
-        }
-        .msg pre{
-            background:#f5f5f5;
-            padding:0.6rem;
-            border-radius:var(--radius);
-            overflow-x:auto;                /* تمرير أفقي داخل الكود فقط */
-            direction:ltr;
-            max-width:100%;
-        }
-        .copy{
-            margin-top:0.4rem;
-            background:none;
-            border:none;
-            color:var(--accent);
-            cursor:pointer;
-            font-size:0.9rem;
-        }
-        #footer{
-            display:flex;
-            gap:0.5rem;
-            padding:0.5rem;
-            background:#fff;
-            border-top:1px solid #ccc;
-            position:sticky;
-            bottom:0;
-            left:0;
-            width:100%;
+            gap:15px;
             box-sizing:border-box;
         }
-        #in{
-            flex:1;
-            resize:none;
-            padding:0.6rem;
-            border:1px solid #ccc;
-            border-radius:var(--radius);
-            font-size:1rem;
-            line-height:1.4;
-            min-height:2.5rem;
-            max-height:30vh;
+        .msg{
+            max-width:90%;
+            padding:10px 15px;
+            border-radius:12px;
+            line-height:1.6;
+            overflow-wrap:break-word;
+            word-break:break-word;
         }
-        #send,#new{
+        .u{
+            align-self:flex-end;
+            background:var(--user-bg);
+        }
+        .a{
+            align-self:flex-start;
+            width:100%;
+        }
+        .tx p{
+            margin:0 0 1em;
+        }
+        .tx ul{
+            margin:0 0 1em;
+            padding-right:1.2em;
+        }
+        pre{
+            background:#000;
+            color:#fff;
+            padding:10px;
+            border-radius:5px;
+            overflow-x:auto;               /* تمرير أفقي داخل الكود فقط */
+            direction:ltr;
+            white-space:pre-wrap;          /* السماح بلف السطر داخل pre */
+            max-width:100%;                 /* لا يخرج عن حدود الحاوية */
+            box-sizing:border-box;
+        }
+        code{
+            background:var(--user-bg);
+            padding:2px 4px;
+            border-radius:3px;
+        }
+        #input-area{
+            padding:15px;
+            display:flex;
+            gap:10px;
+            border-top:1px solid var(--border);
+            box-sizing:border-box;
+        }
+        textarea{
+            flex:1;
+            border:1px solid var(--border);
+            border-radius:20px;
+            padding:10px 15px;
+            resize:none;
+            background:transparent;
+            color:var(--text);
+            outline:none;
+            font-family:inherit;
+            line-height:1.4;
+        }
+        button{
+            border:none;
             background:var(--accent);
             color:#fff;
-            border:none;
             border-radius:50%;
-            width:2.8rem;
-            height:2.8rem;
+            width:40px;
+            height:40px;
             cursor:pointer;
-            font-size:1.2rem;
         }
-        #send:disabled{
-            opacity:0.4;
-            cursor:not-allowed;
+        button:disabled{
+            opacity:0.5;
         }
-        @media (max-width:600px){
-            #hist{
-                position:absolute;
-                top:0;
-                left:-100%;
-                height:100%;
-                z-index:10;
-                transition:left 0.3s;
-                background:#fff;
-            }
-            #hist.show{
-                left:0;
-            }
-            #toggleHist{
-                position:absolute;
-                top:0.5rem;
-                left:0.5rem;
-                background:var(--accent);
-                color:#fff;
-                border:none;
-                border-radius:0.4rem;
-                padding:0.3rem 0.6rem;
-                cursor:pointer;
-                z-index:11;
-            }
+        .copy,.retry{
+            font-size:12px;
+            cursor:pointer;
+            color:var(--accent);
+            margin-top:5px;
+            display:block;
         }
     </style>
 </head>
 <body>
-    <button id="toggleHist" aria-label="قائمة المحادثات">☰</button>
-    <div id="main">
-        <div id="hist"></div>
+    <div id="hist">
+        <button id="new" style="width:100%;border-radius:5px;margin-bottom:10px;">جديدة +</button>
+    </div>
+    <main>
         <div id="chat"></div>
-    </div>
-    <div id="footer">
-        <textarea id="in" placeholder="اكتب رسالتك..."></textarea>
-        <button id="send" disabled>➤</button>
-        <button id="new" title="محادثة جديدة">✕</button>
-    </div>
+        <div id="input-area">
+            <textarea id="in" rows="1" placeholder="اكتب رسالتك..."></textarea>
+            <button id="send" disabled>➤</button>
+        </div>
+    </main>
 
     <script>
-        // مفاتيح التخزين
-        const STORAGE_KEY = 'thin-chat-history';
-
-        // عناصر
         const chatEl = document.getElementById('chat');
-        const histEl = document.getElementById('hist');
-        const inEl   = document.getElementById('in');
-        const sendBtn= document.getElementById('send');
-        const newBtn = document.getElementById('new');
-        const toggleHistBtn = document.getElementById('toggleHist');
+        const inputEl = document.getElementById('in');
+        const sendBtn = document.getElementById('send');
+        const newBtn  = document.getElementById('new');
+        const histEl  = document.getElementById('hist');
 
-        // حالة التطبيق
-        let currentId = null;          // معرف المحادثة الحالية
-        let histories = {};            // {id:{title:string, msgs:Array}}
-        let retryInfo = null;          // معلومات لإعادة الطلب عند الفشل
+        let conversation = [];
 
-        // ---------- تخزين واسترجاع ----------
-        function loadHistories(){
-            try{
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if(raw) histories = JSON.parse(raw);
-            }catch(e){ histories = {}; }
+        /* ---------- مساعدة ---------- */
+        function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+        function markdown(txt){
+            let html = escHtml(txt);
+            // الكتل ```...```
+            html = html.replace(/```([\s\S]*?)```/g,'<pre>$1</pre>');
+            // الكود `...`
+            html = html.replace(/`([^`]+?)`/g,'<code>$1</code>');
+            // **غامق**
+            html = html.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+            // القوائم
+            html = html.replace(/^-\s+(.*)$/gm,'<ul><li>$1</li></ul>');
+            // الفقرات
+            html = html.replace(/\n{2,}/g,'</p><p>');
+            return '<p>'+html+'</p>';
         }
-        function saveHistories(){
-            try{
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(histories));
-            }catch(e){}
-        }
 
-        // ---------- واجهة الرسائل ----------
-        function renderMessage(msg){
+        function appendMessage(role, text, isMd = false){
             const div = document.createElement('div');
-            div.className = 'msg ' + (msg.role==='assistant'?'a':'u');
+            div.className = 'msg ' + (role==='user' ? 'u' : 'a');
             const tx = document.createElement('div');
             tx.className = 'tx';
-            if(msg.role==='assistant'){
-                tx.innerHTML = formatMarkdown(msg.content);
-                const copyBtn = document.createElement('button');
-                copyBtn.className = 'copy';
-                copyBtn.textContent = 'نسخ';
-                copyBtn.onclick = () => navigator.clipboard.writeText(msg.content);
-                div.appendChild(tx);
-                div.appendChild(copyBtn);
-            }else{
-                tx.textContent = msg.content;
-                div.appendChild(tx);
-            }
+            tx.innerHTML = isMd ? markdown(text) : escHtml(text);
+            div.appendChild(tx);
             chatEl.appendChild(div);
             chatEl.scrollTop = chatEl.scrollHeight;
+            return {div,tx};
         }
 
-        // ---------- تنسيق ماركداون ----------
-        function escapeHTML(str){
-            return str.replace(/[&<>"']/g,ch=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-        }
-        function formatMarkdown(text){
-            // هروب أولي
-            let html = escapeHTML(text);
-            // قوائم
-            html = html.replace(/^-\s(.+)$/gm, '<ul><li>$1</li></ul>');
-            // دمج قوائم متتالية
-            html = html.replace(/<\/ul>\s*<ul>/g,'');
-            // كتل code
-            html = html.replace(/```([\s\S]*?)```/g, (m,code)=>`<pre>${escapeHTML(code)}</pre>`);
-            // كود مضمّن
-            html = html.replace(/`([^`]+?)`/g, '<code>$1</code>');
-            // غامق
-            html = html.replace(/\*\*([^*]+?)\*\*/g, '<strong>$1</strong>');
-            // فقرات
-            const parts = html.split(/\n{2,}/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`);
-            return parts.join('');
+        function addAction(btnClass, label, handler, parent){
+            const el = document.createElement('span');
+            el.className = btnClass;
+            el.textContent = label;
+            el.onclick = handler;
+            parent.appendChild(el);
         }
 
-        // ---------- طلب الدردشة ----------
-        async function fetchChat(messages){
-            const body = JSON.stringify({messages});
-            let attempts = 0;
-            const delays = [300,600];
-            while(attempts<3){
-                try{
-                    const resp = await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body});
-                    if(resp.ok){
-                        const reader = resp.body.getReader();
-                        let done, result='';
-                        while(!done){
-                            ({done, value}=await reader.read());
-                            if(value){
-                                const chunk = new TextDecoder().decode(value);
-                                const clean = chunk.split('\u0001')[0];
-                                result += clean;
-                                // إعادة رسم جزئي
-                                renderPartialAssistant(clean);
-                            }
-                        }
-                        return result;
-                    }else{
-                        const err = await resp.json();
-                        console.warn('خطأ API',err);
-                    }
-                }catch(e){
-                    console.warn('فشل الاتصال',e);
-                }
-                if(attempts<2) await new Promise(r=>setTimeout(r,delays[attempts]));
-                attempts++;
-            }
-            throw new Error('failed');
+        function saveConversation(){
+            try{ localStorage.setItem('chat_v1', JSON.stringify(conversation)); }catch(e){}
         }
 
-        // عرض جزئي للمساعد أثناء البث
-        let partialDiv = null;
-        function renderPartialAssistant(chunk){
-            if(!partialDiv){
-                partialDiv = document.createElement('div');
-                partialDiv.className = 'msg a';
-                const tx = document.createElement('div');
-                tx.className = 'tx';
-                partialDiv.appendChild(tx);
-                chatEl.appendChild(partialDiv);
-            }
-            const tx = partialDiv.firstChild;
-            tx.innerHTML = formatMarkdown(chunk);
-            chatEl.scrollTop = chatEl.scrollHeight;
-        }
-        function finalizeAssistant(content){
-            if(partialDiv){
-                chatEl.removeChild(partialDiv);
-                partialDiv = null;
-            }
-            renderMessage({role:'assistant',content});
-        }
-
-        // ---------- إرسال ----------
-        async function sendMessage(){
-            const userText = inEl.value.trim();
-            if(!userText) return;
-            // إضافة رسالة المستخدم
-            const userMsg = {role:'user',content:userText};
-            renderMessage(userMsg);
-            // تحديث الحالة
-            const conv = histories[currentId];
-            conv.msgs.push(userMsg);
-            // إعداد رسائل للـ API
-            const systemMsg = {role:'system',content:'أنت نواة، مساعد عربي، أجب بالفصحى الميسرة بإيجاز ووضوح.'};
-            const recent = conv.msgs.slice(-12);
-            const payload = [systemMsg,...recent];
-            // طلب
+        function loadConversation(){
             try{
-                const full = await fetchChat(payload);
-                finalizeAssistant(full);
-                conv.msgs.push({role:'assistant',content:full});
-                saveHistories();
-            }catch{
-                // فشل نهائي
-                const failDiv = document.createElement('div');
-                failDiv.className = 'msg a';
-                const tx = document.createElement('div');
-                tx.className = 'tx';
-                tx.innerHTML = '<p>تعذّر إكمال الرد</p>';
-                const retryBtn = document.createElement('button');
-                retryBtn.className = 'retry';
-                retryBtn.textContent = 'حاول مجددًا';
-                retryBtn.onclick = () => {
-                    chatEl.removeChild(failDiv);
-                    sendMessage(); // إعادة المحاولة
-                };
-                failDiv.appendChild(tx);
-                failDiv.appendChild(retryBtn);
-                chatEl.appendChild(failDiv);
-            }
-            inEl.value = '';
-            sendBtn.disabled = true;
+                const data = localStorage.getItem('chat_v1');
+                return data ? JSON.parse(data) : [];
+            }catch(e){ return []; }
         }
 
-        // ---------- أحداث ----------
-        inEl.addEventListener('input',()=>{ sendBtn.disabled = !inEl.value.trim(); });
-        inEl.addEventListener('keydown',e=>{
+        function renderHistory(){
+            // مسح أزرار التاريخ القديمة (إلا زر "جديدة")
+            const existing = histEl.querySelectorAll('.hist-btn');
+            existing.forEach(b=>b.remove());
+
+            conversation
+                .filter(m=>m.role==='user')
+                .slice(-5)                     // آخر خمس رسائل مستخدم لتقليل الزحمة
+                .forEach(m=>{
+                    const btn = document.createElement('button');
+                    btn.className = 'hist-btn';
+                    btn.style.width='100%';
+                    btn.style.marginBottom='5px';
+                    btn.textContent = m.content.split('\n')[0].slice(0,20);
+                    btn.onclick = () => {
+                        chatEl.innerHTML='';
+                        conversation = [];
+                        // إعادة بناء المحادثة من البداية حتى الرسالة المختارة
+                        const idx = conversation.findIndex(c=>c===m);
+                        // لا نحتاج لتفصيل؛ نعيد تحميل كامل من التخزين ثم نعيد رسمه
+                        const full = loadConversation();
+                        conversation = full.slice(0, full.indexOf(m)+1);
+                        conversation.forEach(item=>appendMessage(item.role,item.content,item.role==='assistant'));
+                        saveConversation();
+                    };
+                    histEl.appendChild(btn);
+                });
+        }
+
+        /* ---------- طلب الدردشة ---------- */
+        async function askAssistant(retry = 0){
+            const system = {role:'system',content:'أنت «نواة»، مساعد عربي، أجب بالفصحى الميسّرة بإيجاز ووضوح'};
+            const payload = [system, ...conversation.slice(-12)];
+            const {div,tx} = appendMessage('assistant','',true);
+            try{
+                const resp = await fetch('/api/chat',{
+                    method:'POST',
+                    headers:{'Content-Type':'application/json'},
+                    body:JSON.stringify({messages:payload})
+                });
+                if(!resp.ok) throw new Error('bad status');
+                const reader = resp.body.getReader();
+                let full = '';
+                const decoder = new TextDecoder();
+                while(true){
+                    const {done,value}=await reader.read();
+                    if(done) break;
+                    const chunk = decoder.decode(value).split('\u0001')[0];
+                    full += chunk;
+                    tx.innerHTML = markdown(full);
+                    chatEl.scrollTop = chatEl.scrollHeight;
+                }
+                conversation.push({role:'assistant',content:full});
+                saveConversation();
+                addAction('copy','نسخ',()=>navigator.clipboard.writeText(full),div);
+            }catch(e){
+                if(retry<2){
+                    setTimeout(()=>askAssistant(retry+1),(retry+1)*300);
+                }else{
+                    tx.textContent='تعذّر إكمال الرد';
+                    addAction('retry','حاول مجددًا',()=>{ div.remove(); askAssistant(); },div);
+                }
+            }
+        }
+
+        /* ---------- أحداث الواجهة ---------- */
+        sendBtn.onclick = ()=>{
+            const txt = inputEl.value.trim();
+            if(!txt) return;
+            appendMessage('user',txt);
+            conversation.push({role:'user',content:txt});
+            saveConversation();
+            inputEl.value='';
+            sendBtn.disabled=true;
+            askAssistant();
+        };
+
+        inputEl.oninput = ()=>{ sendBtn.disabled = !inputEl.value.trim(); };
+        inputEl.onkeydown = e=>{
             if(e.key==='Enter' && !e.shiftKey){
                 e.preventDefault();
-                sendMessage();
+                sendBtn.click();
             }
-        });
-        sendBtn.addEventListener('click',sendMessage);
-        newBtn.addEventListener('click',()=>{ startNewConversation(); });
+        };
 
-        // ---------- تاريخ المحادثات ----------
-        function renderHistList(){
-            histEl.innerHTML = '';
-            for(const id in histories){
-                const btn = document.createElement('button');
-                btn.textContent = histories[id].title||'محادثة';
-                btn.onclick = ()=>loadConversation(id);
-                histEl.appendChild(btn);
-            }
-        }
-        function startNewConversation(){
-            const id = Date.now().toString();
-            histories[id] = {title:'', msgs:[]};
-            currentId = id;
-            chatEl.innerHTML = '';
-            // رسالة ترحيب مختصرة
-            renderMessage({role:'assistant',content:'مرحبًا'});
-            saveHistories();
-            renderHistList();
-        }
-        function loadConversation(id){
-            currentId = id;
-            chatEl.innerHTML = '';
-            const conv = histories[id];
-            conv.msgs.forEach(renderMessage);
-        }
+        newBtn.onclick = ()=>{
+            conversation=[];
+            chatEl.innerHTML='';
+            saveConversation();
+            renderHistory();
+        };
 
-        // ---------- إظهار/إخفاء القائمة ----------
-        toggleHistBtn.addEventListener('click',()=>{
-            histEl.classList.toggle('show');
-        });
-
-        // ---------- تهيئة ----------
-        loadHistories();
-        if(Object.keys(histories).length===0){
-            startNewConversation();
-        }else{
-            // تحميل آخر محادثة
-            const lastId = Object.keys(histories).pop();
-            loadConversation(lastId);
-        }
-        renderHistList();
+        /* ---------- تحميل أولي ---------- */
+        conversation = loadConversation();
+        conversation.forEach(m=>appendMessage(m.role,m.content,m.role==='assistant'));
+        renderHistory();
     </script>
 </body>
 </html>
