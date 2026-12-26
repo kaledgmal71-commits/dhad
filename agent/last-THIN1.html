@@ -1,124 +1,412 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html dir="rtl" lang="ar">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>محادثة رقيقة</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
-    <title>نواة - محادثة</title>
     <style>
-        :root { --bg: #faf9f5; --text: #2d2a26; --accent: #c0593a; --bubble: #e8e6e1; }
-        @media (prefers-color-scheme: dark) { :root { --bg: #1a1a1a; --text: #e0e0e0; --bubble: #333; } }
-        body { font-family: system-ui; background: var(--bg); color: var(--text); margin: 0; display: flex; height: 100dvh; }
-        #hist { width: 200px; border-left: 1px solid #ccc; overflow-y: auto; padding: 10px; display: none; }
-        #main { flex: 1; display: flex; flex-direction: column; position: relative; }
-        #chat { flex: 1; overflow-y: auto; padding: 20px; }
-        .msg { margin-bottom: 20px; }
-        .msg.u { text-align: left; }
-        .msg.u .tx { background: var(--bubble); display: inline-block; padding: 10px; border-radius: 10px; }
-        .msg.a .tx { white-space: pre-wrap; line-height: 1.6; }
-        pre { background: #eee; padding: 10px; overflow-x: auto; direction: ltr; border-radius: 5px; }
-        code { background: #eee; padding: 2px 4px; border-radius: 3px; }
-        #input-area { padding: 10px; display: flex; gap: 10px; border-top: 1px solid #ccc; }
-        textarea { flex: 1; resize: none; border-radius: 20px; padding: 10px; border: 1px solid #ccc; }
-        button { border-radius: 50%; width: 40px; height: 40px; border: none; background: var(--accent); color: white; cursor: pointer; }
-        button:disabled { background: #ccc; }
-        .copy, .retry { display: block; margin-top: 5px; font-size: 0.8em; cursor: pointer; color: var(--accent); }
+        :root {
+            --bg: #faf9f5;
+            --txt: #222;
+            --accent: #c0593a;
+            --user-bg: #e0e0e0;
+            --radius: 0.8rem;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #1e1e1e;
+                --txt: #ddd;
+                --user-bg: #333;
+            }
+        }
+        *{box-sizing:border-box;margin:0;padding:0;}
+        html,body{height:100%;font-family:system-ui,sans-serif;background:var(--bg);color:var(--txt);}
+        body{
+            display:flex;
+            flex-direction:column;
+            overflow-x:hidden;               /* منع التمرير الأفقي */
+        }
+        #main{
+            flex:1;
+            display:flex;
+            min-height:0;                    /* لتقليل ارتفاع الحاوية الداخلية */
+        }
+        #hist{
+            width:14rem;
+            max-width:30%;
+            min-width:6rem;
+            background:#f0f0f0;
+            overflow-y:auto;
+            padding:0.5rem;
+            border-left:1px solid #ccc;
+        }
+        #hist button{
+            display:block;
+            width:100%;
+            text-align:right;
+            margin:0.3rem 0;
+            padding:0.4rem;
+            background:#fff;
+            border:1px solid #ccc;
+            border-radius:var(--radius);
+            cursor:pointer;
+        }
+        #chat{
+            flex:1;
+            display:flex;
+            flex-direction:column;
+            overflow-y:auto;
+            padding:1rem;
+            gap:0.8rem;
+        }
+        .msg{
+            max-width:100%;
+            word-break:break-word;          /* منع التمرير الأفقي للنص */
+            overflow-wrap:break-word;
+        }
+        .msg.u .tx{
+            background:var(--user-bg);
+            padding:0.6rem 0.9rem;
+            border-radius:var(--radius);
+            display:inline-block;
+        }
+        .msg.a .tx{
+            line-height:1.5;
+        }
+        .msg a{
+            color:var(--accent);
+            text-decoration:none;
+        }
+        .msg strong{
+            font-weight:bold;
+        }
+        .msg code{
+            background:#f5f5f5;
+            padding:0.1rem 0.3rem;
+            border-radius:0.3rem;
+            font-family:monospace;
+        }
+        .msg pre{
+            background:#f5f5f5;
+            padding:0.6rem;
+            border-radius:var(--radius);
+            overflow-x:auto;                /* تمرير أفقي داخل الكود فقط */
+            direction:ltr;
+            max-width:100%;
+        }
+        .copy{
+            margin-top:0.4rem;
+            background:none;
+            border:none;
+            color:var(--accent);
+            cursor:pointer;
+            font-size:0.9rem;
+        }
+        #footer{
+            display:flex;
+            gap:0.5rem;
+            padding:0.5rem;
+            background:#fff;
+            border-top:1px solid #ccc;
+            position:sticky;
+            bottom:0;
+            left:0;
+            width:100%;
+            box-sizing:border-box;
+        }
+        #in{
+            flex:1;
+            resize:none;
+            padding:0.6rem;
+            border:1px solid #ccc;
+            border-radius:var(--radius);
+            font-size:1rem;
+            line-height:1.4;
+            min-height:2.5rem;
+            max-height:30vh;
+        }
+        #send,#new{
+            background:var(--accent);
+            color:#fff;
+            border:none;
+            border-radius:50%;
+            width:2.8rem;
+            height:2.8rem;
+            cursor:pointer;
+            font-size:1.2rem;
+        }
+        #send:disabled{
+            opacity:0.4;
+            cursor:not-allowed;
+        }
+        @media (max-width:600px){
+            #hist{
+                position:absolute;
+                top:0;
+                left:-100%;
+                height:100%;
+                z-index:10;
+                transition:left 0.3s;
+                background:#fff;
+            }
+            #hist.show{
+                left:0;
+            }
+            #toggleHist{
+                position:absolute;
+                top:0.5rem;
+                left:0.5rem;
+                background:var(--accent);
+                color:#fff;
+                border:none;
+                border-radius:0.4rem;
+                padding:0.3rem 0.6rem;
+                cursor:pointer;
+                z-index:11;
+            }
+        }
     </style>
 </head>
 <body>
-    <div id="hist"></div>
+    <button id="toggleHist" aria-label="قائمة المحادثات">☰</button>
     <div id="main">
+        <div id="hist"></div>
         <div id="chat"></div>
-        <div id="input-area">
-            <button id="new">+</button>
-            <textarea id="in" rows="1" placeholder="اكتب رسالتك..."></textarea>
-            <button id="send" disabled>➤</button>
-        </div>
+    </div>
+    <div id="footer">
+        <textarea id="in" placeholder="اكتب رسالتك..."></textarea>
+        <button id="send" disabled>➤</button>
+        <button id="new" title="محادثة جديدة">✕</button>
     </div>
 
     <script>
-        let history = JSON.parse(localStorage.getItem('chats') || '[]');
-        let currentChat = [];
+        // مفاتيح التخزين
+        const STORAGE_KEY = 'thin-chat-history';
+
+        // عناصر
         const chatEl = document.getElementById('chat');
-        const input = document.getElementById('in');
-        const sendBtn = document.getElementById('send');
+        const histEl = document.getElementById('hist');
+        const inEl   = document.getElementById('in');
+        const sendBtn= document.getElementById('send');
+        const newBtn = document.getElementById('new');
+        const toggleHistBtn = document.getElementById('toggleHist');
 
-        function save() { try { localStorage.setItem('chats', JSON.stringify(history)); } catch(e) {} }
+        // حالة التطبيق
+        let currentId = null;          // معرف المحادثة الحالية
+        let histories = {};            // {id:{title:string, msgs:Array}}
+        let retryInfo = null;          // معلومات لإعادة الطلب عند الفشل
 
-        function renderMsg(role, text, isMarkdown = false) {
+        // ---------- تخزين واسترجاع ----------
+        function loadHistories(){
+            try{
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if(raw) histories = JSON.parse(raw);
+            }catch(e){ histories = {}; }
+        }
+        function saveHistories(){
+            try{
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(histories));
+            }catch(e){}
+        }
+
+        // ---------- واجهة الرسائل ----------
+        function renderMessage(msg){
             const div = document.createElement('div');
-            div.className = `msg ${role}`;
+            div.className = 'msg ' + (msg.role==='assistant'?'a':'u');
             const tx = document.createElement('div');
             tx.className = 'tx';
-            if (role === 'u') tx.textContent = text;
-            else tx.innerHTML = parseMD(text);
-            div.appendChild(tx);
-            if (role === 'a' && !text.includes('تعذّر')) {
-                const btn = document.createElement('span');
-                btn.className = 'copy'; btn.textContent = 'نسخ';
-                btn.onclick = () => navigator.clipboard.writeText(text);
-                div.appendChild(btn);
+            if(msg.role==='assistant'){
+                tx.innerHTML = formatMarkdown(msg.content);
+                const copyBtn = document.createElement('button');
+                copyBtn.className = 'copy';
+                copyBtn.textContent = 'نسخ';
+                copyBtn.onclick = () => navigator.clipboard.writeText(msg.content);
+                div.appendChild(tx);
+                div.appendChild(copyBtn);
+            }else{
+                tx.textContent = msg.content;
+                div.appendChild(tx);
             }
             chatEl.appendChild(div);
             chatEl.scrollTop = chatEl.scrollHeight;
         }
 
-        function parseMD(txt) {
-            let html = txt.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-            html = html.replace(/```([\s\S]*?)```/g, '<pre>$1</pre>');
-            html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
-            html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-            html = html.replace(/^\- (.*$)/gm, '<ul><li>$1</li></ul>').replace(/<\/ul>\n<ul>/g, '');
-            return html.replace(/\n\n/g, '<p></p>');
+        // ---------- تنسيق ماركداون ----------
+        function escapeHTML(str){
+            return str.replace(/[&<>"']/g,ch=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+        }
+        function formatMarkdown(text){
+            // هروب أولي
+            let html = escapeHTML(text);
+            // قوائم
+            html = html.replace(/^-\s(.+)$/gm, '<ul><li>$1</li></ul>');
+            // دمج قوائم متتالية
+            html = html.replace(/<\/ul>\s*<ul>/g,'');
+            // كتل code
+            html = html.replace(/```([\s\S]*?)```/g, (m,code)=>`<pre>${escapeHTML(code)}</pre>`);
+            // كود مضمّن
+            html = html.replace(/`([^`]+?)`/g, '<code>$1</code>');
+            // غامق
+            html = html.replace(/\*\*([^*]+?)\*\*/g, '<strong>$1</strong>');
+            // فقرات
+            const parts = html.split(/\n{2,}/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`);
+            return parts.join('');
         }
 
-        async function send(msg, attempt = 1) {
-            currentChat.push({role: 'user', content: msg});
-            renderMsg('u', msg);
-            input.value = '';
-            
-            const body = { messages: [{role: 'system', content: 'أنت «نواة»، مساعد عربي، أجب بالفصحى الميسّرة بإيجاز ووضوح'}, ...currentChat.slice(-12)] };
-            
-            try {
-                const res = await fetch('/api/chat', { method: 'POST', body: JSON.stringify(body) });
-                if (!res.ok) throw new Error();
-                
-                let fullText = '';
-                const reader = res.body.getReader();
-                const decoder = new TextDecoder();
-                const aDiv = document.createElement('div');
-                aDiv.className = 'msg a';
+        // ---------- طلب الدردشة ----------
+        async function fetchChat(messages){
+            const body = JSON.stringify({messages});
+            let attempts = 0;
+            const delays = [300,600];
+            while(attempts<3){
+                try{
+                    const resp = await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body});
+                    if(resp.ok){
+                        const reader = resp.body.getReader();
+                        let done, result='';
+                        while(!done){
+                            ({done, value}=await reader.read());
+                            if(value){
+                                const chunk = new TextDecoder().decode(value);
+                                const clean = chunk.split('\u0001')[0];
+                                result += clean;
+                                // إعادة رسم جزئي
+                                renderPartialAssistant(clean);
+                            }
+                        }
+                        return result;
+                    }else{
+                        const err = await resp.json();
+                        console.warn('خطأ API',err);
+                    }
+                }catch(e){
+                    console.warn('فشل الاتصال',e);
+                }
+                if(attempts<2) await new Promise(r=>setTimeout(r,delays[attempts]));
+                attempts++;
+            }
+            throw new Error('failed');
+        }
+
+        // عرض جزئي للمساعد أثناء البث
+        let partialDiv = null;
+        function renderPartialAssistant(chunk){
+            if(!partialDiv){
+                partialDiv = document.createElement('div');
+                partialDiv.className = 'msg a';
                 const tx = document.createElement('div');
                 tx.className = 'tx';
-                aDiv.appendChild(tx);
-                chatEl.appendChild(aDiv);
-
-                while(true) {
-                    const {done, value} = await reader.read();
-                    if (done) break;
-                    let chunk = decoder.decode(value);
-                    if (chunk.includes('\u0001')) chunk = chunk.split('\u0001')[0];
-                    fullText += chunk;
-                    tx.innerHTML = parseMD(fullText);
-                    chatEl.scrollTop = chatEl.scrollHeight;
-                }
-                currentChat.push({role: 'assistant', content: fullText});
-                save();
-            } catch (e) {
-                if (attempt < 3) setTimeout(() => send(msg, attempt + 1), attempt === 1 ? 300 : 600);
-                else {
-                    const errDiv = document.createElement('div');
-                    errDiv.className = 'msg a';
-                    errDiv.innerHTML = `<div class="tx">تعذّر إكمال الرد</div><span class="retry">حاول مجددًا</span>`;
-                    errDiv.querySelector('.retry').onclick = () => { errDiv.remove(); send(msg); };
-                    chatEl.appendChild(errDiv);
-                }
+                partialDiv.appendChild(tx);
+                chatEl.appendChild(partialDiv);
             }
+            const tx = partialDiv.firstChild;
+            tx.innerHTML = formatMarkdown(chunk);
+            chatEl.scrollTop = chatEl.scrollHeight;
+        }
+        function finalizeAssistant(content){
+            if(partialDiv){
+                chatEl.removeChild(partialDiv);
+                partialDiv = null;
+            }
+            renderMessage({role:'assistant',content});
         }
 
-        input.oninput = () => sendBtn.disabled = !input.value.trim();
-        input.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendBtn.click(); } };
-        sendBtn.onclick = () => { if(input.value.trim()) send(input.value.trim()); };
+        // ---------- إرسال ----------
+        async function sendMessage(){
+            const userText = inEl.value.trim();
+            if(!userText) return;
+            // إضافة رسالة المستخدم
+            const userMsg = {role:'user',content:userText};
+            renderMessage(userMsg);
+            // تحديث الحالة
+            const conv = histories[currentId];
+            conv.msgs.push(userMsg);
+            // إعداد رسائل للـ API
+            const systemMsg = {role:'system',content:'أنت نواة، مساعد عربي، أجب بالفصحى الميسرة بإيجاز ووضوح.'};
+            const recent = conv.msgs.slice(-12);
+            const payload = [systemMsg,...recent];
+            // طلب
+            try{
+                const full = await fetchChat(payload);
+                finalizeAssistant(full);
+                conv.msgs.push({role:'assistant',content:full});
+                saveHistories();
+            }catch{
+                // فشل نهائي
+                const failDiv = document.createElement('div');
+                failDiv.className = 'msg a';
+                const tx = document.createElement('div');
+                tx.className = 'tx';
+                tx.innerHTML = '<p>تعذّر إكمال الرد</p>';
+                const retryBtn = document.createElement('button');
+                retryBtn.className = 'retry';
+                retryBtn.textContent = 'حاول مجددًا';
+                retryBtn.onclick = () => {
+                    chatEl.removeChild(failDiv);
+                    sendMessage(); // إعادة المحاولة
+                };
+                failDiv.appendChild(tx);
+                failDiv.appendChild(retryBtn);
+                chatEl.appendChild(failDiv);
+            }
+            inEl.value = '';
+            sendBtn.disabled = true;
+        }
+
+        // ---------- أحداث ----------
+        inEl.addEventListener('input',()=>{ sendBtn.disabled = !inEl.value.trim(); });
+        inEl.addEventListener('keydown',e=>{
+            if(e.key==='Enter' && !e.shiftKey){
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+        sendBtn.addEventListener('click',sendMessage);
+        newBtn.addEventListener('click',()=>{ startNewConversation(); });
+
+        // ---------- تاريخ المحادثات ----------
+        function renderHistList(){
+            histEl.innerHTML = '';
+            for(const id in histories){
+                const btn = document.createElement('button');
+                btn.textContent = histories[id].title||'محادثة';
+                btn.onclick = ()=>loadConversation(id);
+                histEl.appendChild(btn);
+            }
+        }
+        function startNewConversation(){
+            const id = Date.now().toString();
+            histories[id] = {title:'', msgs:[]};
+            currentId = id;
+            chatEl.innerHTML = '';
+            // رسالة ترحيب مختصرة
+            renderMessage({role:'assistant',content:'مرحبًا'});
+            saveHistories();
+            renderHistList();
+        }
+        function loadConversation(id){
+            currentId = id;
+            chatEl.innerHTML = '';
+            const conv = histories[id];
+            conv.msgs.forEach(renderMessage);
+        }
+
+        // ---------- إظهار/إخفاء القائمة ----------
+        toggleHistBtn.addEventListener('click',()=>{
+            histEl.classList.toggle('show');
+        });
+
+        // ---------- تهيئة ----------
+        loadHistories();
+        if(Object.keys(histories).length===0){
+            startNewConversation();
+        }else{
+            // تحميل آخر محادثة
+            const lastId = Object.keys(histories).pop();
+            loadConversation(lastId);
+        }
+        renderHistList();
     </script>
 </body>
 </html>
