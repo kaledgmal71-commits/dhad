@@ -2,63 +2,123 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
     <meta name="robots" content="noindex">
     <title>نواة - محادثة</title>
     <style>
-        :root { --bg: #faf9f5; --text: #2d2a26; --accent: #c0593a; --user-bg: #e8e6e1; }
-        @media (prefers-color-scheme: dark) { 
-            :root { --bg: #1a1a1a; --text: #e0e0e0; --user-bg: #333; } 
-        }
-        body { font-family: system-ui; background: var(--bg); color: var(--text); margin: 0; display: flex; height: 100dvh; overflow: hidden; }
-        #hist { width: 200px; border-left: 1px solid #ccc; padding: 10px; overflow-y: auto; }
-        main { flex: 1; display: flex; flex-direction: column; position: relative; }
+        :root { --bg: #faf9f5; --text: #2d2a26; --accent: #c0593a; --bubble: #e8e6e1; }
+        @media (prefers-color-scheme: dark) { :root { --bg: #1a1a1a; --text: #e0e0e0; --bubble: #333; } }
+        body { font-family: system-ui; background: var(--bg); color: var(--text); margin: 0; display: flex; height: 100dvh; }
+        #hist { width: 200px; border-left: 1px solid #ccc; overflow-y: auto; padding: 10px; display: none; }
+        #main { flex: 1; display: flex; flex-direction: column; position: relative; }
         #chat { flex: 1; overflow-y: auto; padding: 20px; }
-        .msg { margin-bottom: 20px; padding: 10px; border-radius: 8px; max-width: 90%; }
-        .msg.u { background: var(--user-bg); align-self: flex-start; }
-        .msg.a { align-self: flex-start; width: 100%; }
-        .tx { white-space: pre-wrap; overflow-wrap: break-word; }
-        pre { background: #0002; padding: 10px; overflow-x: auto; direction: ltr; }
-        code { background: #0001; padding: 2px 4px; border-radius: 4px; }
-        #input-area { padding: 20px; display: flex; gap: 10px; }
-        textarea { flex: 1; border-radius: 20px; padding: 10px; border: 1px solid #ccc; resize: none; }
+        .msg { margin-bottom: 20px; }
+        .msg.u { text-align: left; }
+        .msg.u .tx { background: var(--bubble); display: inline-block; padding: 10px; border-radius: 10px; }
+        .msg.a .tx { white-space: pre-wrap; line-height: 1.6; }
+        pre { background: #eee; padding: 10px; overflow-x: auto; direction: ltr; border-radius: 5px; }
+        code { background: #eee; padding: 2px 4px; border-radius: 3px; }
+        #input-area { padding: 10px; display: flex; gap: 10px; border-top: 1px solid #ccc; }
+        textarea { flex: 1; resize: none; border-radius: 20px; padding: 10px; border: 1px solid #ccc; }
         button { border-radius: 50%; width: 40px; height: 40px; border: none; background: var(--accent); color: white; cursor: pointer; }
         button:disabled { background: #ccc; }
-        .copy, .retry { display: block; margin-top: 10px; font-size: 0.8em; cursor: pointer; color: var(--accent); background: none; border: 1px solid; width: auto; padding: 2px 8px; border-radius: 4px; }
+        .copy, .retry { display: block; margin-top: 5px; font-size: 0.8em; cursor: pointer; color: var(--accent); }
     </style>
 </head>
 <body>
-    <div id="hist"><button id="new">+</button></div>
-    <main>
+    <div id="hist"></div>
+    <div id="main">
         <div id="chat"></div>
         <div id="input-area">
-            <textarea id="in" rows="1"></textarea>
+            <button id="new">+</button>
+            <textarea id="in" rows="1" placeholder="اكتب رسالتك..."></textarea>
             <button id="send" disabled>➤</button>
         </div>
-    </main>
+    </div>
 
     <script>
-        const chat = document.getElementById('chat'), input = document.getElementById('in'), send = document.getElementById('send'), hist = document.getElementById('hist');
-        let history = JSON.parse(localStorage.getItem('chat_data') || '[]');
+        let history = JSON.parse(localStorage.getItem('chats') || '[]');
+        let currentChat = [];
+        const chatEl = document.getElementById('chat');
+        const input = document.getElementById('in');
+        const sendBtn = document.getElementById('send');
 
-        const render = () => {
-            chat.innerHTML = '';
-            history.forEach((m, i) => {
-                const div = document.createElement('div');
-                div.className = `msg ${m.role === 'user' ? 'u' : 'a'}`;
-                div.innerHTML = `<div class="tx">${m.role === 'user' ? escapeHTML(m.content) : parseMD(m.content)}</div>`;
-                if (m.role === 'assistant' && m.content) {
-                    const btn = document.createElement('button'); btn.className = 'copy'; btn.innerText = 'نسخ';
-                    btn.onclick = () => navigator.clipboard.writeText(m.content);
-                    div.appendChild(btn);
+        function save() { try { localStorage.setItem('chats', JSON.stringify(history)); } catch(e) {} }
+
+        function renderMsg(role, text, isMarkdown = false) {
+            const div = document.createElement('div');
+            div.className = `msg ${role}`;
+            const tx = document.createElement('div');
+            tx.className = 'tx';
+            if (role === 'u') tx.textContent = text;
+            else tx.innerHTML = parseMD(text);
+            div.appendChild(tx);
+            if (role === 'a' && !text.includes('تعذّر')) {
+                const btn = document.createElement('span');
+                btn.className = 'copy'; btn.textContent = 'نسخ';
+                btn.onclick = () => navigator.clipboard.writeText(text);
+                div.appendChild(btn);
+            }
+            chatEl.appendChild(div);
+            chatEl.scrollTop = chatEl.scrollHeight;
+        }
+
+        function parseMD(txt) {
+            let html = txt.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            html = html.replace(/```([\s\S]*?)```/g, '<pre>$1</pre>');
+            html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+            html = html.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+            html = html.replace(/^\- (.*$)/gm, '<ul><li>$1</li></ul>').replace(/<\/ul>\n<ul>/g, '');
+            return html.replace(/\n\n/g, '<p></p>');
+        }
+
+        async function send(msg, attempt = 1) {
+            currentChat.push({role: 'user', content: msg});
+            renderMsg('u', msg);
+            input.value = '';
+            
+            const body = { messages: [{role: 'system', content: 'أنت «نواة»، مساعد عربي، أجب بالفصحى الميسّرة بإيجاز ووضوح'}, ...currentChat.slice(-12)] };
+            
+            try {
+                const res = await fetch('/api/chat', { method: 'POST', body: JSON.stringify(body) });
+                if (!res.ok) throw new Error();
+                
+                let fullText = '';
+                const reader = res.body.getReader();
+                const decoder = new TextDecoder();
+                const aDiv = document.createElement('div');
+                aDiv.className = 'msg a';
+                const tx = document.createElement('div');
+                tx.className = 'tx';
+                aDiv.appendChild(tx);
+                chatEl.appendChild(aDiv);
+
+                while(true) {
+                    const {done, value} = await reader.read();
+                    if (done) break;
+                    let chunk = decoder.decode(value);
+                    if (chunk.includes('\u0001')) chunk = chunk.split('\u0001')[0];
+                    fullText += chunk;
+                    tx.innerHTML = parseMD(fullText);
+                    chatEl.scrollTop = chatEl.scrollHeight;
                 }
-                chat.appendChild(div);
-            });
-            chat.scrollTop = chat.scrollHeight;
-        };
+                currentChat.push({role: 'assistant', content: fullText});
+                save();
+            } catch (e) {
+                if (attempt < 3) setTimeout(() => send(msg, attempt + 1), attempt === 1 ? 300 : 600);
+                else {
+                    const errDiv = document.createElement('div');
+                    errDiv.className = 'msg a';
+                    errDiv.innerHTML = `<div class="tx">تعذّر إكمال الرد</div><span class="retry">حاول مجددًا</span>`;
+                    errDiv.querySelector('.retry').onclick = () => { errDiv.remove(); send(msg); };
+                    chatEl.appendChild(errDiv);
+                }
+            }
+        }
 
-        const escapeHTML = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-        
-        const parseMD = s => {
-            let html = escapeHTML(s);
-            html = html.replace(/
+        input.oninput = () => sendBtn.disabled = !input.value.trim();
+        input.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendBtn.click(); } };
+        sendBtn.onclick = () => { if(input.value.trim()) send(input.value.trim()); };
+    </script>
+</body>
+</html>
