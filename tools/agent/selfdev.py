@@ -36,6 +36,13 @@ def excerpt(f, rx):
 def verify(task, guard):
     c, o = sh('node build.js >/dev/null && node site/pages.gen.js >/dev/null'); 
     if c: return False, 'البناء فشل: ' + o[-300:]
+    if task.get('test'):   # مهمة إنشاء: معيار القبول اختبار مكتوب مسبقًا؛ يُعاد نصّ إخفاقاته إلى المحاولة التالية
+        c, o = sh('node tests/%s.test.js' % task['test'], 600)
+        if c: return False, 'اختبار %s فشل:\n%s' % (task['test'], '\n'.join(l for l in o.split('\n') if l.startswith(('✗', 'فشل')))[:900] or o[-500:])
+        for t in TESTS:
+            c, o = sh('node tests/%s.test.js' % t, 600)
+            if c: return False, 'فشل اختبار %s: %s' % (t, o[-250:])
+        return True, 'نجح اختبار %s وكل الاختبارات' % task['test']
     c, o = sh('node tools/parity/run.js', 1500)
     rep = json.load(open(os.environ['PARITY_OUT'])); st = {i['id']: i['status'] for i in rep['items']}
     miss = [i for i in task['items'] if st.get(i) != 'pass']; reg = [i for i in guard if st.get(i) != 'pass']
@@ -47,6 +54,17 @@ def verify(task, guard):
     return True, 'نجحت بنود المهمة (%d) ولا تراجع في %d بندًا، وكل الاختبارات' % (len(task['items']), len(guard))
 def attempt(task, ctx, feedback):
     """محاولة واحدة: يطلب التعديلات من النموذج ويطبّقها. يعيد (نجح؟، رسالة، تعديلات، ملفات)."""
+    if task.get('create'):
+        f = task['create']
+        prompt = ('المهمة: %s\nالمطلوب: %s\n\nاكتب الملف كاملًا (%s) ملفًّا واحدًا مستقلًّا بلا مكتبات خارجية ولا خطوط خارجية. أعده كله داخل كتلة ```html واحدة بلا شرح قبلها أو بعدها.' % (task['title'], task['how'], f))
+        if feedback: prompt += '\n\nالمحاولة السابقة رُفضت لأن الاختبار أخفق في:\n%s\nأصلح هذه البنود مع الإبقاء على ما نجح، وأعد الملف كاملًا.' % feedback
+        txt, why = agent.ask(prompt, 'أنت مهندس واجهات ويب محترف؛ تكتب صفحات HTML/CSS/JS نظيفة وصحيحة وتلتزم بالمواصفة حرفيًا.', json_out=False, tokens=8000)
+        if not txt: return False, 'لا ردّ من النموذج: %s' % why, [], set()
+        m = re.search(r'```(?:html)?\s*\n(.*?)```', txt, re.S) or re.search(r'```(?:html)?\s*\n(.*)$', txt, re.S)
+        body = (m.group(1) if m else txt).strip()
+        if '<html' not in body.lower() and '<!doctype' not in body.lower(): return False, 'الردّ ليس صفحة HTML كاملة', [], set()
+        os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w', encoding='utf-8').write(body + '\n')
+        return True, '', [{'file': f, 'created': len(body)}], {f}
     prompt = ('المهمة: %s\nالمطلوب: %s\nالأدلة على النقص:\n%s\n\nمقاطع من الكود الحالي (انسخ النص القديم منها حرفيًا):\n%s\n\n'
               'أعد JSON فقط بالشكل {"edits":[{"file":"المسار","old":"نص موجود حرفيًا مرة واحدة في الملف","new":"البديل"}]}. أقل تعديل ممكن، دون لمس غير الملفات: %s.'
               % (task['title'], task['how'], '\n'.join(task['evidence']), '\n\n'.join(ctx), '، '.join(task['files'])))
@@ -66,21 +84,21 @@ def attempt(task, ctx, feedback):
 def main():
     q = json.load(open(os.environ.get('QUEUE', 'tools/agent/queue.json'), encoding='utf-8')); open_ids = {t['id'] for t in q['tasks']}; tries = attempts(); wait = pending()
     want = os.environ.get('TASK')
-    ready = [t for t in q['tasks'] if t.get('anchors') and t['id'] not in wait and not (set(t['deps']) & open_ids) and tries.get(t['id'], 0) < 6 and (not want or t['id'] == want)]
+    ready = [t for t in q['tasks'] if (t.get('anchors') or t.get('create')) and t['id'] not in wait and not (set(t['deps']) & open_ids) and tries.get(t['id'], 0) < 6 and (not want or t['id'] == want)]
     if not ready: return logline({'task': None, 'result': 'لا مهمة جاهزة قابلة للتنفيذ الآلي (تبعيات مفتوحة أو بلا مراسٍ أو استُنفدت المحاولات أو فرعها ينتظر المراجعة)'})
     task = ready[0]; ctx = []
-    for f, rx in task['anchors']:
+    for f, rx in task.get('anchors', []):
         e = excerpt(f, rx)
         if e: ctx.append('### ' + f + '\n' + e)
     feedback = ''; edits = []
-    for k in (1, 2):   # محاولتان: الثانية تُغذَّى بسبب رفض الأولى
+    for k in range(1, task.get('rounds', 2) + 1):   # محاولتان: الثانية تُغذَّى بسبب رفض الأولى
         ok, why, edits, touched = attempt(task, ctx, feedback)
         if ok:
             ok, why = verify(task, q['guard'])
             if not ok: sh('git checkout -- .')
         if ok: break
         feedback = why
-        if k == 1: print('رُفضت المحاولة الأولى:', why[:200], flush=True)
+        print('رُفضت المحاولة %d: %s' % (k, why[:200]), flush=True)
     if not ok: return logline({'task': task['id'], 'result': 'رُفض', 'why': why, 'edits': edits})
     br = 'nawa-dev/%s-%s' % (task['id'], datetime.datetime.utcnow().strftime('%m%d%H%M'))
     sh('git config user.name nawa-agent; git config user.email nawa-agent@users.noreply.github.com; git checkout -b ' + br)

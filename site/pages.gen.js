@@ -253,6 +253,8 @@ emit('/bridge/', { title: 'نشر برنامجك والانتقال إلى لغ�
 <p>ملاحظة: في اللغات الأجنبية الفهرسة تبدأ من صفر أيضًا، والكلمات المحجوزة بالإنجليزية فقط (<code>if</code> و<code>while</code> و<code>for</code>)، وستجدها كما هي في كل مكان.</p>
 <p>هل لديك نقد أو اقتراح؟ اكتبه في <a href="/community/">المجتمع</a>، فالنقد الصريح هو ما يطوّر اللغة.</p></article>` });
 
+// ===== صفحات ثابتة مستقلة: site/static/<اسم>/index.html ← dist/<اسم>/index.html (لا فهرسة ولا خريطة موقع) =====
+{ const SD = path.join(__dirname, 'static'); if (fs.existsSync(SD)) for (const d of fs.readdirSync(SD)) { const f = path.join(SD, d, 'index.html'); if (fs.existsSync(f)) write(d + '/index.html', fs.readFileSync(f, 'utf8')); } }
 // ===== 404 وخرائط =====
 write('404.html', page({ url: '/404', title: 'الصفحة غير موجودة', desc: 'الصفحة غير موجودة', body: `<h1>الصفحة غير موجودة</h1><p class="lead">ربما تغيّر العنوان. ابدأ من <a href="/">الرئيسية</a> أو <a href="/learn/">الدروس</a>.</p>` }));
 require('./nawa.gen.js').build(G);
