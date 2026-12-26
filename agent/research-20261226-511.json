@@ -1,0 +1,32 @@
+{
+ "item": "ك٦ استخراج طرف الحديث من السياق بدقة واستدعاء",
+ "status": "⬜",
+ "queries": [
+  "hadith speaker extraction",
+  "contextual narrator identification",
+  "Islamic text speaker detection"
+ ],
+ "items": [
+  {
+   "title": "Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions",
+   "why_for_us": "يساعد في بناء نموذج لغوي يربط بين النصوص الشرعية وسياقاتها المرئية أو التصورية، مما يعزز دقة استخراج الأحكام.",
+   "first_step": "تحليل هيكلية العلاقات (Scene Graphs) وتطبيقها على تمثيل المفاهيم الشرعية المجردة.",
+   "risk": "تعقيد تحويل النصوص الشرعية إلى رسوم بيانية (Graphs) ذات دلالة دقيقة.",
+   "url": "https://arxiv.org/abs/2612.41457v1"
+  },
+  {
+   "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
+   "why_for_us": "يوفر إمكانية تعديل السياق التفاعلي للنموذج دون الحاجة لإعادة تدريب، وهو مفيد في تصحيح فهم الآلة للنصوص.",
+   "first_step": "تجربة تقنية التعديل الخالي من التدريب (Training-Free) على بيانات نصية تجريبية.",
+   "risk": "احتمالية حدوث هلوسة في توليد السياق المعدل.",
+   "url": "https://arxiv.org/abs/2612.41455v1"
+  },
+  {
+   "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+   "why_for_us": "يوفر مقارنة معيارية لاختيار البنية الأفضل للنماذج التي تربط الفعل واللغة، مما يرفع كفاءة استدعاء الحديث.",
+   "first_step": "مقارنة أداء النماذج المذكورة في استرجاع النصوص ذات الصلة بالأفعال النبوية.",
+   "risk": "اختلاف طبيعة المهام بين النماذج المذكورة وبين المهام الشرعية التخصصية.",
+   "url": "https://arxiv.org/abs/2612.41454v1"
+  }
+ ]
+}
