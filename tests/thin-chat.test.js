@@ -60,6 +60,25 @@ srv.listen(0, async () => {
   const hist = await p.evaluate(() => document.querySelectorAll('#hist > *').length); ck(hist >= 1, 'القائمة الجانبية تحفظ المحادثة السابقة: ' + hist);
   ck(errs.length === 0, 'لا أخطاء جافاسكربت: ' + errs.join('|').slice(0, 120));
   await ctx.close();
+  // ٤ب) الأدوات: النموذج يطلب أداة، ينفّذها المتصفح فعلًا (المصحف من الملف المحلي)، وتعود نتيجتها إليه ويظهر الإجراء بطاقة
+  ({ p, calls, ctx, errs } = await open([{ status: 200, body: 'سأبحث.\u0001[{"name":"quran_lookup","args":{"query":"سورة الإخلاص آية 1"}}]' }, { status: 200, body: 'الجواب النهائي بعد الأداة.' }]));
+  await send(p, 'اقرأ لي أول آية من سورة الإخلاص');
+  await p.waitForFunction(() => /الجواب النهائي/.test(document.body.innerText), null, { timeout: 15000 }).catch(() => {});
+  ck(calls.length === 2, 'طلبان: الأول يطلب الأداة والثاني يحمل نتيجتها: ' + calls.length);
+  ck(calls[0] && Array.isArray(calls[0].tools) && calls[0].tools.some(t => t.name === 'quran_lookup'), 'الطلب الأول يعرّف أدوات الموصّلات المفعّلة');
+  const m2 = (calls[1] || {}).messages || [], asst = m2.filter(x => x.role === 'assistant').pop(), tl = m2.filter(x => x.role === 'tool').pop();
+  ck(asst && asst.calls && asst.calls[0].name === 'quran_lookup' && tl && tl.name === 'quran_lookup' && /قُلْ هُوَ/.test(tl.content) && /أَحَدٌ/.test(tl.content) && /سورة الإخلاص، الآية 1/.test(tl.content), 'نتيجة الأداة (نص الآية الحرفي) تعود إلى النموذج: ' + (tl && tl.content || '').slice(0, 60));
+  const stp = await p.evaluate(() => ({ n: document.querySelectorAll('.msg.a .step').length, run: document.querySelectorAll('.step.run').length, lbl: (document.querySelector('.step .sl') || {}).textContent, fin: /الجواب النهائي/.test(document.querySelector('.msg.a .tx').innerText) }));
+  ck(stp.n === 1 && stp.run === 0 && stp.lbl === 'المصحف' && stp.fin, 'بطاقة خطوة «المصحف» مكتملة والجواب النهائي ظاهر: ' + JSON.stringify(stp));
+  await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(400);
+  ck(await p.evaluate(() => document.querySelectorAll('.msg.a .step').length) === 1, 'بطاقة الخطوة تبقى بعد إعادة التحميل');
+  await p.click('#plus'); const rows = await p.evaluate(() => [...document.querySelectorAll('#pop .crow')].map(x => x.innerText.replace(/\s+/g, ' ')));
+  ck(rows.length >= 6 && rows.some(r => /المصحف/.test(r)), 'قائمة + تعرض الموصّلات: ' + rows.length);
+  await p.click('#pop .crow:nth-of-type(1)'); await p.waitForTimeout(100);
+  await p.keyboard.press('Escape'); await send(p, 'مرحبا');
+  ck(!(calls[calls.length - 1].tools || []).some(t => t.name === 'library_search'), 'تعطيل موصّل يُسقط أداته من الطلب التالي');
+  ck(errs.length === 0, 'لا أخطاء جافاسكربت في مسار الأدوات: ' + errs.join('|').slice(0, 160));
+  await ctx.close();
   // ٥) الفشل ثم إعادة المحاولة
   ({ p, calls, ctx } = await open([{ status: 503, err: 'quota' }, { status: 503, err: 'quota' }, { status: 503, err: 'quota' }, { status: 200, body: 'عاد الرد.' }]));
   await send(p, 'اختبار');
@@ -74,7 +93,7 @@ srv.listen(0, async () => {
   await send(p, 'اختبار الهاتف');
   const mob = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, inv: (() => { const r = document.querySelector('#in').getBoundingClientRect(); return r.bottom <= innerHeight + 1 && r.top >= 0; })() }));
   const lay = await p.evaluate(() => { const r = document.querySelector('#in').getBoundingClientRect(); const h = document.querySelector('#hist'); const hr = h ? h.getBoundingClientRect() : { width: 0, left: 0, right: 0 }; const hs = h ? getComputedStyle(h) : { display: 'none', visibility: 'hidden' }; const shown = hs.display !== 'none' && hs.visibility !== 'hidden' && hr.width > 0 && hr.right > 0 && hr.left < innerWidth; return { inw: Math.round(r.width), vw: innerWidth, histShown: shown, menu: !!document.querySelector('#menu') }; });
-  ck(lay.inw >= 0.7 * lay.vw, 'على الهاتف خانة الكتابة تأخذ ≥ ٧٠٪ من العرض (' + lay.inw + ' من ' + lay.vw + ') فلا تحجز القائمة الجانبية مكانًا');
+  ck(lay.inw >= 0.6 * lay.vw, 'على الهاتف خانة الكتابة تأخذ ≥ ٦٠٪ من العرض (' + lay.inw + ' من ' + lay.vw + ') فلا تحجز القائمة الجانبية مكانًا');
   ck(!lay.histShown && lay.menu, 'على الهاتف القائمة الجانبية مخفية افتراضيًا وفيها زر #menu لفتحها');
   ck(mob.sw <= mob.cw + 1, 'لا تمرير أفقي على ٣٩٠ بكسل: ' + mob.sw + '>' + mob.cw); ck(mob.inv, 'خانة الكتابة ظاهرة داخل الشاشة');
   await ctx.close(); await b.close(); srv.close();

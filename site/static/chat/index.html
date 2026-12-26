@@ -68,9 +68,47 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
 .caret::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-inline-start:6px;vertical-align:middle;animation:p 1s ease-in-out infinite}
 @keyframes p{50%{opacity:.25;transform:scale(.7)}}
 
+/* خطوات الأدوات */
+.steps{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}
+.step{border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:14.5px;overflow:hidden}
+.step summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 12px;color:var(--mute)}
+.step summary::-webkit-details-marker{display:none}
+.step summary:hover{color:var(--text)}
+.step .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);flex:none}
+.step.run .dot{animation:p 1s ease-in-out infinite}
+.step:not(.run) .dot{background:#5a9a6b}
+.step .sl{font-weight:600;color:var(--text)}
+.step .sq{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.step .chev{margin-inline-start:auto;width:16px;height:16px;transition:transform .15s;flex:none}
+.step[open] .chev{transform:rotate(90deg)}
+.step .sr{margin:0;padding:10px 14px 12px;border-top:1px solid var(--line);white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow-y:auto;font:inherit;font-size:14px;line-height:1.7;color:var(--mute)}
+
 /* خانة الكتابة */
 #dock{padding:6px 20px calc(14px + env(safe-area-inset-bottom))}
-#box{display:flex;align-items:flex-end;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:8px 8px 8px 12px;box-shadow:var(--shadow);transition:border-color .15s}
+#dock{position:relative}
+#box{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:8px 8px 8px 10px;box-shadow:var(--shadow);transition:border-color .15s}
+#box .row{display:flex;align-items:flex-end;gap:6px}
+#chips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 6px 4px}
+#chips:empty{display:none}
+.chip{display:flex;align-items:center;gap:6px;background:var(--user);border-radius:10px;padding:3px 6px 3px 10px;font-size:13.5px;max-width:100%}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
+.chip button{display:grid;place-items:center;padding:2px;border-radius:6px;color:var(--mute)}
+.chip button svg{width:14px;height:14px}
+#plus{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--mute)}
+#plus:hover,#plus[aria-expanded=true]{background:var(--user);color:var(--text)}
+#pop{position:absolute;inset-inline-start:20px;bottom:calc(100% - 2px);width:min(340px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:6px;display:none;z-index:5}
+#pop.on{display:block}
+#pop .ph{font-size:12px;color:var(--mute);padding:8px 12px 4px}
+.crow{display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px;border-radius:10px;text-align:start}
+.crow:hover{background:var(--user)}
+.crow .ct{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.45}
+.crow .ct b{font-weight:600;font-size:15px}
+.crow .ct small{color:var(--mute);font-size:12.5px}
+.sw{flex:none;width:34px;height:20px;border-radius:12px;background:var(--line);position:relative;transition:background .15s}
+.sw::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}
+.sw.on{background:var(--acc)}
+.sw.on::after{inset-inline-start:16px}
+#pop hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
 #box:focus-within{border-color:var(--acc)}
 #in{flex:1;min-width:0;border:0;outline:0;resize:none;background:none;color:inherit;font:inherit;line-height:1.6;max-height:200px;padding:6px 8px;direction:rtl}
 #in::placeholder{color:var(--mute)}
@@ -111,15 +149,27 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
   </div>
   <div id="chat"><div class="col" id="col"><div id="msgs"></div></div></div>
   <div id="dock"><div class="col">
+    <div id="pop" role="menu"></div>
     <form id="box" autocomplete="off">
-      <textarea id="in" rows="1" placeholder="اكتب رسالتك" aria-label="رسالتك"></textarea>
-      <button id="send" type="submit" disabled aria-label="إرسال"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+      <div id="chips"></div>
+      <div class="row">
+        <button id="plus" type="button" aria-label="الموصّلات والمرفقات" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <textarea id="in" rows="1" placeholder="اكتب رسالتك" aria-label="رسالتك"></textarea>
+        <button id="send" type="submit" disabled aria-label="إرسال"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+      </div>
     </form>
+    <input type="file" id="file" multiple hidden accept=".txt,.md,.json,.csv,.tsv,.html,.htm,.xml,.js,.ts,.py,.css,.log,.srt,text/*">
   </div></div>
 </main>
+<script src="/assets/nawa.tools.js"></script>
 <script>
 (function () {
-  var SYS = 'أنت «نواة»، مساعد عربي متخصص في اللغة العربية والعلوم الشرعية. أجب بالفصحى الميسّرة بإيجاز ووضوح، ولا تذكر نصًّا منسوبًا أو حكمًا أو إسنادًا لا تتأكد منه.';
+  function sysPrompt() {
+    var s = 'أنت «نواة»، مساعد عربي متخصص في اللغة العربية والعلوم الشرعية. أجب بالفصحى الميسّرة ما لم يكتب المستخدم بلغة أخرى، بوضوح وإيجاز ودون حشو. لا تتحدث عن نفسك ولا عن النموذج الذي تعمل فوقه إلا إذا سُئلت. لك أدوات بحث: للآيات والنصوص الفقهية وأقوال الأئمة والأحاديث استعملها لتنقل النص حرفيًا بنسبته بدل الاعتماد على الذاكرة، ولا تذكر نصًّا منسوبًا أو حكمًا أو إسنادًا لا تجده في نتائجها أو لا تتأكد منه، وقل صراحة إن لم تجد. لا تضع أرقامًا بين معقوفين.';
+    var at = NawaTools.attached();
+    if (at.length) s += ' أرفق المستخدم ملفات: ' + at.map(function (x) { return x.name; }).join('، ') + '. اقرأها بأداة attachments_read عند الحاجة إليها.';
+    return s;
+  }
   var KEY = 'nawa.chats.v1';
   var $ = function (s) { return document.querySelector(s); };
   var chat = $('#chat'), msgs = $('#msgs'), inp = $('#in'), send = $('#send'), list = $('#list');
@@ -201,7 +251,7 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
     msgs.innerHTML = ''; var c = cur();
     if (!c || !c.msgs.length) hero();
     else {
-      c.msgs.forEach(function (m) { var r = addMsg(m.role, m.content); if (m.role === 'assistant') act(r.d, m.content); });
+      c.msgs.forEach(function (m) { var r = addMsg(m.role, m.content); if (m.role === 'assistant') { (m.steps || []).forEach(function (x) { stepUi(r.d, x.name, x.args, x.res); }); act(r.d, m.content); } });
       if (c.msgs[c.msgs.length - 1].role === 'user') { var r = addMsg('assistant', ''); failUi(r.d, r.t); }
     }
     renderList(); toBottom(true);
@@ -215,33 +265,71 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
   function newChat() {
     if (busy) return;
     var c = cur(); if (!(c && !c.msgs.length)) fresh();
-    save(); paint(); inp.focus();
+    NawaTools.clearAttached(); chips(); save(); paint(); inp.focus();
   }
 
-  /* ---- الإرسال ---- */
-  function ask(n) {
-    n = n || 0; busy = true; send.disabled = true;
-    var c = cur(), r = addMsg('assistant', ''); r.t.classList.add('caret'); toBottom(true);
-    var body = JSON.stringify({ messages: [{ role: 'system', content: SYS }].concat(c.msgs.map(function (m) { return { role: m.role, content: m.content }; })) });
-    fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: body }).then(function (resp) {
-      if (!resp.ok || !resp.body) throw new Error('http');
-      var rd = resp.body.getReader(), dec = new TextDecoder(), full = '';
-      function pump() {
-        return rd.read().then(function (s) {
-          if (s.done) return full;
-          full += dec.decode(s.value, { stream: true });
-          var shown = full.split('\u0001')[0];
-          r.t.innerHTML = md(shown); r.t.classList.add('caret'); toBottom(); return pump();
-        });
+  /* ---- الأدوات ---- */
+  var CHEV = '<svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+  function stepUi(host, name, args, res) {
+    var info = NawaTools.label(name), q = args && (args.query || args.word || args.text || args.name || ''), det = document.createElement('details');
+    det.className = 'step' + (res == null ? ' run' : '');
+    det.innerHTML = '<summary><span class="dot"></span><span class="sl"></span><span class="sq"></span>' + CHEV + '</summary><pre class="sr" dir="auto"></pre>';
+    det.querySelector('.sl').textContent = res == null ? info.step : info.label;
+    det.querySelector('.sq').textContent = q ? '«' + String(q).slice(0, 60) + '»' : '';
+    det.querySelector('.sr').textContent = res == null ? '' : String(res).slice(0, 1500);
+    var box = host.querySelector('.steps'); if (!box) { box = document.createElement('div'); box.className = 'steps'; host.insertBefore(box, host.firstChild); }
+    box.appendChild(det);
+    return { done: function (r) { det.classList.remove('run'); det.querySelector('.sl').textContent = info.label; det.querySelector('.sr').textContent = String(r).slice(0, 1500); } };
+  }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  // طلب واحد إلى الوسيط: ثلاث محاولات تلقائية، ويعيد النص وطلبات الأدوات إن وُجدت
+  async function stream(ms, tools, r) {
+    var waits = [0, 600, 1500], err = null;
+    for (var a = 0; a < waits.length; a++) {
+      if (waits[a]) await wait(waits[a]);
+      try {
+        var body = { messages: ms }; if (tools.length) body.tools = tools;
+        var resp = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+        if (resp.status === 400 && tools.length) { tools = []; a--; continue; }
+        if (!resp.ok || !resp.body) throw new Error('http');
+        var rd = resp.body.getReader(), dec = new TextDecoder(), acc = '';
+        for (;;) {
+          var s = await rd.read(); if (s.done) break;
+          acc += dec.decode(s.value, { stream: true });
+          r.t.innerHTML = md(acc.split('\u0001')[0]); r.t.classList.add('caret'); toBottom();
+        }
+        var parts = acc.split('\u0001'), calls = [];
+        if (parts.length > 1) { try { calls = JSON.parse(parts[1]) || []; } catch (e) { calls = []; } }
+        var text = parts[0].trim();
+        if (!text && !calls.length) throw new Error('empty');
+        return { text: text, calls: calls };
+      } catch (e) { err = e; }
+    }
+    throw err || new Error('net');
+  }
+  async function turn(c, r) {
+    var ms = [{ role: 'system', content: sysPrompt() }].concat(c.msgs.map(function (m) { return { role: m.role, content: m.content }; })), steps = [];
+    for (var round = 0; round < 4; round++) {
+      var o = await stream(ms, round < 3 ? NawaTools.defs() : [], r);
+      if (!o.calls.length) return { text: o.text, steps: steps };
+      r.t.innerHTML = ''; ms.push({ role: 'assistant', content: o.text || '', calls: o.calls });
+      for (var i = 0; i < o.calls.length; i++) {
+        var k = o.calls[i], ui = stepUi(r.d, k.name, k.args || {}, null), res = await NawaTools.exec(k.name, k.args || {});
+        ui.done(res); steps.push({ name: k.name, args: k.args || {}, res: String(res).slice(0, 1500) });
+        ms.push({ role: 'tool', name: k.name, content: String(res).slice(0, 7000) });
       }
-      return pump();
-    }).then(function (full) {
-      full = full.split('\u0001')[0].trim(); if (!full) throw new Error('empty');
-      r.t.classList.remove('caret'); r.t.innerHTML = md(full);
-      c.msgs.push({ role: 'assistant', content: full }); save(); act(r.d, full);
+    }
+    throw new Error('empty');
+  }
+  function ask() {
+    busy = true; send.disabled = true;
+    var c = cur(), r = addMsg('assistant', ''); r.t.classList.add('caret'); toBottom(true);
+    turn(c, r).then(function (o) {
+      r.t.classList.remove('caret'); r.t.innerHTML = md(o.text);
+      c.msgs.push({ role: 'assistant', content: o.text, steps: o.steps.length ? o.steps : undefined }); save(); act(r.d, o.text);
       busy = false; send.disabled = !inp.value.trim(); renderList(); toBottom();
     }).catch(function () {
-      if (n < 2) { r.d.remove(); setTimeout(function () { ask(n + 1); }, n ? 1500 : 600); return; }
+      var box = r.d.querySelector('.steps'); if (box) box.remove();
       r.t.classList.remove('caret'); failUi(r.d, r.t); busy = false; send.disabled = !inp.value.trim();
     });
   }
@@ -261,6 +349,45 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
   function closeMenu() { document.body.classList.remove('open'); }
   $('#menu').onclick = function () { document.body.classList.toggle('open'); };
   $('#veil').onclick = closeMenu;
+
+  /* ---- الموصّلات والمرفقات ---- */
+  var pop = $('#pop'), plus = $('#plus'), fileEl = $('#file');
+  function renderPop() {
+    pop.innerHTML = '<div class="ph">الموصّلات</div>';
+    NawaTools.connectors().forEach(function (c) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'crow'; b.setAttribute('role', 'menuitemcheckbox'); b.setAttribute('aria-checked', String(c.on));
+      b.innerHTML = '<span class="ct"><b></b><small></small></span><span class="sw' + (c.on ? ' on' : '') + '"></span>';
+      b.querySelector('b').textContent = c.label; b.querySelector('small').textContent = c.desc;
+      b.onclick = function () { NawaTools.set(c.id, !c.on); renderPop(); };
+      pop.appendChild(b);
+    });
+    pop.appendChild(document.createElement('hr'));
+    var f = document.createElement('button'); f.type = 'button'; f.className = 'crow';
+    f.innerHTML = '<span class="ct"><b>إرفاق ملف</b><small>نص أو شيفرة أو بيانات</small></span>';
+    f.onclick = function () { fileEl.click(); closePop(); };
+    pop.appendChild(f);
+  }
+  function openPop() { renderPop(); pop.classList.add('on'); plus.setAttribute('aria-expanded', 'true'); }
+  function closePop() { pop.classList.remove('on'); plus.setAttribute('aria-expanded', 'false'); }
+  plus.onclick = function (e) { e.stopPropagation(); pop.classList.contains('on') ? closePop() : openPop(); };
+  document.addEventListener('click', function (e) { if (!pop.contains(e.target)) closePop(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(); });
+  function chips() {
+    var box = $('#chips'); box.innerHTML = '';
+    NawaTools.attached().forEach(function (f) {
+      var d = document.createElement('div'); d.className = 'chip';
+      d.innerHTML = '<span></span><button type="button" aria-label="إزالة"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+      d.querySelector('span').textContent = f.name; d.querySelector('button').onclick = function () { NawaTools.detach(f.name); chips(); };
+      box.appendChild(d);
+    });
+  }
+  fileEl.onchange = function () {
+    Array.prototype.slice.call(fileEl.files).forEach(function (f) {
+      if (f.size > 400000) return;
+      var rd = new FileReader(); rd.onload = function () { NawaTools.attach(f.name, rd.result); chips(); }; rd.readAsText(f);
+    });
+    fileEl.value = '';
+  };
 
   load();
   if (!cur()) { var last = store.items.filter(function (c) { return c.msgs.length; })[0]; if (last) store.cur = last.id; else fresh(); }
