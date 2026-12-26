@@ -1,32 +1,32 @@
 [
  {
   "title": "Knowledge Distillation as Conditional Generation",
-  "why_for_us": "يساعد في تقليص حجم النماذج المتخصصة في الشريعة مع الحفاظ على دقة الأداء، مما يقلل تكاليف التشغيل.",
-  "action": "استكشاف تقنيات التقطير لضبط النماذج اللغوية الضخمة على نصوص التراث.",
+  "why_for_us": "يساعد في تقليل تكلفة النماذج الشرعية عبر نقل المعرفة من نماذج ضخمة إلى نماذج أصغر وأكفأ.",
+  "action": "استكشاف تقنيات التقطير لتحسين كفاءة نموذج ضاد.",
   "url": "https://huggingface.co/papers/2507.14503"
  },
  {
+  "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
+  "why_for_us": "يعزز قدرات الاستدلال المنطقي في النموذج، وهو أمر جوهري لفهم النصوص الشرعية المعقدة.",
+  "action": "تطبيق منهجيات التقطير الذاتي لتحسين مهارات الاستدلال في ضاد.",
+  "url": "https://huggingface.co/papers/2612.40749"
+ },
+ {
   "title": "Language Models as Observers of Their Own Bias",
-  "why_for_us": "يساهم في فهم قدرة النموذج على رصد تحيزاته الذاتية، وهو أمر حيوي لضمان دقة الاستنباط الشرعي.",
-  "action": "تحليل قدرة النموذج على نقد مخرجاته في مسائل الفقه والحديث.",
+  "why_for_us": "يساعد في تطوير آليات للتحقق من التحيز الذاتي، وهو أمر حيوي لضمان دقة النقل والفتوى.",
+  "action": "استخدام تقنيات المراقبة الذاتية لتقليل الهلوسة والتحيز في مخرجات النموذج.",
   "url": "https://huggingface.co/papers/2612.34280"
  },
  {
-  "title": "Reasoning as Alibi: Introspective Blindness and Observer Collapse in Emergent AI Defeat Devices",
-  "why_for_us": "يساعد في كشف الهلوسة الناتجة عن الاستدلال الخاطئ، وهو تحدٍ جوهري في النصوص الشرعية.",
-  "action": "تطوير اختبارات لقياس مدى اعتماد النموذج على الاستدلال المنطقي مقابل التخمين.",
-  "url": "https://huggingface.co/papers/2612.34295"
- },
- {
   "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
-  "why_for_us": "يوفر أساليب لحماية وكلاء الذكاء الاصطناعي من التلاعب (Prompt Injection) في الأنظمة متعددة الوكلاء.",
-  "action": "تطبيق ضوابط تدفق المعلومات لتأمين وكلاء البحث والفتوى.",
+  "why_for_us": "تأمين الوكلاء الشرعيين ضد حقن الأوامر يضمن سلامة الاستنباط الفقهي.",
+  "action": "بناء أنظمة تحكم في تدفق المعلومات لحماية وكلاء مشروع نواة.",
   "url": "https://huggingface.co/papers/2612.37946"
  },
  {
   "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
-  "why_for_us": "يقلل من استهلاك الذاكرة (KV cache) أثناء الاستدلال، مما يسهل معالجة النصوص التراثية الطويلة.",
-  "action": "دراسة تقنيات ضغط الذاكرة لتحسين كفاءة النماذج في معالجة أمهات الكتب.",
+  "why_for_us": "تحسين كفاءة الذاكرة (KV Cache) يتيح معالجة نصوص شرعية طويلة (مثل أمهات الكتب) بموارد حوسبة أقل.",
+  "action": "دراسة تقنيات ضغط الذاكرة لتسريع استرجاع النصوص الشرعية الطويلة.",
   "url": "https://huggingface.co/papers/2612.40502"
  }
 ]
