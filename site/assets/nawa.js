@@ -965,7 +965,7 @@
     var srcs = lastSources.map(function (x) { return { 'مصدر': x.name, 'نص': x.text }; });
     if (/(قال الله|قال تعالى|قوله تعالى|﴿|\{)/.test(out)) { try { srcs = srcs.concat(await quranSources(out)); } catch (e) { /* بلا ملف الآيات يبقى الحكم على المصادر المعروضة فقط */ } }
     try { chk = await call('نقّح_منسوب', out, JSON.stringify(srcs)); } catch (e) { chk = null; }
-    if (chk && chk['نص'] !== undefined) out = chk['نص']; else if (/(قال رسول الله|قال الله|قال تعالى|حدثنا|أخبرنا|«|\{)/.test(out)) out = out.replace(/[^.؟!\n]*(قال رسول الله|قال الله|قال تعالى|حدثنا|أخبرنا|«|\{)[^.؟!\n]*[.؟!]?/g, '[حُذف نص منسوب لم يثبت في المصادر]');
+    if (chk && chk['نص'] !== undefined) out = chk['نص']; else if (/(قال رسول الله|قال الله|قال تعالى|حدثنا|أخبرنا)/.test(out)) out = out.replace(/[^.؟!\n]*(قال رسول الله|قال الله|قال تعالى|حدثنا|أخبرنا)[^.؟!\n]*[.؟!]?/g, '[حُذف نص منسوب لم يثبت في المصادر]');
     var res = { 'نوع': 'توليد', 'ثقة': 100, 'لغة': '', 'خطة': [{ 'محرك': 'نموذج_توليد', 'حالة': 'نُفّذ', 'تفصيل': L.modelName() }], 'نتائج': genResults(r), 'ذكريات': [], 'رد': out };
     return res;
   }
@@ -1587,7 +1587,7 @@
       try {
         if (!traceOn() || !conv || conv.temp) return;
         var m = conv.msgs[conv.msgs.length - 1]; if (!m || m.role !== 'a') return;
-        var r = m.res || {}, plan = (r['خطة'] || []).map(function (x) { return { e: x['محرك'], s: x['حالة'] }; });
+        var r = m.res || {}, plan = (r['خطة'] || []).map(function (x) { return { e: x['محرك'], s: x['حالة'], w: x['حالة'] === 'فشل' ? String(x['تفصيل'] || '').slice(0, 60) : undefined }; });
         var body = { q: String(q).slice(0, 1200), a: String(m.txt || m.text || '').slice(0, 2000), route: r['نوع'] || '', conf: r['ثقة'], plan: plan.slice(0, 12), tools: TR.tools.slice(0, 20), ms: TR.t0 ? Date.now() - TR.t0 : 0, tier: (window.NawaTier && window.NawaTier()) || 'auto', n: conv.msgs.length };
         if (m.notice) body.notice = true;
         tpost(m.notice && !r['رد'] ? 'error' : 'turn', body);

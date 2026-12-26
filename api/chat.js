@@ -68,7 +68,7 @@ function valid(b) {
   return n <= MAX_CHARS && (last === "user" || last === "tool");
 }
 // ========== مزوّد Groq (احتياطي ومتبادل مع جيميناي؛ واجهة متوافقة مع OpenAI) ==========
-const GROQ_MODELS = (process.env.GROQ_MODELS || "openai/gpt-oss-120b,openai/gpt-oss-20b").split(",");
+const GROQ_MODELS = (process.env.GROQ_MODELS || "openai/gpt-oss-120b,openai/gpt-oss-20b,llama-3.3-70b-versatile,llama-3.1-8b-instant").split(",");
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 function gkeys() { return [process.env.GROQ_API_KEY, process.env.GROQ_API_KEY_2].filter(Boolean); }
 function lc(x) { if (Array.isArray(x)) return x.map(lc); if (x && typeof x === "object") { const o = {}; for (const k of Object.keys(x)) o[k] = k === "type" && typeof x[k] === "string" ? x[k].toLowerCase() : lc(x[k]); return o; } return x; }
