@@ -42,6 +42,10 @@ srv.listen(0, async () => {
   ck(rich.preBlocks === 1 && /after blank/.test(rich.preTxt) && /print\("hi"\)/.test(rich.preTxt) && rich.pInPre === 0, 'كتلة الكود سليمة حتى مع سطر فارغ داخلها وبلا فقرات داخلها');
   ck(!/^\s*python\b/i.test(rich.preTxt), 'اسم لغة الكتلة لا يظهر نصًّا داخلها: ' + rich.preTxt.slice(0, 20));
   ck(rich.br >= 1, 'السطر المفرد داخل الفقرة يُحفظ سطرًا جديدًا (br أو ما يماثله)');
+  const gaps = await p.evaluate(() => { const a = document.querySelectorAll('.msg.a .tx'); const t = a[a.length - 1]; const k = [...t.children].filter(e => e.offsetHeight); let mx = 0; for (let i = 1; i < k.length; i++) mx = Math.max(mx, k[i].getBoundingClientRect().top - k[i - 1].getBoundingClientRect().bottom); return { mx: Math.round(mx), n: k.length }; });
+  ck(gaps.n >= 5 && gaps.mx <= 26, 'الفراغ العمودي بين كتل الرد ≤ ٢٦ بكسل (الأكبر الآن ' + gaps.mx + ')');
+  const colw = await p.evaluate(() => { const r = document.querySelector('#in').getBoundingClientRect(); const m = document.querySelector('.msg.a .tx').getBoundingClientRect(); return { inw: Math.round(r.width), mw: Math.round(m.width), vw: innerWidth }; });
+  ck(colw.inw >= 0.5 * colw.vw && colw.inw <= 900, 'عرض خانة الكتابة معقول على سطح المكتب: ' + colw.inw + ' من ' + colw.vw);
   ck(view.copy, 'زر نسخ تحت الرد'); ck(view.inEmpty, 'تفرغ الخانة بعد الإرسال');
   ck(ext.length === 0, 'لا طلبات خارجية: ' + ext.slice(0, 2).join(' '));
   // ٣) سياق المحادثة في الرسالة الثانية
@@ -69,6 +73,9 @@ srv.listen(0, async () => {
   ({ p, ctx } = await open([{ status: 200, body: 'سطر طويل جدًا '.repeat(40) + '\n\n```\n' + 'x'.repeat(300) + '\n```' }], { viewport: { width: 390, height: 780 }, isMobile: true, hasTouch: true }));
   await send(p, 'اختبار الهاتف');
   const mob = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, inv: (() => { const r = document.querySelector('#in').getBoundingClientRect(); return r.bottom <= innerHeight + 1 && r.top >= 0; })() }));
+  const lay = await p.evaluate(() => { const r = document.querySelector('#in').getBoundingClientRect(); const h = document.querySelector('#hist'); const hr = h ? h.getBoundingClientRect() : { width: 0, left: 0, right: 0 }; const hs = h ? getComputedStyle(h) : { display: 'none', visibility: 'hidden' }; const shown = hs.display !== 'none' && hs.visibility !== 'hidden' && hr.width > 0 && hr.right > 0 && hr.left < innerWidth; return { inw: Math.round(r.width), vw: innerWidth, histShown: shown, menu: !!document.querySelector('#menu') }; });
+  ck(lay.inw >= 0.7 * lay.vw, 'على الهاتف خانة الكتابة تأخذ ≥ ٧٠٪ من العرض (' + lay.inw + ' من ' + lay.vw + ') فلا تحجز القائمة الجانبية مكانًا');
+  ck(!lay.histShown && lay.menu, 'على الهاتف القائمة الجانبية مخفية افتراضيًا وفيها زر #menu لفتحها');
   ck(mob.sw <= mob.cw + 1, 'لا تمرير أفقي على ٣٩٠ بكسل: ' + mob.sw + '>' + mob.cw); ck(mob.inv, 'خانة الكتابة ظاهرة داخل الشاشة');
   await ctx.close(); await b.close(); srv.close();
   console.log(fail ? 'فشل ' + fail : '✓ نجح الاختبار: صفحة المحادثة الرقيقة'); process.exit(fail ? 1 : 0);
