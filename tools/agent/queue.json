@@ -247,7 +247,7 @@
    ],
    "create": "site/static/chat/index.html",
    "test": "thin-chat",
-   "rounds": 3,
+   "rounds": 5,
    "items": [],
    "evidence": [],
    "deps": []
