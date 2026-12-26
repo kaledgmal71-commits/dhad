@@ -38,7 +38,7 @@ def verify(task, guard):
     if c: return False, 'البناء فشل: ' + o[-300:]
     if task.get('test'):   # مهمة إنشاء: معيار القبول اختبار مكتوب مسبقًا؛ يُعاد نصّ إخفاقاته إلى المحاولة التالية
         c, o = sh('node tests/%s.test.js' % task['test'], 600)
-        if c: return False, 'اختبار %s فشل:\n%s' % (task['test'], '\n'.join(l for l in o.split('\n') if l.startswith(('✗', 'فشل')))[:900] or o[-500:])
+        if c: return False, 'اختبار %s فشل:\n%s' % (task['test'], '\n'.join(l for l in o.split('\n') if l.startswith(('✗', 'فشل')))[:1800] or o[-500:])
         for t in TESTS:
             c, o = sh('node tests/%s.test.js' % t, 600)
             if c: return False, 'فشل اختبار %s: %s' % (t, o[-250:])
@@ -64,6 +64,7 @@ def attempt(task, ctx, feedback):
         body = (m.group(1) if m else txt).strip()
         if '<html' not in body.lower() and '<!doctype' not in body.lower(): return False, 'الردّ ليس صفحة HTML كاملة', [], set()
         os.makedirs(os.path.dirname(f), exist_ok=True); open(f, 'w', encoding='utf-8').write(body + '\n')
+        os.makedirs(os.path.join(OUT, 'agent'), exist_ok=True); open(os.path.join(OUT, 'agent', 'last-%s.html' % task['id']), 'w', encoding='utf-8').write(body + '\n')   # للمراجعة بعد الرفض
         return True, '', [{'file': f, 'created': len(body)}], {f}
     prompt = ('المهمة: %s\nالمطلوب: %s\nالأدلة على النقص:\n%s\n\nمقاطع من الكود الحالي (انسخ النص القديم منها حرفيًا):\n%s\n\n'
               'أعد JSON فقط بالشكل {"edits":[{"file":"المسار","old":"نص موجود حرفيًا مرة واحدة في الملف","new":"البديل"}]}. أقل تعديل ممكن، دون لمس غير الملفات: %s.'

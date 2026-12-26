@@ -25,9 +25,10 @@ srv.listen(0, async () => {
   ck(meta.dir === 'rtl' && meta.lang === 'ar', 'html: dir=rtl وlang=ar');
   ck(meta.vp, 'وسم viewport'); ck(/noindex/.test(meta.robots), 'وسم robots noindex'); ck(meta.title && meta.title.length > 1, 'عنوان الصفحة');
   ck(meta.hasIn && meta.hasSend && meta.hasNew, 'العناصر: textarea#in وbutton#send وbutton#new'); ck(meta.disabled === true, 'زر الإرسال معطّل والخانة فارغة');
+  ck(errs.length === 0, 'خطأ جافاسكربت عند التحميل (الأهم، أصلحه أولًا): ' + errs.join(' | ').slice(0, 300));
   // ٢) الإرسال بـEnter، والرد، والتنسيق
   await send(p, 'مرحبا');
-  ck(calls.length === 1, 'طلب واحد إلى /api/chat: ' + calls.length);
+  ck(calls.length === 1, 'طلب واحد إلى /api/chat: ' + calls.length + (calls.length ? '' : ' — لم يُرسَل شيء بعد ملء #in والضغط على Enter؛ اربط keydown على #in (Enter بلا Shift) وsubmit على النموذج واستدعِ fetch("/api/chat")؛ أخطاء الصفحة: ' + errs.join(' | ').slice(0, 200)));
   const m0 = (calls[0] || {}).messages || [];
   ck(m0[0] && m0[0].role === 'system' && m0[0].content.length > 20, 'أول رسالة system بتوجيه عربي قصير');
   ck(m0[m0.length - 1] && m0[m0.length - 1].role === 'user' && m0[m0.length - 1].content === 'مرحبا', 'آخر رسالة هي نص المستخدم حرفيًا');
