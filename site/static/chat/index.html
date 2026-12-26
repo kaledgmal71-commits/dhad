@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>نواة | محادثة</title>
+    <style>
+        :root{
+            --bg:#faf9f5;
+            --text:#2c2a27;
+            --accent:#c0593a;
+            --user-bg:#e8e6e1;
+            --border:#dcdad5;
+        }
+        @media (prefers-color-scheme:dark){
+            :root{
+                --bg:#1a1a1a;
+                --text:#e0e0e0;
+                --accent:#e67e60;
+                --user-bg:#333;
+                --border:#444;
+            }
+        }
+        html,body{
+            margin:0;
+            height:100%;
+            overflow-x:hidden;               /* منع أي تمرير أفقي */
+            font-family:system-ui,sans-serif;
+            background:var(--bg);
+            color:var(--text);
+        }
+        body{
+            display:flex;
+            flex-direction:row;
+        }
+        /* الشريط الجانبي */
+        #hist{
+            width:240px;
+            min-width:240px;
+            max-width:240px;
+            border-left:1px solid var(--border);
+            padding:10px;
+            overflow-y:auto;
+            box-sizing:border-box;
+            background:var(--bg);
+        }
+        /* إخفاء الشريط على الشاشات الضيقة */
+        @media (max-width:600px){
+            #hist{
+                display:none;
+            }
+        }
+        main{
+            flex:1;
+            display:flex;
+            flex-direction:column;
+            height:100dvh;
+        }
+        #chat{
+            flex:1;
+            overflow-y:auto;
+            padding:20px;
+            display:flex;
+            flex-direction:column;
+            gap:15px;
+            box-sizing:border-box;
+        }
+        .msg{
+            max-width:90%;
+            padding:10px 15px;
+            border-radius:12px;
+            line-height:1.6;
+            overflow-wrap:break-word;
+            word-break:break-word;
+        }
+        .u{
+            align-self:flex-end;
+            background:var(--user-bg);
+        }
+        .a{
+            align-self:flex-start;
+            width:100%;
+        }
+        .tx p{
+            margin:0 0 1em;
+        }
+        .tx ul{
+            margin:0 0 1em;
+            padding-right:1.2em;
+        }
+        pre{
+            background:#000;
+            color:#fff;
+            padding:10px;
+            border-radius:5px;
+            overflow-x:auto;               /* تمرير أفقي داخل الكود فقط */
+            direction:ltr;
+            white-space:pre-wrap;          /* السماح بلف السطر داخل pre */
+            max-width:100%;                 /* لا يخرج عن حدود الحاوية */
+            box-sizing:border-box;
+        }
+        code{
+            background:var(--user-bg);
+            padding:2px 4px;
+            border-radius:3px;
+        }
+        #input-area{
+            padding:15px;
+            display:flex;
+            gap:10px;
+            border-top:1px solid var(--border);
+            box-sizing:border-box;
+        }
+        textarea{
+            flex:1;
+            border:1px solid var(--border);
+            border-radius:20px;
+            padding:10px 15px;
+            resize:none;
+            background:transparent;
+            color:var(--text);
+            outline:none;
+            font-family:inherit;
+            line-height:1.4;
+        }
+        button{
+            border:none;
+            background:var(--accent);
+            color:#fff;
+            border-radius:50%;
+            width:40px;
+            height:40px;
+            cursor:pointer;
+        }
+        button:disabled{
+            opacity:0.5;
+        }
+        .copy,.retry{
+            font-size:12px;
+            cursor:pointer;
+            color:var(--accent);
+            margin-top:5px;
+            display:block;
+        }
+    </style>
+</head>
+<body>
+    <div id="hist">
+        <button id="new" style="width:100%;border-radius:5px;margin-bottom:10px;">جديدة +</button>
+    </div>
+    <main>
+        <div id="chat"></div>
+        <div id="input-area">
+            <textarea id="in" rows="1" placeholder="اكتب رسالتك..."></textarea>
+            <button id="send" disabled>➤</button>
+        </div>
+    </main>
+
+    <script>
+        const chatEl = document.getElementById('chat');
+        const inputEl = document.getElementById('in');
+        const sendBtn = document.getElementById('send');
+        const newBtn  = document.getElementById('new');
+        const histEl  = document.getElementById('hist');
+
+        let conversation = [];
+
+        /* ---------- مساعدة ---------- */
+        function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+        function markdown(txt){
+            let html = escHtml(txt);
+            // الكتل ```...```
+            html = html.replace(/```([\s\S]*?)```/g,'<pre>$1</pre>');
+            // الكود `...`
+            html = html.replace(/`([^`]+?)`/g,'<code>$1</code>');
+            // **غامق**
+            html = html.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+            // القوائم
+            html = html.replace(/^-\s+(.*)$/gm,'<ul><li>$1</li></ul>');
+            // الفقرات
+            html = html.replace(/\n{2,}/g,'</p><p>');
+            return '<p>'+html+'</p>';
+        }
+
+        function appendMessage(role, text, isMd = false){
+            const div = document.createElement('div');
+            div.className = 'msg ' + (role==='user' ? 'u' : 'a');
+            const tx = document.createElement('div');
+            tx.className = 'tx';
+            tx.innerHTML = isMd ? markdown(text) : escHtml(text);
+            div.appendChild(tx);
+            chatEl.appendChild(div);
+            chatEl.scrollTop = chatEl.scrollHeight;
+            return {div,tx};
+        }
+
+        function addAction(btnClass, label, handler, parent){
+            const el = document.createElement('span');
+            el.className = btnClass;
+            el.textContent = label;
+            el.onclick = handler;
+            parent.appendChild(el);
+        }
+
+        function saveConversation(){
+            try{ localStorage.setItem('chat_v1', JSON.stringify(conversation)); }catch(e){}
+        }
+
+        function loadConversation(){
+            try{
+                const data = localStorage.getItem('chat_v1');
+                return data ? JSON.parse(data) : [];
+            }catch(e){ return []; }
+        }
+
+        function renderHistory(){
+            // مسح أزرار التاريخ القديمة (إلا زر "جديدة")
+            const existing = histEl.querySelectorAll('.hist-btn');
+            existing.forEach(b=>b.remove());
+
+            conversation
+                .filter(m=>m.role==='user')
+                .slice(-5)                     // آخر خمس رسائل مستخدم لتقليل الزحمة
+                .forEach(m=>{
+                    const btn = document.createElement('button');
+                    btn.className = 'hist-btn';
+                    btn.style.width='100%';
+                    btn.style.marginBottom='5px';
+                    btn.textContent = m.content.split('\n')[0].slice(0,20);
+                    btn.onclick = () => {
+                        chatEl.innerHTML='';
+                        conversation = [];
+                        // إعادة بناء المحادثة من البداية حتى الرسالة المختارة
+                        const idx = conversation.findIndex(c=>c===m);
+                        // لا نحتاج لتفصيل؛ نعيد تحميل كامل من التخزين ثم نعيد رسمه
+                        const full = loadConversation();
+                        conversation = full.slice(0, full.indexOf(m)+1);
+                        conversation.forEach(item=>appendMessage(item.role,item.content,item.role==='assistant'));
+                        saveConversation();
+                    };
+                    histEl.appendChild(btn);
+                });
+        }
+
+        /* ---------- طلب الدردشة ---------- */
+        async function askAssistant(retry = 0){
+            const system = {role:'system',content:'أنت «نواة»، مساعد عربي، أجب بالفصحى الميسّرة بإيجاز ووضوح'};
+            const payload = [system, ...conversation.slice(-12)];
+            const {div,tx} = appendMessage('assistant','',true);
+            try{
+                const resp = await fetch('/api/chat',{
+                    method:'POST',
+                    headers:{'Content-Type':'application/json'},
+                    body:JSON.stringify({messages:payload})
+                });
+                if(!resp.ok) throw new Error('bad status');
+                const reader = resp.body.getReader();
+                let full = '';
+                const decoder = new TextDecoder();
+                while(true){
+                    const {done,value}=await reader.read();
+                    if(done) break;
+                    const chunk = decoder.decode(value).split('\u0001')[0];
+                    full += chunk;
+                    tx.innerHTML = markdown(full);
+                    chatEl.scrollTop = chatEl.scrollHeight;
+                }
+                conversation.push({role:'assistant',content:full});
+                saveConversation();
+                addAction('copy','نسخ',()=>navigator.clipboard.writeText(full),div);
+            }catch(e){
+                if(retry<2){
+                    setTimeout(()=>askAssistant(retry+1),(retry+1)*300);
+                }else{
+                    tx.textContent='تعذّر إكمال الرد';
+                    addAction('retry','حاول مجددًا',()=>{ div.remove(); askAssistant(); },div);
+                }
+            }
+        }
+
+        /* ---------- أحداث الواجهة ---------- */
+        sendBtn.onclick = ()=>{
+            const txt = inputEl.value.trim();
+            if(!txt) return;
+            appendMessage('user',txt);
+            conversation.push({role:'user',content:txt});
+            saveConversation();
+            inputEl.value='';
+            sendBtn.disabled=true;
+            askAssistant();
+        };
+
+        inputEl.oninput = ()=>{ sendBtn.disabled = !inputEl.value.trim(); };
+        inputEl.onkeydown = e=>{
+            if(e.key==='Enter' && !e.shiftKey){
+                e.preventDefault();
+                sendBtn.click();
+            }
+        };
+
+        newBtn.onclick = ()=>{
+            conversation=[];
+            chatEl.innerHTML='';
+            saveConversation();
+            renderHistory();
+        };
+
+        /* ---------- تحميل أولي ---------- */
+        conversation = loadConversation();
+        conversation.forEach(m=>appendMessage(m.role,m.content,m.role==='assistant'));
+        renderHistory();
+    </script>
+</body>
+</html>
