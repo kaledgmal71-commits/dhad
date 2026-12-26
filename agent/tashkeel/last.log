@@ -2,30 +2,24 @@
 استئناف من نقطة الحفظ في kaledgmal/nawa-dia-lex
 $ /home/runner/work/dhad/dhad/tools/dia_train.py /tmp/tashkeel/data.npz /tmp/tashkeel/ckpt --resume /tmp/tashkeel/ckpt --minutes 300.0 --lr 3e-4 --batch 32 --T 128 --val /tmp/tashkeel/val.txt
 params 10668687 cfg {'vocab': 40, 'classes': 15, 'd': 384, 'layers': 6, 'heads': 6, 'ff': 1536, 'maxlen': 256} gpu False
-step 200 loss 0.0586 t 829s val_hadith_der 0.3941 val_fiqh_der 0.3901
-step 400 loss 0.0692 t 1780s val_hadith_der 0.3823 val_fiqh_der 0.3707
-step 600 loss 0.0760 t 2719s val_hadith_der 0.3855 val_fiqh_der 0.3693
-step 800 loss 0.0756 t 3642s val_hadith_der 0.3885 val_fiqh_der 0.3731
-step 1000 loss 0.0788 t 4576s val_hadith_der 0.3818 val_fiqh_der 0.3756
-step 1200 loss 0.0985 t 5522s val_hadith_der 0.3838 val_fiqh_der 0.3712
-step 1400 loss 0.0971 t 6454s val_hadith_der 0.3848 val_fiqh_der 0.3701
-step 1600 loss 0.0930 t 7395s val_hadith_der 0.3862 val_fiqh_der 0.3740
-step 1800 loss 0.1425 t 8350s val_hadith_der 0.3868 val_fiqh_der 0.3750
-step 2000 loss 0.1549 t 9319s val_hadith_der 0.3887 val_fiqh_der 0.3743
-step 2200 loss 0.1754 t 10277s val_hadith_der 0.3819 val_fiqh_der 0.3698
-step 2400 loss 0.2090 t 11217s val_hadith_der 0.3722 val_fiqh_der 0.3599
-step 2600 loss 0.2647 t 12154s val_hadith_der 0.3681 val_fiqh_der 0.3537
-step 2800 loss 0.2457 t 13084s val_hadith_der 0.3624 val_fiqh_der 0.3477
-step 3000 loss 0.2874 t 14019s val_hadith_der 0.3619 val_fiqh_der 0.3491
-step 3200 loss 0.2743 t 14965s val_hadith_der 0.3600 val_fiqh_der 0.3459
-step 3400 loss 0.3177 t 15898s val_hadith_der 0.3582 val_fiqh_der 0.3441
-step 3600 loss 0.2948 t 16825s val_hadith_der 0.3570 val_fiqh_der 0.3446
-step 3800 loss 0.3157 t 17748s val_hadith_der 0.3571 val_fiqh_der 0.3444
+step 200 loss 0.0529 t 1170s val_hadith_der 0.3973 val_fiqh_der 0.3872
+step 400 loss 0.0788 t 2504s val_hadith_der 0.3801 val_fiqh_der 0.3683
+step 600 loss 0.0578 t 3842s val_hadith_der 0.3860 val_fiqh_der 0.3688
+step 800 loss 0.0623 t 5179s val_hadith_der 0.3982 val_fiqh_der 0.3843
+step 1000 loss 0.0813 t 6519s val_hadith_der 0.3838 val_fiqh_der 0.3775
+step 1200 loss 0.0696 t 7878s val_hadith_der 0.3884 val_fiqh_der 0.3758
+step 1400 loss 0.0634 t 9224s val_hadith_der 0.3883 val_fiqh_der 0.3702
+step 1600 loss 0.0681 t 10568s val_hadith_der 0.3883 val_fiqh_der 0.3772
+step 1800 loss 0.1068 t 11910s val_hadith_der 0.3914 val_fiqh_der 0.3796
+step 2000 loss 0.1217 t 13259s val_hadith_der 0.3921 val_fiqh_der 0.3792
+step 2200 loss 0.1451 t 14604s val_hadith_der 0.3875 val_fiqh_der 0.3740
+step 2400 loss 0.1924 t 15936s val_hadith_der 0.3843 val_fiqh_der 0.3705
+step 2600 loss 0.2596 t 17271s val_hadith_der 0.3800 val_fiqh_der 0.3671
 done
 {
- "t": "2026-12-26T01:13:19Z",
+ "t": "2026-12-26T06:20:52Z",
  "minutes": 300.0,
- "runs": 31,
+ "runs": 32,
  "heldout_der_noend_base": {
   "قم": 0.3984,
   "تج": 0.2865,
@@ -39,39 +33,42 @@ done
   "مف": 0.2066
  },
  "heldout_der_noend_new": {
-  "قم": 0.3538,
-  "تج": 0.3425,
-  "مق": 0.2677,
-  "نه": 0.3586,
-  "لس": 0.326,
-  "ته": 0.3793,
-  "أص": 0.3457,
-  "مح": 0.4197,
-  "عص": 0.4434,
-  "مف": 0.3402
+  "قم": 0.3717,
+  "تج": 0.3723,
+  "مق": 0.2874,
+  "نه": 0.3812,
+  "لس": 0.3572,
+  "ته": 0.3991,
+  "أص": 0.3759,
+  "مح": 0.4348,
+  "عص": 0.4647,
+  "مف": 0.3636
  },
  "macro_base": 0.2426,
- "macro_new": 0.3577,
- "forgetting_ref_agreement": 0.6494,
+ "macro_new": 0.3808,
+ "forgetting_ref_agreement": 0.5974,
  "gate": {
   "der_max": 0.1
  },
  "gate_passed": false
 }
 Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
-New Data Upload               : |          |  0.00B /  0.00B            [AProcessing Files (0 / 0)      :   5%|▍         |  524kB / 10.5MB, 51.9kB/s  
-New Data Upload               :   5%|▍         |  524kB / 10.5MB, 51.9kB/s  [AProcessing Files (0 / 0)      :  20%|█▉        | 2.10MB / 10.5MB,  207kB/s  
-New Data Upload               :  20%|█▉        | 2.10MB / 10.5MB,  207kB/s  [AProcessing Files (0 / 0)      :  60%|█████▉    | 6.29MB / 10.5MB,  618kB/s  
-New Data Upload               :  60%|█████▉    | 6.29MB / 10.5MB,  618kB/s  [AProcessing Files (0 / 0)      : 100%|█████████▉| 10.5MB / 10.5MB, 1.03MB/s  
-New Data Upload               : 100%|█████████▉| 10.5MB / 10.5MB, 1.03MB/s  [AProcessing Files (0 / 0)      : 100%|██████████| 10.5MB / 10.5MB,  967kB/s  
-New Data Upload               : 100%|██████████| 10.5MB / 10.5MB,  967kB/s  [A
+New Data Upload               : |          |  0.00B /  0.00B            [AProcessing Files (0 / 0)      :   5%|▍         |  524kB / 10.5MB, 51.3kB/s  
+New Data Upload               :   5%|▍         |  524kB / 10.5MB, 51.3kB/s  [AProcessing Files (0 / 0)      :  10%|▉         | 1.05MB / 10.5MB,  101kB/s  
+New Data Upload               :  10%|▉         | 1.05MB / 10.5MB,  101kB/s  [AProcessing Files (0 / 0)      :  45%|████▍     | 4.72MB / 10.5MB,  457kB/s  
+New Data Upload               :  45%|████▍     | 4.72MB / 10.5MB,  457kB/s  [AProcessing Files (0 / 0)      :  95%|█████████▍| 9.96MB / 10.5MB,  954kB/s  
+New Data Upload               :  95%|█████████▍| 9.96MB / 10.5MB,  954kB/s  [AProcessing Files (0 / 0)      : 100%|█████████▉| 10.5MB / 10.5MB,  997kB/s  
+New Data Upload               : 100%|█████████▉| 10.5MB / 10.5MB,  997kB/s  [AProcessing Files (0 / 0)      : 100%|██████████| 10.5MB / 10.5MB,  941kB/s  
+New Data Upload               : 100%|██████████| 10.5MB / 10.5MB,  941kB/s  [A
 
 Validating                    :           |   0%            [A[A
 
 Validating                    :           |   0%            [A[A
 
-Validating                    : ██████████| 100%            [A[AProcessing Files (0 / 0)      : 100%|██████████| 10.5MB / 10.5MB,  963kB/s  
-New Data Upload               : 100%|██████████| 10.5MB / 10.5MB,  963kB/s  
+Validating                    :           |   0%            [A[A
+
+Validating                    : ██████████| 100%            [A[AProcessing Files (0 / 0)      : 100%|██████████| 10.5MB / 10.5MB,  925kB/s  
+New Data Upload               : 100%|██████████| 10.5MB / 10.5MB,  925kB/s  
 Validating                    : ██████████| 100%            
 فحص الرفع المسبق نجح kaledgmal/nawa-dia-lex
 Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
@@ -79,32 +76,68 @@ done
 
   /tmp/tashkeel/ckpt.npz      :   1%|▏         |  555kB / 42.7MB            [A[A
 
-  /tmp/tashkeel/ckpt.npz      :   1%|▏         |  555kB / 42.7MB            [A[AProcessing Files (0 / 1)      :   1%|▏         |  555kB / 42.7MB, 54.8kB/s  
-New Data Upload               :   1%|▏         |  555kB / 42.7MB, 54.8kB/s  [A
+  /tmp/tashkeel/ckpt.npz      :   1%|▏         |  555kB / 42.7MB            [A[AProcessing Files (0 / 1)      :   1%|▏         |  555kB / 42.7MB, 54.4kB/s  
+New Data Upload               :   1%|▏         |  555kB / 42.7MB, 54.4kB/s  [A
 
-  /tmp/tashkeel/ckpt.npz      :   9%|▉         | 3.88MB / 42.7MB            [A[AProcessing Files (0 / 1)      :   9%|▉         | 3.88MB / 42.7MB,  382kB/s  
-New Data Upload               :   9%|▉         | 3.88MB / 42.7MB,  382kB/s  [A
+  /tmp/tashkeel/ckpt.npz      :   1%|▏         |  555kB / 42.7MB            [A[A
 
-  /tmp/tashkeel/ckpt.npz      :  22%|██▏       | 9.43MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  22%|██▏       | 9.43MB / 42.7MB,  923kB/s  
-New Data Upload               :  22%|██▏       | 9.43MB / 42.7MB,  923kB/s  [A
+  /tmp/tashkeel/ckpt.npz      :   1%|▏         |  555kB / 42.7MB            [A[A
 
-  /tmp/tashkeel/ckpt.npz      :  34%|███▍      | 14.4MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  34%|███▍      | 14.4MB / 42.7MB, 1.40MB/s  
-New Data Upload               :  34%|███▍      | 14.4MB / 42.7MB, 1.40MB/s  [A
+  /tmp/tashkeel/ckpt.npz      :   1%|▏         |  555kB / 42.7MB            [A[A
 
-  /tmp/tashkeel/ckpt.npz      :  52%|█████▏    | 22.2MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  52%|█████▏    | 22.2MB / 42.7MB, 2.15MB/s  
-New Data Upload               :  52%|█████▏    | 22.2MB / 42.7MB, 2.15MB/s  [A
+  /tmp/tashkeel/ckpt.npz      :   4%|▍         | 1.67MB / 42.7MB            [A[AProcessing Files (0 / 1)      :   4%|▍         | 1.67MB / 42.7MB,  160kB/s  
+New Data Upload               :   4%|▍         | 1.67MB / 42.7MB,  160kB/s  [A
 
-  /tmp/tashkeel/ckpt.npz      :  68%|██████▊   | 28.8MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  68%|██████▊   | 28.8MB / 42.7MB, 2.77MB/s  
-New Data Upload               :  68%|██████▊   | 28.8MB / 42.7MB, 2.77MB/s  [A
+  /tmp/tashkeel/ckpt.npz      :   7%|▋         | 2.78MB / 42.7MB            [A[AProcessing Files (0 / 1)      :   7%|▋         | 2.78MB / 42.7MB,  265kB/s  
+New Data Upload               :   7%|▋         | 2.78MB / 42.7MB,  265kB/s  [A
 
-  /tmp/tashkeel/ckpt.npz      :  78%|███████▊  | 33.3MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  78%|███████▊  | 33.3MB / 42.7MB, 3.18MB/s  
-New Data Upload               :  78%|███████▊  | 33.3MB / 42.7MB, 3.18MB/s  [A
+  /tmp/tashkeel/ckpt.npz      :  13%|█▎        | 5.55MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  13%|█▎        | 5.55MB / 42.7MB,  530kB/s  
+New Data Upload               :  13%|█▎        | 5.55MB / 42.7MB,  530kB/s  [A
 
-  /tmp/tashkeel/ckpt.npz      :  90%|████████▉ | 38.3MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  90%|████████▉ | 38.3MB / 42.7MB, 3.63MB/s  
-New Data Upload               :  90%|████████▉ | 38.3MB / 42.7MB, 3.63MB/s  [A
+  /tmp/tashkeel/ckpt.npz      :  20%|█▉        | 8.33MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  20%|█▉        | 8.33MB / 42.7MB,  792kB/s  
+New Data Upload               :  20%|█▉        | 8.33MB / 42.7MB,  792kB/s  [A
 
-  /tmp/tashkeel/ckpt.npz      : 100%|█████████▉| 42.7MB / 42.7MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 42.7MB / 42.7MB, 4.02MB/s  
-New Data Upload               : 100%|█████████▉| 42.7MB / 42.7MB, 4.02MB/s  [A
+  /tmp/tashkeel/ckpt.npz      :  27%|██▋       | 11.7MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  27%|██▋       | 11.7MB / 42.7MB, 1.10MB/s  
+New Data Upload               :  27%|██▋       | 11.7MB / 42.7MB, 1.10MB/s  [A
+
+  /tmp/tashkeel/ckpt.npz      :  31%|███       | 13.3MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  31%|███       | 13.3MB / 42.7MB, 1.25MB/s  
+New Data Upload               :  31%|███       | 13.3MB / 42.7MB, 1.25MB/s  [A
+
+  /tmp/tashkeel/ckpt.npz      :  39%|███▉      | 16.7MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  39%|███▉      | 16.7MB / 42.7MB, 1.56MB/s  
+New Data Upload               :  39%|███▉      | 16.7MB / 42.7MB, 1.56MB/s  [A
+
+  /tmp/tashkeel/ckpt.npz      :  43%|████▎     | 18.3MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  43%|████▎     | 18.3MB / 42.7MB, 1.70MB/s  
+New Data Upload               :  43%|████▎     | 18.3MB / 42.7MB, 1.70MB/s  [A
+
+  /tmp/tashkeel/ckpt.npz      :  51%|█████     | 21.7MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  51%|█████     | 21.7MB / 42.7MB, 2.00MB/s  
+New Data Upload               :  51%|█████     | 21.7MB / 42.7MB, 2.00MB/s  [A
+
+  /tmp/tashkeel/ckpt.npz      :  55%|█████▍    | 23.3MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  55%|█████▍    | 23.3MB / 42.7MB, 2.14MB/s  
+New Data Upload               :  55%|█████▍    | 23.3MB / 42.7MB, 2.14MB/s  [A
+
+  /tmp/tashkeel/ckpt.npz      :  62%|██████▏   | 26.7MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  62%|██████▏   | 26.7MB / 42.7MB, 2.43MB/s  
+New Data Upload               :  62%|██████▏   | 26.7MB / 42.7MB, 2.43MB/s  [A
+
+  /tmp/tashkeel/ckpt.npz      :  66%|██████▋   | 28.3MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  66%|██████▋   | 28.3MB / 42.7MB, 2.57MB/s  
+New Data Upload               :  66%|██████▋   | 28.3MB / 42.7MB, 2.57MB/s  [A
+
+  /tmp/tashkeel/ckpt.npz      :  74%|███████▍  | 31.7MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  74%|███████▍  | 31.7MB / 42.7MB, 2.85MB/s  
+New Data Upload               :  74%|███████▍  | 31.7MB / 42.7MB, 2.85MB/s  [A
+
+  /tmp/tashkeel/ckpt.npz      :  78%|███████▊  | 33.3MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  78%|███████▊  | 33.3MB / 42.7MB, 2.98MB/s  
+New Data Upload               :  78%|███████▊  | 33.3MB / 42.7MB, 2.98MB/s  [A
+
+  /tmp/tashkeel/ckpt.npz      :  86%|████████▌ | 36.7MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  86%|████████▌ | 36.7MB / 42.7MB, 3.27MB/s  
+New Data Upload               :  86%|████████▌ | 36.7MB / 42.7MB, 3.27MB/s  [A
+
+  /tmp/tashkeel/ckpt.npz      :  90%|████████▉ | 38.3MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  90%|████████▉ | 38.3MB / 42.7MB, 3.39MB/s  
+New Data Upload               :  90%|████████▉ | 38.3MB / 42.7MB, 3.39MB/s  [A
+
+  /tmp/tashkeel/ckpt.npz      :  99%|█████████▉| 42.2MB / 42.7MB            [A[AProcessing Files (0 / 1)      :  99%|█████████▉| 42.2MB / 42.7MB, 3.72MB/s  
+New Data Upload               :  99%|█████████▉| 42.2MB / 42.7MB, 3.72MB/s  [A
+
+  /tmp/tashkeel/ckpt.npz      : 100%|█████████▉| 42.7MB / 42.7MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 42.7MB / 42.7MB, 3.73MB/s  
+New Data Upload               : 100%|█████████▉| 42.7MB / 42.7MB, 3.73MB/s  [A
 
   /tmp/tashkeel/ckpt.npz      : 100%|█████████▉| 42.7MB / 42.7MB            [A[A
 
@@ -120,8 +153,8 @@ done
 
   /tmp/tashkeel/ckpt.npz      : 100%|█████████▉| 42.7MB / 42.7MB            [A[A
 
-  /tmp/tashkeel/ckpt.npz      : 100%|██████████| 42.7MB / 42.7MB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 42.7MB / 42.7MB, 3.72MB/s  
-New Data Upload               : 100%|██████████| 42.7MB / 42.7MB, 3.72MB/s  [A
+  /tmp/tashkeel/ckpt.npz      : 100%|██████████| 42.7MB / 42.7MB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 42.7MB / 42.7MB, 3.46MB/s  
+New Data Upload               : 100%|██████████| 42.7MB / 42.7MB, 3.46MB/s  [A
 
 
 Validating                    :           |   0%            [A[A[A
@@ -132,13 +165,18 @@ done
   /tmp/tashkeel/ckpt.npz      : 100%|██████████| 42.7MB / 42.7MB            [A[A
 
 
-Validating                    : ██████████| 100%            [A[A[A
+Validating                    :           |   0%            [A[A[A
 
   /tmp/tashkeel/ckpt.npz      : 100%|██████████| 42.7MB / 42.7MB            [A[A
 
 
-Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████| 42.7MB / 42.7MB, 3.67MB/s  
-New Data Upload               : 100%|██████████| 42.7MB / 42.7MB, 3.67MB/s  
+Validating                    :           |   0%            [A[A[A
+
+  /tmp/tashkeel/ckpt.npz      : 100%|██████████| 42.7MB / 42.7MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████| 42.7MB / 42.7MB, 3.38MB/s  
+New Data Upload               : 100%|██████████| 42.7MB / 42.7MB, 3.38MB/s  
 Validating                    : ██████████| 100%            
   /tmp/tashkeel/ckpt.npz      : 100%|██████████| 42.7MB / 42.7MB            
 رُفع ckpt.npz
