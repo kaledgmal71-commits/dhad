@@ -7,7 +7,7 @@ if (!fs.existsSync(path.join(D, 'chat', 'index.html'))) { console.log('✗ لا 
 const T = { '.html': 'text/html;charset=utf-8', '.css': 'text/css', '.js': 'application/javascript', '.json': 'application/json', '.svg': 'image/svg+xml' };
 const srv = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split('?')[0]); let f = path.join(D, u); if (u.endsWith('/')) f = path.join(f, 'index.html'); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.statusCode = 404; return r.end(); } r.setHeader('content-type', T[path.extname(f)] || 'application/octet-stream'); r.end(fs.readFileSync(f)); });
 let fail = 0; const ck = (c, m) => { if (!c) { fail++; console.log('✗', m); } };
-const REPLY = 'أهلًا بك.\n\nهذه **قائمة**:\n- الأول\n- الثاني\n\nوهذا `كود` مضمّن.\n\n```python\nprint("hi")\n```\nانتهى.';
+const REPLY = 'أهلًا بك.\n\nهذه **قائمة**:\n- الأول\n- الثاني\n\nوهذا `كود` مضمّن.\n\n## عنوان فرعي\n\n1. أولًا\n2. ثانيًا\n3. ثالثًا\n\nسطر أول\nسطر ثانٍ في الفقرة نفسها.\n\n```python\nprint("hi")\n\nprint("after blank")\n```\nانتهى.';
 srv.listen(0, async () => {
   const port = srv.address().port, b = await chromium.launch();
   const open = async (plan, vp) => {
@@ -36,6 +36,12 @@ srv.listen(0, async () => {
   ck(view.n === 2 && view.u === 'مرحبا', 'رسالتان: المستخدم والمساعد');
   ck(/أهلًا بك/.test(view.txt) && /انتهى/.test(view.txt), 'نص الرد كاملًا بلا حذف: ' + view.txt.slice(0, 60));
   ck(view.strong >= 1 && view.li === 2 && view.code >= 1 && view.pre === 1 && view.ps >= 2, 'تنسيق: غامق وقائمة وكود مضمّن وكتلة كود وفقرات: ' + JSON.stringify(view));
+  const rich = await p.evaluate(() => { const a = document.querySelectorAll('.msg.a .tx'); const t = a[a.length - 1]; const pre = t.querySelector('pre'); const h = t.querySelector('h1,h2,h3,h4'); return { ol: t.querySelectorAll('ol li').length, h: h ? h.innerText.trim() : '', hashes: /(^|\n)\s*#{1,6}\s/.test(t.innerText), preTxt: pre ? pre.innerText : '', preBlocks: t.querySelectorAll('pre').length, br: t.querySelectorAll('br').length, pInPre: pre ? pre.querySelectorAll('p').length : 0, rawNum: /(^|\s)1\.\s+أولًا.*2\.\s+ثانيًا/.test(t.innerText.replace(/\n/g, ' ')) && !t.querySelector('ol') }; });
+  ck(rich.ol === 3 && !rich.rawNum, 'القائمة المرقّمة تُعرض ol/li (٣ بنود): ' + rich.ol);
+  ck(rich.h === 'عنوان فرعي' && !rich.hashes, 'العنوان ## يُعرض عنوانًا بلا رموز #: ' + rich.h);
+  ck(rich.preBlocks === 1 && /after blank/.test(rich.preTxt) && /print\("hi"\)/.test(rich.preTxt) && rich.pInPre === 0, 'كتلة الكود سليمة حتى مع سطر فارغ داخلها وبلا فقرات داخلها');
+  ck(!/^\s*python\b/i.test(rich.preTxt), 'اسم لغة الكتلة لا يظهر نصًّا داخلها: ' + rich.preTxt.slice(0, 20));
+  ck(rich.br >= 1, 'السطر المفرد داخل الفقرة يُحفظ سطرًا جديدًا (br أو ما يماثله)');
   ck(view.copy, 'زر نسخ تحت الرد'); ck(view.inEmpty, 'تفرغ الخانة بعد الإرسال');
   ck(ext.length === 0, 'لا طلبات خارجية: ' + ext.slice(0, 2).join(' '));
   // ٣) سياق المحادثة في الرسالة الثانية
