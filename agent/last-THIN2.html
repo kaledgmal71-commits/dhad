@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>نواة | محادثة</title>
+    <style>
+        :root{--bg:#faf9f5;--text:#2c2a27;--accent:#c0593a;--user-bg:#e8e6e1;--border:#dcdad5;--code-bg:#f0eeeb;}
+        @media (prefers-color-scheme:dark){:root{--bg:#1a1a1a;--text:#e0e0e0;--accent:#e67e60;--user-bg:#333;--border:#444;--code-bg:#262626;}}
+        html,body{margin:0;height:100dvh;font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);display:flex;overflow:hidden;}
+        #hist{width:240px;border-left:1px solid var(--border);padding:10px;overflow-y:auto;flex-shrink:0;}
+        @media (max-width:600px){#hist{display:none;}}
+        main{flex:1;display:flex;flex-direction:column;min-width:0;}
+        #chat{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:15px;}
+        #welcome{margin:auto;color:var(--border);font-size:2rem;}
+        .msg{max-width:90%;padding:10px 15px;border-radius:12px;line-height:1.6;overflow-wrap:break-word;}
+        .u{align-self:flex-end;background:var(--user-bg);}
+        .a{align-self:flex-start;width:100%;}
+        .tx p{margin:0 0 1em;}
+        .tx ul,.tx ol{margin:0 0 1em;padding-right:20px;}
+        .tx h2,.tx h3,.tx h4{margin:1em 0 0.5em;font-size:1.1em;}
+        pre{background:var(--code-bg);padding:12px;border-radius:6px;overflow-x:auto;direction:ltr;white-space:pre;border:1px solid var(--border);}
+        code{background:var(--code-bg);padding:2px 4px;border-radius:3px;font-family:monospace;}
+        #input-area{padding:15px;display:flex;gap:10px;border-top:1px solid var(--border);}
+        textarea{flex:1;border:1px solid var(--border);border-radius:20px;padding:10px 15px;resize:none;background:transparent;color:var(--text);outline:none;}
+        button{border:none;background:var(--accent);color:#fff;border-radius:50%;width:40px;height:40px;cursor:pointer;}
+        button:disabled{opacity:0.5;}
+        .copy,.retry{font-size:13px;cursor:pointer;color:var(--accent);margin-top:5px;display:inline-block;font-weight:bold;}
+    </style>
+</head>
+<body>
+    <div id="hist"><button id="new" style="width:100%;border-radius:5px;margin-bottom:10px;padding:8px;">جديدة +</button></div>
+    <main>
+        <div id="chat"><div id="welcome">مرحباً</div></div>
+        <div id="input-area">
+            <textarea id="in" rows="1" placeholder="اكتب رسالتك..."></textarea>
+            <button id="send" disabled>➤</button>
+        </div>
+    </main>
+    <script>
+        const chatEl = document.getElementById('chat'), inputEl = document.getElementById('in'), sendBtn = document.getElementById('send');
+        let conversation = [];
+        function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+        function md(txt){
+            let html = esc(txt);
+            let blocks = [];
+            html = html.replace(/```[\w]*\n?([\s\S]*?)```/g, (_, code) => { blocks.push(`<pre><code>${code}</code></pre>`); return `___BLOCK${blocks.length-1}___`; });
+            html = html.replace(/#{2,4}\s+(.*)/g, '<strong>$1</strong>');
+            html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+            html = html.replace(/`([^`]+?)`/g, '<code>$1</code>');
+            html = html.replace(/^\d+\.\s+(.*)$/gm, '<ol><li>$1</li></ol>').replace(/<\/ol>\s*<ol>/g, '');
+            html = html.replace(/^-\s+(.*)$/gm, '<ul><li>$1</li></ul>').replace(/<\/ul>\s*<ul>/g, '');
+            html = html.replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br>');
+            blocks.forEach((b, i) => html = html.replace(`___BLOCK${i}___`, b));
+            return `<p>${html}</p>`;
+        }
+        function append(role, text, isMd = false){
+            document.getElementById('welcome')?.remove();
+            const div = document.createElement('div');
+            div.className = 'msg ' + (role==='user' ? 'u' : 'a');
+            div.innerHTML = `<div class="tx">${isMd ? md(text) : esc(text)}</div>`;
+            chatEl.appendChild(div);
+            chatEl.scrollTop = chatEl.scrollHeight;
+            return div.querySelector('.tx');
+        }
+        async function ask(retry = 0){
+            const tx = append('assistant', '...', true);
+            try {
+                const res = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({messages:[{role:'system',content:'أنت «نواة»، مساعد عربي، أجب بالفصحى الميسّرة بإيجاز ووضوح'}, ...conversation]})});
+                if(!res.ok) throw new Error();
+                let full = '', reader = res.body.getReader();
+                while(true){
+                    const {done, value} = await reader.read();
+                    if(done) break;
+                    full += new TextDecoder().decode(value).split('\u0001')[0];
+                    tx.innerHTML = md(full);
+                }
+                conversation.push({role:'assistant', content:full});
+                const btn = document.createElement('span'); btn.className='copy'; btn.textContent='نسخ';
+                btn.onclick = () => navigator.clipboard.writeText(full);
+                tx.parentElement.appendChild(btn);
+            } catch(e){
+                if(retry < 2) setTimeout(() => ask(retry + 1), (retry + 1) * 300);
+                else { tx.innerHTML = 'تعذّر إكمال الرد'; const b = document.createElement('span'); b.className='retry'; b.textContent='حاول مجددًا'; b.onclick = () => { tx.parentElement.remove(); ask(); }; tx.parentElement.appendChild(b); }
+            }
+        }
+        sendBtn.onclick = () => {
+            const txt = inputEl.value.trim();
+            append('user', txt);
+            conversation.push({role:'user', content:txt});
+            inputEl.value = ''; sendBtn.disabled = true; ask();
+        };
+        inputEl.oninput = () => sendBtn.disabled = !inputEl.value.trim();
+        inputEl.onkeydown = e => { if(e.key==='Enter' && !e.shiftKey) { e.preventDefault(); sendBtn.click(); } };
+        document.getElementById('new').onclick = () => { conversation = []; chatEl.innerHTML = ''; };
+    </script>
+</body>
+</html>
