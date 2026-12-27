@@ -64,11 +64,30 @@
 
   // يتحقق أن كل نص بين ﴿ ﴾ موجود في المصحف حرفيًا (بعد توحيد الرسم)؛ يعيد النصوص التي لم تُطابَق
   var corpus = null;
+  async function corp() { if (!corpus) { var d = await loadQuran(); corpus = ' ' + d.map(function (v) { return qnorm(v[2]).join(' '); }).join(' ') + ' '; } return corpus; }
   async function checkVerses(text) {
     var segs = (String(text).match(/﴿[^﴾]+﴾/g) || []).map(function (x) { return qnorm(x.slice(1, -1)).join(' '); }).filter(function (x) { return x.split(' ').length >= 2; });
     if (!segs.length) return [];
-    if (!corpus) { var d = await loadQuran(); corpus = ' ' + d.map(function (v) { return qnorm(v[2]).join(' '); }).join(' ') + ' '; }
-    return segs.filter(function (g) { return corpus.indexOf(' ' + g + ' ') < 0 && corpus.indexOf(g) < 0; });
+    var c = await corp();
+    return segs.filter(function (g) { return c.indexOf(' ' + g + ' ') < 0 && c.indexOf(g) < 0; });
+  }
+  // يصحّح الرد قبل عرضه: آية مشوّهة أو مبتورة أو مختلقة تُستبدل بنص أداة المصحف إن استُعملت في هذا الدور، وإلا يُرفع علم؛
+  // وكل نص طويل بين « » لا أثر له في نتائج الأدوات يُرفع به العلم. يعيد {text, bad}
+  async function verify(text, results) {
+    var t = String(text), bad = false, q = (results || []).filter(function (r) { return r.name === 'quran_lookup' && /﴿/.test(r.res); }).map(function (r) { return r.res; }).pop();
+    var ms = [], m, re = /﴿[^﴾\n]*(?:﴾|$)/gm;
+    while ((m = re.exec(t))) { if (!m[0].length) { re.lastIndex++; continue; } ms.push({ i: m.index, s: m[0] }); }
+    var c = ms.length ? await corp() : '';
+    for (var k = ms.length - 1; k >= 0; k--) {
+      var inner = ms[k].s.replace(/[﴿﴾]/g, ''), g = qnorm(inner).join(' ');
+      if (g.split(' ').length < 2 && !/…|\.\.\./.test(inner)) continue;
+      var flagged = /…|\.\.\./.test(inner) || (c.indexOf(' ' + g + ' ') < 0 && c.indexOf(g) < 0);
+      if (!flagged) continue;
+      if (q) t = t.slice(0, ms[k].i) + q + t.slice(ms[k].i + ms[k].s.length); else bad = true;
+    }
+    var tools = ' ' + (results || []).map(function (r) { return qnorm(r.res).join(' '); }).join(' ') + ' ';
+    (t.match(/«[^»\n]{12,}»/g) || []).forEach(function (x) { var w = qnorm(x); if (w.length >= 5 && tools.indexOf(w.join(' ')) < 0) bad = true; });
+    return { text: t, bad: bad };
   }
 
   var attached = {};
@@ -130,7 +149,7 @@
       var c = byTool[name]; if (!c) return 'أداة غير معروفة.';
       try { return String(await c.run(args)); } catch (e) { return 'تعذّر تنفيذ الأداة: ' + (e && e.message || e); }
     },
-    checkVerses: function (t) { return checkVerses(t).catch(function () { return []; }); },
+    verify: function (t, r) { return verify(t, r).catch(function () { return { text: t, bad: false }; }); },
     attach: function (name, text) { attached[name] = String(text); },
     detach: function (name) { delete attached[name]; },
     attached: function () { return Object.keys(attached).map(function (k) { return { name: k, len: attached[k].length }; }); },

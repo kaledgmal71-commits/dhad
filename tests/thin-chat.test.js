@@ -85,9 +85,17 @@ srv.listen(0, async () => {
   const tb = await p.evaluate(() => ({ t: document.querySelectorAll('.msg.a table').length, th: document.querySelectorAll('.msg.a th').length, td: document.querySelectorAll('.msg.a td').length, raw: /\|---/.test(document.body.innerText) }));
   ck(tb.t === 1 && tb.th === 2 && tb.td === 4 && !tb.raw, 'الجدول يُعرض جدولًا لا رموزًا: ' + JSON.stringify(tb));
   await send(p, 'آية مختلقة'); await p.waitForTimeout(600);
-  ck(await p.evaluate(() => /لم يُطابَق مع المصحف/.test([...document.querySelectorAll('.msg.a')].pop().innerText)), 'آية مختلقة بين ﴿ ﴾ تُوسم بتنبيه');
+  ck(await p.evaluate(() => /لم تُطابَق مع المصحف/.test([...document.querySelectorAll('.msg.a')].pop().innerText)), 'آية مختلقة بين ﴿ ﴾ تُوسم بتنبيه');
   await send(p, 'آية صحيحة'); await p.waitForTimeout(600);
-  ck(await p.evaluate(() => !/لم يُطابَق مع المصحف/.test([...document.querySelectorAll('.msg.a')].pop().innerText)), 'آية صحيحة بين ﴿ ﴾ لا تُوسم');
+  ck(await p.evaluate(() => !/لم تُطابَق مع المصحف/.test([...document.querySelectorAll('.msg.a')].pop().innerText)), 'آية صحيحة بين ﴿ ﴾ لا تُوسم');
+  await ctx.close();
+  // ٤د) آية مبتورة/مشوّهة في الرد مع أن أداة المصحف استُعملت: تُستبدل بنص الأداة الحرفي؛ واقتباس طويل لا أثر له في نتائج الأدوات يُوسم
+  ({ p, calls, ctx } = await open([{ status: 200, body: '\u0001[{"name":"quran_lookup","args":{"query":"آية الكرسي"}}]' }, { status: 200, body: '﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَمَا فِي الْأَرْفَـقِ لَا …' }, { status: 200, body: 'ورد هذا في «معجم الشيوخ للذهبي ص ٢٨٧ وقد ذكر هذا القول بنصه الكامل» فاحفظه.' }]));
+  await send(p, 'اكتب آية الكرسي'); await p.waitForTimeout(800);
+  const kv = await p.evaluate(() => [...document.querySelectorAll('.msg.a .tx')].pop().innerText);
+  ck(/العظيم|ٱلْعَظِيمُ/.test(kv.normalize('NFC').replace(/[\u064B-\u0652\u0670\u0640]/g, '')) && !/…/.test(kv) && !/الْأَرْفَـقِ/.test(kv), 'الآية المشوّهة استُبدلت بنص الأداة الكامل: ' + JSON.stringify(kv.slice(-120)));
+  await send(p, 'اقتباس بلا مصدر'); await p.waitForTimeout(600);
+  ck(await p.evaluate(() => /لم تُطابَق/.test([...document.querySelectorAll('.msg.a')].pop().innerText)), 'اقتباس طويل بلا أثر في نتائج الأدوات يُوسم بتنبيه');
   await ctx.close();
   // ٥) الفشل ثم إعادة المحاولة
   ({ p, calls, ctx } = await open([{ status: 503, err: 'quota' }, { status: 503, err: 'quota' }, { status: 503, err: 'quota' }, { status: 200, body: 'عاد الرد.' }]));

@@ -319,14 +319,14 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
     throw err || new Error('net');
   }
   async function turn(c, r) {
-    var ms = [{ role: 'system', content: sysPrompt() }].concat(c.msgs.map(function (m) { return { role: m.role, content: m.content }; })), steps = [];
+    var ms = [{ role: 'system', content: sysPrompt() }].concat(c.msgs.map(function (m) { return { role: m.role, content: m.content }; })), steps = [], results = [];
     for (var round = 0; round < 4; round++) {
       var o = await stream(ms, round < 3 ? NawaTools.defs() : [], r);
-      if (!o.calls.length) return { text: o.text, steps: steps };
+      if (!o.calls.length) return { text: o.text, steps: steps, results: results };
       r.t.innerHTML = ''; ms.push({ role: 'assistant', content: o.text || '', calls: o.calls });
       for (var i = 0; i < o.calls.length; i++) {
         var k = o.calls[i], ui = stepUi(r.d, k.name, k.args || {}, null), res = await NawaTools.exec(k.name, k.args || {});
-        ui.done(res); steps.push({ name: k.name, args: k.args || {}, res: String(res).slice(0, 1500) });
+        ui.done(res); results.push({ name: k.name, res: String(res) }); steps.push({ name: k.name, args: k.args || {}, res: String(res).slice(0, 1500) });
         ms.push({ role: 'tool', name: k.name, content: String(res).slice(0, 7000) });
       }
     }
@@ -336,8 +336,9 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
     busy = true; send.disabled = true;
     var c = cur(), r = addMsg('assistant', ''); r.t.classList.add('caret'); toBottom(true);
     turn(c, r).then(function (o) {
-      return NawaTools.checkVerses(o.text).then(function (bad) {
-        if (bad.length) o.text += '\n\n> تنبيه: نصٌّ بين ﴿ ﴾ لم يُطابَق مع المصحف، فلا تعتمده حتى تتحقق منه بمرجعه.';
+      return NawaTools.verify(o.text, o.results).then(function (v) {
+        o.text = v.text;
+        if (v.bad) o.text += '\n\n> تنبيه: نصوص منقولة بين ﴿ ﴾ أو « » لم تُطابَق مع المصحف ونتائج البحث، فلا تعتمدها حتى تتحقق منها.';
         return o;
       });
     }).then(function (o) {
