@@ -1,34 +1,15 @@
-Mon Nov 23 02:34:01 UTC 2026
+Sun Dec 27 06:59:50 UTC 2026
 dhad
 nawa-builder.log
-out
-w
-  95%|█████████▌| 443/464 [00:35\u003c00:03,  6.99it/s]\rLoading weights:  96%|█████████▌| 445/464 [00:35\u003c00:02,  7.44it/s]\rLoading weights:  98%|█████████▊| 454/464 [00:36\u003c00:01,  6.78it/s]\rLoading weights: 100%|██████████| 464/464 [00:36\u003c00:00, 12.59it/s]\n"}
-,{"stream_name":"stdout","time":237.705107023,"data":"t31 فشل محاولات 3\n"}
-,{"stream_name":"stdout","time":321.071357993,"data":"t32 فشل محاولات 3\n"}
-,{"stream_name":"stdout","time":473.59269591,"data":"t33 فشل محاولات 3\n"}
-,{"stream_name":"stdout","time":479.909817033,"data":"t34 نجح محاولات 1\n"}
-,{"stream_name":"stdout","time":646.063687626,"data":"t35 فشل محاولات 3\n"}
-,{"stream_name":"stdout","time":759.729248665,"data":"t36 فشل محاولات 3\n"}
-,{"stream_name":"stdout","time":839.338792215,"data":"t37 فشل محاولات 3\n"}
-,{"stream_name":"stdout","time":922.280876659,"data":"t38 فشل محاولات 3\n"}
-,{"stream_name":"stdout","time":1130.012655231,"data":"t39 فشل محاولات 3\n"}
-,{"stream_name":"stdout","time":1246.84717595,"data":"t40 فشل محاولات 3\n"}
-,{"stream_name":"stdout","time":1258.06228439,"data":"t41 نجح محاولات 1\n"}
-,{"stream_name":"stdout","time":1269.201309355,"data":"t42 نجح محاولات 1\n"}
-,{"stream_name":"stdout","time":1320.004918987,"data":"t43 فشل محاولات 3\n"}
-,{"stream_name":"stdout","time":1417.647435004,"data":"t44 فشل محاولات 3\n"}
-,{"stream_name":"stdout","time":1527.916467679,"data":"t45 فشل محاولات 3\n"}
-,{"stream_name":"stdout","time":1564.861381985,"data":"t46 فشل محاولات 3\n"}
-,{"stream_name":"stdout","time":1700.489041262,"data":"t47 فشل محاولات 3\n"}
-,{"stream_name":"stdout","time":1809.226844278,"data":"t48 فشل محاولات 3\n"}
-,{"stream_name":"stdout","time":1948.818395548,"data":"t49 فشل محاولات 3\n"}
-,{"stream_name":"stdout","time":2166.573671534,"data":"t50 فشل محاولات 3\n"}
-,{"stream_name":"stdout","time":2166.573748994,"data":"انتهت الدفعة: 20 مهمة\n"}
-,{"stream_name":"stderr","time":2171.631113903,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":2171.631152895,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":2171.850570416,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":2171.850598894,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":2172.646996899,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
-,{"stream_name":"stderr","time":2173.512276948,"data":"[NbConvertApp] Writing 275303 bytes to __results__.html\n"}
+0:24\u003c00:04, 24.20it/s]\rLoading weights:  78%|███████▊  | 312/399 [00:25\u003c00:05, 16.34it/s]\rLoading weights:  81%|████████  | 323/399 [00:26\u003c00:06, 11.28it/s]\rLoading weights:  84%|████████▎ | 334/399 [00:28\u003c00:06, 10.03it/s]\rLoading weights:  84%|████████▍ | 336/399 [00:28\u003c00:06, 10.05it/s]\rLoading weights:  86%|████████▋ | 345/399 [00:29\u003c00:06,  8.59it/s]\rLoading weights:  87%|████████▋ | 347/399 [00:30\u003c00:05,  8.90it/s]\rLoading weights:  89%|████████▉ | 356/399 [00:31\u003c00:05,  7.71it/s]\rLoading weights:  92%|█████████▏| 367/399 [00:33\u003c00:04,  7.38it/s]\rLoading weights:  95%|█████████▍| 378/399 [00:33\u003c00:02,  9.87it/s]\rLoading weights:  97%|█████████▋| 389/399 [00:33\u003c00:00, 13.00it/s]\rLoading weights: 100%|██████████| 399/399 [00:33\u003c00:00, 11.77it/s]\n"}
+,{"stream_name":"stderr","time":154.310550435,"data":"\rFetching 7 files:   0%|          | 0/7 [00:00\u003c?, ?it/s]\rFetching 7 files:  43%|████▎     | 3/7 [00:00\u003c00:00, 25.47it/s]\rFetching 7 files: 100%|██████████| 7/7 [00:00\u003c00:00, 13.06it/s]\rFetching 7 files: 100%|██████████| 7/7 [00:00\u003c00:00, 13.91it/s]\n"}
+,{"stream_name":"stderr","time":156.330533896,"data":"\rFetching 21 files:   0%|          | 0/21 [00:00\u003c?, ?it/s]\rFetching 21 files:  19%|█▉        | 4/21 [00:00\u003c00:00, 39.62it/s]\rFetching 21 files:  76%|███████▌  | 16/21 [00:00\u003c00:00, 82.40it/s]\rFetching 21 files: 100%|██████████| 21/21 [00:00\u003c00:00, 81.35it/s]\n"}
+,{"stream_name":"stderr","time":157.403902461,"data":"\rFetching 8 files:   0%|          | 0/8 [00:00\u003c?, ?it/s]\rFetching 8 files:  88%|████████▊ | 7/8 [00:00\u003c00:00, 68.95it/s]\rFetching 8 files: 100%|██████████| 8/8 [00:00\u003c00:00, 17.10it/s]\n"}
+,{"stream_name":"stdout","time":158.037428576,"data":"انتهت الدفعة: 0 مهمة\n"}
+,{"stream_name":"stderr","time":164.601906774,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":164.601940963,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":164.90557734,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":164.905602582,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":165.69105201,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":166.734248091,"data":"[NbConvertApp] Writing 275265 bytes to __results__.html\n"}
 ]
