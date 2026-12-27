@@ -86,7 +86,7 @@
       if (q) t = t.slice(0, ms[k].i) + q + t.slice(ms[k].i + ms[k].s.length); else bad = true;
     }
     var tools = ' ' + (results || []).map(function (r) { return qnorm(r.res).join(' '); }).join(' ') + ' ';
-    (t.match(/«[^»\n]{12,}»/g) || []).forEach(function (x) { var w = qnorm(x); if (w.length >= 5 && tools.indexOf(w.join(' ')) < 0) bad = true; });
+    (t.match(/«[^»\n]{12,}»|"[^"\n]{12,}"|“[^”\n]{12,}”/g) || []).forEach(function (x) { var w = qnorm(x); if (w.length >= 5 && tools.indexOf(w.join(' ')) < 0) bad = true; });
     return { text: t, bad: bad };
   }
 

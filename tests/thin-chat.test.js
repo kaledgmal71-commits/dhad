@@ -90,7 +90,7 @@ srv.listen(0, async () => {
   ck(await p.evaluate(() => !/لم تُطابَق مع المصحف/.test([...document.querySelectorAll('.msg.a')].pop().innerText)), 'آية صحيحة بين ﴿ ﴾ لا تُوسم');
   await ctx.close();
   // ٤د) آية مبتورة/مشوّهة في الرد مع أن أداة المصحف استُعملت: تُستبدل بنص الأداة الحرفي؛ واقتباس طويل لا أثر له في نتائج الأدوات يُوسم
-  ({ p, calls, ctx } = await open([{ status: 200, body: '\u0001[{"name":"quran_lookup","args":{"query":"آية الكرسي"}}]' }, { status: 200, body: '﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَمَا فِي الْأَرْفَـقِ لَا …' }, { status: 200, body: 'ورد هذا في «معجم الشيوخ للذهبي ص ٢٨٧ وقد ذكر هذا القول بنصه الكامل» فاحفظه.' }]));
+  ({ p, calls, ctx } = await open([{ status: 200, body: '\u0001[{"name":"quran_lookup","args":{"query":"آية الكرسي"}}]' }, { status: 200, body: '﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَمَا فِي الْأَرْفَـقِ لَا …' }, { status: 200, body: 'قال الغزالي ما نصه: "حديث اختلاف أمتي رحمة ذكره البيهقي في رسالته الأشعرية تعليقًا" فاحفظه.' }]));
   await send(p, 'اكتب آية الكرسي'); await p.waitForTimeout(800);
   const kv = await p.evaluate(() => [...document.querySelectorAll('.msg.a .tx')].pop().innerText);
   ck(/العظيم|ٱلْعَظِيمُ/.test(kv.normalize('NFC').replace(/[\u064B-\u0652\u0670\u0640]/g, '')) && !/…/.test(kv) && !/الْأَرْفَـقِ/.test(kv), 'الآية المشوّهة استُبدلت بنص الأداة الكامل: ' + JSON.stringify(kv.slice(-120)));
