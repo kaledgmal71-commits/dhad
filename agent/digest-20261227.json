@@ -1,32 +1,32 @@
 [
  {
   "title": "Knowledge Distillation as Conditional Generation",
-  "why_for_us": "يساعدنا في تطوير طرق فعالة لتقطير المعرفة الشرعية من نماذج كبيرة إلى نماذج أصغر وأسرع، مما يقلل تكاليف التشغيل.",
-  "action": "دراسة تقنيات التقطير كجيل مشروط لتطبيقها على بيانات المتون العلمية.",
+  "why_for_us": "يساعد في تطوير نماذج أصغر وأكفأ لتدريب مشروع نواة بموارد محدودة عبر نقل المعرفة من نماذج ضخمة.",
+  "action": "دراسة تقنيات التقطير الشرطي لتقليل تكلفة الاستدلال في النماذج المتخصصة.",
   "url": "https://huggingface.co/papers/2507.14503"
  },
  {
+  "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
+  "why_for_us": "يعزز قدرات الاستدلال المنطقي في النماذج، وهو أمر حيوي لفهم النصوص الشرعية واستنباط الأحكام.",
+  "action": "تطبيق منهجية التقطير الذاتي لتحسين جودة الاستدلال في نموذج ضاد.",
+  "url": "https://huggingface.co/papers/2612.40749"
+ },
+ {
   "title": "Language Models as Observers of Their Own Bias",
-  "why_for_us": "يساهم في فهم قدرة النموذج على رصد تحيزاته الذاتية، وهو أمر جوهري لضمان دقة النتائج في المسائل الشرعية.",
-  "action": "استخدام المنهجية المقترحة لتقييم تحيزات النموذج تجاه المصطلحات الفقهية والحديثية.",
+  "why_for_us": "يساعد في فهم وتقييم تحيزات النماذج، مما يضمن دقة أكبر في التعامل مع النصوص الشرعية والحساسة.",
+  "action": "استخدام تقنيات المراقبة الذاتية للكشف عن الهلوسة والتحيز في مخرجات النموذج.",
   "url": "https://huggingface.co/papers/2612.34280"
  },
  {
-  "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
-  "why_for_us": "يحمي أنظمة الوكلاء المتعددة (Multi-Agent) من هجمات حقن الأوامر، مما يضمن سلامة المخرجات الفقهية.",
-  "action": "تطبيق ضوابط تدفق المعلومات لحماية وكلاء الإفتاء من التلاعب.",
-  "url": "https://huggingface.co/papers/2612.37946"
- },
- {
-  "title": "SafeJev: Toward Scalable Monitoring through Question-Conditioned Activation Monitoring",
-  "why_for_us": "يوفر آلية لمراقبة سلوك النموذج أثناء الإجابة، مما يساعد في الحد من الهلوسة في النصوص الشرعية.",
-  "action": "تجربة مراقبة التنشيط (Activation Monitoring) للتأكد من استناد النموذج للمصادر المعتمدة.",
-  "url": "https://huggingface.co/papers/2612.37326"
- },
- {
   "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
-  "why_for_us": "يقلل من استهلاك ذاكرة التخزين المؤقت، مما يتيح معالجة نصوص شرعية طويلة (مثل الكتب المطولة) بكفاءة أعلى.",
-  "action": "اختبار تقنية الـ KV Cache المشتركة لزيادة طول السياق في نماذج ضاد.",
+  "why_for_us": "يقلل من استهلاك الذاكرة أثناء الاستدلال، مما يتيح تشغيل نماذج أطول سياقًا على موارد محدودة.",
+  "action": "اختبار تقنية تحسين ذاكرة KV Cache لتسريع معالجة النصوص الطويلة في مشروع نواة.",
   "url": "https://huggingface.co/papers/2612.40502"
+ },
+ {
+  "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
+  "why_for_us": "يوفر إطارًا أمنيًا لحماية الوكلاء من هجمات حقن الأوامر، وهو ضروري في أنظمة الوكلاء الشرعيين.",
+  "action": "تبني بروتوكولات التحكم في تدفق المعلومات لتأمين وكلاء الذكاء الاصطناعي في بيئة ضاد.",
+  "url": "https://huggingface.co/papers/2612.37946"
  }
 ]

@@ -1,0 +1,46 @@
+{
+ "item": "ك١١ تحويل توجيهات الوثيقة إلى كتيّبات تشغيل نواة (لا تظهر في المنتج)",
+ "status": "◐",
+ "queries": [
+  "document to manual conversion",
+  "kernel operation guide generation",
+  "missing language model templates"
+ ],
+ "items": [
+  {
+   "title": "Wesley-Jakob-Gilbert/FEBio-Documentation",
+   "why_for_us": "يوفر نموذجاً تقنياً لتحويل الوثائق الثابتة إلى كتيبات تشغيل تفاعلية (MKDocs)، مما يسهل إدارة توجيهات نواة.",
+   "first_step": "تثبيت إطار عمل MKDocs وإعداد هيكلية المجلدات الأساسية للمشروع.",
+   "risk": "الحاجة إلى مواءمة لغة ضاد مع قوالب العرض التقنية لضمان دعم اتجاه الكتابة من اليمين لليسار.",
+   "url": "https://github.com/Wesley-Jakob-Gilbert/FEBio-Documentation"
+  },
+  {
+   "title": "Bosconovitchi/comfyuimodeldownloader",
+   "why_for_us": "يساعد في أتمتة إدارة الموارد والملفات الكبيرة، وهو ما نحتاجه في كتيبات التشغيل لتسهيل تحميل الأدوات المساعدة.",
+   "first_step": "تحليل كود أداة التحميل وتكييفها لدعم روابط المستودعات الخاصة بمشروع نواة.",
+   "risk": "احتمالية تعارض بروتوكولات التحميل مع سياسات الأمان في البيئات المستضيفة.",
+   "url": "https://github.com/Bosconovitchi/comfyuimodeldownloader"
+  },
+  {
+   "title": "Evaluating LLMs on Formal Models Coursework",
+   "why_for_us": "يقدم منهجية لتقييم النماذج اللغوية في المهام التعليمية والتقنية، مما يضبط جودة مخرجات كتيبات التشغيل.",
+   "first_step": "تحديد معايير التقييم الخاصة بـ 'ضاد' بناءً على الورقة البحثية.",
+   "risk": "صعوبة قياس الفهم السياقي للغة العربية الفصيحة مقارنة باللغات الأخرى.",
+   "url": "https://arxiv.org/abs/2612.41384v1"
+  },
+  {
+   "title": "SuryaBeesetti/AI-Powered-Handwriting-Recognition-and-Text-Conversion-System",
+   "why_for_us": "يدعم أرشفة الوثائق الورقية القديمة أو المخطوطات الشرعية وتحويلها إلى نصوص رقمية قابلة للمعالجة.",
+   "first_step": "اختبار فعالية النموذج على عينات من المخطوطات العربية ذات الخطوط المتنوعة.",
+   "risk": "انخفاض دقة التعرف على الخطوط العربية التراثية مقارنة بالخطوط الطباعية الحديثة.",
+   "url": "https://github.com/SuryaBeesetti/AI-Powered-Handwriting-Recognition-and-Text-Conversion-System"
+  },
+  {
+   "title": "VAIXLNS/VAIXLNS",
+   "why_for_us": "يعمل كمرجع هيكلي (Blueprint) لتنظيم بنية النظام، مما يخدم تحويل التوجيهات إلى مسارات عمل تقنية.",
+   "first_step": "مراجعة المخطط المعماري للمشروع ومقارنته بالهيكل المقترح في المستودع.",
+   "risk": "تعقيد الهيكل قد يؤدي إلى صعوبة الصيانة إذا لم يتم تبسيطه ليتناسب مع احتياجات نواة.",
+   "url": "https://github.com/VAIXLNS/VAIXLNS"
+  }
+ ]
+}
