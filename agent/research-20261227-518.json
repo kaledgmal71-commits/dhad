@@ -1,0 +1,32 @@
+{
+ "item": "أ١ المجزِّئ",
+ "status": "◐ BPE + إزاحات + حشو؛ احتياط البايتات غير محقَّق",
+ "queries": [
+  "Arabic BPE tokenization",
+  "Arabic morphological segmentation datasets",
+  "Arabic subword embedding resources"
+ ],
+ "items": [
+  {
+   "title": "Aranizer: A Custom Tokenizer based on SentencePiece and BPE",
+   "why_for_us": "يوفر بنية أساسية متخصصة للغة العربية باستخدام SentencePiece، مما يسهل التعامل مع مفردات العربية بكفاءة.",
+   "first_step": "تحميل المستودع وتجربة التدريب على مجموعة بيانات نصية عربية قياسية.",
+   "risk": "احتمالية عدم دعم التشكيل بشكل كامل أو محدودية التكيف مع اللهجات.",
+   "url": "https://github.com/riotu-lab/aranizer"
+  },
+  {
+   "title": "Tokenizer (AhmedDawoud3)",
+   "why_for_us": "يتميز بدعم صريح للتشكيل (Diacritical marks)، وهو أمر حيوي لنواة لغوية دقيقة.",
+   "first_step": "استنساخ المستودع واختبار قدرة المرمز على معالجة نصوص مشكولة بالكامل.",
+   "risk": "قد يتطلب تكييف البنية البرمجية لتتوافق مع معايير مشروع ضاد.",
+   "url": "https://github.com/AhmedDawoud3/Tokenizer"
+  },
+  {
+   "title": "Arabic BPE Tokenization Using Google Sentence Piece",
+   "why_for_us": "يقدم تطبيقاً مباشراً لتقنية BPE التي تعد معياراً في النماذج اللغوية الحديثة.",
+   "first_step": "مراجعة كود التجزئة ومقارنة مخرجاته مع المرمزات الأخرى.",
+   "risk": "قد يفتقر إلى التحسينات المتقدمة المخصصة للتعامل مع البايتات غير المحققة.",
+   "url": "https://github.com/tarekeldeeb/arabic_byte_pair_encoding"
+  }
+ ]
+}
