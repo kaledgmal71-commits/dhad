@@ -1,0 +1,46 @@
+{
+ "item": "ك٧ خط معالجة كتاب كامل (PDF وEPUB وDOCX وصور) بعمليات منتقاة",
+ "status": "◐",
+ "queries": [
+  "full text OCR processing",
+  "multiformat document conversion",
+  "Arabic legal text dataset"
+ ],
+ "items": [
+  {
+   "title": "Artemis-IA/obsidian-docling-bridge",
+   "why_for_us": "يوفر تحويلاً دقيقاً ومباشراً للمستندات المتعددة (PDF, DOCX) إلى صيغة Markdown، مما يسهل معالجة الكتب التراثية والشرعية داخل بيئة عملنا.",
+   "first_step": "تثبيت مكتبة Docling ودمجها كإضافة في نظام إدارة المعرفة المستهدف.",
+   "risk": "قد تواجه المكتبة صعوبات في معالجة النصوص العربية ذات التشكيل المعقد أو التنسيقات غير القياسية في الكتب القديمة.",
+   "url": "https://github.com/Artemis-IA/obsidian-docling-bridge"
+  },
+  {
+   "title": "lecuong1502/NanoOCR",
+   "why_for_us": "نظام OCR متكامل يعتمد على نماذج لغوية بصرية (Qwen3-VL) لتحويل الصور إلى Markdown، وهو أمر حيوي لأرشفة المخطوطات والكتب المصورة.",
+   "first_step": "نشر الحاوية (Docker container) الخاصة بـ NanoOCR وتجربة استخراج نصوص من صفحات مخطوطات عينة.",
+   "risk": "متطلبات العتاد (GPU) لتشغيل نماذج Qwen3-VL قد تكون عالية بالنسبة للبنية التحتية المحدودة.",
+   "url": "https://github.com/lecuong1502/NanoOCR"
+  },
+  {
+   "title": "MongoTap/PP-OCRv6-Java-OCR-Service",
+   "why_for_us": "يوفر خدمة OCR متخصصة وعالية الأداء (PaddleOCR) لاستخراج النصوص، مما يضمن دقة عالية في التعامل مع الوثائق الرسمية والكتب المطبوعة.",
+   "first_step": "إعداد بيئة Java SpringBoot وربطها بنموذج PP-OCRv6 عبر ONNX Runtime.",
+   "risk": "التعقيد في صيانة بيئة Java مقارنة بالحلول المعتمدة على Python في مشاريعنا.",
+   "url": "https://github.com/MongoTap/PP-OCRv6-Java-OCR-Service"
+  },
+  {
+   "title": "Bayanat-Labs/license-check",
+   "why_for_us": "أداة ضرورية لضمان التزامنا القانوني عند استخدام بيانات ومصادر مفتوحة في مشروع نواة، عبر فحص توافق الرخص.",
+   "first_step": "دمج أداة فحص التراخيص في خط معالجة البيانات لضمان قانونية المصادر قبل إدخالها في قاعدة المعرفة.",
+   "risk": "قد لا تغطي الأداة جميع أنواع الرخص المحلية أو التراخيص الخاصة ببعض المخطوطات والكتب العربية.",
+   "url": "https://github.com/Bayanat-Labs/license-check"
+  },
+  {
+   "title": "omran-intelligence/saudi-real-estate-law-qa",
+   "why_for_us": "نموذج عملي لبيانات استنتاجية (QA) باللغتين العربية والإنجليزية، يمكن استخدامه كقالب لبناء قاعدة معرفة شرعية وقانونية موثقة.",
+   "first_step": "تحليل هيكلية البيانات (JSON) المستخدمة في المشروع ومحاكاتها لبناء مجموعة بيانات شرعية مشابهة.",
+   "risk": "محدودية النطاق (تقتصر على القانون العقاري)، مما يتطلب مجهوداً إضافياً لتوسيع النطاق ليشمل العلوم الشرعية.",
+   "url": "https://github.com/omran-intelligence/saudi-real-estate-law-qa"
+  }
+ ]
+}
