@@ -62,6 +62,15 @@
     return out.length ? 'للاستئناس فقط، وليس توثيقًا: تحقّق مما يهمّ ببحث أعمق قبل الجزم.\n\n' + out.slice(0, 4).join('\n\n') : 'لا نتائج في ويكيبيديا لهذه العبارة.';
   }
 
+  // يتحقق أن كل نص بين ﴿ ﴾ موجود في المصحف حرفيًا (بعد توحيد الرسم)؛ يعيد النصوص التي لم تُطابَق
+  var corpus = null;
+  async function checkVerses(text) {
+    var segs = (String(text).match(/﴿[^﴾]+﴾/g) || []).map(function (x) { return qnorm(x.slice(1, -1)).join(' '); }).filter(function (x) { return x.split(' ').length >= 2; });
+    if (!segs.length) return [];
+    if (!corpus) { var d = await loadQuran(); corpus = ' ' + d.map(function (v) { return qnorm(v[2]).join(' '); }).join(' ') + ' '; }
+    return segs.filter(function (g) { return corpus.indexOf(' ' + g + ' ') < 0 && corpus.indexOf(g) < 0; });
+  }
+
   var attached = {};
   var P = function (d, req) { return { type: 'object', properties: d, required: req }; };
   var C = [
@@ -121,6 +130,7 @@
       var c = byTool[name]; if (!c) return 'أداة غير معروفة.';
       try { return String(await c.run(args)); } catch (e) { return 'تعذّر تنفيذ الأداة: ' + (e && e.message || e); }
     },
+    checkVerses: function (t) { return checkVerses(t).catch(function () { return []; }); },
     attach: function (name, text) { attached[name] = String(text); },
     detach: function (name) { delete attached[name]; },
     attached: function () { return Object.keys(attached).map(function (k) { return { name: k, len: attached[k].length }; }); },

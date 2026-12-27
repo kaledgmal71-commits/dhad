@@ -79,6 +79,16 @@ srv.listen(0, async () => {
   ck(!(calls[calls.length - 1].tools || []).some(t => t.name === 'library_search'), 'تعطيل موصّل يُسقط أداته من الطلب التالي');
   ck(errs.length === 0, 'لا أخطاء جافاسكربت في مسار الأدوات: ' + errs.join('|').slice(0, 160));
   await ctx.close();
+  // ٤ج) جدول ماركداون يُعرض جدولًا، وآية مختلقة بين ﴿ ﴾ تُوسم بتنبيه بينما الآية الصحيحة لا تُوسم
+  ({ p, ctx } = await open([{ status: 200, body: '| الجانب | بايثون |\n|---|---|\n| النوع | عامة |\n| الكتابة | ديناميكية |' }, { status: 200, body: 'قال تعالى ﴿قُلْ هُوَ ٱللَّهُ أَحَدٌۢ ٱلرَّبِّ ٱلْأَسْمَى ٱلصَّمَدُ﴾.' }, { status: 200, body: 'قال تعالى ﴿قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ﴾.' }]));
+  await send(p, 'جدول');
+  const tb = await p.evaluate(() => ({ t: document.querySelectorAll('.msg.a table').length, th: document.querySelectorAll('.msg.a th').length, td: document.querySelectorAll('.msg.a td').length, raw: /\|---/.test(document.body.innerText) }));
+  ck(tb.t === 1 && tb.th === 2 && tb.td === 4 && !tb.raw, 'الجدول يُعرض جدولًا لا رموزًا: ' + JSON.stringify(tb));
+  await send(p, 'آية مختلقة'); await p.waitForTimeout(600);
+  ck(await p.evaluate(() => /لم يُطابَق مع المصحف/.test([...document.querySelectorAll('.msg.a')].pop().innerText)), 'آية مختلقة بين ﴿ ﴾ تُوسم بتنبيه');
+  await send(p, 'آية صحيحة'); await p.waitForTimeout(600);
+  ck(await p.evaluate(() => !/لم يُطابَق مع المصحف/.test([...document.querySelectorAll('.msg.a')].pop().innerText)), 'آية صحيحة بين ﴿ ﴾ لا تُوسم');
+  await ctx.close();
   // ٥) الفشل ثم إعادة المحاولة
   ({ p, calls, ctx } = await open([{ status: 503, err: 'quota' }, { status: 503, err: 'quota' }, { status: 503, err: 'quota' }, { status: 200, body: 'عاد الرد.' }]));
   await send(p, 'اختبار');

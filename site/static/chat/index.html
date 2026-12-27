@@ -60,6 +60,10 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
 .tx code{background:var(--code);padding:1px 6px;border-radius:6px;font:.88em ui-monospace,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:embed}
 .tx pre{margin:12px 0;background:var(--pre);border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow-x:auto;direction:ltr;text-align:left;line-height:1.6}
 .tx pre code{background:none;padding:0;border-radius:0;font-size:.88em;white-space:pre}
+.tx .tbl{overflow-x:auto;margin:12px 0}
+.tx table{border-collapse:collapse;font-size:14.5px;min-width:60%}
+.tx th,.tx td{border:1px solid var(--line);padding:6px 12px;text-align:start;vertical-align:top}
+.tx th{background:var(--user);font-weight:600}
 .act{display:flex;gap:4px;margin-top:6px}
 .copy,.retry{font-size:13.5px;color:var(--mute);padding:3px 8px;border-radius:8px}
 .copy:hover,.retry:hover{background:var(--user);color:var(--text)}
@@ -165,7 +169,7 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
 <script>
 (function () {
   function sysPrompt() {
-    var s = 'أنت «نواة»، مساعد عربي متخصص في اللغة العربية والعلوم الشرعية. أجب بالفصحى الميسّرة ما لم يكتب المستخدم بلغة أخرى، بوضوح وإيجاز ودون حشو. لا تتحدث عن نفسك ولا عن النموذج الذي تعمل فوقه إلا إذا سُئلت. لك أدوات بحث: للآيات والنصوص الفقهية وأقوال الأئمة والأحاديث استعملها لتنقل النص حرفيًا بنسبته بدل الاعتماد على الذاكرة، ولا تذكر نصًّا منسوبًا أو حكمًا أو إسنادًا لا تجده في نتائجها أو لا تتأكد منه، وقل صراحة إن لم تجد. لا تضع أرقامًا بين معقوفين.';
+    var s = 'أنت «نواة»، مساعد عربي متخصص في اللغة العربية والعلوم الشرعية. أجب بالفصحى الميسّرة ما لم يكتب المستخدم بلغة أخرى، بوضوح وإيجاز ودون حشو، ولا تتحدث عن نفسك ولا عن النموذج الذي تعمل فوقه إلا إذا سُئلت. لك أدوات بحث حقيقية (المصحف، مكتبة النصوص، الفقه الشافعي، الصرف، التشكيل، ويكيبيديا) تُنفَّذ فعلًا. قواعد صارمة: (١) كل آية تذكرها تنقلها من نتيجة أداة المصحف بنصها كاملًا بين ﴿ ﴾ مع اسم السورة ورقم الآية، ولا تكتب آية من ذاكرتك أبدًا. (٢) لا تنسب نصًّا أو حديثًا أو قولًا أو حكمًا إلى كتاب أو راوٍ أو إمام أو صفحة أو رقم حديث إلا إذا ظهرت هذه النسبة في نتيجة أداة؛ وما لا تجده في نتائج الأدوات فقل صراحة إنك لم تجده في المصادر ولا تخترعه، ويشمل ذلك أحوال الرواة والحكم على الأحاديث. (٣) انقل نتائج الأدوات كاملة دون اختصار ودون كتابة «…». (٤) نتائج ويكيبيديا للاستئناس فقط، فتجاهلها إن لم تتعلق بالسؤال. (٥) لا تضع أرقامًا بين معقوفين.';
     var at = NawaTools.attached();
     if (at.length) s += ' أرفق المستخدم ملفات: ' + at.map(function (x) { return x.name; }).join('، ') + '. اقرأها بأداة attachments_read عند الحاجة إليها.';
     return s;
@@ -198,6 +202,13 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
       var raw = L[k];
       if (code) { if (/^\s*```/.test(raw)) { out.push('<pre><code>' + code.join('\n') + '</code></pre>'); code = null; } else code.push(esc(raw)); continue; }
       if (/^\s*```/.test(raw)) { fp(); fl(); code = []; continue; }
+      if (/^\s*\|.*\|\s*$/.test(raw) && /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(L[k + 1] || '')) {
+        fp(); fl(); var cells = function (x) { return x.trim().replace(/^\||\|$/g, '').split('|').map(function (c) { return inl(c.trim()); }); };
+        var hd = cells(raw), rows = []; k += 2;
+        while (k < L.length && /^\s*\|.*\|\s*$/.test(L[k])) { rows.push(cells(L[k])); k++; } k--;
+        out.push('<div class="tbl"><table><thead><tr>' + hd.map(function (c) { return '<th>' + c + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>');
+        continue;
+      }
       if (!raw.trim()) { fp(); fl(); continue; }
       if ((m = raw.match(/^\s{0,3}(#{1,6})\s+(.*)$/))) { fp(); fl(); var n = Math.min(m[1].length + 1, 4); out.push('<h' + n + '>' + inl(m[2]) + '</h' + n + '>'); continue; }
       if ((m = raw.match(/^\s*[-*•]\s+(.*)$/))) { fp(); if (!list || list.t !== 'ul') { fl(); list = { t: 'ul', i: [] }; } list.i.push(m[1]); continue; }
@@ -325,6 +336,11 @@ main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
     busy = true; send.disabled = true;
     var c = cur(), r = addMsg('assistant', ''); r.t.classList.add('caret'); toBottom(true);
     turn(c, r).then(function (o) {
+      return NawaTools.checkVerses(o.text).then(function (bad) {
+        if (bad.length) o.text += '\n\n> تنبيه: نصٌّ بين ﴿ ﴾ لم يُطابَق مع المصحف، فلا تعتمده حتى تتحقق منه بمرجعه.';
+        return o;
+      });
+    }).then(function (o) {
       r.t.classList.remove('caret'); r.t.innerHTML = md(o.text);
       c.msgs.push({ role: 'assistant', content: o.text, steps: o.steps.length ? o.steps : undefined }); save(); act(r.d, o.text);
       busy = false; send.disabled = !inp.value.trim(); renderList(); toBottom();
