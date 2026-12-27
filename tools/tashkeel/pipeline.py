@@ -9,7 +9,7 @@ import numpy as np, dia_np, diacritizer_data as DD, dia_model as M
 HF = os.environ.get('HF_TOKEN'); REPO = os.environ.get('DIA_REPO', 'kaledgmal/nawa-dia-lex'); MINUTES = float(os.environ.get('MINUTES', '300'))
 SMOKE = os.environ.get('SMOKE') == '1'; W = os.environ.get('WORK', '/tmp/tashkeel'); OUT = os.environ.get('RESULTS', '')   # مجلد out/agent/tashkeel في فرع النتائج
 CAP = int(os.environ.get('CAP_PER_SRC', '40000')); DENS = 0.6; MINL = 25
-GATE_DER = 0.10
+GATE_DER = 0.10; STALL_MAX = 3   # ٣٩ جولة (٣٠٠ دقيقة) بلا تحسّن: الذاكرة تحفظ التدريب (خسارة ٠٫٠٥) والقياس المحجوز ثابت ~٠٫٣٩ مقابل ٠٫٢٤ للأصل
 DIA = re.compile('[\u064b-\u0652]'); AR = re.compile('[\u0621-\u064a]')
 os.makedirs(W, exist_ok=True)
 
@@ -77,18 +77,23 @@ def main():
         api = HfApi(token=HF); api.create_repo(REPO, private=True, exist_ok=True)
         try: state = json.load(open(hf_hub_download(REPO, 'state.json', token=HF)))
         except Exception: pass
+    if os.environ.get('STATE_JSON'): state = json.load(open(os.environ['STATE_JSON']))   # للاختبار فقط
+    if state.get('stopped'):
+        print('الحلقة متوقفة بحارس الركود:', state['stopped'], '— لا تدريب حتى يُغيَّر التصميم (بيانات/نموذج/معدل)', flush=True); return
     if state.get('gate_passed'):
         print('البوابة اجتيزت سابقًا: لا مزيد من التدريب؛ مرحلة التطبيق (تشكيل كل النصوص) هي التالية', flush=True); return
+    LR_NOW = state.get('lr') or float(os.environ.get('LR', '3e-4'))
     ev = build(lexicon()); base_model = dia_np.load()[0]; base = evaluate(base_model, ev)
     pre = W + '/ckpt'
     got = False
     if api:
         try:
-            for f in ('ckpt.npz', 'ckpt.json'): copy_writable(hf_hub_download(REPO, f, token=HF, force_download=True), W + '/' + f)
-            got = True; print('استئناف من نقطة الحفظ في', REPO, flush=True)
+            pick = 'best' if state.get('stall', 0) > 0 else 'ckpt'   # بعد ركود نعود إلى أفضل نقطة لا إلى آخر نقطة متدهورة
+            for e in ('.npz', '.json'): copy_writable(hf_hub_download(REPO, pick + e, token=HF, force_download=True), W + '/ckpt' + e)
+            got = True; print('استئناف من', pick, 'في', REPO, flush=True)
         except Exception: print('لا نقطة حفظ سابقة: البدء من أوزان المشكِّل الأصلي', flush=True)
     if not got: base_model.save(pre)
-    cmd = [sys.executable, os.path.join(ROOT, 'tools', 'dia_train.py'), W + '/data.npz', pre, '--resume', pre, '--minutes', str(MINUTES), '--lr', os.environ.get('LR', '3e-4'), '--batch', '32', '--T', '128', '--val', W + '/val.txt']
+    cmd = [sys.executable, os.path.join(ROOT, 'tools', 'dia_train.py'), W + '/data.npz', pre, '--resume', pre, '--minutes', str(MINUTES), '--lr', str(LR_NOW), '--batch', '32', '--T', '128', '--val', W + '/val.txt']
     print('$', ' '.join(cmd[1:]), flush=True)
     if subprocess.run(cmd).returncode != 0: print('فشل التدريب', flush=True); sys.exit(1)
     m = M.Model.load(pre); new = evaluate(m, ev); ref = ref_agreement(m)
@@ -99,7 +104,12 @@ def main():
     print(json.dumps(rep, ensure_ascii=False, indent=1), flush=True)
     state.update(runs=rep['runs'], last_macro=rep['macro_new'], gate_passed=rep['gate_passed'])
     improved = state.get('best_macro') is None or rep['macro_new'] < state['best_macro']
-    if improved: state['best_macro'] = rep['macro_new']
+    if improved: state['best_macro'] = rep['macro_new']; state['stall'] = 0
+    else:
+        state['stall'] = state.get('stall', 0) + 1; state['lr'] = LR_NOW / 2
+        if state['stall'] >= STALL_MAX:
+            state['stopped'] = 'ركود %d جولات متتالية دون تحسّن على أفضل %.4f (آخر %.4f، الأصل %.4f)' % (state['stall'], state['best_macro'], rep['macro_new'], rep['macro_base'])
+    rep['stall'] = state.get('stall', 0); rep['lr_next'] = state.get('lr'); rep['stopped'] = state.get('stopped')
     if OUT:
         os.makedirs(OUT, exist_ok=True); open(OUT + '/latest.json', 'w', encoding='utf-8').write(json.dumps(rep, ensure_ascii=False, indent=1))
         open(OUT + '/report-%s.json' % rep['t'].replace(':', ''), 'w', encoding='utf-8').write(json.dumps(rep, ensure_ascii=False))
@@ -113,5 +123,5 @@ def main():
         try: api.delete_file('.preflight', repo_id=REPO)
         except Exception: pass
         if not ok: print('تعذّر رفع نقطة الحفظ', flush=True); sys.exit(6)
-    if not rep['gate_passed']: open(W + '/next', 'w').write('continue')   # يقرؤه سير العمل ليعيد إطلاق نفسه
+    if not rep['gate_passed'] and not state.get('stopped'): open(W + '/next', 'w').write('continue')   # يقرؤه سير العمل ليعيد إطلاق نفسه
 if __name__ == '__main__': main()
