@@ -1,32 +1,32 @@
 [
  {
   "title": "Knowledge Distillation as Conditional Generation",
-  "why_for_us": "يساعد في تقليص النماذج الضخمة لتعمل بموارد محدودة مع الحفاظ على كفاءة الاستدلال.",
-  "action": "دراسة تطبيق تقطير المعرفة لضبط نموذج نواة على أجهزة ذات قدرات حوسبية متواضعة.",
+  "why_for_us": "يساعد في تقليل تكلفة تدريب النماذج المتخصصة عبر نقل المعرفة من نماذج ضخمة إلى نماذج أصغر، وهو أمر حيوي لمشروعنا لضمان كفاءة الأداء.",
+  "action": "دراسة تقنيات التقطير لتحسين كفاءة النماذج الشرعية.",
   "url": "https://huggingface.co/papers/2507.14503"
  },
  {
-  "title": "Language Models as Observers of Their Own Bias",
-  "why_for_us": "ضروري لتقييم دقة النماذج في النصوص الشرعية وتجنب التحيز أو الخلل في الفهم.",
-  "action": "استخدام منهجيات التقييم الذاتي لاختبار قدرة نموذج نواة على رصد أخطائه في تفسير النصوص.",
-  "url": "https://huggingface.co/papers/2612.34280"
- },
- {
   "title": "Reasoning as Alibi: Introspective Blindness and Observer Collapse in Emergent AI Defeat Devices",
-  "why_for_us": "يكشف حدود قدرة النماذج على الاستدلال المنطقي ومخاطر الهلوسة عند محاولة تبرير الإجابات.",
-  "action": "فحص استجابات النموذج الشرعي للتأكد من أن الاستدلال ليس مجرد تبرير ظاهري بل فهم حقيقي.",
+  "why_for_us": "يقدم رؤى حول كيفية تقييم قدرة النموذج على الاستنتاج الذاتي وفهم حدوده، وهو مفيد لضبط دقة الإجابات الشرعية وتقليل الهلوسة.",
+  "action": "تحليل طرق الاستنتاج لتقليل الأخطاء في الفتاوى والمسائل العلمية.",
   "url": "https://huggingface.co/papers/2612.34295"
  },
  {
-  "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
-  "why_for_us": "يساهم في تحسين كفاءة الذاكرة عند معالجة النصوص الشرعية الطويلة (مثل الكتب والموسوعات).",
-  "action": "تجربة تقنية ضغط ذاكرة الكاش (KV Cache) لتسريع استجابة النموذج للنصوص الطويلة.",
-  "url": "https://huggingface.co/papers/2612.40502"
+  "title": "Language Models as Observers of Their Own Bias",
+  "why_for_us": "يساعد في تطوير آليات للنموذج لمراجعة انحيازاته، مما يضمن التزام النموذج بالمنهجية العلمية والشرعية المعتدلة.",
+  "action": "تطبيق تقنيات التقييم الذاتي لضمان حيادية النموذج وموضوعيته.",
+  "url": "https://huggingface.co/papers/2612.34280"
  },
  {
   "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
-  "why_for_us": "يضمن حماية الأنظمة الوكيلة من التلاعب بالمدخلات، وهو أمر حيوي عند بناء وكلاء للبحث الفقهي.",
-  "action": "تطبيق ضوابط تدفق المعلومات لحماية وكلاء نواة من حقن الأوامر الضارة.",
+  "why_for_us": "ضروري لتأمين الأنظمة التي تعتمد على وكلاء متعددين، خاصة عند معالجة نصوص شرعية حساسة من احتمالات حقن الأوامر.",
+  "action": "بناء بروتوكولات حماية للوكلاء الشرعيين ضد التلاعب بالمدخلات.",
   "url": "https://huggingface.co/papers/2612.37946"
+ },
+ {
+  "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
+  "why_for_us": "يقدم تقنيات لتحسين قدرات الاستدلال المنطقي للنماذج، وهو جوهري لفهم النصوص الحديثية والفقهية المعقدة.",
+  "action": "استخدام تقنيات التقطير الذاتي لرفع جودة استدلال النموذج في العلوم الشرعية.",
+  "url": "https://huggingface.co/papers/2612.40749"
  }
 ]
