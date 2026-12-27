@@ -1,0 +1,46 @@
+{
+ "item": "ك١٠ اختبار قبول لكل مهارة على مجموعة مرجعية محكمة",
+ "status": "⬜",
+ "queries": [
+  "Arabic skill assessment datasets",
+  "Islamic language proficiency tests",
+  "Reference corpus for Arabic linguistic skills"
+ ],
+ "items": [
+  {
+   "title": "MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution",
+   "why_for_us": "يساعدنا في أتمتة تحسين الأوامر (Prompts) لضمان جودة استجابات النموذج الشرعي واللغوي.",
+   "first_step": "تطبيق خوارزمية GEPA على مجموعة بيانات اختبارية لتحليل أخطاء المخرجات وتوليد تحسينات للنصوص.",
+   "risk": "حساسية النموذج المفرطة لتصميم الأوامر قد تؤدي إلى نتائج غير مستقرة إذا لم تكن التغذية الراجعة دقيقة.",
+   "url": "https://arxiv.org/abs/2612.41428v1"
+  },
+  {
+   "title": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss",
+   "why_for_us": "يعزز قدرة الوكيل على استرجاع المعلومات السابقة بدقة، وهو أمر حيوي في البحث الشرعي التراكمي.",
+   "first_step": "استبدال آلية الذاكرة الحالية بنظام 'Last-Place Memory' لتقليل فقدان المعلومات أثناء استرجاع السجلات.",
+   "risk": "وجود سجلات غير مناسبة قد يعيق قدرة الوكيل على حل المهام المعقدة مقارنة بالعمل المستقل.",
+   "url": "https://arxiv.org/abs/2612.41406v1"
+  },
+  {
+   "title": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
+   "why_for_us": "يدعم إتمام البحوث الشرعية الطويلة التي تتطلب تتبع النتائج الجزئية عبر مراحل زمنية ممتدة.",
+   "first_step": "بناء وكلاء متخصصين لتقسيم المسألة البحثية الكبيرة إلى مهام فرعية قابلة للإغلاق.",
+   "risk": "تعقيد التنسيق بين الوكلاء المتعددين قد يستهلك موارد حوسبية كبيرة.",
+   "url": "https://arxiv.org/abs/2612.41435v1"
+  },
+  {
+   "title": "Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions",
+   "why_for_us": "يساعد في بناء تمثيل منطقي للعلاقات بين المفاهيم الشرعية (مثل الأصول والفروع) كحالات عالمية.",
+   "first_step": "تحويل العلاقات بين النصوص الشرعية إلى رسوم بيانية للمشهد (Scene Graphs) لتمثيل الحالة المعرفية.",
+   "risk": "صعوبة مطابقة المفاهيم التجريدية مع البنى البصرية المعتمدة في النموذج.",
+   "url": "https://arxiv.org/abs/2612.41457v1"
+  },
+  {
+   "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+   "why_for_us": "يوفر منهجية للمقارنة العادلة بين النماذج، مما يساعدنا في اختيار أفضل بنية أساسية للمشروع.",
+   "first_step": "إجراء مقارنة محكومة بين النماذج المتاحة لدينا باستخدام معايير قياس موحدة.",
+   "risk": "التفاوت في أحجام النماذج قد يجعل المقارنة غير دقيقة إذا لم يتم ضبط المعايير بدقة.",
+   "url": "https://arxiv.org/abs/2612.41454v1"
+  }
+ ]
+}
