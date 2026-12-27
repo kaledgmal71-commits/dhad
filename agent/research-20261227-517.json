@@ -1,0 +1,46 @@
+{
+ "item": "ك١٢ المنطق والاستدلال: قياس ومغالطات ونقد حجة",
+ "status": "⬜",
+ "queries": [
+  "logic fallacies analysis",
+  "Islamic argumentation models",
+  "scholarly reasoning metrics"
+ ],
+ "items": [
+  {
+   "title": "Halfofthesky/logic-reasoning-skills",
+   "why_for_us": "يوفر أدوات تحليلية (محلل حجة، كاشف مغالطات، محلل منطق رسمي) مبنية على نصوص مفتوحة، ما يمكننا من بناء نموذج لتدريس المنطق والاستدلال في المنهج.",
+   "first_step": "استنساخ المستودع من GitHub ثم فحص وثائق الاستخدام لتشغيل نماذج Claude المدمجة.",
+   "risk": "يعتمد على نماذج Claude التي قد تكون مقيدة برخصة غير تجارية؛ قد تحتاج إلى مفتاح API مدفوع.",
+   "url": "https://github.com/Halfofthesky/logic-reasoning-skills"
+  },
+  {
+   "title": "saad2134/logic-shield",
+   "why_for_us": "يُعزّز مهارات النقاش عبر كشف المغالطات وتحليل المخاطر الاتصالية، ما يدعم جزء «نقد حجة» في المنهج.",
+   "first_step": "تحميل المستودع وتشغيل الحاوية Docker لتجربة واجهة التحليل على نصوص تجريبية.",
+   "risk": "يتطلب موارد حوسبة GPU لتشغيل نماذج الكشف عن المغالطات؛ قد تكون غير متاحة على خوادم منخفضة القدرة.",
+   "url": "https://github.com/saad2134/logic-shield"
+  },
+  {
+   "title": "walternmoss/Logic_Auditor",
+   "why_for_us": "أداة Python لتفكيك الحجج وتحديد المغالطات البنيوية، مناسبة لتدريب الطلاب على كتابة وتحليل الحجج.",
+   "first_step": "تنصيب الحزمة عبر pip ثم تشغيل مثال التحليل على نص قصير لتقييم المخرجات.",
+   "risk": "الوثائق محدودة وقد تحتاج إلى تعديل الكود ليتوافق مع اللغة العربية.",
+   "url": "https://github.com/walternmoss/Logic_Auditor"
+  },
+  {
+   "title": "Midhun-Kanadan/RoBERTa-Large-Fine-Tuned-Model-for-Logical-Fallacy-Classification",
+   "why_for_us": "نموذج مدرب مسبقًا لتصنيف المغالطات المنطقية بدقة عالية؛ يمكن دمجه في نظام تقييم كتابات الطلاب.",
+   "first_step": "تحميل النموذج من HuggingFace واختبار تصنيف نص عربي بسيط (مع ضرورة تحويل النص إلى إنجليزي أو ترجمته).",
+   "risk": "النموذج مدرب على بيانات إنجليزية؛ قد يفتقر إلى دقة في النصوص العربية دون إعادة تدريب.",
+   "url": "https://github.com/Midhun-Kanadan/RoBERTa-Large-Fine-Tuned-Model-for-Logical-Fallacy-Classification"
+  },
+  {
+   "title": "mohsinkhantechai/Islamic-Logical-AI-Model",
+   "why_for_us": "نموذج يدمج المنطق مع المعرفة الإسلامية، ما يتيح دمج موضوع «المنطق والاستدلال» مع المحتوى الشرعي للمنهج.",
+   "first_step": "استنساخ المستودع وتشغيل النموذج على سؤال إسلامي تجريبي للتحقق من جودة الاستدلال.",
+   "risk": "قد يكون النموذج غير مستقر أو غير محدث، ويتطلب إعداد بيئة Python متكاملة.",
+   "url": "https://github.com/mohsinkhantechai/Islamic-Logical-AI-Model"
+  }
+ ]
+}
