@@ -1,32 +1,32 @@
 [
  {
+  "title": "MinervaE: Training an Open-Source Multilingual MoE with Two Pivot Languages",
+  "why_for_us": "يوفر إطار عمل لتدريب نماذج لغوية كبيرة مفتوحة المصدر ومتعددة اللغات، مما يخدم توجه مشروع نواة في بناء نموذج عربي متخصص.",
+  "action": "دراسة منهجية استخدام اللغات المحورية لتعزيز كفاءة النماذج العربية.",
+  "url": "https://huggingface.co/papers/2612.27322"
+ },
+ {
   "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
-  "why_for_us": "يوفر منهجية تدريب فعالة من حيث الموارد، وهو أمر حيوي لبناء نموذج متخصص بموارد محدودة.",
-  "action": "دراسة معمارية Basil 1B لتطبيق تقنيات التدريب الموفرة في بناء نواة.",
+  "why_for_us": "يقدم تقنيات تدريب فعالة من حيث الموارد، وهو أمر حيوي لمشروع يعتمد على موارد مجانية لبناء نماذج استدلالية.",
+  "action": "تحليل تقنيات التدريب الموفرة للموارد لتطبيقها على بيانات العلوم الشرعية.",
   "url": "https://huggingface.co/papers/2612.37545"
  },
  {
+  "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
+  "why_for_us": "يساعد في توجيه وكلاء النماذج اللغوية لتقليل الأخطاء، مما يساهم في ضبط دقة الإجابات الشرعية والحد من الهلوسة.",
+  "action": "استكشاف سياسات التوجيه الزمني لتحسين أداء الوكيل في مهام البحث الشرعي.",
+  "url": "https://huggingface.co/papers/2612.39241"
+ },
+ {
   "title": "Language Models as Observers of Their Own Bias",
-  "why_for_us": "يساعد في فهم قدرة النموذج على رصد تحيزاته ذاتيًا، مما يعزز دقة المخرجات الشرعية وتقليل الهلوسة.",
-  "action": "استخدام أساليب التقييم الذاتي للتحيز لضمان موضوعية ودقة النموذج في المسائل الفقهية.",
+  "why_for_us": "يقدم رؤى حول قدرة النماذج على تقييم تحيزاتها وسلوكياتها، وهو أمر ضروري لضمان دقة وموضوعية المحتوى الشرعي.",
+  "action": "استخدام آليات التقييم الذاتي للتحقق من سلامة المخرجات الشرعية.",
   "url": "https://huggingface.co/papers/2612.34280"
  },
  {
-  "title": "Reasoning as Alibi: Introspective Blindness and Observer Collapse in Emergent AI Defeat Devices",
-  "why_for_us": "يكشف حدود الاستنتاج التلقائي للنماذج، وهو ضروري لضمان عدم اعتماد 'الاستدلال' كذريعة في الإجابات الشرعية.",
-  "action": "تحليل حالات 'العمى الاستبطاني' لتعزيز موثوقية الاستدلال في النموذج.",
-  "url": "https://huggingface.co/papers/2612.34295"
- },
- {
-  "title": "Knowledge Distillation as Conditional Generation",
-  "why_for_us": "طريقة متقدمة لتقطير المعرفة، تساهم في نقل قدرات النماذج الكبيرة إلى نموذج نواة الأصغر.",
-  "action": "تجربة تقنية التقطير كجيل مشروط لتحسين أداء النموذج في الإجابة على الأسئلة الشرعية.",
-  "url": "https://huggingface.co/papers/2507.14503"
- },
- {
-  "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
-  "why_for_us": "يوفر إطار عمل لتوجيه الوكلاء (Agents) وتصحيح مسارهم، مما يقلل من الأخطاء في المهام المعقدة.",
-  "action": "تطوير سياسات توجيه للوكلاء لضمان التزامهم بالمنهجية العلمية عند الإجابة.",
-  "url": "https://huggingface.co/papers/2612.39241"
+  "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+  "why_for_us": "يستعرض إمكانية التحسين الذاتي للوكلاء، مما قد يسرع تطوير بيئات الاختبار والتقييم الخاصة بمشروع نواة.",
+  "action": "تقييم إمكانية أتمتة تحسين أدوات التقييم الخاصة بالمشروع.",
+  "url": "https://huggingface.co/papers/2612.41450"
  }
 ]

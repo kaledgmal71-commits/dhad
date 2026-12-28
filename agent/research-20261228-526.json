@@ -1,0 +1,46 @@
+{
+ "item": "ب٧ الشخصية والسلامة",
+ "status": "⬜",
+ "queries": [
+  "personal safety guidelines",
+  "character development dataset",
+  "Islamic ethics personality"
+ ],
+ "items": [
+  {
+   "title": "yqmark/agreement",
+   "why_for_us": "يوفر نموذجًا لسياسة الخصوصية وحماية البيانات الشخصية، وهو أمر حيوي لضمان سلامة المستخدمين في مشروع نواة.",
+   "first_step": "مراجعة بنود السياسة وتكييفها لتتوافق مع المتطلبات القانونية والشرعية للمشروع.",
+   "risk": "قد لا تغطي البنود العامة كافة الجوانب التقنية أو التشريعية الخاصة بخصوصية المستخدمين في سياق اللغة العربية.",
+   "url": "https://github.com/yqmark/agreement"
+  },
+  {
+   "title": "MurdokuBench: Interactive Multimodal Reasoning with Verifiable Solutions",
+   "why_for_us": "يساعد في تطوير قدرات الاستدلال المنطقي والتحقق من صحة الحلول، مما يعزز دقة المساعد الذكي.",
+   "first_step": "تحليل هيكلية الألغاز المنطقية في الورقة العلمية لمحاكاة نماذج تفكير مشابهة.",
+   "risk": "تعقيد المهام المنطقية قد يتطلب موارد حوسبية عالية وتدريبًا مكثفًا للنموذج.",
+   "url": "https://arxiv.org/abs/2612.41301v1"
+  },
+  {
+   "title": "When Can a Disconnected Agent Act? Budgeted Policy Leases and Safe Abstention Under Stale State",
+   "why_for_us": "يقدم إطار عمل لضمان سلامة اتخاذ القرار لدى الوكلاء الأذكياء عند العمل في بيئات غير متصلة أو بيانات قديمة.",
+   "first_step": "دراسة آلية 'تأجير السياسات' (Policy Leases) لتقييد صلاحيات الوكيل وضمان التزامه بالضوابط.",
+   "risk": "صعوبة تنفيذ قيود الصلاحيات في الأنظمة اللامركزية أو الموزعة.",
+   "url": "https://arxiv.org/abs/2612.41317v1"
+  },
+  {
+   "title": "DemenCare: Caregiver-Centric Metrics and Pilot Evaluation for Informal Dementia Caregiver Support",
+   "why_for_us": "يوفر منهجية لتقييم أداء النماذج في تقديم دعم عاطفي ومعلوماتي موثوق، وهو معيار مهم لسلامة المحتوى.",
+   "first_step": "استخدام مقاييس التقييم المقترحة لقياس جودة الإجابات في المجالات الحساسة.",
+   "risk": "قد تختلف المعايير الثقافية والاجتماعية في تقديم الدعم العاطفي بين المجتمعات.",
+   "url": "https://arxiv.org/abs/2612.41344v1"
+  },
+  {
+   "title": "SOTA-NLP/Persian-Tesseract-OCR-dataset",
+   "why_for_us": "يدعم تطوير نماذج التعرف الضوئي على الحروف، مما يسهل معالجة المخطوطات والوثائق العربية القديمة.",
+   "first_step": "تقييم جودة البيانات المتاحة وتجربة تدريب نموذج أولي على عينة من النصوص العربية.",
+   "risk": "تحديات الخطوط العربية المتنوعة قد تؤدي إلى نسب خطأ مرتفعة في التعرف.",
+   "url": "https://github.com/SOTA-NLP/Persian-Tesseract-OCR-dataset"
+  }
+ ]
+}
