@@ -1,32 +1,32 @@
 [
  {
-  "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
-  "why_for_us": "يساعد في توجيه وكلاء الذكاء الاصطناعي لتقليل الأخطاء في المهام الشرعية المعقدة عبر سياسات زمنية.",
-  "action": "استخدام سياسات التوجيه لتحسين دقة استنتاجات النموذج في الفتاوى والمسائل الفقهية.",
-  "url": "https://huggingface.co/papers/2612.39241"
+  "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+  "why_for_us": "يقدم نموذجًا صغير الحجم (1B) يعتمد على تدريب فعال من حيث الموارد، مما يخدم توجه مشروع نواة في بناء نماذج متخصصة بموارد محدودة.",
+  "action": "دراسة منهجية التدريب لتقليل تكلفة بناء نموذج ضاد.",
+  "url": "https://huggingface.co/papers/2612.37545"
  },
  {
   "title": "Knowledge Distillation as Conditional Generation",
-  "why_for_us": "يوفر تقنية فعالة لتقطير المعرفة، مما يقلل تكلفة التدريب مع الحفاظ على الأداء.",
-  "action": "تطبيق التقطير لتدريب نماذج ضاد أصغر وأكفأ في العلوم الشرعية.",
+  "why_for_us": "تطوير تقنيات تقطير المعرفة (Knowledge Distillation) ضروري لنقل مهارات النماذج الضخمة إلى نماذج أصغر متخصصة في العلوم الشرعية.",
+  "action": "استخدام تقنية التقطير لتعزيز دقة نموذج ضاد الصغير.",
   "url": "https://huggingface.co/papers/2507.14503"
  },
  {
-  "title": "Reasoning as Alibi: Introspective Blindness and Observer Collapse in Emergent AI Defeat Devices",
-  "why_for_us": "يعالج مشكلة الهلوسة والتعمية الذاتية في نماذج الاستدلال.",
-  "action": "تحليل قدرة النموذج على رصد أخطائه في الاستنباط الشرعي وتجنب التبرير الزائف.",
-  "url": "https://huggingface.co/papers/2612.34295"
- },
- {
   "title": "Language Models as Observers of Their Own Bias",
-  "why_for_us": "يساعد في تقييم مدى قدرة النموذج على رصد تحيزاته الذاتية.",
-  "action": "بناء معايير تدقيق ذاتي للنموذج لضمان التزامه بالمنهجية العلمية في الفقه والحديث.",
+  "why_for_us": "يساعد في معالجة مشكلة الهلوسة والتحيز من خلال التقييم الذاتي، وهو أمر حيوي لضمان دقة نصوص العلوم الشرعية.",
+  "action": "تطبيق آليات المراقبة الذاتية للتحقق من سلامة المخرجات الشرعية.",
   "url": "https://huggingface.co/papers/2612.34280"
  },
  {
-  "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
-  "why_for_us": "ضروري لحماية أنظمة الوكلاء المتعددة من التلاعب بالأوامر (Prompt Injection).",
-  "action": "تطبيق ضوابط تدفق المعلومات لحماية وكلاء ضاد المتخصصين من الاختراق أو التضليل.",
-  "url": "https://huggingface.co/papers/2612.37946"
+  "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+  "why_for_us": "التحسين الذاتي المتكرر (RSI) يمكن أن يطور أدوات تقييم المشروع ومسارات التدريب بشكل تلقائي.",
+  "action": "استكشاف إمكانية أتمتة تحسين أدوات تدريب نموذج ضاد.",
+  "url": "https://huggingface.co/papers/2612.41450"
+ },
+ {
+  "title": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
+  "why_for_us": "تحسين خوارزميات التحسين (Optimization) يقلل من وقت التدريب واستهلاك الموارد، مما يدعم كفاءة بناء النموذج.",
+  "action": "تجربة خوارزمية Muon المجدولة لرفع كفاءة تدريب نموذج ضاد.",
+  "url": "https://huggingface.co/papers/2612.34357"
  }
 ]

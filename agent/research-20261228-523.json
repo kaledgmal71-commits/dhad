@@ -1,0 +1,46 @@
+{
+ "item": "ب٤ تنظيف البيانات العربية",
+ "status": "◐",
+ "queries": [
+  "Arabic text cleaning",
+  "Arabic data preprocessing",
+  "Arabic corpus normalization"
+ ],
+ "items": [
+  {
+   "title": "NoorBayan/Tanqeeh",
+   "why_for_us": "يوفر مكتبة متكاملة لمعالجة وتنظيف النصوص العربية، مما يقلل الجهد في بناء أدوات التنقية من الصفر.",
+   "first_step": "تثبيت المكتبة عبر pip واستخدام دوال التطبيع (Normalization) على عينة من النصوص الخام.",
+   "risk": "احتمالية عدم تغطية بعض اللهجات أو النصوص التراثية المعقدة.",
+   "url": "https://github.com/NoorBayan/Tanqeeh"
+  },
+  {
+   "title": "Ruqyai/Ruqia-Library",
+   "why_for_us": "أداة متخصصة في معالجة وتحضير النصوص العربية للنماذج اللغوية.",
+   "first_step": "تجربة دوال التنظيف المدمجة لمقارنة مخرجاتها مع النصوص الأصلية.",
+   "risk": "قد تكون المكتبة محدودة التحديث أو الدعم مقارنة بالمشاريع الكبرى.",
+   "url": "https://github.com/Ruqyai/Ruqia-Library"
+  },
+  {
+   "title": "OmarSamirz/Fine-Tuning-an-Arabic-OCR-Model-using-Tesseract-5.0",
+   "why_for_us": "يساعد في تحسين التعرف الضوئي على الحروف العربية، وهو أمر حيوي لرقمنة المخطوطات والكتب الشرعية.",
+   "first_step": "مراجعة منهجية جمع البيانات والتدريب المذكورة في المستودع.",
+   "risk": "تطلب عملية الضبط الدقيق (Fine-tuning) موارد حوسبية عالية الجودة.",
+   "url": "https://github.com/OmarSamirz/Fine-Tuning-an-Arabic-OCR-Model-using-Tesseract-5.0"
+  },
+  {
+   "title": "YazeedQasas/Citation-check",
+   "why_for_us": "مفيد جداً في استخراج وتطبيع الاقتباسات القانونية والشرعية، مما يسهل الربط المرجعي.",
+   "first_step": "تحليل آلية ربط الاستشهادات مع قاعدة بيانات JSON المحلية.",
+   "risk": "يعتمد بشكل كبير على دقة قاعدة البيانات المرجعية الملحقة به.",
+   "url": "https://github.com/YazeedQasas/Citation-check"
+  },
+  {
+   "title": "mohAnan-CS/Validate-Corpus-Java",
+   "why_for_us": "يوفر حلاً برمجياً بسيطاً لتنقية البيانات العربية وتخزينها بصيغة منظمة (CSV).",
+   "first_step": "فحص كود التنظيف المكتوب بلغة جافا لضمان توافقه مع معايير الترميز المطلوبة.",
+   "risk": "محدودية الوظائف مقارنة بالمكتبات الحديثة في بايثون.",
+   "url": "https://github.com/mohAnan-CS/Validate-Corpus-Java"
+  }
+ ]
+}
