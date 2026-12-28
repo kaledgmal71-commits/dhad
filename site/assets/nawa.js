@@ -58,6 +58,18 @@
   window.NawaCore = { call: call, ready: ready, init: init };
   ready.then(restoreDocs, function () {});
 
+  // مؤشر يوضح أن المحادثة المؤقتة غير محفوظة
+  var tempNotice = el('div', 'temp-notice', 'المحادثة المؤقتة غير محفوظة');
+  tempNotice.style.position = 'fixed';
+  tempNotice.style.bottom = '10px';
+  tempNotice.style.right = '10px';
+  tempNotice.style.padding = '5px 10px';
+  tempNotice.style.background = '#f44336';
+  tempNotice.style.color = '#fff';
+  tempNotice.style.borderRadius = '4px';
+  tempNotice.style.zIndex = '1000';
+  document.body.appendChild(tempNotice);
+
   // ===== ملفات المستخدم (تُحفظ في المتصفح فقط) =====
   var docs = {}, attached = {}, idb = null, queue = Promise.resolve();
   function openDB() {
