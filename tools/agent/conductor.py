@@ -16,7 +16,7 @@ def sh(cmd, t=3000):
 def jl(path, default):
     try: return json.load(open(path, encoding='utf-8'))
     except Exception: return default
-EPOCH = '2026-12-23'   # يطابق selfdev.EPOCH: ما قبله استُنفد بلا دمج فلا يُحسب
+EPOCH = '2026-12-28'   # يطابق selfdev.EPOCH: ما قبله استُنفد بلا دمج فلا يُحسب
 def _log():
     try:
         for l in open(os.path.join(AD, 'selfdev-log.jsonl'), encoding='utf-8'):

@@ -7,10 +7,10 @@ d = tempfile.mkdtemp(); os.makedirs(d + '/agent')
 rows = [
  {'task': 'G1', 'result': 'رُفض', 'at': '2026-12-16T01:00:00Z'},                      # قبل EPOCH: لا يُحسب
  {'task': 'G1', 'result': 'قُبل ودُفع إلى فرع للمراجعة', 'at': '2026-12-16T02:00:00Z'},
- {'task': 'G2', 'result': 'رُفض', 'at': '2026-12-23T01:00:00Z'},
- {'task': 'G2', 'result': 'رُفض', 'at': '2026-12-23T02:00:00Z'},
- {'task': 'G7', 'result': 'قُبل ودُفع إلى فرع للمراجعة', 'at': '2026-12-23T03:00:00Z'},
- {'task': None, 'result': 'لا مهمة', 'at': '2026-12-23T04:00:00Z'}]
+ {'task': 'G2', 'result': 'رُفض', 'at': '2026-12-28T01:00:00Z'},
+ {'task': 'G2', 'result': 'رُفض', 'at': '2026-12-28T02:00:00Z'},
+ {'task': 'G7', 'result': 'قُبل ودُفع إلى فرع للمراجعة', 'at': '2026-12-28T03:00:00Z'},
+ {'task': None, 'result': 'لا مهمة', 'at': '2026-12-28T04:00:00Z'}]
 open(d + '/agent/selfdev-log.jsonl', 'w', encoding='utf-8').write('\n'.join(json.dumps(r, ensure_ascii=False) for r in rows) + '\n')
 sys.argv = ['selfdev.py', d]; sys.path.insert(0, H)
 import selfdev as S

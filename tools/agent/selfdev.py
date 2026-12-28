@@ -13,7 +13,7 @@ def logline(rec):
     os.makedirs(os.path.join(OUT, 'agent'), exist_ok=True); rec['at'] = datetime.datetime.utcnow().isoformat() + 'Z'
     with open(os.path.join(OUT, 'agent', 'selfdev-log.jsonl'), 'a', encoding='utf-8') as f: f.write(json.dumps(rec, ensure_ascii=False) + '\n')
     print(json.dumps(rec, ensure_ascii=False))
-EPOCH = '2026-12-23'   # ما قبله استُنفد: المهمة نفسها تكررت ٣ مرات وفروعها لم يراجعها أحد؛ العدّ يبدأ من جديد
+EPOCH = '2026-12-28'   # ما قبله استُنفد: فروع مقبولة (فارغة أو بسطر) بلا مراجعة سدّت الطابور خمسة أيام فلا يُحسب؛ العدّ يبدأ من جديد
 def _log():
     try:
         for l in open(os.path.join(OUT, 'agent', 'selfdev-log.jsonl'), encoding='utf-8'):
@@ -103,6 +103,7 @@ def main():
         feedback = why
         print('رُفضت المحاولة %d: %s' % (k, why[:200]), flush=True)
     if not ok: return logline({'task': task['id'], 'result': 'رُفض', 'why': why, 'edits': edits})
+    if not touched: return logline({'task': task['id'], 'result': 'رُفض', 'why': 'لا ملف تغيّر: لا شيء يُدفع (كانت فروع فارغة تُسجَّل مقبولة فتسدّ الطابور)', 'edits': edits})
     br = 'nawa-dev/%s-%s' % (task['id'], datetime.datetime.utcnow().strftime('%m%d%H%M'))
     sh('git config user.name nawa-agent; git config user.email nawa-agent@users.noreply.github.com; git checkout -b ' + br)
     sh('git add ' + ' '.join(touched) + ' && git commit -qm "نواة تنفّذ %s: %s" -m "نفّذه عامل نواة آليًا وتحقق منه؛ ينتظر مراجعة المنسّق"' % (task['id'], task['title']))
