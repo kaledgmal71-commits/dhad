@@ -1,0 +1,46 @@
+{
+ "item": "أ١٠ مشفّر الرؤية العصبي",
+ "status": "⬜ (الرؤية الكلاسيكية: ◐ `نواة_رؤية`)",
+ "queries": [
+  "neural vision encoder",
+  "Arabic legal NLP dataset",
+  "sharia text representation"
+ ],
+ "items": [
+  {
+   "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+   "why_for_us": "يُعزز قدرة مشروع نواة على فهم الهندسة الفراغية والاستدلال المكاني للبيانات البصرية، وهو أمر جوهري لبناء وكلاء أذكياء.",
+   "first_step": "تحليل معمارية النموذج الموحد لربط الاستدلال المكاني بإعادة البناء ثلاثي الأبعاد.",
+   "risk": "تعقيد دمج نماذج إعادة البناء مع النماذج اللغوية الكبيرة (MLLMs) قد يستهلك موارد حوسبية عالية.",
+   "url": "https://arxiv.org/abs/2612.41456v1"
+  },
+  {
+   "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
+   "why_for_us": "يتيح إمكانية تعديل البيئات البصرية المولدة تفاعليًا، مما يدعم واجهات التفاعل في مشروع نواة.",
+   "first_step": "تجربة خوارزمية التعديل دون الحاجة لإعادة تدريب النموذج (Training-Free).",
+   "risk": "صعوبة الحفاظ على اتساق المحتوى المعدل عند التنقل المستمر في البيئة الافتراضية.",
+   "url": "https://arxiv.org/abs/2612.41455v1"
+  },
+  {
+   "title": "saudi-labor-law-legal-rag-dataset",
+   "why_for_us": "يوفر قاعدة بيانات مهيكلة للنظام القانوني السعودي، مما يثري قدرات الاسترجاع (RAG) في الجانب الشرعي والقانوني للمشروع.",
+   "first_step": "دمج البيانات المهيكلة (530 قطعة) في نظام الاسترجاع المعزز بالتوليد الخاص بنواة.",
+   "risk": "الحاجة إلى تحديث مستمر للبيانات لمواكبة التعديلات في اللوائح التنفيذية.",
+   "url": "https://github.com/ShaimaAli1/saudi-labor-law-legal-rag-dataset"
+  },
+  {
+   "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+   "why_for_us": "يوفر مقارنة معيارية بين نماذج الأفعال البصرية (VLA) ونماذج العالم (WAM)، مما يساعد في اختيار البنية التحتية الأنسب لنواة.",
+   "first_step": "مقارنة أداء النماذج المذكورة (Qwen3-VL و Wan2.2) في مهام الاستدلال البصري.",
+   "risk": "التباين في طبيعة البيانات المستخدمة قد يؤثر على دقة نتائج المقارنة في بيئة المشروع.",
+   "url": "https://arxiv.org/abs/2612.41454v1"
+  },
+  {
+   "title": "Synthetic_Tunisian_Legal_Dataset",
+   "why_for_us": "يدعم تقنيات التقطير المعرفي (Knowledge Distillation) لتطوير نماذج قانونية عربية خفيفة وفعالة.",
+   "first_step": "استخدام مجموعة البيانات الاصطناعية لضبط النماذج اللغوية الصغيرة (Fine-tuning).",
+   "risk": "احتمالية انتقال التحيز أو الأخطاء من النماذج الكبيرة إلى النماذج المقطرة.",
+   "url": "https://github.com/Hedi-Bk/Synthetic_Tunisian_Legal_Dataset"
+  }
+ ]
+}
