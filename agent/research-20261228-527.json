@@ -1,0 +1,46 @@
+{
+ "item": "ب٨ تقطير/تكميم/LoRA",
+ "status": "⬜",
+ "queries": [
+  "Arabic legal language LoRA",
+  "Arabic jurisprudence text distillation",
+  "Arabic fiqh model fine-tuning"
+ ],
+ "items": [
+  {
+   "title": "mirofadlalla/ArabicOCR-VLM-Pipeline",
+   "why_for_us": "يخدم مشروع ضاد في فهم الوثائق القانونية العربية واستخراج البيانات المهيكلة منها بدقة.",
+   "first_step": "تجهيز مجموعة بيانات من الوثائق الشرعية والقانونية العربية الممسوحة ضوئيًا للتدريب.",
+   "risk": "تعقيد عملية تقطير المعرفة (Knowledge Distillation) لضمان دقة الاستخراج.",
+   "url": "https://github.com/mirofadlalla/ArabicOCR-VLM-Pipeline"
+  },
+  {
+   "title": "AhmadMK88/LLM-legal-specialist",
+   "why_for_us": "يوفر إطار عمل متكامل لبناء مساعد ذكاء اصطناعي قانوني متخصص عبر تقنية LoRA.",
+   "first_step": "تحديد نطاق فقهي أو قانوني ضيق للبدء بضبط النموذج (Fine-tuning).",
+   "risk": "الحاجة إلى بيانات تدريب عالية الجودة وموثقة شرعيًا لتجنب الهلوسة.",
+   "url": "https://github.com/AhmadMK88/LLM-legal-specialist"
+  },
+  {
+   "title": "marwaai/EgyLaw-GPT2-lora",
+   "why_for_us": "نموذج متخصص في النصوص القانونية العربية يمكن استخدامه كقاعدة لضبط نماذج شرعية.",
+   "first_step": "تقييم أداء النموذج الحالي على النصوص الفقهية ومقارنتها بالنصوص القانونية.",
+   "risk": "قدم معمارية GPT2 مقارنة بالنماذج الحديثة قد يحد من قدرات الاستدلال.",
+   "url": "https://github.com/marwaai/EgyLaw-GPT2-lora"
+  },
+  {
+   "title": "Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions",
+   "why_for_us": "يساعد في تمثيل العلاقات بين المفاهيم الشرعية بشكل هيكلي (Scene Graphs) لتسهيل الفهم.",
+   "first_step": "دراسة إمكانية تحويل المسائل الفقهية إلى رسوم بيانية للمشهد (Scene Graphs).",
+   "risk": "صعوبة تمثيل المفاهيم التجريدية الشرعية في رسوم بيانية بصرية.",
+   "url": "https://arxiv.org/abs/2612.41457v1"
+  },
+  {
+   "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+   "why_for_us": "تطوير قدرة وكلاء ضاد على تحسين أدواتهم ومنهجياتهم في البحث والتحليل ذاتيًا.",
+   "first_step": "تطبيق إطار RSIBench لاختبار قدرة الوكلاء على تحسين دقة استرجاع النصوص الشرعية.",
+   "risk": "خطر التغذية الراجعة الذاتية الخاطئة التي قد تؤدي إلى انحراف النتائج.",
+   "url": "https://arxiv.org/abs/2612.41450v1"
+  }
+ ]
+}
