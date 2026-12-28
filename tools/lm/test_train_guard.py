@@ -46,4 +46,13 @@ if rc0 == 0:
     t(rc == 0 and 'أمثلة الضبط' in o and 'أمثلة إضافية دخلت التدريب 40' in o and 'نهاية التشغيل' in o, 'الضبط مع الأمثلة الإضافية يكتمل ويدخلها (rc=%s)\n%s' % (rc, o[-700:]))
     rc, o, _ = run(10 ** 9, 0, {'SFT': '1', 'HUB_LOCAL': hub, 'INIT_REPO': 'u/init', 'SFT_REPO': 'u/sft', 'SFT_EXTRA': 'u/books:غائب.jsonl'})
     t(rc == 0 and 'تعذّر تحميل الأمثلة الإضافية' in o and 'أمثلة إضافية دخلت التدريب 0' in o, 'غياب الأمثلة الإضافية يُبلَّغ عنه ولا يوقف الضبط (rc=%s)\n%s' % (rc, o[-500:]))
+# أفق الضبط عند الاستئناف: نقطة حفظ بلغت أفق الجدول (٢٤) كانت تعطي صفر خطوات «ناجحة»؛ الآن يمتد الأفق من نقطة الاستئناف، والجولة التي لا تنفّذ خطوة تُرفض برمز ٧
+if rc0 == 0:
+    base = dict(os.environ, DATA=d, OUT=out_s, PRESET='smoke', HOURS='0.5', MAX_STEPS='24', HF_TOKEN='', PYTHONIOENCODING='utf-8', SFT='1', HUB_LOCAL=hub, INIT_REPO='u/init', SFT_REPO='u/sft', SFT_EXTRA='u/books:extra.jsonl')
+    import shutil as _sh; keep = tempfile.mkdtemp(); _sh.copytree(out_s, keep + '/o')
+    r = subprocess.run([sys.executable, os.path.join(HERE, 'train.py')], env=dict(base, SFT_STEPS='10'), capture_output=True, text=True, timeout=1500); o = r.stdout + r.stderr
+    t(r.returncode == 0 and 'استئناف من الخطوة 24' in o and 'الضبط: أفق جديد' in o and 'نهاية التشغيل: خطوة 34' in o, 'الضبط المستأنف عند الأفق ينفّذ خطوات جديدة (rc=%s)\n%s' % (r.returncode, o[-700:]))
+    _sh.rmtree(out_s); _sh.copytree(keep + '/o', out_s)
+    r = subprocess.run([sys.executable, os.path.join(HERE, 'train.py')], env=dict(base, SFT_STEPS='0'), capture_output=True, text=True, timeout=1500); o = r.stdout + r.stderr
+    t(r.returncode == 7 and 'لم تُنفَّذ أي خطوة تدريب' in o, 'جولة بلا خطوة تُرفض برمز ٧ (rc=%s)\n%s' % (r.returncode, o[-500:]))
 print('نجح', ok, 'فشل', bad); sys.exit(1 if bad else 0)

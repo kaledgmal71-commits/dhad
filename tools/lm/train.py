@@ -194,10 +194,13 @@ if last:
         if not params_finite(): print('نقطة الحفظ التالفة (NaN) لا يُستأنف منها؛ استعد نسخة سليمة من تاريخ المستودع', flush=True); sys.exit(4)
     else:
         print('نقطة الحفظ من إعداد مختلف (', {k: ck.get('cfg', {}).get(k) for k in SHAPE}, ') فيبدأ التدريب من الصفر', flush=True)
+SFT_BASE = 0; START_STEP = step
+if SFT and step >= CFG['steps']:   # أفق الجدول بلغته نقطة الاستئناف: بلا هذا تدور الحلقة صفر خطوات وتُعلَن «ناجحة» (٣٠ محاولة بلا أي تدريب)
+    SFT_BASE = step; CFG['steps'] = step + int(os.environ.get('SFT_STEPS') or 6000); print('الضبط: أفق جديد من الخطوة', SFT_BASE, 'إلى', CFG['steps'], flush=True)
 def lr_at(s):
-    w = 200
+    w = 200; s -= SFT_BASE; n = CFG['steps'] - SFT_BASE
     if s < w: return CFG['lr'] * (s + 1) / w
-    p = min(1.0, (s - w) / max(1, CFG['steps'] - w)); return CFG['lr'] * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * p)))
+    p = min(1.0, (s - w) / max(1, n - w)); return CFG['lr'] * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * p)))
 @torch.no_grad()
 def evaluate(n=20):
     model.eval(); L = []
@@ -245,6 +248,8 @@ while step < CFG['steps'] and (time.time() - T0) < budget:
     if time.time() - t_ck > SAVE_EVERY: save('mid'); t_ck = time.time()
 if EVAL_ONLY:
     exec(open(os.environ['LAB'], encoding='utf8').read()); sys.exit(0)
+if step == START_STEP:   # جولة تدريب بلا خطوة واحدة ليست نجاحًا: تُرفض ظاهرًا بدل أن تُحفظ وتُرفع كأنها تدريب
+    print('لم تُنفَّذ أي خطوة تدريب (بدأت من الخطوة', START_STEP, 'والأفق', CFG['steps'], '): لا حفظ ولا رفع', flush=True); sys.exit(7)
 vl = evaluate(50)
 if not finite(vl) or not params_finite(): print('نهاية غير سليمة: خسارة التحقق', vl, '— لا حفظ ولا تصدير ولا رفع', flush=True); sys.exit(3)
 print(f"نهاية التشغيل: خطوة {step} خسارة تحقق {vl:.3f} حيرة {math.exp(vl):.1f}", flush=True)
