@@ -1,0 +1,32 @@
+[
+ {
+  "title": "Knowledge Distillation as Conditional Generation",
+  "why_for_us": "يساعد في تقليل تكلفة تدريب نماذج ضاد عبر نقل المعرفة من نماذج ضخمة إلى أخرى أصغر وأكثر كفاءة.",
+  "action": "استكشاف تقنيات التقطير لتحسين كفاءة نماذج الشريعة والحديث.",
+  "url": "https://huggingface.co/papers/2507.14503"
+ },
+ {
+  "title": "Language Models as Observers of Their Own Bias",
+  "why_for_us": "ضروري لتقييم ومراقبة تحيز النماذج في سياق النصوص الشرعية وضمان دقة المعلومات.",
+  "action": "استخدام منهجيات التقييم الذاتي لتحسين موثوقية إجابات النموذج الشرعية.",
+  "url": "https://huggingface.co/papers/2612.34280"
+ },
+ {
+  "title": "What Drives On-Policy Self-Distillation? From Privileged Information to Epistemic Contrast",
+  "why_for_us": "يساهم في تحسين قدرات الاستدلال المنطقي للنماذج، وهو أمر حيوي لفهم النصوص الحديثية المعقدة.",
+  "action": "تجربة تقنيات التقطير الذاتي لتعزيز جودة الاستدلال في النموذج.",
+  "url": "https://huggingface.co/papers/2612.40749"
+ },
+ {
+  "title": "Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems",
+  "why_for_us": "يوفر حماية للأنظمة متعددة الوكلاء من هجمات حقن الأوامر، مما يضمن أمن البيانات الشرعية.",
+  "action": "تطبيق آليات التحكم في تدفق المعلومات في وكلاء مشروع نواة.",
+  "url": "https://huggingface.co/papers/2612.37946"
+ },
+ {
+  "title": "The 2KB Token: Attending Directly to a Shared Cross-Layer KV Cache",
+  "why_for_us": "يقلل استهلاك الذاكرة أثناء الاستدلال، مما يسهل تشغيل نماذج ضاد على موارد مجانية محدودة.",
+  "action": "دراسة تقنيات ضغط الذاكرة لتحسين أداء النماذج طويلة السياق.",
+  "url": "https://huggingface.co/papers/2612.40502"
+ }
+]
