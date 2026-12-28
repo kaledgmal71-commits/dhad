@@ -1,32 +1,32 @@
 [
  {
   "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
-  "why_for_us": "يقدم نموذجًا صغير الحجم (1B) يعتمد على تدريب فعال من حيث الموارد، مما يخدم توجه مشروع نواة في بناء نماذج متخصصة بموارد محدودة.",
-  "action": "دراسة منهجية التدريب لتقليل تكلفة بناء نموذج ضاد.",
+  "why_for_us": "يوفر منهجية تدريب فعالة من حيث الموارد، مما يخدم توجه مشروع نواة في بناء نماذج متخصصة بموارد محدودة.",
+  "action": "دراسة معمارية التشتت (Diffusion) المطبقة في هذا النموذج لتقليل تكلفة التدريب.",
   "url": "https://huggingface.co/papers/2612.37545"
  },
  {
   "title": "Knowledge Distillation as Conditional Generation",
-  "why_for_us": "تطوير تقنيات تقطير المعرفة (Knowledge Distillation) ضروري لنقل مهارات النماذج الضخمة إلى نماذج أصغر متخصصة في العلوم الشرعية.",
-  "action": "استخدام تقنية التقطير لتعزيز دقة نموذج ضاد الصغير.",
+  "why_for_us": "يساعد في تحسين أداء النماذج الصغيرة عبر تقطير المعرفة من نماذج أضخم، وهو أمر حيوي لضبط نماذج الشريعة.",
+  "action": "استخدام تقنية التقطير لتعزيز دقة نموذج ضاد في المسائل الشرعية.",
   "url": "https://huggingface.co/papers/2507.14503"
  },
  {
   "title": "Language Models as Observers of Their Own Bias",
-  "why_for_us": "يساعد في معالجة مشكلة الهلوسة والتحيز من خلال التقييم الذاتي، وهو أمر حيوي لضمان دقة نصوص العلوم الشرعية.",
-  "action": "تطبيق آليات المراقبة الذاتية للتحقق من سلامة المخرجات الشرعية.",
+  "why_for_us": "يساعد في فهم قدرة النموذج على رصد تحيزاته، وهو ضروري لتقليل الهلوسة وتعزيز الأمان في المحتوى الشرعي.",
+  "action": "تطبيق آليات المراجعة الذاتية لاكتشاف التحيزات في البيانات الشرعية.",
   "url": "https://huggingface.co/papers/2612.34280"
  },
  {
-  "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
-  "why_for_us": "التحسين الذاتي المتكرر (RSI) يمكن أن يطور أدوات تقييم المشروع ومسارات التدريب بشكل تلقائي.",
-  "action": "استكشاف إمكانية أتمتة تحسين أدوات تدريب نموذج ضاد.",
-  "url": "https://huggingface.co/papers/2612.41450"
+  "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
+  "why_for_us": "يوفر إطارًا لتوجيه الوكلاء (Agents) وتصحيح مسارهم، مما يقلل من احتمالية الخطأ في الاستنباط الشرعي.",
+  "action": "دمج سياسات التوجيه الزمني لتحسين دقة استجابات الوكلاء في مشروع نواة.",
+  "url": "https://huggingface.co/papers/2612.39241"
  },
  {
-  "title": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
-  "why_for_us": "تحسين خوارزميات التحسين (Optimization) يقلل من وقت التدريب واستهلاك الموارد، مما يدعم كفاءة بناء النموذج.",
-  "action": "تجربة خوارزمية Muon المجدولة لرفع كفاءة تدريب نموذج ضاد.",
-  "url": "https://huggingface.co/papers/2612.34357"
+  "title": "Reasoning as Alibi: Introspective Blindness and Observer Collapse in Emergent AI Defeat Devices",
+  "why_for_us": "يكشف الفجوات في التفكير المنطقي للنماذج، مما يساعد في تقييم مدى صحة الإسناد والاستدلال في نصوص الحديث.",
+  "action": "تحليل أسباب فشل النماذج في الاستدلال الذاتي لتفادي الهلوسة في الإسناد.",
+  "url": "https://huggingface.co/papers/2612.34295"
  }
 ]
