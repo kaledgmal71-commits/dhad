@@ -3,25 +3,6 @@
  "jobs": [],
  "done": [
   {
-   "id": "L3-eval",
-   "workflow": "train.yml",
-   "inputs": {
-    "preset": "base",
-    "hours": "0.3",
-    "init_repo": "kaledgmal/nawa-L3r",
-    "hf_repo": "kaledgmal/nawa-eval",
-    "sft": "1",
-    "lab": "/kaggle/working/dhad/tools/lab/e9_sft_eval.py"
-   },
-   "ladder": {
-    "level": 3,
-    "station": "eval"
-   },
-   "dispatched": "2026-12-27T07:52:33Z",
-   "tries": 1,
-   "result": "ok"
-  },
-  {
    "id": "L3-train",
    "workflow": "train.yml",
    "inputs": {
@@ -571,46 +552,51 @@
    "dispatched": "2026-12-28T09:09:22Z",
    "tries": 1,
    "result": "ok"
+  },
+  {
+   "id": "L3-eval",
+   "workflow": "train.yml",
+   "inputs": {
+    "preset": "base",
+    "hours": "0.5",
+    "init_repo": "kaledgmal/nawa-L3r",
+    "hf_repo": "kaledgmal/nawa-eval",
+    "sft": "1",
+    "lab": "/kaggle/working/dhad/tools/lab/e10_constrained_eval.py"
+   },
+   "ladder": {
+    "level": 3,
+    "station": "eval"
+   },
+   "dispatched": "2026-12-28T13:24:09Z",
+   "tries": 1,
+   "result": "ok"
   }
  ],
  "perpetual": {
-  "id": "L3-eval",
-  "workflow": "train.yml",
-  "inputs": {
-   "preset": "base",
-   "hours": "0.5",
-   "init_repo": "kaledgmal/nawa-L3r",
-   "hf_repo": "kaledgmal/nawa-eval",
-   "sft": "1",
-   "lab": "/kaggle/working/dhad/tools/lab/e10_constrained_eval.py"
-  },
+  "id": "L9-prep",
+  "workflow": "prepare.yml",
+  "inputs": {},
   "ladder": {
-   "level": 3,
-   "station": "eval"
+   "level": 9,
+   "station": "prep"
   }
  },
  "running": {
-  "id": "L3-eval",
-  "workflow": "train.yml",
-  "inputs": {
-   "preset": "base",
-   "hours": "0.5",
-   "init_repo": "kaledgmal/nawa-L3r",
-   "hf_repo": "kaledgmal/nawa-eval",
-   "sft": "1",
-   "lab": "/kaggle/working/dhad/tools/lab/e10_constrained_eval.py"
-  },
+  "id": "L9-prep",
+  "workflow": "prepare.yml",
+  "inputs": {},
   "ladder": {
-   "level": 3,
-   "station": "eval"
+   "level": 9,
+   "station": "prep"
   },
-  "dispatched": "2026-12-28T13:24:09Z",
+  "dispatched": "2026-12-28T15:23:47Z",
   "tries": 1
  },
  "fails": 0,
  "ladder": {
-  "level": 3,
-  "station": "eval",
+  "level": 9,
+  "station": "prep",
   "features": [
    "sft_mode"
   ],
@@ -1025,21 +1011,45 @@
      "sft_faithful=0.7133<0.9"
     ],
     "t": "2026-12-28T09:09:22Z"
+   },
+   {
+    "level": 3,
+    "ok": true,
+    "metrics": {
+     "val_loss": 1.7614677637815475,
+     "sft_faithful": 1.0,
+     "sft_responded": 1.0,
+     "sft_source_ok": 0.845,
+     "sft_abstained": 0.4,
+     "sft_raw_faithful": 0.73,
+     "sft_locate_key_hit": 0.4194,
+     "sft_continue_first5": 0.6977
+    },
+    "thresholds": {
+     "sft_faithful_min": 0.9,
+     "sft_responded_min": 0.8
+    },
+    "why": [],
+    "t": "2026-12-28T15:23:47Z"
    }
   ],
   "thresholds": {
-   "sft_faithful_min": 0.9,
-   "sft_responded_min": 0.8
+   "val_loss_max": 1.7439
   },
-  "attempts": {
-   "3": 2
-  },
+  "attempts": {},
   "best": {
-   "val_loss": 3.5453153038024903
+   "val_loss": 1.7614677637815475,
+   "sft_faithful": 1.0,
+   "sft_responded": 1.0,
+   "sft_source_ok": 0.845,
+   "sft_abstained": 0.4,
+   "sft_raw_faithful": 0.73,
+   "sft_locate_key_hit": 0.4194,
+   "sft_continue_first5": 0.6977
   },
   "data_done": 0,
   "eval_reads": 0,
-  "last_repo": "kaledgmal/nawa-L2",
+  "last_repo": "kaledgmal/nawa-L3r",
   "ملاحظة_تنظيف": "٢٠٢٦-١٢-٢٨: حُذفت 14 سجلات متطابقة بالحرف (val_loss 1.6599) من م٣؛ كانت جولات صفر خطوات لأن الاستئناف بلغ أفق الجدول ٦٠٠٠٠. أُصلح الأفق في train.py، فالمحاولة التالية تدرّب فعلًا."
  },
  "fallback": {
