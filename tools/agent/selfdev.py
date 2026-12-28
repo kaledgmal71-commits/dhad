@@ -20,14 +20,17 @@ def _log():
             try: yield json.loads(l)
             except Exception: continue
     except FileNotFoundError: return
+def _rej():
+    try: return set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'rejected.json'), encoding='utf-8')))
+    except Exception: return set()
 def attempts():
     n = {}
     for r in _log():
-        if r.get('task') and (r.get('at') or '') >= EPOCH and not str(r.get('result', '')).startswith('قُبل'): n[r['task']] = n.get(r['task'], 0) + 1
+        if r.get('task') and (r.get('at') or '') >= EPOCH and (not str(r.get('result', '')).startswith('قُبل') or r.get('branch') in _rej()): n[r['task']] = n.get(r['task'], 0) + 1
     return n
 def pending():
     """مهام قُبلت ودُفعت إلى فرع ينتظر مراجعة المنسّق: لا تُكرَّر حتى يُدمج فرعها أو يُرفض."""
-    return {r['task'] for r in _log() if r.get('task') and (r.get('at') or '') >= EPOCH and str(r.get('result', '')).startswith('قُبل')}
+    return {r['task'] for r in _log() if r.get('task') and (r.get('at') or '') >= EPOCH and str(r.get('result', '')).startswith('قُبل') and r.get('branch') not in _rej()}
 def excerpt(f, rx):
     L = open(f, encoding='utf-8').read().split('\n')
     for i, l in enumerate(L):
