@@ -300,8 +300,26 @@
       if (docs[n].mode === 'link' && docs[n].state === 'ok' && ++shown > 30) { more++; return; }
       var d = docs[n], r = el('div', 'fr'), t = el('div', 't'), b = el('b', '', d.name), s = el('span', d.state === 'bad' ? 'bad' : '', d.state === 'busy' ? 'تُفهرَس الآن…' : d.state === 'ok' ? (d.mode === 'attach' ? kb(d.size) + ' · ' + d.chunks + ' مقطعًا · مرفق' : (d.size ? kb(d.size) + ' · ' : '') + 'مربوط، يُقرأ عند الحاجة') : d.note);
       t.appendChild(b); t.appendChild(s); r.appendChild(t);
+        // إضافة عنوان المحادثة إذا لم يكن موجودًا
+        if (!document.querySelector('.conversation-header')) {
+          var header = el('div', 'conversation-header');
+          var title = el('span', 'conversation-title', 'عنوان المحادثة');
+          var renameBtn = el('button', 'rename', 'إعادة تسمية');
+          var starBtn = el('button', 'star', 'نجمة');
+          var deleteBtn = el('button', 'delete', 'حذف');
+          header.appendChild(title);
+          header.appendChild(renameBtn);
+          header.appendChild(starBtn);
+          header.appendChild(deleteBtn);
+          document.body.insertBefore(header, document.body.firstChild);
+        }
       if (d.grant) { var gb = el('button', '', 'منح الوصول'); gb.onclick = function () { d.grant(); }; r.appendChild(gb); }
-      var x = el('button', '', '×'); x.title = 'إزالة'; x.onclick = function () { removeDoc(n); }; r.appendChild(x); box.appendChild(r);
+      var x = el('button', '', '×'); x.title = 'إزالة'; x.onclick = function () { removeDoc(n); }; r.appendChild(x);
+        // زر مشاركة لقطة الشاشة
+        var shareBtn = el('button', 'share', 'مشاركة');
+        shareBtn.onclick = function () { shareSnapshot(n); };
+        r.appendChild(shareBtn);
+        box.appendChild(r);
     });
     if (more) { var mr = el('div', 'fr'), mt = el('div', 't'); mt.appendChild(el('span', '', 'و' + more + ' ملفًا مربوطًا آخر')); mr.appendChild(mt); box.appendChild(mr); }
     var a = $('#attached'); a.innerHTML = '';
