@@ -33,6 +33,14 @@ st = NS(); st['thresholds'] = {'val_loss_max': 1.0}
 for i in range(3):
     st['station'] = 'eval'; st, n = L.on_done(S, st, {'ladder': {'level': 1, 'station': 'eval'}}, {'val_loss': 2.0}, 't')
 check('stuck' in st and 'للتدخل' in n, 'تعثّر للتدخل')
+# ٨ب) مقاييس مطابقة بالحرف لمحاولة سابقة = تدريب بلا أثر: تعثّر فوري، ومستوى متعثّر لا يُعاد إطلاقه حتى تُزال العلامة
+st = NS(); st['thresholds'] = {'val_loss_max': 1.0}; ev = {'ladder': {'level': 1, 'station': 'eval'}}
+st['station'] = 'eval'; st, n = L.on_done(S, st, ev, {'val_loss': 2.0}, 't'); check('stuck' not in st, 'أول فشل لا يتعثّر')
+st['station'] = 'eval'; st, n = L.on_done(S, st, ev, {'val_loss': 2.0}, 't'); check('stuck' in st and 'بلا أثر' in n.replace('التدريب بلا أثر', 'بلا أثر') and st['attempts']['1'] >= 3, 'مقاييس مطابقة: تعثّر فوري')
+check(L.next_job(S, st) is None, 'المستوى المتعثّر لا يُعاد إطلاقه')
+st.pop('stuck'); check(L.next_job(S, st) is not None, 'بعد إزالة العلامة يُطلق من جديد')
+st = NS(); st['thresholds'] = {'val_loss_max': 1.0}; st['station'] = 'eval'; st, _ = L.on_done(S, st, ev, {'val_loss': 2.0}, 't')
+st['station'] = 'eval'; st, _ = L.on_done(S, st, ev, {'val_loss': 1.7}, 't'); check('stuck' not in st, 'مقاييس تتحسن ولو لم تجتز: لا تعثّر مبكر')
 # ٩) استخراج المقاييس
 meta = json.dumps({'val_loss': 2.25}); log = 'x\nنتيجة التجربة ٥ ' + json.dumps({'grounded_pair': {'Q_pair': {'n': 200, 'acc': 1.0}, 'H_pair': {'n': 200, 'acc': 0.97}}}, ensure_ascii=False) + '\n'
 check(L.parse_metrics(meta, log) == {'val_loss': 2.25, 'pair_acc_Q': 1.0, 'pair_acc_H': 0.97}, 'استخراج المقاييس')

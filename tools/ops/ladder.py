@@ -39,6 +39,7 @@ def next_job(spec, st):
     """المهمة المطلوب إرسالها الآن، أو None إن لم يُفتح مستوى (فيستمر التدريب الدائم القديم)."""
     l, _ = open_level(spec, st)
     if l is None: return None
+    if st.get('stuck') and st['stuck'].get('level') == l['id']: return None   # تعثّر للتدخل: لا إعادة إطلاق عمياء (٣٠ محاولة دارت على جولات بلا أثر)
     if l['id'] != st['level']: st['level'] = l['id']; st['station'] = 'prep'; st['data_done'] = 0   # لا محطة استيعاب: عندنا فائض مجموع ينتقيه select-domain في الخلفية
     if st['station'] == 'prep':   # محطة التجهيز: عتاد نواة على الشظايا الخام قبل التدريب
         return {'id': 'L%d-prep' % l['id'], 'workflow': 'prepare.yml', 'inputs': {}, 'ladder': {'level': l['id'], 'station': 'prep'}}
@@ -139,12 +140,16 @@ def on_done(spec, st, item, metrics, t):
     if cur and cur[0].get('eval_sft') and not any(k.startswith('sft_') for k in st['thresholds']):
         st['thresholds'] = dict(st['thresholds'], **cur[0]['eval_sft'])   # عتبات الضبط من تعريف المستوى المثبَّت قبل التشغيل، فلا بوابة فارغة
     ok, why = judge(st['thresholds'], metrics)
+    prev = [h for h in st['history'] if h['level'] == lv]
+    same = bool(metrics) and bool(prev) and prev[-1]['metrics'] == metrics   # مقاييس متطابقة بالحرف: الأوزان لم تتغير، فالتدريب بلا أثر
     st['history'].append({'level': lv, 'ok': ok, 'metrics': metrics, 'thresholds': st['thresholds'], 'why': why, 't': t})
     if ok:
-        st['best'] = metrics; st['last_repo'] = repo_of(spec, lv); st['level'] = lv + 1; st['station'] = 'prep'; st['data_done'] = 0; st['attempts'] = {}
+        st.pop('stuck', None); st['best'] = metrics; st['last_repo'] = repo_of(spec, lv); st['level'] = lv + 1; st['station'] = 'prep'; st['data_done'] = 0; st['attempts'] = {}
         nl, _ = open_level(spec, st); st['thresholds'] = register_thresholds(spec, metrics, nl)
         return st, 'نجح المستوى %d؛ ارتقاء إلى %d بعتبات %s' % (lv, lv + 1, json.dumps(st['thresholds'], ensure_ascii=False))
-    n = st['attempts'].get(str(lv), 0) + 1; st['attempts'][str(lv)] = n; st['station'] = 'train'
+    n = st['attempts'].get(str(lv), 0) + 1; st['station'] = 'train'
+    if same: n = max(n, MAX_ATTEMPTS); why = list(why) + ['مقاييس مطابقة للمحاولة السابقة بالحرف: التدريب بلا أثر']
+    st['attempts'][str(lv)] = n
     if n >= MAX_ATTEMPTS:
         st['features'] = st['features']; st['stuck'] = {'level': lv, 'why': why}
         return st, 'تعثّر المستوى %d بعد %d محاولات: %s (للتدخل)' % (lv, n, '؛ '.join(why))
