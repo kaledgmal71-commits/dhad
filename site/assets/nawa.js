@@ -57,6 +57,8 @@
   var ready = init();
   window.NawaCore = { call: call, ready: ready, init: init };
   ready.then(restoreDocs, function () {});
+// Indicate that the conversation is temporary and not persisted
+document.body.classList.add('temp-chat-not-saved');
 
   // ===== ملفات المستخدم (تُحفظ في المتصفح فقط) =====
   var docs = {}, attached = {}, idb = null, queue = Promise.resolve();
