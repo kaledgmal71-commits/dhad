@@ -1,0 +1,46 @@
+{
+ "item": "ب٦ تعلّم بمكافأة التنفيذ",
+ "status": "◐ دالة المكافأة ✅؛ حلقة التعلّم ⬜",
+ "queries": [
+  "reward function learning",
+  "execution incentive dataset",
+  "reinforcement learning loop"
+ ],
+ "items": [
+  {
+   "title": "bitsauce/Carla-ppo",
+   "why_for_us": "يوفر بيئة محاكاة واقعية لتطبيق خوارزميات التعلم بالتعزيز، مما يساعد في اختبار دالة المكافأة في بيئات معقدة.",
+   "first_step": "تثبيت محاكي Carla وإعداد بيئة Python للبدء بتشغيل الوكيل الأساسي.",
+   "risk": "تعقيد إعدادات المحاكي ومتطلباته العالية من الموارد الحاسوبية.",
+   "url": "https://github.com/bitsauce/Carla-ppo"
+  },
+  {
+   "title": "verl-project/verl-vla",
+   "why_for_us": "إطار عمل موحد يسهل جمع البيانات والضبط الدقيق، وهو ضروري لبناء حلقة تعلم متكاملة.",
+   "first_step": "استنساخ المستودع ومراجعة التوثيق لتطبيق حلقة التغذية الراجعة البشرية (Human-in-the-loop).",
+   "risk": "الحاجة إلى بيانات بشرية عالية الجودة لضمان فعالية عملية الضبط.",
+   "url": "https://github.com/verl-project/verl-vla"
+  },
+  {
+   "title": "microsoft/thinkingbox",
+   "why_for_us": "يساعد في تعريف الأدوات وتقييم سلوك الوكيل، مما يسهل توليد بيانات التدريب اللازمة لحلقة التعلم.",
+   "first_step": "تعريف خادم MCP (Model Context Protocol) خاص بالمشروع وربطه بوكيل ذكي.",
+   "risk": "حداثة تقنية MCP قد تعني محدودية الدعم الفني أو التوثيق في بعض الجوانب.",
+   "url": "https://github.com/microsoft/thinkingbox"
+  },
+  {
+   "title": "huggingface/gym-hil",
+   "why_for_us": "يوفر بنية تحتية جاهزة للتعلم بالتعزيز مع وجود عنصر بشري (Human-in-the-loop)، وهو ما يعزز دقة دالة المكافأة.",
+   "first_step": "تجربة الأمثلة الأساسية المرفقة في المكتبة لفهم آلية دمج المدخلات البشرية.",
+   "risk": "صعوبة توسيع نطاق التفاعل البشري مع زيادة تعقيد المهام.",
+   "url": "https://github.com/huggingface/gym-hil"
+  },
+  {
+   "title": "akazemipour/DIAYN-PyTorch",
+   "why_for_us": "يتيح تعلم المهارات دون الحاجة لدالة مكافأة مصممة يدويًا، مما يوفر استكشافًا ذاتيًا للبيئة.",
+   "first_step": "تشغيل الكود على بيئة اختبار بسيطة لمراقبة تنوع المهارات المكتسبة.",
+   "risk": "قد لا تكون المهارات المكتسبة ذاتيًا متوافقة دائمًا مع الأهداف المحددة للمشروع.",
+   "url": "https://github.com/akazemipour/DIAYN-PyTorch"
+  }
+ ]
+}

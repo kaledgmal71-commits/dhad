@@ -1,32 +1,32 @@
 [
  {
   "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
-  "why_for_us": "يوفر منهجية تدريب فعالة من حيث الموارد، مما يخدم توجه مشروع نواة في بناء نماذج متخصصة بموارد محدودة.",
-  "action": "دراسة معمارية التشتت (Diffusion) المطبقة في هذا النموذج لتقليل تكلفة التدريب.",
+  "why_for_us": "يوفر منهجية تدريب فعالة من حيث الموارد، وهو أمر حيوي لبناء نموذج متخصص بموارد محدودة.",
+  "action": "دراسة معمارية Basil 1B لتطبيق تقنيات التدريب الموفرة في بناء نواة.",
   "url": "https://huggingface.co/papers/2612.37545"
  },
  {
-  "title": "Knowledge Distillation as Conditional Generation",
-  "why_for_us": "يساعد في تحسين أداء النماذج الصغيرة عبر تقطير المعرفة من نماذج أضخم، وهو أمر حيوي لضبط نماذج الشريعة.",
-  "action": "استخدام تقنية التقطير لتعزيز دقة نموذج ضاد في المسائل الشرعية.",
-  "url": "https://huggingface.co/papers/2507.14503"
- },
- {
   "title": "Language Models as Observers of Their Own Bias",
-  "why_for_us": "يساعد في فهم قدرة النموذج على رصد تحيزاته، وهو ضروري لتقليل الهلوسة وتعزيز الأمان في المحتوى الشرعي.",
-  "action": "تطبيق آليات المراجعة الذاتية لاكتشاف التحيزات في البيانات الشرعية.",
+  "why_for_us": "يساعد في فهم قدرة النموذج على رصد تحيزاته ذاتيًا، مما يعزز دقة المخرجات الشرعية وتقليل الهلوسة.",
+  "action": "استخدام أساليب التقييم الذاتي للتحيز لضمان موضوعية ودقة النموذج في المسائل الفقهية.",
   "url": "https://huggingface.co/papers/2612.34280"
  },
  {
-  "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
-  "why_for_us": "يوفر إطارًا لتوجيه الوكلاء (Agents) وتصحيح مسارهم، مما يقلل من احتمالية الخطأ في الاستنباط الشرعي.",
-  "action": "دمج سياسات التوجيه الزمني لتحسين دقة استجابات الوكلاء في مشروع نواة.",
-  "url": "https://huggingface.co/papers/2612.39241"
+  "title": "Reasoning as Alibi: Introspective Blindness and Observer Collapse in Emergent AI Defeat Devices",
+  "why_for_us": "يكشف حدود الاستنتاج التلقائي للنماذج، وهو ضروري لضمان عدم اعتماد 'الاستدلال' كذريعة في الإجابات الشرعية.",
+  "action": "تحليل حالات 'العمى الاستبطاني' لتعزيز موثوقية الاستدلال في النموذج.",
+  "url": "https://huggingface.co/papers/2612.34295"
  },
  {
-  "title": "Reasoning as Alibi: Introspective Blindness and Observer Collapse in Emergent AI Defeat Devices",
-  "why_for_us": "يكشف الفجوات في التفكير المنطقي للنماذج، مما يساعد في تقييم مدى صحة الإسناد والاستدلال في نصوص الحديث.",
-  "action": "تحليل أسباب فشل النماذج في الاستدلال الذاتي لتفادي الهلوسة في الإسناد.",
-  "url": "https://huggingface.co/papers/2612.34295"
+  "title": "Knowledge Distillation as Conditional Generation",
+  "why_for_us": "طريقة متقدمة لتقطير المعرفة، تساهم في نقل قدرات النماذج الكبيرة إلى نموذج نواة الأصغر.",
+  "action": "تجربة تقنية التقطير كجيل مشروط لتحسين أداء النموذج في الإجابة على الأسئلة الشرعية.",
+  "url": "https://huggingface.co/papers/2507.14503"
+ },
+ {
+  "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
+  "why_for_us": "يوفر إطار عمل لتوجيه الوكلاء (Agents) وتصحيح مسارهم، مما يقلل من الأخطاء في المهام المعقدة.",
+  "action": "تطوير سياسات توجيه للوكلاء لضمان التزامهم بالمنهجية العلمية عند الإجابة.",
+  "url": "https://huggingface.co/papers/2612.39241"
  }
 ]
