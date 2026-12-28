@@ -1,5 +1,9 @@
 (function () {
   var $ = function (s) { return document.querySelector(s); };
+  var ui = {
+    plusMenu: ['إرفاق ملفات', 'إرفاق صور', 'إرفاق مجلد', 'موصّلات', 'بحث الويب', 'بحث معمّق', 'أسلوب الرد'],
+    models: ['سريع', 'معمّق']
+  };
   var ls = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
   var el = function (tag, cls, txt) { var d = document.createElement(tag); if (cls) d.className = cls; if (txt !== undefined) d.textContent = txt; return d; };
   var PX = {};
