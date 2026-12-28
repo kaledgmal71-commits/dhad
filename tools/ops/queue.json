@@ -3,25 +3,6 @@
  "jobs": [],
  "done": [
   {
-   "id": "L3-train",
-   "workflow": "train.yml",
-   "inputs": {
-    "preset": "base",
-    "hours": "3",
-    "muon": "1",
-    "sft": "grounded",
-    "init_repo": "kaledgmal/nawa-L2",
-    "hf_repo": "kaledgmal/nawa-L3r"
-   },
-   "ladder": {
-    "level": 3,
-    "station": "train"
-   },
-   "dispatched": "2026-12-27T09:42:33Z",
-   "tries": 1,
-   "result": "ok"
-  },
-  {
    "id": "L3-eval",
    "workflow": "train.yml",
    "inputs": {
@@ -571,32 +552,58 @@
    "dispatched": "2026-12-28T13:24:09Z",
    "tries": 1,
    "result": "ok"
+  },
+  {
+   "id": "L9-prep",
+   "workflow": "prepare.yml",
+   "inputs": {},
+   "ladder": {
+    "level": 9,
+    "station": "prep"
+   },
+   "dispatched": "2026-12-28T15:23:47Z",
+   "tries": 1,
+   "result": "ok"
   }
  ],
  "perpetual": {
-  "id": "L9-prep",
-  "workflow": "prepare.yml",
-  "inputs": {},
+  "id": "L9-train",
+  "workflow": "train.yml",
+  "inputs": {
+   "preset": "base",
+   "hours": "4.5",
+   "muon": "1",
+   "steps": "400000",
+   "init_repo": "kaledgmal/nawa-L3r",
+   "hf_repo": "kaledgmal/nawa-L9"
+  },
   "ladder": {
    "level": 9,
-   "station": "prep"
+   "station": "train"
   }
  },
  "running": {
-  "id": "L9-prep",
-  "workflow": "prepare.yml",
-  "inputs": {},
+  "id": "L9-train",
+  "workflow": "train.yml",
+  "inputs": {
+   "preset": "base",
+   "hours": "4.5",
+   "muon": "1",
+   "steps": "400000",
+   "init_repo": "kaledgmal/nawa-L3r",
+   "hf_repo": "kaledgmal/nawa-L9"
+  },
   "ladder": {
    "level": 9,
-   "station": "prep"
+   "station": "train"
   },
-  "dispatched": "2026-12-28T15:23:47Z",
+  "dispatched": "2026-12-28T15:29:59Z",
   "tries": 1
  },
  "fails": 0,
  "ladder": {
   "level": 9,
-  "station": "prep",
+  "station": "train",
   "features": [
    "sft_mode"
   ],
