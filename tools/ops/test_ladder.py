@@ -60,11 +60,15 @@ L.next_job(S, st); st['station'] = 'train'; j = L.next_job(S, st); check(j['id']
 lv3 = [x for x in S['levels'] if x['id'] == 3][0]
 check(L.register_thresholds(S, {'val_loss': 3.0}, lv3) == lv3['eval_sft'] and lv3['eval_sft']['sft_faithful_min'] >= 0.9, 'عتبات الضبط ثابتة من التعريف')
 st = NS(); st['level'] = 3; st['station'] = 'eval'; st['features'] = ['sft_mode']; j = L.next_job(S, st)
-check(j['id'] == 'L3-eval' and j['inputs']['sft'] == '1' and j['inputs']['lab'].endswith('e9_sft_eval.py') and j['inputs']['init_repo'] == L.repo_of(S, 3) == 'kaledgmal/nawa-L3r', 'مهمة التقييم تشغّل e9 على أوزان م٣')
+check(j['id'] == 'L3-eval' and j['inputs']['sft'] == '1' and j['inputs']['lab'].endswith('e10_constrained_eval.py') and j['inputs']['init_repo'] == L.repo_of(S, 3) == 'kaledgmal/nawa-L3r', 'مهمة التقييم تشغّل e10 المقيَّد على أوزان م٣')
 l9 = '\u0646\u062a\u064a\u062c\u0629 \u0627\u0644\u062a\u062c\u0631\u0628\u0629 \u0669 ' + json.dumps({'all': {'n': 40, 'faithful': 0.95, 'responded': 0.9, 'source_ok': 0.7, 'abstained': 0.2}})
 m9 = L.parse_metrics('x', 'a\n' + l9 + '\n')
 check(m9 == {'sft_faithful': 0.95, 'sft_responded': 0.9, 'sft_source_ok': 0.7, 'sft_abstained': 0.2}, 'استخراج مقاييس ٩')
 check(L.judge(lv3['eval_sft'], m9)[0] and not L.judge(lv3['eval_sft'], dict(m9, sft_faithful=0.5))[0] and not L.judge(lv3['eval_sft'], {})[0], 'الحكم: ينجح/يفشل/غياب القياس يفشل')
+l10 = '\u0646\u062a\u064a\u062c\u0629 \u0627\u0644\u062a\u062c\u0631\u0628\u0629 \u0661\u0660 ' + json.dumps({'locate': {'n': 9, 'key_hit': 0.61}, 'continue': {'n': 9, 'first5': 0.4}, 'all': {'n': 40, 'faithful': 0.97, 'responded': 0.85, 'source_ok': 0.8, 'abstained': 0.2, 'raw_faithful': 0.71}})
+m10 = L.parse_metrics('x', 'a\n' + l10 + '\n')
+check(m10.get('sft_faithful') == 0.97 and m10.get('sft_raw_faithful') == 0.71 and m10.get('sft_locate_key_hit') == 0.61 and m10.get('sft_continue_first5') == 0.4, 'استخراج مقاييس ١٠ المقيَّدة')
+check(L.judge(lv3['eval_sft'], m10)[0] and not L.judge(lv3['eval_sft'], dict(m10, sft_responded=0.5))[0], 'الحكم بالمقيَّد: ينجح بأمانة 0.97 ويفشل لو قلّ الرد')
 real = open(__file__.rsplit('/', 1)[0] + '/fixtures/kaggle_e9_line.txt', encoding='utf-8').read()   # سطر حقيقي بصيغة سجل كاجل (JSON مهروب) من تقييم L3r
 mr = L.parse_metrics(json.dumps({'val_loss': 0.3232}), real)
 check(mr.get('sft_faithful') == 0.7667 and mr.get('sft_responded') == 0.9267, 'مقاييس ٩ من سجل كاجل الخام (كان الحكم يسجّل «غاب sft_faithful» دائمًا)')

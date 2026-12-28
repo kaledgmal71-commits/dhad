@@ -53,8 +53,8 @@ def next_job(spec, st):
         if not ins.get('init_repo'): ins.pop('init_repo', None)
         ins['hf_repo'] = repo
         return {'id': 'L%d-train' % l['id'], 'workflow': 'train.yml', 'inputs': ins, 'ladder': {'level': l['id'], 'station': 'train'}}
-    if l.get('eval_sft'):   # تقييم الضبط المسنود على المحجوز (e9): أوزان المستوى نفسه، بلا تدريب ولا حفظ
-        return {'id': 'L%d-eval' % l['id'], 'workflow': 'train.yml', 'inputs': {'preset': ins.get('preset', 'base'), 'hours': '0.3', 'init_repo': repo, 'hf_repo': 'kaledgmal/nawa-eval', 'sft': '1', 'lab': '/kaggle/working/dhad/tools/lab/e9_sft_eval.py'}, 'ladder': {'level': l['id'], 'station': 'eval'}}
+    if l.get('eval_sft'):   # تقييم الضبط المسنود على المحجوز بالتفكيك المقيَّد بالنسخ (e10، وهو ما سيُخدَم؛ والحرّ e9 ثابت 0.71 عبر ست تقييمات): أوزان المستوى نفسه، بلا تدريب ولا حفظ
+        return {'id': 'L%d-eval' % l['id'], 'workflow': 'train.yml', 'inputs': {'preset': ins.get('preset', 'base'), 'hours': '0.5', 'init_repo': repo, 'hf_repo': 'kaledgmal/nawa-eval', 'sft': '1', 'lab': '/kaggle/working/dhad/tools/lab/e10_constrained_eval.py'}, 'ladder': {'level': l['id'], 'station': 'eval'}}
     return {'id': 'L%d-eval' % l['id'], 'workflow': 'train.yml', 'inputs': {'preset': ins.get('preset', 'base'), 'hours': '0.1', 'centuries': '0300AH', 'init_repo': repo, 'hf_repo': 'kaledgmal/nawa-lm-lab', 'lab': '/kaggle/working/dhad/tools/lab/e5_nb1.py'}, 'ladder': {'level': l['id'], 'station': 'eval'}}
 
 
@@ -103,6 +103,17 @@ def parse_metrics(meta_json, log_text):
         if isinstance(v, (int, float)) and math.isfinite(v): m['val_loss'] = float(v)
     except Exception: pass
     for ln in (log_text or '').splitlines():
+        k10 = ln.find('نتيجة التجربة ١٠')
+        if k10 >= 0:   # التفكيك المقيَّد: faithful/responded/... هنا للمقيَّد، وraw_faithful للحرّ مرجعًا
+            try:
+                d10 = json.loads(ln[k10 + len('نتيجة التجربة ١٠'):].strip()); a = d10.get('all', {})
+                for k in ('faithful', 'responded', 'source_ok', 'abstained'):
+                    if k in a: m['sft_' + k] = a[k]
+                if 'raw_faithful' in a: m['sft_raw_faithful'] = a['raw_faithful']
+                if 'key_hit' in d10.get('locate', {}): m['sft_locate_key_hit'] = round(d10['locate']['key_hit'], 4)
+                if 'first5' in d10.get('continue', {}): m['sft_continue_first5'] = round(d10['continue']['first5'], 4)
+            except Exception: pass
+            continue
         k9 = ln.find('نتيجة التجربة ٩')
         if k9 >= 0:
             try:

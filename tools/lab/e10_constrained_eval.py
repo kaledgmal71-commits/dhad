@@ -59,4 +59,8 @@ for r in rows:
 res = {}
 for t, m in acc.items():
     n = m['n']; res[t] = {k: (n if k == 'n' else round(v / n, 4)) for k, v in m.items()}
+tot = sum(m['n'] for m in acc.values())
+if tot:   # مجموع الأصناف: هو ما يقرؤه المناوب بوّابةً (المقيَّد هو المنتَج الذي سيُخدَم، والحرّ للمقارنة)
+    sm = lambda k: round(sum(m[k] for m in acc.values()) / tot, 4)
+    res['all'] = dict(n=tot, faithful=sm('con_faithful'), responded=sm('con_responded'), source_ok=sm('con_source_ok'), abstained=sm('con_abstained'), raw_faithful=sm('raw_faithful'))
 print('نتيجة التجربة ١٠', json.dumps(res, ensure_ascii=False), flush=True)
