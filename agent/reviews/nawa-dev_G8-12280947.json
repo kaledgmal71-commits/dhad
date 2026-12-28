@@ -1,0 +1,10 @@
+{
+ "verdict": "revise",
+ "risks": [
+  "Side-effect injection in global scope",
+  "Dependency on DOM structure before initialization"
+ ],
+ "notes": "Adding a class directly to the document body during script initialization is a side effect that violates the modular design of NawaCore. This logic should be encapsulated within an initialization function or a dedicated state handler rather than executing in the global scope.",
+ "branch": "nawa-dev/G8-12280947",
+ "at": "2026-12-28T09:47:53.845412Z"
+}
