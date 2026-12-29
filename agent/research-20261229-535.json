@@ -2,31 +2,38 @@
  "item": "د٥ **ترجمة بين اللغات الطبيعية**",
  "status": "⬜",
  "queries": [
-  "Arabic legal translation dataset",
-  "Multilingual Islamic jurisprudence corpus",
-  "Cross-lingual Quranic text alignment"
+  "multilingual Quran translation dataset",
+  "Arabic legal text parallel corpora",
+  "cross-lingual Islamic jurisprudence models"
  ],
  "items": [
   {
-   "title": "Tahsen77/Digital-Store",
-   "why_for_us": "يوفر مجموعات بيانات ثنائية اللغة عالية الدقة للنصوص القانونية والحكومية بين العربية والألمانية، مما يدعم تدريب نماذج الترجمة المتخصصة.",
-   "first_step": "تحميل البيانات من المستودع وتحليل توافق التنسيق مع احتياجات مشروع ضاد.",
-   "risk": "محدودية النطاق اللغوي في زوج لغوي واحد (العربية-الألمانية) قد لا يغطي احتياجات الترجمة العامة.",
-   "url": "https://github.com/Tahsen77/Digital-Store"
+   "title": "IslamHouse-API",
+   "why_for_us": "يوفر قاعدة بيانات ضخمة وموثقة للقرآن والحديث والفتاوى والكتب بمختلف اللغات، مما يجعله المصدر الأساسي لتدريب نماذج الترجمة الشرعية.",
+   "first_step": "الاطلاع على وثائق الـ API في المستودع لربط البيانات وفهرستها في قاعدة بيانات المشروع.",
+   "risk": "قد تتطلب البيانات تنقية وتنسيقًا إضافيًا لضمان توافقها مع معايير التدريب اللغوي (NLP).",
+   "url": "https://github.com/IslamHouse-API/multilingual-quran-hadith-islamic-content-database-api-hub"
   },
   {
-   "title": "SinhalaLM: A Compute-Efficient Language Model Trained from Scratch for Sinhala",
-   "why_for_us": "يقدم منهجية فعالة حاسوبيًا لتدريب نماذج اللغات ذات الموارد المحدودة من الصفر، وهو نموذج قابل للتطبيق على اللغة العربية.",
-   "first_step": "دراسة خوارزمية 'compute-aware sizing heuristic' المذكورة في الورقة لتطبيقها على معالجة النصوص العربية.",
-   "risk": "النموذج مصمم للغة السنهالية، وقد تتطلب اللغة العربية ضبطًا مختلفًا للمعايير بسبب طبيعتها الصرفية.",
-   "url": "https://arxiv.org/abs/2612.45263v1"
+   "title": "Quran-Data-JSON",
+   "why_for_us": "يحتوي على 87 ترجمة لمعاني القرآن و201 تفسير، وهو مورد حيوي لبناء نماذج ترجمة دقيقة تعتمد على السياق التفسيري.",
+   "first_step": "تحميل ملفات الـ JSON المتاحة وتصنيفها حسب اللغة والترجمة لسهولة الوصول إليها.",
+   "risk": "تفاوت جودة الترجمات بين المترجمين، مما يستدعي مراجعة بشرية أو تقنية لضمان دقة المعاني.",
+   "url": "https://github.com/meibassam/Quran-Data-JSON"
   },
   {
-   "title": "LexA: Scaling Language Model Adaptation Beyond GPU Memory",
-   "why_for_us": "يسمح بتوسيع قدرات التكيف للنماذج اللغوية عبر ذاكرة المعالج (CPU) بدلاً من الاعتماد الكلي على ذاكرة كرت الشاشة (GPU).",
-   "first_step": "تقييم هيكلية 'CPU-resident embedding bank' لدمجها في عملية الضبط الدقيق (Fine-tuning) لنماذج ضاد.",
-   "risk": "قد يؤدي الاعتماد على المعالج المركزي إلى بطء في سرعة الاستدلال أو التدريب مقارنة بالمعالجة الرسومية.",
-   "url": "https://arxiv.org/abs/2612.45385v1"
+   "title": "multilingual-quran",
+   "why_for_us": "يوفر هيكلًا بياناتيًا بسيطًا ومباشرًا يربط الآيات العربية بترجماتها، وهو مثالي لمهام الترجمة الآلية الموجهة (NMT).",
+   "first_step": "تحويل البيانات إلى تنسيق (Parallel Corpus) جاهز للاستخدام في تدريب النماذج اللغوية.",
+   "risk": "محدودية البيانات مقارنة بالمصادر الأكثر شمولًا، مما قد يجعله مكملاً وليس مصدراً وحيداً.",
+   "url": "https://github.com/anisafifi/multilingual-quran"
+  },
+  {
+   "title": "All_Hadith_Quran_Books_Data_json",
+   "why_for_us": "يحتوي على خط أنابيب (Pipeline) برمجي لتحويل نصوص الحديث إلى تنسيق JSON، مما يسرع عملية أتمتة معالجة البيانات.",
+   "first_step": "اختبار الـ Pipeline البرمجي المرفق على عينة من نصوص الأحاديث للتحقق من سلامة المخرجات.",
+   "risk": "احتمالية وجود أخطاء برمجية في معالجة النصوص العربية المعقدة أو التشكيل.",
+   "url": "https://github.com/Azaz50/All_Hadith_Quran_Books_Data_json"
   }
  ]
 }
