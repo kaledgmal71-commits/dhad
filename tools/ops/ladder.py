@@ -156,7 +156,12 @@ def on_done(spec, st, item, metrics, t):
     st['history'].append({'level': lv, 'ok': ok, 'metrics': metrics, 'thresholds': st['thresholds'], 'why': why, 't': t})
     if ok:
         st.pop('stuck', None); st['best'] = metrics; st['last_repo'] = repo_of(spec, lv); st['level'] = lv + 1; st['station'] = 'prep'; st['data_done'] = 0; st['attempts'] = {}
-        nl, _ = open_level(spec, st); st['thresholds'] = register_thresholds(spec, metrics, nl)
+        nl, _ = open_level(spec, st)
+        base = metrics
+        if cur and cur[0].get('eval_sft'):   # خسارة مستوى الضبط على بيانات الضبط لا تُقارَن بخسارة التدريب العام: الأساس آخر مستوى ناجح سابق بخسارة عامة (كان م٩ يُحكم عليه بحدّ ١٫٧٤ من م٣ فيفشل بـ٣٫٣٠ وهو أفضل من م٢ بـ٣٫٥٤٥)
+            pre = [h['metrics'] for h in st['history'] if h['ok'] and h['level'] < lv and 'val_loss' in h['metrics'] and not any(k.startswith('sft_') for k in h['metrics'])]
+            base = dict(pre[-1]) if pre else {}
+        st['thresholds'] = register_thresholds(spec, base, nl)
         return st, 'نجح المستوى %d؛ ارتقاء إلى %d بعتبات %s' % (lv, lv + 1, json.dumps(st['thresholds'], ensure_ascii=False))
     n = st['attempts'].get(str(lv), 0) + 1; st['station'] = 'train'
     if same: n = max(n, MAX_ATTEMPTS); why = list(why) + ['مقاييس مطابقة للمحاولة السابقة بالحرف: التدريب بلا أثر']

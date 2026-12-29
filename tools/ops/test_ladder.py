@@ -75,6 +75,10 @@ check(mr.get('sft_faithful') == 0.7667 and mr.get('sft_responded') == 0.9267, '�
 check(not L.judge(lv3['eval_sft'], mr)[0] and any('sft_faithful' in w for w in L.judge(lv3['eval_sft'], mr)[1]), 'حكم L3 بالمقاييس الحقيقية: يفشل على الأمانة 0.767')
 st = NS(); st['level'] = 3; st['station'] = 'eval'; st['features'] = ['sft_mode']; st['thresholds'] = {}
 st2, n = L.on_done(S, st, {'ladder': {'level': 3, 'station': 'eval'}}, {}, 't'); check(st2['level'] == 3 and not st2['history'][-1]['ok'], 'بوابة م٣ لا تمرّ بلا قياس ٩')
+# بعد نجاح م٣ (ضبط) تُشتقّ عتبة خسارة م٩ من آخر مستوى بخسارة عامة (م٢) لا من خسارة الضبط
+st = NS(); st['level'] = 3; st['station'] = 'eval'; st['features'] = ['sft_mode']; st['thresholds'] = dict(lv3['eval_sft']); st['history'] = [{'level': 2, 'ok': True, 'metrics': {'val_loss': 3.545}}]
+st2, n = L.on_done(S, st, {'ladder': {'level': 3, 'station': 'eval'}}, dict(m10, val_loss=1.76), 't')
+check(st2['thresholds'].get('val_loss_max') == round(3.545 * 0.99, 4), 'عتبة م٩ من خسارة م٢ العامة لا من خسارة الضبط: %s' % st2.get('thresholds'))
 S3 = json.loads(json.dumps(S)); [l.update(repo='kaledgmal/nawa-X') for l in S3['levels'] if l['id'] == 3]
 check(L.repo_of(S3, 3) == 'kaledgmal/nawa-X' and L.repo_of(S3, 2) == S['repo_prefix'] + '2', 'مفتاح repo في المستوى يتقدّم على البادئة ولا يمسّ غيره')
 print('نجح' if not fail else 'فشل %d' % len(fail)); sys.exit(1 if fail else 0)
