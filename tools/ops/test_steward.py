@@ -1,7 +1,7 @@
 # اختبار منطق المناوب (الدالة الصرفة decide) بلا شبكة. يفشل (خروج ≠ ٠) عند أي خلل.
 import os, sys, json, copy, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from steward import decide, backoff_min, iso, parse, keepalive_due, select_skip
+from steward import decide, backoff_min, iso, parse, keepalive_due, select_skip, MAX_WAITS
 fail = []
 def check(c, m):
     if not c: fail.append(m); print('✗', m)
@@ -46,7 +46,7 @@ q, j, n = decide(q0, [run(ago(299))], 'x KernelWorkerStatus.ERROR', T); check(q[
 # ١٠) المحاولة الثالثة تفشل: انتظار ٦ ساعات والعمل يبقى في الرأس بلا إسقاط؛ وبعد استنفاد الانتظارات يُسجَّل failed
 q0c = Q(['B'], running=disp('A', 300, tries=3), fails=2); q, j, n = decide(q0c, [run(ago(299), 'completed', 'failure')], OK, T)
 check(j is None and q['jobs'][0]['id'] == 'A' and q['jobs'][0]['tries'] == 1 and q['jobs'][0]['waits'] == 1 and q['done'] == [] and q['fails'] == 3 and parse(q['hold_until']) == T + dt.timedelta(hours=6), 'انتظار طويل لا إسقاط')
-r = disp('A', 300, tries=3); r['waits'] = 4
+r = disp('A', 300, tries=3); r['waits'] = MAX_WAITS
 q0d = Q(['B'], running=r, fails=2); q, j, n = decide(q0d, [run(ago(299), 'completed', 'failure')], OK, T)
 check(q['done'][-1]['result'] == 'failed' and [x['id'] for x in q['jobs']] == ['B'], 'فشل نهائي بعد استنفاد الانتظارات')
 # ١١) الطابور فارغ → perpetual بنسخة جديدة؛ وبلا perpetual → لا شيء

@@ -11,7 +11,7 @@ QF = 'tools/ops/queue.json'
 ACTIVE_GH = ('in_progress', 'queued', 'pending', 'waiting', 'requested')
 ACTIVE_KG = ('RUNNING', 'QUEUED', 'CANCEL_REQUESTED')
 MAX_TRIES = 3
-MAX_WAITS = 4
+MAX_WAITS = 16   # ٤ أيام: حصة كاجل الأسبوعية (٣٠ س GPU) تُصفَّر نحو السبت 00:00 UTC (فجوة ٢١–٢٦/١٢ تدل)؛ المحاولات الفاشلة بلا كلفة GPU
 WAIT_HOURS = 6
 TICK = 180
 # جدولة cron في GitHub تُسقط دورات (لم يعمل nawa-agent ٥ ساعات رغم أنه كل ٣): المناوب حيّ دائمًا فيوقظها إن طالت الفجوة.
