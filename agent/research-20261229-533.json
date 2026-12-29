@@ -1,0 +1,46 @@
+{
+ "item": "د٢ فهم الحوار",
+ "status": "◐ مطابقة عبارات",
+ "queries": [
+  "dialogue act classification",
+  "Arabic conversational intent detection",
+  "contextual response generation Arabic"
+ ],
+ "items": [
+  {
+   "title": "DialogueActClassification_DailyTalk",
+   "why_for_us": "يساعد في فهم المقاصد الكلامية وتصنيف أفعال الكلام في الحوارات اليومية، وهو أساسي لبناء مساعد ذكي.",
+   "first_step": "تحميل البيانات من Hugging Face والبدء بتدريب نموذج تصنيف أولي (Baseline) باستخدام مكتبة Transformers.",
+   "risk": "تفاوت جودة البيانات وتعدد اللهجات قد يؤثر على دقة التصنيف في السياق العربي.",
+   "url": "https://huggingface.co/datasets/DynamicSuperb/DialogueActClassification_DailyTalk"
+  },
+  {
+   "title": "CASA-Dialogue-Act-Classifier",
+   "why_for_us": "يوفر بنية برمجية متقدمة تعتمد على آلية الانتباه الذاتي (Self-Attention) لفهم السياق الحواري.",
+   "first_step": "دراسة الكود المصدري وتكييفه ليعمل مع بيانات الحوار العربية.",
+   "risk": "تعقيد النموذج قد يتطلب موارد حوسبية عالية للتدريب والاستدلال.",
+   "url": "https://github.com/macabdul9/CASA-Dialogue-Act-Classifier"
+  },
+  {
+   "title": "SPARTA_WSDM2022",
+   "why_for_us": "يركز على فهم الحوار في سياقات استشارية، مما يعزز قدرة المساعد على التعامل مع الأسئلة الشرعية والحساسة.",
+   "first_step": "تحليل الورقة البحثية لفهم كيفية دمج سياق المتحدث والوقت في تصنيف الأفعال.",
+   "risk": "تخصص البيانات في المجال الاستشاري قد لا يعمم بسهولة على الحوارات العامة.",
+   "url": "https://github.com/LCS2-IIITD/SPARTA_WSDM2022"
+  },
+  {
+   "title": "TechMart-AI-Assistant",
+   "why_for_us": "نموذج تطبيقي لنظام RAG يدمج بين الاستعلامات المهيكلة والبحث المتجهي، مما يفيد في استرجاع الفتاوى والعلوم الشرعية.",
+   "first_step": "فحص آلية الربط بين قاعدة البيانات المهيكلة والبحث النصي لتطبيقها على نصوص شرعية.",
+   "risk": "اعتماده على اللغة الإنجليزية يتطلب مجهوداً في تعريبه وضبط دقة الاسترجاع.",
+   "url": "https://github.com/OthmanMohammad/TechMart-AI-Assistant"
+  },
+  {
+   "title": "Probabilistic-RNN-DA-Classifier",
+   "why_for_us": "نموذج احتمالي كلاسيكي يوفر فهماً عميقاً للأنماط التسلسلية في الحوار باستخدام LSTM.",
+   "first_step": "تطبيق النموذج على مجموعة بيانات تجريبية لتقييم كفاءته في فهم تسلسل العبارات.",
+   "risk": "النماذج الاحتمالية البسيطة قد لا تجاري تعقيد اللغة الطبيعية مقارنة بنماذج المحولات (Transformers).",
+   "url": "https://github.com/NathanDuran/Probabilistic-RNN-DA-Classifier"
+  }
+ ]
+}

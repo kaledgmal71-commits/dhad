@@ -1,32 +1,32 @@
 [
  {
-  "title": "MinervaE: Training an Open-Source Multilingual MoE with Two Pivot Languages",
-  "why_for_us": "يوفر منهجية لتدريب نماذج مفتوحة المصدر متعددة اللغات، وهو ما يخدم هدفنا في بناء نموذج عربي متخصص.",
-  "action": "دراسة تقنية اختيار اللغات المحورية (Pivot Languages) لتطوير أداء النموذج في اللغة العربية.",
-  "url": "https://huggingface.co/papers/2612.27322"
+  "title": "OMNIVIA Technical Report",
+  "why_for_us": "يعد نظامًا مفتوح المصدر متعدد الوسائط، مما يفتح آفاقًا لدعم معالجة النصوص والوسائط في السياق الشرعي.",
+  "action": "دراسة بنية النظام لتقييم إمكانية استخدامه كقاعدة لنظام عربي متعدد الوسائط.",
+  "url": "https://huggingface.co/papers/2612.45296"
  },
  {
   "title": "LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader",
-  "why_for_us": "يقلل تكلفة الاستنتاج للنماذج ذات السياق الطويل، مما يفيد في معالجة النصوص الشرعية الطويلة.",
-  "action": "تجربة تقنية LEND لتقليل تكاليف الاستنتاج عند التعامل مع المتون والكتب الفقهية المطولة.",
+  "why_for_us": "تقنية لتقليل تكلفة الاستدلال في النماذج ذات السياق الطويل، وهو أمر حيوي عند معالجة كتب التراث والموسوعات الفقهية.",
+  "action": "تجربة خوارزمية LEND لتسريع النماذج المتخصصة في النصوص الشرعية الطويلة.",
   "url": "https://huggingface.co/papers/2612.45079"
  },
  {
   "title": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models",
-  "why_for_us": "يسمح بزيادة قدرة النموذج على الاستنتاج دون الحاجة لزيادة عدد المعلمات، مما يوفر في موارد التدريب.",
-  "action": "اختبار فعالية التكيف العميق المتكرر في تحسين استدلال النموذج في المسائل الفقهية المعقدة.",
+  "why_for_us": "تسمح بمنح الرموز قدرة حسابية أكبر عبر تكرار الطبقات، مما يعزز دقة الاستدلال في المسائل الفقهية المعقدة.",
+  "action": "اختبار فاعلية التكيف العميق في تحسين قدرة النموذج على الاستنباط الشرعي.",
   "url": "https://huggingface.co/papers/2612.44397"
  },
  {
-  "title": "BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests",
-  "why_for_us": "يساعد في بناء معايير تقييم للوكلاء، وهو ضروري لتقييم دقة الإسناد والحد من الهلوسة.",
-  "action": "استخدام إطار العمل لإنشاء اختبارات برمجية تقيم قدرة الوكيل على استخراج النصوص الشرعية بدقة.",
-  "url": "https://huggingface.co/papers/2612.40707"
+  "title": "Team Agents for Multi-User Collaboration: Coordination Mechanisms and Governance",
+  "why_for_us": "يساعد في بناء وكلاء متعددين للتعاون في مهام البحث الشرعي وتدقيق الإسناد.",
+  "action": "استلهام آليات التنسيق لبناء نظام وكلاء يجمع بين الباحثين والمحققين الآليين.",
+  "url": "https://huggingface.co/papers/2612.42483"
  },
  {
   "title": "WeTrain: Decoupling an Agent-Native Training Control Plane from Heterogeneous Execution Engines",
-  "why_for_us": "يسمح بمرونة أكبر في عملية التدريب عبر بيئات مختلفة، مما يسهل التدريب بموارد مجانية ومتنوعة.",
-  "action": "تقييم إمكانية دمج WeTrain لضبط عملية تدريب النموذج على موارد حوسبية موزعة وغير متجانسة.",
+  "why_for_us": "تسهيل التدريب الموزع يقلل من تكلفة الموارد، وهو جوهري لمشروع يعتمد على الموارد المجانية.",
+  "action": "استكشاف إطار العمل لتسهيل عمليات الضبط الدقيق (Fine-tuning) للنماذج على خوادم متنوعة.",
   "url": "https://huggingface.co/papers/2612.45090"
  }
 ]
