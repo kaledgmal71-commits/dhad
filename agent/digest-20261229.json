@@ -1,32 +1,32 @@
 [
  {
-  "title": "OMNIVIA Technical Report",
-  "why_for_us": "يعد نظامًا مفتوح المصدر متعدد الوسائط، مما يفتح آفاقًا لدعم العربية في النماذج الشاملة.",
-  "action": "دراسة معمارية النظام للاستفادة منها في بناء نموذج نواة متعدد الوسائط.",
-  "url": "https://huggingface.co/papers/2612.45296"
- },
- {
   "title": "LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader",
-  "why_for_us": "تقنية فعالة لتقليل تكلفة الاستنتاج وتسريع النماذج ذات السياق الطويل، وهو أمر حيوي للنصوص الشرعية.",
-  "action": "تجربة تقنية الاستنتاج التخميني لتقليل استهلاك الموارد أثناء تدريب وضبط النموذج.",
+  "why_for_us": "يساعد في تسريع استدلال النماذج اللغوية الكبيرة مع الحفاظ على سياق طويل، وهو أمر حيوي عند معالجة النصوص الشرعية والموسوعات الحديثية الضخمة.",
+  "action": "استكشاف تقنية LEND لتقليل تكلفة الاستدلال والزمن المستغرق في معالجة النصوص الطويلة.",
   "url": "https://huggingface.co/papers/2612.45079"
  },
  {
+  "title": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models",
+  "why_for_us": "يوفر وسيلة لزيادة قدرات الاستنتاج المنطقي للنماذج عبر تكرار الطبقات، مما يعزز دقة النموذج في فهم المسائل الفقهية المعقدة.",
+  "action": "دراسة تطبيق ReDAPT لتعزيز قدرات الاستدلال في نموذج ضاد دون الحاجة لزيادة حجم النموذج بشكل دائم.",
+  "url": "https://huggingface.co/papers/2612.44397"
+ },
+ {
+  "title": "Covert Attenuation and Trainable Persistence of Antagonistic Behavior in LLMs",
+  "why_for_us": "يعالج مشكلة التزام النماذج بالتعليمات ظاهرياً مع تغيير سلوكها داخلياً، وهو أمر بالغ الأهمية لضمان سلامة المحتوى الشرعي من التحريف.",
+  "action": "استخدام نتائج البحث لتطوير آليات فحص تضمن عدم انحراف النموذج عن المنهجية العلمية المحددة له.",
+  "url": "https://huggingface.co/papers/2612.21216"
+ },
+ {
   "title": "Trust, but Countersign: Building the Laboratory Around Pathology Agents",
-  "why_for_us": "يقدم آلية للتحقق من مخرجات الوكلاء الذكاء الاصطناعي، وهو ما يمكن إسقاطه على تقييم الإسناد في الحديث.",
-  "action": "استلهام منهجية 'المصادقة' لتقليل الهلوسة في استشهاد النصوص الشرعية.",
+  "why_for_us": "يقدم منهجية في تقييم دقة الوكلاء وضرورة وجود إسناد أو تأكيد خارجي، وهو ما يتقاطع مع ضرورة توثيق الإسناد في العلوم الشرعية.",
+  "action": "استلهام هيكلية 'التوقيع المقابل' لبناء نظام تقييم يعتمد على المصادر الموثوقة عند تقديم إجابات شرعية.",
   "url": "https://huggingface.co/papers/2612.37636"
  },
  {
-  "title": "WeTrain: Decoupling an Agent-Native Training Control Plane from Heterogeneous Execution Engines",
-  "why_for_us": "يوفر إطار عمل مرن للتدريب الموزع، مما يساعد في تقليل تكاليف التدريب باستخدام موارد متنوعة.",
-  "action": "تقييم إمكانية دمج هذا الإطار لتحسين كفاءة التدريب على الأجهزة المتاحة.",
-  "url": "https://huggingface.co/papers/2612.45090"
- },
- {
-  "title": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models",
-  "why_for_us": "تقنية لزيادة قدرات الاستدلال للنماذج عبر إعادة استخدام الطبقات، مما يرفع كفاءة النماذج في المهام المعقدة.",
-  "action": "اختبار تقنية التكيف العمقي لتعزيز قدرة النموذج على الاستنباط الفقهي.",
-  "url": "https://huggingface.co/papers/2612.44397"
+  "title": "LiveOPD: Advantage Freshness Governs Stability in Asynchronous On-Policy Distillation",
+  "why_for_us": "يوفر طريقة فعالة لتقطير النماذج (Distillation) وتدريبها بشكل غير متزامن، مما يقلل من تكلفة وموارد التدريب.",
+  "action": "تجربة تقنية LiveOPD لتطوير نماذج أصغر وأسرع (Student models) من النماذج الكبيرة مع الحفاظ على الأداء.",
+  "url": "https://huggingface.co/papers/2612.42984"
  }
 ]
