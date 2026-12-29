@@ -1,0 +1,32 @@
+[
+ {
+  "title": "MinervaE: Training an Open-Source Multilingual MoE with Two Pivot Languages",
+  "why_for_us": "نموذج متعدد اللغات مفتوح المصدر يمكن توسيعه لدعم العربية بتكلفة تدريب منخفضة باستخدام لغتين محوريّتين.",
+  "action": "استنساخ المستودع، إضافة بيانات عربية، وتدريب نسخة مصغرة لتقييم الفعالية.",
+  "url": "https://huggingface.co/papers/2612.27322"
+ },
+ {
+  "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+  "why_for_us": "يوفر طريقة تدريب فعّالة للغة تتضمن تفكيرًا استدلاليًا، ما يساعد على تقليل الهلوسة وتحسين إسناد الأحاديث.",
+  "action": "تطبيق منهجية التدريب الموفّرة على مجموعة نصوص شرعية عربية.",
+  "url": "https://huggingface.co/papers/2612.37545"
+ },
+ {
+  "title": "Knowledge Distillation as Conditional Generation",
+  "why_for_us": "تقنية تقليل حجم النماذج عبر تقطير المعرفة يمكن أن تُستَخدم لإنشاء نماذج أصغر تدعم العربية مع الحفاظ على الدقة.",
+  "action": "تقطير نموذج كبير متعدد اللغات إلى نموذج أصغر مخصص للشرعية.",
+  "url": "https://huggingface.co/papers/2507.14503"
+ },
+ {
+  "title": "BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests",
+  "why_for_us": "يوفر إطارًا لإنشاء معايير تقييم للوكيل القائم على اللغة العربية، ما يُسهل قياس جودة الأجوبة والهلوسة.",
+  "action": "إنشاء مجموعة اختبارات عربية تتضمن أسئلة إسناد وتحقق من صحة الأحاديث.",
+  "url": "https://huggingface.co/papers/2612.40707"
+ },
+ {
+  "title": "Language Models as Observers of Their Own Bias",
+  "why_for_us": "يساعد في تمكين النموذج من مراقبة وتحليل تحيزاته الذاتية، وهو مهم لتقليل الأخطاء في الفتاوى.",
+  "action": "دمج آلية مراقبة التحيز في دورة التدريب وتوليد تقارير دورية.",
+  "url": "https://huggingface.co/papers/2612.34280"
+ }
+]

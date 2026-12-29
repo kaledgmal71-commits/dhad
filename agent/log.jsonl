@@ -390,3 +390,7 @@
 {"task": "research", "ok": true, "item": "ب٨ تقطير/تكميم/LoRA", "n": 5, "cands": 8, "at": "2026-12-28T22:29:49.542321Z"}
 {"task": "corpus", "ok": true, "class": "قرآن", "n": 20, "at": "2026-12-28T22:29:51.052115Z"}
 {"task": "inbox", "ok": true, "at": "2026-12-28T22:29:51.052461Z"}
+{"task": "digest", "ok": true, "n": 5, "at": "2026-12-29T02:32:37.612655Z"}
+{"task": "research", "ok": true, "item": "ب٩ التقييم", "n": 5, "cands": 17, "at": "2026-12-29T02:32:41.814000Z"}
+{"task": "corpus", "ok": true, "class": "معجم_ولغة", "n": 20, "at": "2026-12-29T02:32:42.574001Z"}
+{"task": "inbox", "ok": true, "at": "2026-12-29T02:32:42.574526Z"}
