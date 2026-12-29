@@ -248,7 +248,7 @@ while step < CFG['steps'] and (time.time() - T0) < budget:
     if time.time() - t_ck > SAVE_EVERY: save('mid'); t_ck = time.time()
 if EVAL_ONLY:
     exec(open(os.environ['LAB'], encoding='utf8').read()); sys.exit(0)
-if step == START_STEP:   # جولة تدريب بلا خطوة واحدة ليست نجاحًا: تُرفض ظاهرًا بدل أن تُحفظ وتُرفع كأنها تدريب
+if step == START_STEP and not os.environ.get('LAB'):   # (تشغيل المعمل/التقييم بلا تدريب مشروع فلا يُرفض) جولة تدريب بلا خطوة واحدة ليست نجاحًا: تُرفض ظاهرًا بدل أن تُحفظ وتُرفع كأنها تدريب
     print('لم تُنفَّذ أي خطوة تدريب (بدأت من الخطوة', START_STEP, 'والأفق', CFG['steps'], '): لا حفظ ولا رفع', flush=True); sys.exit(7)
 vl = evaluate(50)
 if not finite(vl) or not params_finite(): print('نهاية غير سليمة: خسارة التحقق', vl, '— لا حفظ ولا تصدير ولا رفع', flush=True); sys.exit(3)

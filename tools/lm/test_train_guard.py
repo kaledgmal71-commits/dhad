@@ -55,4 +55,9 @@ if rc0 == 0:
     _sh.rmtree(out_s); _sh.copytree(keep + '/o', out_s)
     r = subprocess.run([sys.executable, os.path.join(HERE, 'train.py')], env=dict(base, SFT_STEPS='0'), capture_output=True, text=True, timeout=1500); o = r.stdout + r.stderr
     t(r.returncode == 7 and 'لم تُنفَّذ أي خطوة تدريب' in o, 'جولة بلا خطوة تُرفض برمز ٧ (rc=%s)\n%s' % (r.returncode, o[-500:]))
+# تشغيل معمل/تقييم (LAB) بميزانية صفر لا يُرفض برمز ٧: يمرّ إلى سكربت المعمل (كسر الحارس تقييم م٩ ثلاث مرات على كاجل)
+lab = tempfile.mkdtemp() + '/lab_probe.py'; open(lab, 'w', encoding='utf8').write("print('LAB-RAN', flush=True)\n")
+out_l = tempfile.mkdtemp()
+r = subprocess.run([sys.executable, os.path.join(HERE, 'train.py')], env=dict(os.environ, DATA=d, OUT=out_l, PRESET='smoke', HOURS='0.05', MAX_STEPS='24', HF_TOKEN='', PYTHONIOENCODING='utf-8', LAB=lab), capture_output=True, text=True, timeout=1500); o = r.stdout + r.stderr
+t(r.returncode != 7 and 'LAB-RAN' in o, 'تشغيل المعمل بلا خطوات لا يُرفض برمز ٧ ويبلغ سكربت المعمل (rc=%s)\n%s' % (r.returncode, o[-500:]))
 print('نجح', ok, 'فشل', bad); sys.exit(1 if bad else 0)
