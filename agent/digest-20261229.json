@@ -1,32 +1,32 @@
 [
  {
   "title": "MinervaE: Training an Open-Source Multilingual MoE with Two Pivot Languages",
-  "why_for_us": "يساعدنا في بناء نموذج لغوي مفتوح المصدر متعدد اللغات بكفاءة عالية، وهو ما يخدم هدفنا في دعم اللغة العربية.",
-  "action": "دراسة بنية MoE وتقنيات استخدام اللغات المحورية لتعزيز أداء النموذج العربي.",
+  "why_for_us": "نموذج متعدد اللغات مفتوح المصدر يدعم العربية عبر لغتين محوريّتين، يمكن توظيفه كأساس لتدريب نموذج شريعة يدعم اللغة العربية بتكلفة أقل.",
+  "action": "استنساخ المستودع، تعديل البيانات لتشمل النصوص الشرعية، ثم إجراء fine‑tuning على موارد المشروع.",
   "url": "https://huggingface.co/papers/2612.27322"
  },
  {
   "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
-  "why_for_us": "يقدم نموذجًا بحجم صغير (1 مليار بارامتر) مع تدريب فعال من حيث الموارد، مما يناسب قيود الموارد في مشروعنا.",
-  "action": "استكشاف تقنيات تدريب نماذج الاستدلال من الصفر بموارد محدودة.",
+  "why_for_us": "نموذج تفاضلي صغير (1 بليون معلمة) يقدّم قدرات استدلالية مع تدريب موفر للموارد، مناسب لإضافة مهارات استدلال إسناد وتجنب الهلوسة في النصوص الفقهية.",
+  "action": "تحميل الكود المصدري، دمجه مع مجموعة البيانات العربية للحديث والفقه، وإجراء تدريب موجه بالتحكم في الهلوسة.",
   "url": "https://huggingface.co/papers/2612.37545"
  },
  {
-  "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
-  "why_for_us": "يوفر إطارًا لتوجيه الوكلاء وتقليل الأخطاء، وهو أمر حيوي لضبط دقة المخرجات الشرعية والحد من الهلوسة.",
-  "action": "استخدام سياسات التوجيه لتحسين استجابات الوكلاء في المهام الشرعية.",
-  "url": "https://huggingface.co/papers/2612.39241"
- },
- {
   "title": "BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests",
-  "why_for_us": "يساعد في بناء معايير تقييم (Benchmarks) للوكلاء من خلال طلبات لغوية بسيطة، مما يسهل اختبار دقة الإسناد.",
-  "action": "تطوير اختبارات معيارية لتقييم قدرة الوكلاء على التعامل مع النصوص الشرعية.",
+  "why_for_us": "يوفر إطار عمل لإنشاء بنشماركات للوكيل من طلبات نصية بسيطة؛ يمكن استعماله لتقييم أداء الوكلاء العرب في مهام استخراج الإسناد وتوليد الإجابات الشرعية.",
+  "action": "إعداد مجموعة من الأسئلة الشرعية بصيغة طبيعية، تشغيل الوكلاء عبر BenchSage، وتحليل النتائج لتحديد نقاط الضعف.",
   "url": "https://huggingface.co/papers/2612.40707"
  },
  {
-  "title": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
-  "why_for_us": "يقدم تقنية تحسين (Optimizer) لتعزيز كفاءة التدريب، مما يقلل التكاليف الحسابية أثناء بناء النموذج.",
-  "action": "تجربة تقنية Muon في عملية تدريب النموذج لزيادة كفاءة استهلاك الموارد.",
-  "url": "https://huggingface.co/papers/2612.34357"
+  "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
+  "why_for_us": "تقنية توجيه الوكلاء باستخدام سياسات زمنية للبيانات تساعد على تصحيح الأخطاء وتجنّب الهلوسة، وهو ما يلزم لضمان موثوقية إجابات الفقه.",
+  "action": "تطبيق SteerGen على النموذج المختار لتدريب سياسات تصحيح الأخطاء بناءً على سجلات الإسناد الشرعي.",
+  "url": "https://huggingface.co/papers/2612.39241"
+ },
+ {
+  "title": "Obs2Act: Co-Evolving Reusable Tools and Task Experience from Structured Execution Feedback",
+  "why_for_us": "يسمح بتطوير أدوات قابلة لإعادة الاستخدام وتعلم من ملاحظات التنفيذ؛ يمكن توظيفه لتدريب وكلاء يقدّمون إجابات شرعية ويستفيدون من ملاحظات الإسناد لتقوية الأداء.",
+  "action": "إنشاء أدوات استخراج إسناد وتوليد إجابات، ربطها بآلية Obs2Act لتحديث النموذج تلقائيًا بناءً على تقييمات الخبراء.",
+  "url": "https://huggingface.co/papers/2612.40783"
  }
 ]
