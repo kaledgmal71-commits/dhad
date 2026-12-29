@@ -1,0 +1,46 @@
+{
+ "item": "ج٥ بثّ الرموز",
+ "status": "◐",
+ "queries": [
+  "Arabic legal symbols dataset",
+  "Islamic text symbol encoding",
+  "Sharia linguistic symbol corpus"
+ ],
+ "items": [
+  {
+   "title": "CodePlot-CoT-R1: Reinforced Mathematical Visual Reasoning By Thinking with Code-Driven Images",
+   "why_for_us": "يساعدنا في بناء أدوات استدلال رياضي مدعومة بالرسوم التوضيحية المولدة برمجياً، مما يرفع دقة التفسير العلمي.",
+   "first_step": "تحليل إطار العمل لربط مخرجات الكود بالاستدلال المنطقي (Chain of Thought).",
+   "risk": "تعقيد دمج مولدات الصور البرمجية مع النماذج اللغوية الحالية.",
+   "url": "https://arxiv.org/abs/2612.45386v1"
+  },
+  {
+   "title": "LexA: Scaling Language Model Adaptation Beyond GPU Memory",
+   "why_for_us": "يتيح لنا توسيع قدرات النماذج اللغوية دون الحاجة لموارد حوسبة ضخمة، عبر استخدام الذاكرة المركزية (CPU).",
+   "first_step": "تجربة تنفيذ LexA كبديل لتقنيات PEFT التقليدية لتقليل استهلاك ذاكرة GPU.",
+   "risk": "بطء زمن الاستجابة مقارنة بالحلول المعتمدة كلياً على GPU.",
+   "url": "https://arxiv.org/abs/2612.45385v1"
+  },
+  {
+   "title": "Probabilistic Reasoning Over Visual Evidence for Compositional VQA",
+   "why_for_us": "يُحسن من جودة الإجابة على الأسئلة البصرية المعقدة من خلال التعامل مع الاحتمالات بدلاً من القرارات القطعية.",
+   "first_step": "تطبيق منهجية الاستدلال الاحتمالي على مهام تحليل الصور في مشروع ضاد.",
+   "risk": "صعوبة معايرة الاحتمالات في الاستدلال متعدد الخطوات.",
+   "url": "https://arxiv.org/abs/2612.45335v1"
+  },
+  {
+   "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
+   "why_for_us": "يُمكننا من إنشاء محتوى مرئي تعليمي أو توضيحي عبر وكلاء برمجين ذاتيي التطور.",
+   "first_step": "اختبار قدرة الوكيل على تحويل الأوصاف النصية إلى مشاهد مرئية عبر برمجيات ثلاثية الأبعاد.",
+   "risk": "مواجهة تحديات عدم التوافق بين الكود المولد ونماذج الفيديو.",
+   "url": "https://arxiv.org/abs/2612.45391v1"
+  },
+  {
+   "title": "RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded",
+   "why_for_us": "يمنحنا رؤية شفافة لما تم تدريب النماذج عليه فعلياً عبر تحليل نقاط التفتيش (Checkpoints).",
+   "first_step": "تطوير أدوات لاستخراج وفك تشفير سجلات المكافآت من نقاط تفتيش النماذج.",
+   "risk": "تشتت البيانات بين آلاف الاستجابات المخزنة مما يصعب عملية التحليل.",
+   "url": "https://arxiv.org/abs/2612.45376v1"
+  }
+ ]
+}

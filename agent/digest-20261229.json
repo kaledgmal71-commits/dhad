@@ -1,32 +1,32 @@
 [
  {
   "title": "MinervaE: Training an Open-Source Multilingual MoE with Two Pivot Languages",
-  "why_for_us": "نموذج متعدد اللغات مفتوح المصدر يدعم العربية عبر لغتين محوريّتين، يمكن توظيفه كأساس لتدريب نموذج شريعة يدعم اللغة العربية بتكلفة أقل.",
-  "action": "استنساخ المستودع، تعديل البيانات لتشمل النصوص الشرعية، ثم إجراء fine‑tuning على موارد المشروع.",
+  "why_for_us": "يوفر منهجية لتدريب نماذج مفتوحة المصدر متعددة اللغات، وهو ما يخدم هدفنا في بناء نموذج عربي متخصص.",
+  "action": "دراسة تقنية اختيار اللغات المحورية (Pivot Languages) لتطوير أداء النموذج في اللغة العربية.",
   "url": "https://huggingface.co/papers/2612.27322"
  },
  {
-  "title": "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
-  "why_for_us": "نموذج تفاضلي صغير (1 بليون معلمة) يقدّم قدرات استدلالية مع تدريب موفر للموارد، مناسب لإضافة مهارات استدلال إسناد وتجنب الهلوسة في النصوص الفقهية.",
-  "action": "تحميل الكود المصدري، دمجه مع مجموعة البيانات العربية للحديث والفقه، وإجراء تدريب موجه بالتحكم في الهلوسة.",
-  "url": "https://huggingface.co/papers/2612.37545"
+  "title": "LEND: Ultra-Long-Context Speculative Decoding Needs Only One Reader",
+  "why_for_us": "يقلل تكلفة الاستنتاج للنماذج ذات السياق الطويل، مما يفيد في معالجة النصوص الشرعية الطويلة.",
+  "action": "تجربة تقنية LEND لتقليل تكاليف الاستنتاج عند التعامل مع المتون والكتب الفقهية المطولة.",
+  "url": "https://huggingface.co/papers/2612.45079"
+ },
+ {
+  "title": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models",
+  "why_for_us": "يسمح بزيادة قدرة النموذج على الاستنتاج دون الحاجة لزيادة عدد المعلمات، مما يوفر في موارد التدريب.",
+  "action": "اختبار فعالية التكيف العميق المتكرر في تحسين استدلال النموذج في المسائل الفقهية المعقدة.",
+  "url": "https://huggingface.co/papers/2612.44397"
  },
  {
   "title": "BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests",
-  "why_for_us": "يوفر إطار عمل لإنشاء بنشماركات للوكيل من طلبات نصية بسيطة؛ يمكن استعماله لتقييم أداء الوكلاء العرب في مهام استخراج الإسناد وتوليد الإجابات الشرعية.",
-  "action": "إعداد مجموعة من الأسئلة الشرعية بصيغة طبيعية، تشغيل الوكلاء عبر BenchSage، وتحليل النتائج لتحديد نقاط الضعف.",
+  "why_for_us": "يساعد في بناء معايير تقييم للوكلاء، وهو ضروري لتقييم دقة الإسناد والحد من الهلوسة.",
+  "action": "استخدام إطار العمل لإنشاء اختبارات برمجية تقيم قدرة الوكيل على استخراج النصوص الشرعية بدقة.",
   "url": "https://huggingface.co/papers/2612.40707"
  },
  {
-  "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
-  "why_for_us": "تقنية توجيه الوكلاء باستخدام سياسات زمنية للبيانات تساعد على تصحيح الأخطاء وتجنّب الهلوسة، وهو ما يلزم لضمان موثوقية إجابات الفقه.",
-  "action": "تطبيق SteerGen على النموذج المختار لتدريب سياسات تصحيح الأخطاء بناءً على سجلات الإسناد الشرعي.",
-  "url": "https://huggingface.co/papers/2612.39241"
- },
- {
-  "title": "Obs2Act: Co-Evolving Reusable Tools and Task Experience from Structured Execution Feedback",
-  "why_for_us": "يسمح بتطوير أدوات قابلة لإعادة الاستخدام وتعلم من ملاحظات التنفيذ؛ يمكن توظيفه لتدريب وكلاء يقدّمون إجابات شرعية ويستفيدون من ملاحظات الإسناد لتقوية الأداء.",
-  "action": "إنشاء أدوات استخراج إسناد وتوليد إجابات، ربطها بآلية Obs2Act لتحديث النموذج تلقائيًا بناءً على تقييمات الخبراء.",
-  "url": "https://huggingface.co/papers/2612.40783"
+  "title": "WeTrain: Decoupling an Agent-Native Training Control Plane from Heterogeneous Execution Engines",
+  "why_for_us": "يسمح بمرونة أكبر في عملية التدريب عبر بيئات مختلفة، مما يسهل التدريب بموارد مجانية ومتنوعة.",
+  "action": "تقييم إمكانية دمج WeTrain لضبط عملية تدريب النموذج على موارد حوسبية موزعة وغير متجانسة.",
+  "url": "https://huggingface.co/papers/2612.45090"
  }
 ]
