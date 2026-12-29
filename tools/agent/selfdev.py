@@ -90,7 +90,7 @@ def attempt(task, ctx, feedback):
 def main():
     q = json.load(open(os.environ.get('QUEUE', 'tools/agent/queue.json'), encoding='utf-8')); open_ids = {t['id'] for t in q['tasks']}; tries = attempts(); wait = pending()
     want = os.environ.get('TASK')
-    ready = [t for t in q['tasks'] if (t.get('anchors') or t.get('create')) and t['id'] not in wait and not (set(t['deps']) & open_ids) and tries.get(t['id'], 0) < 6 and (not want or t['id'] == want)]
+    ready = [t for t in q['tasks'] if (t.get('anchors') or t.get('create')) and t['id'] not in wait and not (set(t['deps']) & open_ids) and tries.get(t['id'], 0) < 6 and not t.get('paused') and (not want or t['id'] == want)]
     if not ready: return logline({'task': None, 'result': 'لا مهمة جاهزة قابلة للتنفيذ الآلي (تبعيات مفتوحة أو بلا مراسٍ أو استُنفدت المحاولات أو فرعها ينتظر المراجعة)'})
     task = ready[0]; ctx = []
     for f, rx in task.get('anchors', []):

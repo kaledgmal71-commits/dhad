@@ -83,7 +83,7 @@ def main():
             if not t.get('anchors') and prop.get(t['id']): t['anchors'] = prop[t['id']]
         json.dump(q, open('/tmp/queue.merged.json', 'w', encoding='utf-8'), ensure_ascii=False)
         open_ids = {t['id'] for t in q['tasks']}; tr = tries(); wait = pending()
-        ready = [t['id'] for t in q['tasks'] if t.get('anchors') and t['id'] not in wait and not (set(t['deps']) & open_ids) and tr.get(t['id'], 0) < 6][:MAX_TASKS]
+        ready = [t['id'] for t in q['tasks'] if t.get('anchors') and t['id'] not in wait and not (set(t['deps']) & open_ids) and tr.get(t['id'], 0) < 6 and not t.get('paused')][:MAX_TASKS]
         st['ready'] = ready
         for tid in ready:
             sh('git checkout -q -f main && git reset -q --hard origin/main')
