@@ -3,25 +3,6 @@
  "jobs": [],
  "done": [
   {
-   "id": "L3-train",
-   "workflow": "train.yml",
-   "inputs": {
-    "preset": "base",
-    "hours": "3",
-    "muon": "1",
-    "sft": "grounded",
-    "init_repo": "kaledgmal/nawa-L2",
-    "hf_repo": "kaledgmal/nawa-L3r"
-   },
-   "ladder": {
-    "level": 3,
-    "station": "train"
-   },
-   "dispatched": "2026-12-27T14:24:04Z",
-   "tries": 1,
-   "result": "ok"
-  },
-  {
    "id": "L3-eval",
    "workflow": "train.yml",
    "inputs": {
@@ -564,47 +545,66 @@
    "dispatched": "2026-12-28T15:29:59Z",
    "tries": 1,
    "result": "ok"
+  },
+  {
+   "id": "L9-eval",
+   "workflow": "train.yml",
+   "inputs": {
+    "preset": "base",
+    "hours": "0.1",
+    "centuries": "0300AH",
+    "init_repo": "kaledgmal/nawa-L9",
+    "hf_repo": "kaledgmal/nawa-lm-lab",
+    "lab": "/kaggle/working/dhad/tools/lab/e5_nb1.py"
+   },
+   "ladder": {
+    "level": 9,
+    "station": "eval"
+   },
+   "tries": 0,
+   "waits": 0,
+   "dispatched": "2026-12-29T05:12:02Z",
+   "result": "ok"
   }
  ],
  "perpetual": {
-  "id": "L9-eval",
+  "id": "L9-train",
   "workflow": "train.yml",
   "inputs": {
    "preset": "base",
-   "hours": "0.1",
-   "centuries": "0300AH",
-   "init_repo": "kaledgmal/nawa-L9",
-   "hf_repo": "kaledgmal/nawa-lm-lab",
-   "lab": "/kaggle/working/dhad/tools/lab/e5_nb1.py"
+   "hours": "4.5",
+   "muon": "1",
+   "steps": "400000",
+   "init_repo": "kaledgmal/nawa-L3r",
+   "hf_repo": "kaledgmal/nawa-L9"
   },
   "ladder": {
    "level": 9,
-   "station": "eval"
+   "station": "train"
   }
  },
  "running": {
-  "id": "L9-eval",
+  "id": "L9-train",
   "workflow": "train.yml",
   "inputs": {
    "preset": "base",
-   "hours": "0.1",
-   "centuries": "0300AH",
-   "init_repo": "kaledgmal/nawa-L9",
-   "hf_repo": "kaledgmal/nawa-lm-lab",
-   "lab": "/kaggle/working/dhad/tools/lab/e5_nb1.py"
+   "hours": "4.5",
+   "muon": "1",
+   "steps": "400000",
+   "init_repo": "kaledgmal/nawa-L3r",
+   "hf_repo": "kaledgmal/nawa-L9"
   },
   "ladder": {
    "level": 9,
-   "station": "eval"
+   "station": "train"
   },
-  "tries": 0,
-  "waits": 0,
-  "dispatched": "2026-12-29T05:12:02Z"
+  "dispatched": "2026-12-29T06:52:55Z",
+  "tries": 1
  },
  "fails": 0,
  "ladder": {
   "level": 9,
-  "station": "eval",
+  "station": "train",
   "features": [
    "sft_mode"
   ],
@@ -1039,12 +1039,30 @@
     },
     "why": [],
     "t": "2026-12-28T15:23:47Z"
+   },
+   {
+    "level": 9,
+    "ok": false,
+    "metrics": {
+     "val_loss": 3.3022456216812133,
+     "pair_acc_Q": 1.0,
+     "pair_acc_H": 1.0
+    },
+    "thresholds": {
+     "val_loss_max": 1.7439
+    },
+    "why": [
+     "val_loss=3.3022456216812133>1.7439"
+    ],
+    "t": "2026-12-29T06:52:55Z"
    }
   ],
   "thresholds": {
    "val_loss_max": 1.7439
   },
-  "attempts": {},
+  "attempts": {
+   "9": 1
+  },
   "best": {
    "val_loss": 1.7614677637815475,
    "sft_faithful": 1.0,
