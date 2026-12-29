@@ -1,6 +1,25 @@
 {
  "ملاحظة": "طابور المناوب: يُرسَل أول عنصر حين لا يعمل تدريب (GitHub ولا Kaggle)، فيُحكم على نتيجته في الجولة التالية (running → done، أو يُعاد حتى ٣ محاولات). الترتيب = أولوية. إذا فرغ الطابور أُرسل perpetual: استئناف تدريب نموذجنا من آخر نقطة حفظ (last.pt) في مستودعه الخاص، بلا توقف، والأوزان لا تُحذف. مدة العنصر ≤ ٥ ساعات لأن GitHub يقطع المهمة المستضافة عند ٦ ساعات. البداية الدافئة: muon يبدأ من أوزان الأساس (init_repo) فلا تضيع ساعاته التسع.",
- "jobs": [],
+ "jobs": [
+  {
+   "id": "L9-eval",
+   "workflow": "train.yml",
+   "inputs": {
+    "preset": "base",
+    "hours": "0.1",
+    "centuries": "0300AH",
+    "init_repo": "kaledgmal/nawa-L9",
+    "hf_repo": "kaledgmal/nawa-lm-lab",
+    "lab": "/kaggle/working/dhad/tools/lab/e5_nb1.py"
+   },
+   "ladder": {
+    "level": 9,
+    "station": "eval"
+   },
+   "tries": 1,
+   "waits": 1
+  }
+ ],
  "done": [
   {
    "id": "L3-train",
@@ -582,25 +601,8 @@
    "station": "eval"
   }
  },
- "running": {
-  "id": "L9-eval",
-  "workflow": "train.yml",
-  "inputs": {
-   "preset": "base",
-   "hours": "0.1",
-   "centuries": "0300AH",
-   "init_repo": "kaledgmal/nawa-L9",
-   "hf_repo": "kaledgmal/nawa-lm-lab",
-   "lab": "/kaggle/working/dhad/tools/lab/e5_nb1.py"
-  },
-  "ladder": {
-   "level": 9,
-   "station": "eval"
-  },
-  "tries": 3,
-  "dispatched": "2026-12-29T01:45:55Z"
- },
- "fails": 2,
+ "running": null,
+ "fails": 3,
  "ladder": {
   "level": 9,
   "station": "eval",
@@ -1075,5 +1077,5 @@
   }
  },
  "ملاحظة_تجربة": "2026-12-16: L3 يُدرَّب في مستودع جديد nawa-L3r (مستودع nawa-L3 القديم فيه نقطة حفظ NaN فلا يُستأنف منها). أول تشغيل تجربة ساعة واحدة تحت حارس NaN (نجاحه شرط للتشغيلات الأطول)، والمجزّئ استُرجع من L1 إلى L2. | 2026-12-18: حُرّرت حصة HF الخاصة (٦٧٫٥٣ من ١٠٠ جيجا بعد حذف نسخ L3 القديمة بموافقة المالك) ونجح فحص الرفع المسبق الفعلي على nawa-L3r؛ رُفع التعليق.",
- "hold_until": "2026-12-29T01:44:18Z"
+ "hold_until": "2026-12-29T09:02:49Z"
 }
