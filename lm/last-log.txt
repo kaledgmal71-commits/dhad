@@ -1,50 +1,50 @@
 $ nvidia-smi -L 
-,{"stream_name":"stdout","time":1.2564200429999999,"data":"GPU 0: Tesla T4 (UUID: GPU-bf43e268-48f6-985d-1761-1ff9a533cbe6)\n"}
-,{"stream_name":"stdout","time":1.256441532,"data":"GPU 1: Tesla T4 (UUID: GPU-78a17034-5822-ed26-8809-17a829466bbd)\n"}
-,{"stream_name":"stdout","time":1.262976838,"data":"$ pip -q install \"tokenizers\u003c1\" datasets huggingface_hub 2\u003e\u00261 \n"}
-,{"stream_name":"stdout","time":5.447197945,"data":"$ rm -rf /kaggle/working/dhad \u0026\u0026 git clone -q --depth 1 https://github.com/kaledgmal71-commits/dhad.gi\n"}
-,{"stream_name":"stdout","time":7.94768685,"data":"$ python3 /kaggle/working/dhad/tools/lm/prep.py\n"}
-,{"stream_name":"stdout","time":3156.397009662,"data":"hadith: 117799 وثيقة، 92.7M حرف، ODbL-1.0\n"}
-,{"stream_name":"stdout","time":3156.397079993,"data":"quran: 228 وثيقة، 1.4M حرف، CC-BY-SA-4.0\n"}
-,{"stream_name":"stdout","time":3156.397087341,"data":"openiti_0300AH: 766 وثيقة، 189.7M حرف، CC-BY-NC-SA-4.0\n"}
-,{"stream_name":"stdout","time":3156.397091967,"data":"st_openiti: 562 وثيقة، 300.1M حرف، CC-BY-NC-SA-4.0\n"}
-,{"stream_name":"stdout","time":3156.397096137,"data":"st_c4_ar: 26780 وثيقة، 300.0M حرف، ODC-By-1.0\n"}
-,{"stream_name":"stdout","time":3156.39710014,"data":"st_fineweb2_arb: 18542 وثيقة، 300.0M حرف، ODC-By-1.0\n"}
-,{"stream_name":"stdout","time":3156.3971044,"data":"st_wikipedia_ar: 4287 وثيقة، 28.4M حرف، CC-BY-SA-3.0/GFDL\n"}
-,{"stream_name":"stdout","time":3156.397108893,"data":"st_wikisource_ar: 6435 وثيقة، 257.8M حرف، CC-BY-SA-3.0/GFDL\n"}
-,{"stream_name":"stdout","time":3156.479584316,"data":"$ python3 /kaggle/working/dhad/tools/lm/train.py\n"}
-,{"stream_name":"stdout","time":3164.897155997,"data":"الجهاز cuda Tesla T4\n"}
-,{"stream_name":"stderr","time":3165.442741685,"data":"Uploading files as a binary IO buffer is not supported by Xet Storage. Falling back to HTTP upload.\n"}
-,{"stream_name":"stdout","time":3166.303035061,"data":"فحص الرفع المسبق نجح kaledgmal/nawa-lm-lab\n"}
-,{"stream_name":"stdout","time":3166.483152881,"data":"مجزّئ مستأنف 8000\n"}
-,{"stream_name":"stdout","time":3166.483176099,"data":"المفردات 8000 زمن 1\n"}
-,{"stream_name":"stdout","time":3222.387446978,"data":"hadith: 60.8M رمز × 2\n"}
-,{"stream_name":"stdout","time":3223.52773312,"data":"quran: 1.1M رمز × 4\n"}
-,{"stream_name":"stdout","time":3313.273745449,"data":"openiti_0300AH: 61.1M رمز × 1\n"}
-,{"stream_name":"stdout","time":3455.351672184,"data":"st_openiti: 94.1M رمز × 2\n"}
-,{"stream_name":"stdout","time":3586.607883199,"data":"st_c4_ar: 123.9M رمز × 1\n"}
-,{"stream_name":"stdout","time":3721.329279443,"data":"st_fineweb2_arb: 117.6M رمز × 1\n"}
-,{"stream_name":"stdout","time":3732.179892916,"data":"st_wikipedia_ar: 10.0M رمز × 1\n"}
-,{"stream_name":"stdout","time":3835.660970451,"data":"st_wikisource_ar: 93.2M رمز × 2\n"}
-,{"stream_name":"stdout","time":3837.526478972,"data":"رموز التدريب 808295827 تحقق 3321876\n"}
-,{"stream_name":"stdout","time":3839.354742735,"data":"المعاملات 91.1M\n"}
-,{"stream_name":"stdout","time":3847.610084215,"data":"استئناف من الخطوة 0\n"}
-,{"stream_name":"stdout","time":3847.9242374,"data":"لم تُنفَّذ أي خطوة تدريب (بدأت من الخطوة 0 والأفق 60000 ): لا حفظ ولا رفع\n"}
-,{"stream_name":"stderr","time":3853.332960477,"data":"Traceback (most recent call last):\n"}
-,{"stream_name":"stderr","time":3853.334062415,"data":"  File \"/kaggle/src/script.py\", line 12, in \u003cmodule\u003e\n"}
-,{"stream_name":"stderr","time":3853.334093998,"data":"    sh('python3 /kaggle/working/dhad/tools/lm/train.py')\n"}
-,{"stream_name":"stderr","time":3853.334098182,"data":"    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":3853.33410056,"data":"  File \"/kaggle/src/script.py\", line 3, in sh\n"}
-,{"stream_name":"stderr","time":3853.334103042,"data":"    def sh(c): print('$', c.split('|')[0][:100], flush=True); subprocess.run(c, shell=True, check=True)\n"}
-,{"stream_name":"stderr","time":3853.33410551,"data":"                                                              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
-,{"stream_name":"stderr","time":3853.334119748,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 578, in run\n"}
-,{"stream_name":"stderr","time":3853.334123791,"data":"    raise CalledProcessError(retcode, process.args,\n"}
-,{"stream_name":"stderr","time":3853.334127968,"data":"                             output=stdout, stderr=stderr)\n"}
-,{"stream_name":"stderr","time":3853.33413158,"data":"subprocess.CalledProcessError: Command 'python3 /kaggle/working/dhad/tools/lm/train.py' returned non-zero exit status 7.\n"}
-,{"stream_name":"stderr","time":3855.601686748,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":3855.601712872,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":3855.895312028,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":3855.895337597,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":3856.74382858,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
-,{"stream_name":"stderr","time":3857.801175065,"data":"[NbConvertApp] Writing 277486 bytes to __results__.html\n"}
+,{"stream_name":"stdout","time":0.903377161,"data":"GPU 0: Tesla T4 (UUID: GPU-0475db80-2e55-d4bb-bd45-16ea593f485a)\n"}
+,{"stream_name":"stdout","time":0.903403078,"data":"GPU 1: Tesla T4 (UUID: GPU-deb873a9-350e-f060-bd86-299eb63399ba)\n"}
+,{"stream_name":"stdout","time":0.910409467,"data":"$ pip -q install \"tokenizers\u003c1\" datasets huggingface_hub 2\u003e\u00261 \n"}
+,{"stream_name":"stdout","time":4.77830297,"data":"$ rm -rf /kaggle/working/dhad \u0026\u0026 git clone -q --depth 1 https://github.com/kaledgmal71-commits/dhad.gi\n"}
+,{"stream_name":"stdout","time":8.03171803,"data":"$ python3 /kaggle/working/dhad/tools/lm/prep.py\n"}
+,{"stream_name":"stdout","time":3401.856842039,"data":"hadith: 117799 وثيقة، 92.7M حرف، ODbL-1.0\n"}
+,{"stream_name":"stdout","time":3401.856897473,"data":"quran: 228 وثيقة، 1.4M حرف، CC-BY-SA-4.0\n"}
+,{"stream_name":"stdout","time":3401.856903922,"data":"openiti_0300AH: 766 وثيقة، 189.7M حرف، CC-BY-NC-SA-4.0\n"}
+,{"stream_name":"stdout","time":3401.856909241,"data":"st_openiti: 562 وثيقة، 300.1M حرف، CC-BY-NC-SA-4.0\n"}
+,{"stream_name":"stdout","time":3401.856914314,"data":"st_c4_ar: 26780 وثيقة، 300.0M حرف، ODC-By-1.0\n"}
+,{"stream_name":"stdout","time":3401.856919382,"data":"st_fineweb2_arb: 18542 وثيقة، 300.0M حرف، ODC-By-1.0\n"}
+,{"stream_name":"stdout","time":3401.856997463,"data":"st_wikipedia_ar: 4287 وثيقة، 28.4M حرف، CC-BY-SA-3.0/GFDL\n"}
+,{"stream_name":"stdout","time":3401.857017641,"data":"st_wikisource_ar: 6435 وثيقة، 257.8M حرف، CC-BY-SA-3.0/GFDL\n"}
+,{"stream_name":"stdout","time":3401.951879189,"data":"$ python3 /kaggle/working/dhad/tools/lm/train.py\n"}
+,{"stream_name":"stdout","time":3408.308534067,"data":"الجهاز cuda Tesla T4\n"}
+,{"stream_name":"stderr","time":3408.978032075,"data":"Uploading files as a binary IO buffer is not supported by Xet Storage. Falling back to HTTP upload.\n"}
+,{"stream_name":"stdout","time":3410.24071462,"data":"فحص الرفع المسبق نجح kaledgmal/nawa-lm-lab\n"}
+,{"stream_name":"stdout","time":3410.52721563,"data":"مجزّئ مستأنف 8000\n"}
+,{"stream_name":"stdout","time":3410.52724045,"data":"المفردات 8000 زمن 2\n"}
+,{"stream_name":"stdout","time":3468.870122447,"data":"hadith: 60.8M رمز × 2\n"}
+,{"stream_name":"stdout","time":3470.002414006,"data":"quran: 1.1M رمز × 4\n"}
+,{"stream_name":"stdout","time":3559.569458059,"data":"openiti_0300AH: 61.1M رمز × 1\n"}
+,{"stream_name":"stdout","time":3700.229605845,"data":"st_openiti: 94.1M رمز × 2\n"}
+,{"stream_name":"stdout","time":3831.00098872,"data":"st_c4_ar: 123.9M رمز × 1\n"}
+,{"stream_name":"stdout","time":3965.13432275,"data":"st_fineweb2_arb: 117.6M رمز × 1\n"}
+,{"stream_name":"stdout","time":3976.12873264,"data":"st_wikipedia_ar: 10.0M رمز × 1\n"}
+,{"stream_name":"stdout","time":4081.102622995,"data":"st_wikisource_ar: 93.2M رمز × 2\n"}
+,{"stream_name":"stdout","time":4083.02887403,"data":"رموز التدريب 808295827 تحقق 3321876\n"}
+,{"stream_name":"stdout","time":4084.758099066,"data":"المعاملات 91.1M\n"}
+,{"stream_name":"stdout","time":4094.678928206,"data":"استئناف من الخطوة 0\n"}
+,{"stream_name":"stdout","time":4094.963807465,"data":"لم تُنفَّذ أي خطوة تدريب (بدأت من الخطوة 0 والأفق 60000 ): لا حفظ ولا رفع\n"}
+,{"stream_name":"stderr","time":4099.544963716,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":4099.546174955,"data":"  File \"/kaggle/src/script.py\", line 12, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":4099.546209464,"data":"    sh('python3 /kaggle/working/dhad/tools/lm/train.py')\n"}
+,{"stream_name":"stderr","time":4099.546214409,"data":"    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4099.546218269,"data":"  File \"/kaggle/src/script.py\", line 3, in sh\n"}
+,{"stream_name":"stderr","time":4099.546221981,"data":"    def sh(c): print('$', c.split('|')[0][:100], flush=True); subprocess.run(c, shell=True, check=True)\n"}
+,{"stream_name":"stderr","time":4099.546226087,"data":"                                                              ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":4099.54622998,"data":"  File \"/usr/lib/python3.13/subprocess.py\", line 578, in run\n"}
+,{"stream_name":"stderr","time":4099.546233836,"data":"    raise CalledProcessError(retcode, process.args,\n"}
+,{"stream_name":"stderr","time":4099.546237293,"data":"                             output=stdout, stderr=stderr)\n"}
+,{"stream_name":"stderr","time":4099.546240886,"data":"subprocess.CalledProcessError: Command 'python3 /kaggle/working/dhad/tools/lm/train.py' returned non-zero exit status 7.\n"}
+,{"stream_name":"stderr","time":4101.681426583,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4101.681451206,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4101.939675128,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4101.939699405,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4102.708145086,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4103.670205253,"data":"[NbConvertApp] Writing 277486 bytes to __results__.html\n"}
 
