@@ -1,32 +1,32 @@
 [
  {
   "title": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
-  "why_for_us": "يساعد في إدارة الذاكرة طويلة الأمد للوكلاء، وهو أمر جوهري لبناء وكيل شرعي يستحضر النصوص والمصادر بدقة.",
-  "action": "دراسة آلية ضغط الذاكرة لتقليل تكلفة الاستدلال عند التعامل مع نصوص شرعية طويلة.",
+  "why_for_us": "يساعد في إدارة الذاكرة طويلة الأمد للوكلاء، وهو أمر جوهري لبناء وكيل شرعي يستحضر النصوص والمراجع بدقة.",
+  "action": "دراسة آلية الذاكرة الهجينة لتقليل الهلوسة في استرجاع النصوص الشرعية.",
   "url": "https://huggingface.co/papers/2612.45943"
  },
  {
-  "title": "Variance Reduction in LLM Evaluation via Unbiased Adaptive Allocation",
-  "why_for_us": "يساهم في تحسين تقييم النماذج وتقليل الهلوسة عبر تحسين طرق التقييم الإحصائي.",
-  "action": "تطبيق المنهجية لتقييم دقة النموذج في الإجابة عن المسائل الشرعية لتقليل الاعتماد على العينات المتكررة المكلفة.",
-  "url": "https://huggingface.co/papers/2612.43785"
- },
- {
-  "title": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input",
-  "why_for_us": "يكشف عن تكلفة الاستدلال المرتبطة بطول المدخلات، وهو تحدٍّ عند معالجة أمهات الكتب الشرعية.",
-  "action": "تحسين كفاءة معالجة النصوص الطويلة للحد من استهلاك الموارد أثناء الاستدلال.",
-  "url": "https://huggingface.co/papers/2612.46915"
- },
- {
   "title": "LossSlice: Decoupling Context Access from Token Updates in Shared-KV Transformers",
-  "why_for_us": "يوفر تقنية لتقليل تكلفة تدريب الوكلاء في المهام المتعددة، مما يدعم هدفنا في استخدام موارد مجانية.",
-  "action": "استكشاف فصل الوصول للسياق عن تحديثات الرموز لتسريع تدريب وكلاء المشروع.",
+  "why_for_us": "يوفر تقنية لتحسين كفاءة التدريب والاستدلال للنماذج التي تتعامل مع سياقات طويلة، مما يقلل تكلفة الموارد.",
+  "action": "تجربة تقنية فصل الوصول للسياق لتقليل استهلاك الذاكرة أثناء تدريب نماذج ضاد.",
   "url": "https://huggingface.co/papers/2612.46746"
  },
  {
-  "title": "SWE-Xplorer: Scaling Coding Agents through Iterative Tree Search",
-  "why_for_us": "يعزز قدرة الوكلاء على البحث والتحقق، وهو مفيد في بناء وكيل يربط بين النصوص الشرعية والأحكام.",
-  "action": "تبني خوارزميات البحث الشجري لتحسين مهارات الوكيل في استخراج واستنتاج الأحكام.",
-  "url": "https://huggingface.co/papers/2612.44936"
+  "title": "Variance Reduction in LLM Evaluation via Unbiased Adaptive Allocation",
+  "why_for_us": "يوفر منهجية إحصائية لتقييم النماذج بدقة أعلى وتكلفة أقل، وهو ضروري لتقييم جودة الإسناد الشرعي.",
+  "action": "تطبيق خوارزمية التخصيص التكيفي لتحسين دقة تقييم النماذج في اختبارات الحديث.",
+  "url": "https://huggingface.co/papers/2612.43785"
+ },
+ {
+  "title": "Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving",
+  "why_for_us": "يعزز كفاءة تشغيل الوكلاء المتعددين، مما يسهل بناء نظام وكلاء متخصصين (مثلاً: وكيل فقهي ووكيل حديثي).",
+  "action": "استخدام تقنيات التموضع المحلي لتحسين أداء النظام عند تشغيل وكلاء متعددين بالتوازي.",
+  "url": "https://huggingface.co/papers/2612.46239"
+ },
+ {
+  "title": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input",
+  "why_for_us": "يكشف عن تحديات استهلاك الموارد في نماذج الاستدلال، مما يساعد في تحسين كفاءة النماذج التي تقوم بتحليل النصوص الطويلة.",
+  "action": "تحليل أداء النماذج عند معالجة النصوص الشرعية الطويلة لتقليل تكلفة الاستدلال.",
+  "url": "https://huggingface.co/papers/2612.46915"
  }
 ]

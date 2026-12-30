@@ -1,0 +1,39 @@
+{
+ "item": "د٧هـ **ترجمة/تحويل بين الفصحى واللهجات**",
+ "status": "⬜",
+ "queries": [
+  "Arabic dialect translation dataset",
+  "Classical Arabic to colloquial conversion",
+  "Arabic language style transfer corpora"
+ ],
+ "items": [
+  {
+   "title": "UBC-NLP/Alexandria",
+   "why_for_us": "يوفر قاعدة بيانات ضخمة ومتعددة النطاقات للترجمة بين الفصحى واللهجات، مما يعزز دقة النموذج في فهم التنوع اللغوي العربي.",
+   "first_step": "تحميل البيانات وتصنيفها حسب اللهجات المتاحة لتقييم توافقها مع بنية نموذج ضاد.",
+   "risk": "تفاوت جودة البيانات بين النطاقات المختلفة، مما قد يتطلب عمليات تنقية وتدقيق لغوي مكثفة.",
+   "url": "https://github.com/UBC-NLP/Alexandria"
+  },
+  {
+   "title": "we7el/SADID",
+   "why_for_us": "يعد معياراً (Benchmark) قياسياً لتقييم أداء أنظمة الترجمة الآلية للهجات العربية، مما يساعد في ضبط جودة المخرجات.",
+   "first_step": "استخدام مجموعة الاختبار لقياس أداء النماذج الحالية في الترجمة من وإلى الفصحى.",
+   "risk": "محدودية التغطية لبعض اللهجات العربية غير الممثلة بشكل كافٍ في المعيار.",
+   "url": "https://github.com/we7el/SADID"
+  },
+  {
+   "title": "Mostafanofal453/2.5-Million-Rows-Egyptian-Datasets-Collection",
+   "why_for_us": "يُثري النموذج بمصطلحات عامية مصرية حديثة، مما يزيد من واقعية المحادثة وتنوع المفردات.",
+   "first_step": "دمج البيانات في مرحلة التدريب المسبق (Pre-training) أو الضبط الدقيق (Fine-tuning) بعد معالجتها.",
+   "risk": "احتمالية وجود مصطلحات غير لائقة أو ألفاظ دخيلة تتطلب تصفية دقيقة.",
+   "url": "https://github.com/Mostafanofal453/2.5-Million-Rows-Egyptian-Datasets-Collection"
+  },
+  {
+   "title": "aminedrif/Algerian-Arabic-dialect",
+   "why_for_us": "يدعم التوسع في فهم لهجات المغرب العربي، وهو ما يخدم شمولية مشروع ضاد.",
+   "first_step": "تحويل البيانات إلى صيغة نصية موحدة تتوافق مع معايير معالجة اللغات الطبيعية في المشروع.",
+   "risk": "تداخل اللهجة الجزائرية مع الفرنسية (Code-switching)، مما قد يصعب عملية الترجمة للفصحى.",
+   "url": "https://github.com/aminedrif/Algerian-Arabic-dialect"
+  }
+ ]
+}
