@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip -q install huggingface_hub 'tokenizers<1' numpy
+      - if: contains(inputs.script, 'e15')
+        run: pip -q install torch --index-url https://download.pytorch.org/whl/cpu
       - run: python3 tools/lab/${{ inputs.script }} 2>&1 | tee /tmp/lab.log
       - if: always()
         run: |

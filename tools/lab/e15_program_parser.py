@@ -1,0 +1,86 @@
+# التجربة ١٥: هل يكفي نموذجٌ صغير جدًّا (~١٫٤ مليون) لـ«فهم» السؤال وتحويله إلى استدعاء أداة على جداولنا، بدل حفظ الوقائع في الأوزان؟
+# الأدوات: حال_الراوي، أقوال_النقاد، تخريج، معجم. التقسيم: كيانات محجوزة (أسماء رواة/متون/جذور لم تُرَ) × قوالب صياغة مرئية وغير مرئية. الأساس: محلِّل نمطي من قوالب التدريب.
+# المقياس: تطابق البرنامج تمامًا (الأداة والوسيط المنسوخ حرفيًّا). التشغيل: lab-cpu (يثبّت torch للمعالج عند اسم السكربت e15). CHARS=1 تجريبي سريع.
+import collections, json, math, os, random, re, sys, time
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import parser_data as P
+import torch, torch.nn as nn, torch.nn.functional as F
+from huggingface_hub import hf_hub_download
+T0 = time.time(); TK = os.environ.get('HF_TOKEN'); SMOKE = os.environ.get('CHARS') == '1'; OUT = '/tmp/e15'; os.makedirs(OUT, exist_ok=True)
+MIN = 2.0 if SMOKE else float(os.environ.get('E15_MIN') or 40); NENT = 60 if SMOKE else 3000; NEV = 10 if SMOKE else 60; MAXLEN = 320; torch.manual_seed(0); random.seed(0); torch.set_num_threads(os.cpu_count() or 2)
+dl = lambda fp: hf_hub_download('kaledgmal/nawa-books-private', fp, repo_type='dataset', token=TK, local_dir=OUT)
+def rows(fp):
+    try:
+        for ln in open(dl(fp), encoding='utf8'):
+            try: yield json.loads(ln)
+            except Exception: pass
+    except Exception as e: print('تعذّر', fp, repr(e)[:80], flush=True)
+ents = collections.defaultdict(set)
+for fp in ('narrators/narrators_sft.jsonl', 'narrators/narrators_sft_held.jsonl'):
+    for r in rows(fp):
+        m = re.search(r'ما (?:حال الراوي|أقوال النقاد في الراوي) (.+?)؟\n', r['text'])
+        if m and len(m.group(1)) <= 70: ents['حال_الراوي'].add((m.group(1),)); ents['أقوال_النقاد'].add((m.group(1),))
+for fp in ('musnad/takhrij_sft.jsonl', 'musnad/takhrij_sft_held.jsonl'):
+    for r in rows(fp):
+        m = re.search(r'خرّج الحديث:.*?«([^»]+)»', r['text'].split('\n<|جواب|>')[0], re.S)
+        if m:
+            w = m.group(1).split()
+            if len(w) >= 5: ents['تخريج'].add((' '.join(w[:14]),))
+for fp in ('lexicon/lexicon_sft.jsonl', 'lexicon/lexicon_sft_held.jsonl'):
+    for r in rows(fp):
+        m = re.search(r'ما ورد في «(.+?)» في مادة \((.+?)\)؟', r['text'])
+        if m and len(m.group(2)) <= 12: ents['معجم'].add((m.group(1), m.group(2)))
+E = {k: sorted(v)[:] for k, v in ents.items()}; rnd = random.Random(1)
+for k in E: rnd.shuffle(E[k]); E[k] = E[k][:NENT]
+print('كيانات', {k: len(v) for k, v in E.items()}, flush=True)
+tr, ts, tu = P.make(E, per_entity=3)
+def cap(xs, n):
+    by = collections.defaultdict(list)
+    for x in xs: by[x[2]].append(x)
+    return [x for k in sorted(by) for x in by[k][:n]]
+ts, tu = cap(ts, NEV), cap(tu, NEV); tr = [x for x in tr if len(x[0]) + len(x[1]) + 3 < MAXLEN]
+print('أمثلة تدريب', len(tr), '| اختبار مرئي', len(ts), '| اختبار غير مرئي', len(tu), flush=True)
+chars = sorted({c for x in tr + ts + tu for s in x[:2] for c in s}); PAD, BOS, SEP, EOS, UNK = 0, 1, 2, 3, 4; cid = {c: i + 5 for i, c in enumerate(chars)}; V = len(cid) + 5; itc = {i: c for c, i in cid.items()}
+enc = lambda s: [cid.get(c, UNK) for c in s]; dec = lambda ids: ''.join(itc.get(i, '') for i in ids)
+class Net(nn.Module):
+    def __init__(s, V, d=160, L=4, H=4, T=MAXLEN):
+        super().__init__(); s.emb = nn.Embedding(V, d); s.pos = nn.Embedding(T, d)
+        s.enc = nn.TransformerEncoder(nn.TransformerEncoderLayer(d, H, 4 * d, 0.0, batch_first=True, norm_first=True, activation='gelu'), L, enable_nested_tensor=False); s.ln = nn.LayerNorm(d)
+    def forward(s, x):
+        n = x.shape[1]; h = s.emb(x) + s.pos(torch.arange(n)); mask = torch.triu(torch.ones(n, n, dtype=torch.bool), 1)
+        return F.linear(s.ln(s.enc(h, mask=mask)), s.emb.weight)
+net = Net(V); print('معاملات', sum(p.numel() for p in net.parameters()), '| مفردات', V, flush=True)
+def batch(items):
+    seqs, labs = [], []
+    for q, p, _ in items:
+        a = [BOS] + enc(q) + [SEP]; b = enc(p) + [EOS]; seqs.append(a + b); labs.append([-100] * len(a) + b)
+    n = max(map(len, seqs)); x = torch.full((len(seqs), n), PAD); y = torch.full((len(seqs), n), -100)
+    for i, (s, l) in enumerate(zip(seqs, labs)): x[i, :len(s)] = torch.tensor(s); y[i, :len(l)] = torch.tensor(l)
+    return x, y
+opt = torch.optim.AdamW(net.parameters(), lr=2e-3, betas=(0.9, 0.95), weight_decay=0.01); BS = 48; step = 0; t1 = time.time(); ema = None; net.train()
+while time.time() - t1 < MIN * 60:
+    fr = (time.time() - t1) / (MIN * 60); lr = 2e-3 * min(1, (step + 1) / 100) * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * fr)))
+    for g in opt.param_groups: g['lr'] = lr
+    x, y = batch(random.sample(tr, BS)); lg = net(x[:, :-1]); loss = F.cross_entropy(lg.reshape(-1, V), y[:, 1:].reshape(-1), ignore_index=-100)
+    opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0); opt.step(); step += 1; ema = loss.item() if ema is None else 0.98 * ema + 0.02 * loss.item()
+    if step % 100 == 0: print('خطوة', step, 'خسارة %.4f' % ema, 'lr %.2e' % lr, int(time.time() - t1), 'ث', flush=True)
+print('انتهى التدريب: خطوات', step, 'خسارة', round(ema, 4), flush=True)
+@torch.no_grad()
+def parse(q):
+    net.eval(); ids = [BOS] + enc(q) + [SEP]; out = []
+    for _ in range(MAXLEN - len(ids) - 1):
+        nx = int(net(torch.tensor([ids + out]))[0, -1].argmax())
+        if nx == EOS: break
+        out.append(nx)
+    return dec(out)
+rx = P.regex_parser(); res = {}
+for name, S in (('قوالب مرئية', ts), ('قوالب غير مرئية', tu)):
+    R = collections.defaultdict(lambda: collections.Counter()); shown = 0
+    for q, gold, tool in S:
+        pr = parse(q); b = rx(q)
+        for key in (tool, 'الكل'):
+            c = R[key]; c['n'] += 1; c['نموذج'] += pr == gold; c['نمطي'] += b == gold; c['أداة صحيحة'] += pr.split('(')[0] == gold.split('(')[0]
+        if pr != gold and shown < 4: shown += 1; print('\n## خطأ [%s]' % name, '\nالسؤال:', q[:140], '\nالمرجع:', gold[:140], '\nالنموذج:', pr[:140])
+    res[name] = {k: {m: (round(v / c['n'], 4) if m != 'n' else v) for m, v in c.items()} for k, c in R.items()}
+print('\nنتيجة التجربة ١٥', json.dumps(res, ensure_ascii=False), flush=True)
+print('زمن كلي', int(time.time() - T0), 'ث', flush=True)
