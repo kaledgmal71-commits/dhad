@@ -22,5 +22,7 @@ bad.append(('مقدّمة ثم خطوات', worst))
 g = m.greedy(ids[:6], 10, eos=-1); cur = ids[:6]
 for _ in range(10): cur.append(int(R.forward(W, cfg, np.asarray(cur))[-1].argmax()))
 bad.append(('توليد جشع', 0.0 if g == cur[6:] else 1.0))
+m.reset(); full_h = m._run(ids); m.reset(); inc_h = np.concatenate([m._run([i]) for i in ids]); bad.append(('الحالة الخفية دفعيًّا/تدريجيًّا', float(np.abs(full_h - inc_h).max())))
+m.feed(ids[:5]); e1 = m.embed(ids); e2 = NawaNP(W, cfg).embed(ids); bad.append(('embed مستقل عن الحالة السابقة', float(np.abs(e1 - e2).max())))
 for n, e in bad: print(n, e); assert e < 1e-3, n
 print('تطابق numpy ذي الذاكرة: نجح')

@@ -17,8 +17,8 @@ class NawaNP:
         n = x.shape[1]; c, sn = s.cos[p0:p0 + n][None], s.sin[p0:p0 + n][None]; x1, x2 = x[..., 0::2], x[..., 1::2]
         o = np.empty_like(x); o[..., 0::2] = x1 * c - x2 * sn; o[..., 1::2] = x1 * sn + x2 * c; return o
 
-    def feed(s, ids):
-        """يغذّي ids (مقدّمة أو رمزًا واحدًا) ويعيد لوجِتات الرمز التالي (V,)."""
+    def _run(s, ids):
+        """يمرّر ids عبر الطبقات ويعيد الحالة الخفية (n,d) قبل التطبيع النهائي، ويحدّث الذاكرة والموضع."""
         W, d, H, hd = s.W, s.d, s.H, s.hd; n = len(ids); p0 = s.pos
         if p0 + n > s.T: raise ValueError('تجاوز طول السياق')
         h = W['emb.weight'][np.asarray(ids)]
@@ -31,8 +31,15 @@ class NawaNP:
             sc = np.exp(sc - sc.max(-1, keepdims=True)); sc /= sc.sum(-1, keepdims=True)
             o = (sc @ s.V[i][:, :p0 + n]).transpose(1, 0, 2).reshape(n, d); h = h + o @ W[p + 'o.weight'].T
             m = _rms(h, W[p + 'n2.w']); g = m @ W[p + 'g.weight'].T; u = m @ W[p + 'u.weight'].T; h = h + ((g / (1 + np.exp(-g))) * u) @ W[p + 'dn.weight'].T
-        s.pos += n
-        return _rms(h[-1], W['nf.w']) @ W['emb.weight'].T
+        s.pos += n; return h
+
+    def feed(s, ids):
+        """يغذّي ids (مقدّمة أو رمزًا واحدًا) ويعيد لوجِتات الرمز التالي (V,)."""
+        return _rms(s._run(ids)[-1], s.W['nf.w']) @ s.W['emb.weight'].T
+
+    def embed(s, ids):
+        """تمثيل نص: متوسط الحالات الخفية المطبَّعة على كل المواضع (d,). يعيد ضبط الذاكرة قبل التمرير."""
+        s.reset(); return _rms(s._run(ids), s.W['nf.w']).mean(0)
 
     def greedy(s, ids, max_new, eos):
         s.reset(); lg = s.feed(ids); out = []
