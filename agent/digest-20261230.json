@@ -1,32 +1,32 @@
 [
  {
-  "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
-  "why_for_us": "يوفر معيارًا لتقييم مدى مساعدة الوكيل للمستخدم وتجنبه للضرر للآخرين، ما يساعدنا على قياس وإدارة الهلوسة والإنحراف الأخلاقي للنماذج العربية.",
-  "action": "اعتماد مجموعة الاختبارات كمنهجية تقييم للوكيل العربي أثناء التدريب وضبط الإسناد.",
-  "url": "https://huggingface.co/papers/2612.39754"
- },
- {
-  "title": "LossSlice: Decoupling Context Access from Token Updates in Shared-KV Transformers",
-  "why_for_us": "تقنية تقليل استهلاك الذاكرة في النماذج المتعددة الجولات، ما يسمح بتدريب نماذج عربية كبيرة بتكلفة أقل وعلى بنية تحتية محدودة.",
-  "action": "دمج خوارزمية LossSlice في بنية المحول أثناء التدريب لتقليل استهلاك KV‑Cache.",
-  "url": "https://huggingface.co/papers/2612.46746"
- },
- {
   "title": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
-  "why_for_us": "تمكن من تخزين معلومات إسناد طويلة الأمد خارج النموذج، ما يحسن استرجاع الأحاديث والآثار الشرعية دون زيادة حجم النموذج.",
-  "action": "تجربة الذاكرة الهجينة لتخزين قواعد الفقه والحديث وربطها بآلية استدعاء أثناء الاستنتاج.",
+  "why_for_us": "يساعد في تحسين الذاكرة طويلة المدى للوكلاء الشرعيين، مما يدعم استرجاع النصوص التراثية بدقة أعلى.",
+  "action": "دراسة آلية الذاكرة الهجينة لتطبيقها في إدارة سياق النصوص الشرعية الطويلة.",
   "url": "https://huggingface.co/papers/2612.45943"
  },
  {
   "title": "Variance Reduction in LLM Evaluation via Unbiased Adaptive Allocation",
-  "why_for_us": "تقليل التباين في تقييم النماذج يتيح قياس أكثر دقة للهلوسة وجودة الإسناد في العربية مع عدد تجارب أقل.",
-  "action": "استخدام أسلوب التخصيص المتكيف لتقليل عدد الاستجابات المطلوبة في تقييم النماذج الشرعية.",
+  "why_for_us": "يوفر منهجية إحصائية لتقليل تكلفة تقييم النماذج، وهو أمر حيوي لضبط النماذج الشرعية بموارد محدودة.",
+  "action": "اعتماد خوارزمية التخصيص التكيفي لتقييم أداء النموذج في مهام الفتوى والحديث.",
   "url": "https://huggingface.co/papers/2612.43785"
  },
  {
-  "title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
-  "why_for_us": "نموذج متعدد الوسائط يدعم مهام خدمة حقيقية، ويمكن توجيهه للغة العربية وإضافة مهارات استشهاد شرعي موثوق.",
-  "action": "استنساخ نسخة مفتوحة من HyperCLOVA X OMNI وتدريبها على بيانات عربية شرعية وإضافة أدوات استشهاد.",
-  "url": "https://huggingface.co/papers/2612.43893"
+  "title": "LossSlice: Decoupling Context Access from Token Updates in Shared-KV Transformers",
+  "why_for_us": "يُحسّن كفاءة الحوسبة أثناء تدريب الوكلاء، مما يقلل استهلاك الموارد عند التعامل مع نصوص شرعية ضخمة.",
+  "action": "تجربة تقنية فصل الوصول إلى السياق عن تحديثات الرموز لتقليل تكاليف التدريب.",
+  "url": "https://huggingface.co/papers/2612.46746"
+ },
+ {
+  "title": "SWE-Xplorer: Scaling Coding Agents through Iterative Tree Search",
+  "why_for_us": "يدعم بناء وكلاء قادرين على البحث المنطقي، وهو جوهري في التحقق من الإسناد وتخريج الأحاديث.",
+  "action": "استكشاف تقنيات البحث الشجري لتعزيز قدرة الوكلاء على الاستدلال الشرعي.",
+  "url": "https://huggingface.co/papers/2612.44936"
+ },
+ {
+  "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
+  "why_for_us": "يوفر إطارًا لتقييم سلامة الوكلاء، وهو ضروري لضمان عدم تقديم فتاوى مضللة أو ضارة.",
+  "action": "استخدام معايير التقييم لضبط توازن النموذج بين الفائدة والالتزام بالضوابط الشرعية.",
+  "url": "https://huggingface.co/papers/2612.39754"
  }
 ]

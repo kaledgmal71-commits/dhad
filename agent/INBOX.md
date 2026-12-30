@@ -1,10 +1,10 @@
 # صندوق وارد المشرف — 20261230
 
 ## بحث موثَّق لبنود الجرد
+- agent/research-20261230-543.json
 - agent/research-20261230-541.json
 - agent/research-20261230-539.json
 - agent/research-20261230-538.json
-- agent/research-20261230-537.json
 
 ## مستجدات
 - agent/digest-20261230.json
