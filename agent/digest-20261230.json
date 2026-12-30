@@ -1,32 +1,32 @@
 [
  {
-  "title": "Focal Credit Assignment for Ultra Long-Horizon Agentic Reinforcement Learning",
-  "why_for_us": "يساعد في تحسين تدريب الوكلاء الشرعيين للتعامل مع الاستدلالات الفقهية الطويلة التي تتطلب ربطًا دقيقًا بين المقدمات والنتائج.",
-  "action": "دراسة منهجية توزيع الائتمان لتقليل الهلوسة في الاستنباطات طويلة المدى.",
-  "url": "https://huggingface.co/papers/2612.37570"
+  "title": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
+  "why_for_us": "يساعد في إدارة الذاكرة طويلة الأمد للوكلاء الأذكياء، وهو أمر حيوي لاستحضار النصوص الشرعية وسياقاتها.",
+  "action": "دراسة تقنيات الذاكرة الهجينة لتقليل استهلاك الموارد أثناء الاستدلال.",
+  "url": "https://huggingface.co/papers/2612.45943"
  },
  {
-  "title": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
-  "why_for_us": "يوفر إطارًا لتقييم دقة الوكلاء في الإجابة عن المسائل الشرعية، مما يقلل من ضوضاء التقييم والهلوسة.",
-  "action": "استخدامه كآلية تحقق ذاتي لرفع موثوقية مخرجات النموذج في الفتاوى والأحكام.",
-  "url": "https://huggingface.co/papers/2612.43788"
- },
- {
-  "title": "LossSlice: Decocpling Context Access from Token Updates in Shared-KV Transformers",
-  "why_for_us": "يقلل من تكلفة الذاكرة أثناء معالجة النصوص الشرعية الطويلة والمراجع الحديثية، مما يرفع كفاءة التدريب.",
-  "action": "تطبيق تقنية فصل الوصول للسياق لتسريع معالجة النصوص التراثية الضخمة.",
+  "title": "LossSlice: Decoupling Context Access from Token Updates in Shared-KV Transformers",
+  "why_for_us": "تقنية واعدة لتقليل التكلفة الحسابية أثناء التدريب والاستدلال في المهام الطويلة.",
+  "action": "تجربة فصل الوصول للسياق عن تحديثات الرموز لتحسين كفاءة تدريب النموذج على المتون الطويلة.",
   "url": "https://huggingface.co/papers/2612.46746"
  },
  {
+  "title": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
+  "why_for_us": "يوفر منهجية لتقييم الوكلاء بدقة، مما يقلل الهلوسة ويضبط جودة الإجابات الشرعية.",
+  "action": "استخدام إطار العمل لتقييم دقة الوكيل في استخراج الأحكام الشرعية.",
+  "url": "https://huggingface.co/papers/2612.43788"
+ },
+ {
   "title": "Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US Models",
-  "why_for_us": "يقدم منهجية للمقارنة بين النماذج مفتوحة الأوزان، وهو أمر حيوي لتقييم النماذج التي سنبني عليها مشروع نواة.",
-  "action": "الاستفادة من منهجية المقارنة لتقييم النماذج الأساسية التي تدعم العربية قبل اعتمادها.",
+  "why_for_us": "يقدم رؤى حول موثوقية النماذج مفتوحة الأوزان، وهو أمر جوهري لاختيار أساس تقني آمن لمشروع نواة.",
+  "action": "تحليل معايير الثقة والموثوقية المذكورة لتطبيقها في اختيار النماذج الأساسية.",
   "url": "https://huggingface.co/papers/2612.45073"
  },
  {
   "title": "From Lexical Baselines to Agentic Retrieval-Augmented Generation: Structured Skill and Responsibility-Level Extraction with the SFIA Framework",
-  "why_for_us": "يدعم هيكلة مهارات الوكيل في استرجاع النصوص الشرعية بدقة، وتحديد مستوى المسؤولية في الفتوى.",
-  "action": "استخدام إطار العمل المهيكل لربط النصوص الشرعية بمهارات الاستدلال لدى الوكيل.",
+  "why_for_us": "يساعد في تطوير وكلاء قادرين على استخراج المهارات والمسؤوليات بدقة، مما يخدم هيكلة المعارف الشرعية.",
+  "action": "استخدام هيكلية استخراج المهارات لتعزيز كفاءة نظام الاسترجاع المعزز (RAG) في المشروع.",
   "url": "https://huggingface.co/papers/2609.35806"
  }
 ]

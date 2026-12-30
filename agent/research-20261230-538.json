@@ -1,0 +1,32 @@
+{
+ "item": "د٧ب **تشكيل آلي (مشكِّل)**",
+ "status": "✅ نموذج Transformer ١٠٫٧م معامل: DER ٥٫٥٩٪ على اختبار مستقل (العتبة ≤١٠٪ ✓)، WER ١٨٫٥٪ (١١-٢١). ◐ المجال فقه/حديث فقط؛ لم يُوصَل بالواجهة؛ الأوزان خارج المستودع (ODbL)",
+ "queries": [
+  "Arabic diacritization transformer model",
+  "Arabic morphological tagging dataset",
+  "Arabic Quranic and Hadith text corpora"
+ ],
+ "items": [
+  {
+   "title": "osamadel/transformer-based-arabic-diacritization",
+   "why_for_us": "يوفر نموذجاً قائماً على Transformer لتشكيل النصوص العربية، وهو ملائم لمعالجة النصوص الفقهية والحديثية في مشروع نواة.",
+   "first_step": "تحميل الأوزان المتاحة وتجربة الاستدلال (Inference) على عينة نصية من كتب الحديث.",
+   "risk": "نموذج تجريبي محدود المجال، وقد يعاني من ضعف في التعميم خارج نطاق بيانات التدريب المحددة.",
+   "url": "https://github.com/osamadel/transformer-based-arabic-diacritization"
+  },
+  {
+   "title": "AbdallahSalah003/NLP-Arabic-Diacritization",
+   "why_for_us": "يقدم معمارية Encoder فعالة توفر خط إنتاج متكاملاً من التدريب إلى النشر، مما يسهل دمجه في بنية تحتية برمجية.",
+   "first_step": "استنساخ المستودع وفحص توافقية المتطلبات البرمجية مع بيئة العمل الحالية.",
+   "risk": "الحاجة إلى موارد حوسبية كافية لضمان كفاءة الأداء عند النشر في بيئات الإنتاج.",
+   "url": "https://github.com/AbdallahSalah003/NLP-Arabic-Diacritization"
+  },
+  {
+   "title": "AhmedMarzouk-AI/arabic-diacritization",
+   "why_for_us": "خيار بديل يعتمد على النمذجة الخطية والميزات السياقية، قد يكون أخف وزناً وأسرع في التنفيذ من نماذج Transformer الضخمة.",
+   "first_step": "تحليل أداء النموذج على بيانات اختبار مستقلة لمقارنة دقة (DER) مع النماذج الأخرى.",
+   "risk": "قد تكون دقة النموذج أقل في التعامل مع تراكيب الجمل المعقدة مقارنة بنماذج التعلم العميق المتطورة.",
+   "url": "https://github.com/AhmedMarzouk-AI/arabic-diacritization"
+  }
+ ]
+}
