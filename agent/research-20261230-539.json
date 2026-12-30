@@ -1,0 +1,46 @@
+{
+ "item": "د٧ج **تحليل نحوي وإعراب**",
+ "status": "⬜",
+ "queries": [
+  "Arabic syntactic analysis dataset",
+  "Arabic grammar parsing corpus",
+  "Arabic morphological tagging resources"
+ ],
+ "items": [
+  {
+   "title": "PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models",
+   "why_for_us": "يتيح نموذجًا موحدًا يمكنه توليد وتحرير صور دقيقة، ما يدعم تطوير أدوات تصميم مرئية مجانية للمجتمع.",
+   "first_step": "تنزيل الكود المصدري من المستودع المرتبط بالورقة (إن وجد) وتشغيل بيئة تجريبية على Google Colab.",
+   "risk": "يتطلب موارد GPU قوية؛ قد تكون الأداء محدودًا على الأجهزة المجانية.",
+   "url": "https://arxiv.org/abs/2612.47191v1"
+  },
+  {
+   "title": "Bound states and non-Hermitian skin effects on ordinary lattice defects",
+   "why_for_us": "يوفر تجربة تجريبية صوتية يمكن إعادة محاكاتها بأدوات مجانية (مثلاً Python + NumPy) لدراسة تأثيرات غير هيرميتية في المواد.",
+   "first_step": "استنساخ ملفات المحاكاة المرفقة (إن وجدت) وتشغيل مثال بسيط على جهاز محلي.",
+   "risk": "قد تحتاج إلى معرفة مسبقة بالفيزياء غير هيرميتية وتفسير النتائج التجريبية.",
+   "url": "https://arxiv.org/abs/2612.47185v1"
+  },
+  {
+   "title": "Stability at the free-space limit of FDTD schemes for the wave equation on arbitrary staircased domains",
+   "why_for_us": "يساعد على تحسين استقرار محاكاة الموجات الصوتية في بيئات معمارية معقدة باستخدام أدوات مفتوحة المصدر مثل MEEP أو k-Wave.",
+   "first_step": "تثبيت مكتبة MEEP على نظامك وتجربة أحد الأمثلة التي توضح شرط الاستقرار.",
+   "risk": "التحليل الرياضي قد يكون معقدًا؛ قد تحتاج إلى تعديل الكود ليتوافق مع حدود الاستقرار المذكورة.",
+   "url": "https://arxiv.org/abs/2612.47179v1"
+  },
+  {
+   "title": "Widening Mathematics: On the Two Foci of Mathematics in the Age of AI",
+   "why_for_us": "يستعرض كيفية دمج النماذج الذكية مع أدوات إثبات الآلية، ما يفتح بابًا لإنشاء مساعدة رياضية مجانية تعتمد على أدوات مثل Lean أو Coq.",
+   "first_step": "تثبيت بيئة Lean 4 وتجربة أحد الدروس التمهيدية لتوليد برهان بسيط.",
+   "risk": "يتطلب معرفة مسبقة بالمنطق الرياضي وبرمجة الأدلة؛ قد تكون curva التعلم حادة للمبتدئين.",
+   "url": "https://arxiv.org/abs/2612.47111v1"
+  },
+  {
+   "title": "LoRA Fine-Tuning of Small Language Models for CWE-Aware Software Vulnerability Detection",
+   "why_for_us": "يمكننا تعديل نموذج لغوي صغير مجانًا لتحديد الثغرات الأمنية في الشيفرات البرمجية، ما يدعم أدوات فحص أمان مفتوحة المصدر.",
+   "first_step": "استخدام منصة HuggingFace Spaces لتطبيق LoRA على نموذج صغير مثل DistilBERT وتدريبه على مجموعة بيانات CWE المتاحة مجانًا.",
+   "risk": "تحتاج إلى مجموعة بيانات مُوسومة جيدًا؛ قد تكون جودة الكشف محدودة بالنموذج الصغير.",
+   "url": "https://arxiv.org/abs/2612.47034v1"
+  }
+ ]
+}

@@ -1,32 +1,32 @@
 [
  {
   "title": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
-  "why_for_us": "يساعد في إدارة الذاكرة طويلة الأمد للوكلاء الأذكياء، وهو أمر حيوي لاستحضار النصوص الشرعية وسياقاتها.",
-  "action": "دراسة تقنيات الذاكرة الهجينة لتقليل استهلاك الموارد أثناء الاستدلال.",
+  "why_for_us": "يساعد في إدارة الذاكرة طويلة الأمد للوكلاء، وهو أمر جوهري لبناء وكيل شرعي يستحضر النصوص والمصادر بدقة.",
+  "action": "دراسة آلية ضغط الذاكرة لتقليل تكلفة الاستدلال عند التعامل مع نصوص شرعية طويلة.",
   "url": "https://huggingface.co/papers/2612.45943"
  },
  {
+  "title": "Variance Reduction in LLM Evaluation via Unbiased Adaptive Allocation",
+  "why_for_us": "يساهم في تحسين تقييم النماذج وتقليل الهلوسة عبر تحسين طرق التقييم الإحصائي.",
+  "action": "تطبيق المنهجية لتقييم دقة النموذج في الإجابة عن المسائل الشرعية لتقليل الاعتماد على العينات المتكررة المكلفة.",
+  "url": "https://huggingface.co/papers/2612.43785"
+ },
+ {
+  "title": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input",
+  "why_for_us": "يكشف عن تكلفة الاستدلال المرتبطة بطول المدخلات، وهو تحدٍّ عند معالجة أمهات الكتب الشرعية.",
+  "action": "تحسين كفاءة معالجة النصوص الطويلة للحد من استهلاك الموارد أثناء الاستدلال.",
+  "url": "https://huggingface.co/papers/2612.46915"
+ },
+ {
   "title": "LossSlice: Decoupling Context Access from Token Updates in Shared-KV Transformers",
-  "why_for_us": "تقنية واعدة لتقليل التكلفة الحسابية أثناء التدريب والاستدلال في المهام الطويلة.",
-  "action": "تجربة فصل الوصول للسياق عن تحديثات الرموز لتحسين كفاءة تدريب النموذج على المتون الطويلة.",
+  "why_for_us": "يوفر تقنية لتقليل تكلفة تدريب الوكلاء في المهام المتعددة، مما يدعم هدفنا في استخدام موارد مجانية.",
+  "action": "استكشاف فصل الوصول للسياق عن تحديثات الرموز لتسريع تدريب وكلاء المشروع.",
   "url": "https://huggingface.co/papers/2612.46746"
  },
  {
-  "title": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
-  "why_for_us": "يوفر منهجية لتقييم الوكلاء بدقة، مما يقلل الهلوسة ويضبط جودة الإجابات الشرعية.",
-  "action": "استخدام إطار العمل لتقييم دقة الوكيل في استخراج الأحكام الشرعية.",
-  "url": "https://huggingface.co/papers/2612.43788"
- },
- {
-  "title": "Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US Models",
-  "why_for_us": "يقدم رؤى حول موثوقية النماذج مفتوحة الأوزان، وهو أمر جوهري لاختيار أساس تقني آمن لمشروع نواة.",
-  "action": "تحليل معايير الثقة والموثوقية المذكورة لتطبيقها في اختيار النماذج الأساسية.",
-  "url": "https://huggingface.co/papers/2612.45073"
- },
- {
-  "title": "From Lexical Baselines to Agentic Retrieval-Augmented Generation: Structured Skill and Responsibility-Level Extraction with the SFIA Framework",
-  "why_for_us": "يساعد في تطوير وكلاء قادرين على استخراج المهارات والمسؤوليات بدقة، مما يخدم هيكلة المعارف الشرعية.",
-  "action": "استخدام هيكلية استخراج المهارات لتعزيز كفاءة نظام الاسترجاع المعزز (RAG) في المشروع.",
-  "url": "https://huggingface.co/papers/2609.35806"
+  "title": "SWE-Xplorer: Scaling Coding Agents through Iterative Tree Search",
+  "why_for_us": "يعزز قدرة الوكلاء على البحث والتحقق، وهو مفيد في بناء وكيل يربط بين النصوص الشرعية والأحكام.",
+  "action": "تبني خوارزميات البحث الشجري لتحسين مهارات الوكيل في استخراج واستنتاج الأحكام.",
+  "url": "https://huggingface.co/papers/2612.44936"
  }
 ]
