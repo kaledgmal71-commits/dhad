@@ -7,7 +7,7 @@ import parser_data as P
 import torch, torch.nn as nn, torch.nn.functional as F
 from huggingface_hub import hf_hub_download
 T0 = time.time(); TK = os.environ.get('HF_TOKEN'); SMOKE = os.environ.get('CHARS') == '1'; OUT = '/tmp/e15'; os.makedirs(OUT, exist_ok=True)
-MIN = 2.0 if SMOKE else float(os.environ.get('E15_MIN') or 40); NENT = 60 if SMOKE else 3000; NEV = 10 if SMOKE else 60; MAXLEN = 320; torch.manual_seed(0); random.seed(0); torch.set_num_threads(os.cpu_count() or 2)
+MIN = 2.0 if SMOKE else float(os.environ.get('E15_MIN') or 85); NENT = 60 if SMOKE else 3000; NEV = 10 if SMOKE else 60; MAXLEN = 320; torch.manual_seed(0); random.seed(0); torch.set_num_threads(os.cpu_count() or 2)
 dl = lambda fp: hf_hub_download('kaledgmal/nawa-books-private', fp, repo_type='dataset', token=TK, local_dir=OUT)
 def rows(fp):
     try:
@@ -57,7 +57,7 @@ def batch(items):
     n = max(map(len, seqs)); x = torch.full((len(seqs), n), PAD); y = torch.full((len(seqs), n), -100)
     for i, (s, l) in enumerate(zip(seqs, labs)): x[i, :len(s)] = torch.tensor(s); y[i, :len(l)] = torch.tensor(l)
     return x, y
-opt = torch.optim.AdamW(net.parameters(), lr=2e-3, betas=(0.9, 0.95), weight_decay=0.01); BS = 48; step = 0; t1 = time.time(); ema = None; net.train()
+opt = torch.optim.AdamW(net.parameters(), lr=2e-3, betas=(0.9, 0.95), weight_decay=0.01); BS = 32; step = 0; t1 = time.time(); ema = None; net.train()
 while time.time() - t1 < MIN * 60:
     fr = (time.time() - t1) / (MIN * 60); lr = 2e-3 * min(1, (step + 1) / 100) * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * fr)))
     for g in opt.param_groups: g['lr'] = lr
