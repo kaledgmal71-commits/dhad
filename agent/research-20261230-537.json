@@ -1,0 +1,32 @@
+{
+ "item": "د٧أ تحليل صرفي عربي",
+ "status": "◐ محرك قديم + محلّل الأوزان الذري (الماضي) انظر ٣",
+ "queries": [
+  "Arabic morphological analysis datasets",
+  "Classical Arabic word‑form corpora",
+  "Historical Arabic inflection models"
+ ],
+ "items": [
+  {
+   "title": "Yarub_library",
+   "why_for_us": "يوفر مكتبة برمجية مفتوحة المصدر لمعالجة اللغة العربية، مما يسهل دمج التحليل الصرفي في مشروع نواة.",
+   "first_step": "استنساخ المستودع وتجربة دوال التحليل الصرفي الأساسية المتاحة فيه.",
+   "risk": "قد تكون المكتبة غير محدثة أو تفتقر إلى الدعم المستمر مقارنة بالمكتبات الأكبر.",
+   "url": "https://github.com/baderalabdan/Yarub_library"
+  },
+  {
+   "title": "quran-datasets",
+   "why_for_us": "يقدم بيانات مهيكلة للقرآن الكريم مع تحليل صرفي وجذري، وهو ركيزة أساسية لأي مشروع يخدم العلوم الشرعية.",
+   "first_step": "تحليل بنية البيانات (JSON/CSV) المتاحة في المستودع لضمان توافقها مع مدخلات محركنا.",
+   "risk": "تفاوت جودة البيانات أو اختلاف معايير الترميز الصرفي المستخدمة عن معاييرنا المعتمدة.",
+   "url": "https://github.com/liefyy/quran-datasets"
+  },
+  {
+   "title": "Arabic-Text-Dialogue-Summarization",
+   "why_for_us": "يعد مثالاً عملياً لدمج أدوات مثل CAMeL Tools في خط معالجة (Pipeline) متكامل، مما يفيد في بناء محركنا.",
+   "first_step": "دراسة كيفية ربط المكتبات الصرفية ضمن بيئة العمل الموضحة في المستودع.",
+   "risk": "اعتماده على مكتبات خارجية قد تكون ثقيلة أو ذات قيود في الاستخدام التجاري أو البحثي.",
+   "url": "https://github.com/Moham-Amer/Arabic-Text-Dialogue-Summarization"
+  }
+ ]
+}

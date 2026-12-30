@@ -1,0 +1,32 @@
+[
+ {
+  "title": "Focal Credit Assignment for Ultra Long-Horizon Agentic Reinforcement Learning",
+  "why_for_us": "يساعد في تحسين تدريب الوكلاء الشرعيين للتعامل مع الاستدلالات الفقهية الطويلة التي تتطلب ربطًا دقيقًا بين المقدمات والنتائج.",
+  "action": "دراسة منهجية توزيع الائتمان لتقليل الهلوسة في الاستنباطات طويلة المدى.",
+  "url": "https://huggingface.co/papers/2612.37570"
+ },
+ {
+  "title": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
+  "why_for_us": "يوفر إطارًا لتقييم دقة الوكلاء في الإجابة عن المسائل الشرعية، مما يقلل من ضوضاء التقييم والهلوسة.",
+  "action": "استخدامه كآلية تحقق ذاتي لرفع موثوقية مخرجات النموذج في الفتاوى والأحكام.",
+  "url": "https://huggingface.co/papers/2612.43788"
+ },
+ {
+  "title": "LossSlice: Decocpling Context Access from Token Updates in Shared-KV Transformers",
+  "why_for_us": "يقلل من تكلفة الذاكرة أثناء معالجة النصوص الشرعية الطويلة والمراجع الحديثية، مما يرفع كفاءة التدريب.",
+  "action": "تطبيق تقنية فصل الوصول للسياق لتسريع معالجة النصوص التراثية الضخمة.",
+  "url": "https://huggingface.co/papers/2612.46746"
+ },
+ {
+  "title": "Should Chinese Open-Weight Language Models Be Trusted in Production? A Controlled Comparison of Five Chinese and Five US Models",
+  "why_for_us": "يقدم منهجية للمقارنة بين النماذج مفتوحة الأوزان، وهو أمر حيوي لتقييم النماذج التي سنبني عليها مشروع نواة.",
+  "action": "الاستفادة من منهجية المقارنة لتقييم النماذج الأساسية التي تدعم العربية قبل اعتمادها.",
+  "url": "https://huggingface.co/papers/2612.45073"
+ },
+ {
+  "title": "From Lexical Baselines to Agentic Retrieval-Augmented Generation: Structured Skill and Responsibility-Level Extraction with the SFIA Framework",
+  "why_for_us": "يدعم هيكلة مهارات الوكيل في استرجاع النصوص الشرعية بدقة، وتحديد مستوى المسؤولية في الفتوى.",
+  "action": "استخدام إطار العمل المهيكل لربط النصوص الشرعية بمهارات الاستدلال لدى الوكيل.",
+  "url": "https://huggingface.co/papers/2609.35806"
+ }
+]
