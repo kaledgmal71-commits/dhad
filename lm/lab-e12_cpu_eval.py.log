@@ -1,8 +1,16 @@
-حُمّل kaledgmal/nawa-L3r خطوة 68486 val 1.7614677637815475 زمن 6 ث
-.. 20 مثالًا 699 ث 4.4 رمز/ث
-نتيجة التجربة ١٢ {"fatwa": {"n": 3, "responded": 1.0, "n_responded": 3, "f1": 0.0651, "n_f1": 3}, "ijaba": {"n": 3, "responded": 0.6667, "n_responded": 3, "f1": 0.0825, "n_f1": 3}, "ilal": {"n": 3, "responded": 1.0, "n_responded": 3, "cite_recall": 0.0, "n_cite_recall": 3, "cite_precision": 0.0, "n_cite_precision": 2, "num_hit": 0.0, "n_num_hit": 1, "critic_recall": 0.0, "n_critic_recall": 3, "verdict_ok": 1.0, "n_verdict_ok": 2}, "rawi_hukm": {"n": 3, "responded": 1.0, "n_responded": 3, "rank_ok": 0.3333, "n_rank_ok": 3, "tabaqa_ok": 0.3333, "n_tabaqa_ok": 3, "death_ok": 0.0, "n_death_ok": 1}, "rawi_jarh": {"n": 3, "responded": 1.0, "n_responded": 3, "cite_recall": 0.0, "n_cite_recall": 3, "cite_precision": 0.0, "n_cite_precision": 2, "critic_recall": 0.1111, "n_critic_recall": 3, "src_recall": 0.3889, "n_src_recall": 3}, "takhrij": {"n": 3, "responded": 1.0, "n_responded": 3, "cite_recall": 0.0714, "n_cite_recall": 2, "cite_precision": 0.1667, "n_cite_precision": 2, "num_hit": 0.0, "n_num_hit": 2}, "tarjih": {"n": 3, "responded": 1.0, "n_responded": 3, "f1": 0.0862, "n_f1": 3}}
-خط الأساس (أكثر قيمة شيوعًا: نسبة، عدد) {"rawi_hukm.رتبته": [0.3333, 3], "rawi_hukm.طبقته": [0.3333, 3], "ilal.الحكم": [1.0, 2]}
-السرعة 4.5 رمز/ث (يشمل المقدّمة) | أمثلة 21 | زمن كلي 703 ث
+حُمّل kaledgmal/nawa-L3r خطوة 68486 val 1.7614677637815475 زمن 3 ث
+.. 20 مثالًا 506 ث 6.0 رمز/ث
+.. 40 مثالًا 1230 ث 5.5 رمز/ث
+.. 60 مثالًا 1770 ث 5.5 رمز/ث
+.. 80 مثالًا 2412 ث 5.5 رمز/ث
+.. 100 مثالًا 3106 ث 5.4 رمز/ث
+.. 120 مثالًا 3874 ث 5.3 رمز/ث
+.. 140 مثالًا 4577 ث 5.3 رمز/ث
+.. 160 مثالًا 5276 ث 5.2 رمز/ث
+انتهت الميزانية بعد 172 مثالًا
+نتيجة التجربة ١٢ {"fatwa": {"n": 24, "responded": 1.0, "n_responded": 24, "cite_recall": 0.0, "n_cite_recall": 1, "num_hit": 0.0, "n_num_hit": 1, "f1": 0.0725, "n_f1": 24}, "ijaba": {"n": 24, "responded": 0.9583, "n_responded": 24, "f1": 0.072, "n_f1": 24}, "ilal": {"n": 25, "responded": 1.0, "n_responded": 25, "cite_recall": 0.0098, "n_cite_recall": 17, "cite_precision": 0.0909, "n_cite_precision": 11, "num_hit": 0.0, "n_num_hit": 9, "critic_recall": 0.0611, "n_critic_recall": 15, "verdict_ok": 0.7917, "n_verdict_ok": 24}, "rawi_hukm": {"n": 25, "responded": 1.0, "n_responded": 25, "rank_ok": 0.24, "n_rank_ok": 25, "tabaqa_ok": 0.28, "n_tabaqa_ok": 25, "death_ok": 0.0, "n_death_ok": 16}, "rawi_jarh": {"n": 25, "responded": 1.0, "n_responded": 25, "cite_recall": 0.0, "n_cite_recall": 25, "cite_precision": 0.0, "n_cite_precision": 18, "critic_recall": 0.1433, "n_critic_recall": 25, "src_recall": 0.34, "n_src_recall": 25}, "takhrij": {"n": 25, "responded": 1.0, "n_responded": 25, "cite_recall": 0.1098, "n_cite_recall": 22, "cite_precision": 0.3083, "n_cite_precision": 20, "num_hit": 0.0, "n_num_hit": 22}, "tarjih": {"n": 24, "responded": 1.0, "n_responded": 24, "f1": 0.0516, "n_f1": 24}}
+خط الأساس (أكثر قيمة شيوعًا: نسبة، عدد) {"rawi_hukm.رتبته": [0.175, 40], "rawi_hukm.طبقته": [0.2, 40], "ilal.الحكم": [0.8857, 35]}
+السرعة 5.2 رمز/ث (يشمل المقدّمة) | أمثلة 172 | زمن كلي 5701 ث
 
 ## takhrij 
 السؤال…  وقرأ عليه: لو أن لابن آدم واديا من مال لابتغى إليه ثانيا، ولو كان له ثانيا لابتغى إليه ثالثا، ولا يملأ جوف ابن آدم إلا التراب، ويتوب الله على من تاب» <|جواب|>  
