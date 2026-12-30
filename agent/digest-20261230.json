@@ -1,32 +1,32 @@
 [
  {
-  "title": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
-  "why_for_us": "يساعد في إدارة الذاكرة طويلة الأمد للوكلاء، وهو أمر جوهري لبناء وكيل شرعي يستحضر النصوص والمراجع بدقة.",
-  "action": "دراسة آلية الذاكرة الهجينة لتقليل الهلوسة في استرجاع النصوص الشرعية.",
-  "url": "https://huggingface.co/papers/2612.45943"
+  "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
+  "why_for_us": "يوفر معيارًا لتقييم مدى مساعدة الوكيل للمستخدم وتجنبه للضرر للآخرين، ما يساعدنا على قياس وإدارة الهلوسة والإنحراف الأخلاقي للنماذج العربية.",
+  "action": "اعتماد مجموعة الاختبارات كمنهجية تقييم للوكيل العربي أثناء التدريب وضبط الإسناد.",
+  "url": "https://huggingface.co/papers/2612.39754"
  },
  {
   "title": "LossSlice: Decoupling Context Access from Token Updates in Shared-KV Transformers",
-  "why_for_us": "يوفر تقنية لتحسين كفاءة التدريب والاستدلال للنماذج التي تتعامل مع سياقات طويلة، مما يقلل تكلفة الموارد.",
-  "action": "تجربة تقنية فصل الوصول للسياق لتقليل استهلاك الذاكرة أثناء تدريب نماذج ضاد.",
+  "why_for_us": "تقنية تقليل استهلاك الذاكرة في النماذج المتعددة الجولات، ما يسمح بتدريب نماذج عربية كبيرة بتكلفة أقل وعلى بنية تحتية محدودة.",
+  "action": "دمج خوارزمية LossSlice في بنية المحول أثناء التدريب لتقليل استهلاك KV‑Cache.",
   "url": "https://huggingface.co/papers/2612.46746"
  },
  {
+  "title": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
+  "why_for_us": "تمكن من تخزين معلومات إسناد طويلة الأمد خارج النموذج، ما يحسن استرجاع الأحاديث والآثار الشرعية دون زيادة حجم النموذج.",
+  "action": "تجربة الذاكرة الهجينة لتخزين قواعد الفقه والحديث وربطها بآلية استدعاء أثناء الاستنتاج.",
+  "url": "https://huggingface.co/papers/2612.45943"
+ },
+ {
   "title": "Variance Reduction in LLM Evaluation via Unbiased Adaptive Allocation",
-  "why_for_us": "يوفر منهجية إحصائية لتقييم النماذج بدقة أعلى وتكلفة أقل، وهو ضروري لتقييم جودة الإسناد الشرعي.",
-  "action": "تطبيق خوارزمية التخصيص التكيفي لتحسين دقة تقييم النماذج في اختبارات الحديث.",
+  "why_for_us": "تقليل التباين في تقييم النماذج يتيح قياس أكثر دقة للهلوسة وجودة الإسناد في العربية مع عدد تجارب أقل.",
+  "action": "استخدام أسلوب التخصيص المتكيف لتقليل عدد الاستجابات المطلوبة في تقييم النماذج الشرعية.",
   "url": "https://huggingface.co/papers/2612.43785"
  },
  {
-  "title": "Cast: Locality-Aware Co-location for Efficient Multi-Agent LLM Serving",
-  "why_for_us": "يعزز كفاءة تشغيل الوكلاء المتعددين، مما يسهل بناء نظام وكلاء متخصصين (مثلاً: وكيل فقهي ووكيل حديثي).",
-  "action": "استخدام تقنيات التموضع المحلي لتحسين أداء النظام عند تشغيل وكلاء متعددين بالتوازي.",
-  "url": "https://huggingface.co/papers/2612.46239"
- },
- {
-  "title": "Think Long, Read Once: Reasoning Models Still Pay for the Size of Their Input",
-  "why_for_us": "يكشف عن تحديات استهلاك الموارد في نماذج الاستدلال، مما يساعد في تحسين كفاءة النماذج التي تقوم بتحليل النصوص الطويلة.",
-  "action": "تحليل أداء النماذج عند معالجة النصوص الشرعية الطويلة لتقليل تكلفة الاستدلال.",
-  "url": "https://huggingface.co/papers/2612.46915"
+  "title": "HyperCLOVA X OMNI: Orchestrating Helpful and Reliable Agents for Real-World Services",
+  "why_for_us": "نموذج متعدد الوسائط يدعم مهام خدمة حقيقية، ويمكن توجيهه للغة العربية وإضافة مهارات استشهاد شرعي موثوق.",
+  "action": "استنساخ نسخة مفتوحة من HyperCLOVA X OMNI وتدريبها على بيانات عربية شرعية وإضافة أدوات استشهاد.",
+  "url": "https://huggingface.co/papers/2612.43893"
  }
 ]
