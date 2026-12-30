@@ -10,6 +10,7 @@ from tokenizers import Tokenizer
 from huggingface_hub import hf_hub_download
 T0 = time.time(); TOK = os.environ.get('HF_TOKEN'); REPO = os.environ.get('E12_REPO', 'kaledgmal/nawa-L3r'); OUT = '/tmp/e12'; os.makedirs(OUT, exist_ok=True)
 N = int(os.environ.get('E12_N') or 40); MAXNEW = int(os.environ.get('E12_MAXNEW') or 160); BUDGET = float(os.environ.get('E12_BUDGET_MIN') or 95) * 60
+if os.environ.get('CHARS') == '1': N, BUDGET = 3, 15 * 60   # تشغيل تجريبي سريع (حقل «أحرف العيّنة» = 1 في lab-cpu): ٣ أمثلة لكل مهمة
 dl = lambda repo, fp, typ='model': hf_hub_download(repo, fp, repo_type=typ, token=TOK, local_dir=OUT + '/' + repo.split('/')[1])
 cfgj = json.load(open(dl(REPO, 'nawa_lm.json'))); tok = Tokenizer.from_file(dl(REPO, 'tokenizer.json')); z = np.load(dl(REPO, 'nawa_lm.npz'))
 cfg = dict(d=cfgj['d'], L=cfgj['L'], H=cfgj['H'], T=cfgj['T']); model = NawaNP({k: z[k] for k in z.files}, cfg); EOS = tok.token_to_id('<eos>')
