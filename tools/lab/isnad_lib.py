@@ -27,7 +27,7 @@ def chain_names(question):
     names = []
     for p in re.split(r'(?:^|[\s،؛])عن\s+', ' ' + s):
         p = re.sub(r'[\u0610-\u061A\uFD3E-\uFDFF]', '', p.split('،')[0].split('؛')[0]); t = [w for w in V.norm(p).split(' ') if w and w not in _STOP]
-        if len(t) >= 2: names.append(t)
+        if len(t) >= 2 and t[:2] != ['رسول', 'الله'] and t[0] != 'النبي' and (not names or names[-1] != t): names.append(t)   # النبي ﷺ ليس راويًا في الجدول؛ والمكرَّر المتتالي من صياغة السؤال
     return names
 class Index:
     def __init__(s, E):
