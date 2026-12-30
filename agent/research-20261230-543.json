@@ -2,45 +2,38 @@
  "item": "د٩ مدقِّق مخطط وسائط الأدوات",
  "status": "⬜",
  "queries": [
-  "Arabic linguistic corpus",
-  "Islamic legal terminology dataset",
-  "Arabic language tool annotations"
+  "Arabic tool metadata",
+  "Islamic language resource schema",
+  "Arabic linguistic dataset documentation"
  ],
  "items": [
   {
-   "title": "kaisdukes/quranic-corpus",
-   "why_for_us": "يعد مرجعاً لغوياً أساسياً لبناء القاعدة المعرفية لمشروع ضاد في التحليل الصرفي والنحوي للقرآن الكريم.",
-   "first_step": "استنساخ المستودع ودراسة هيكلية البيانات (XML/SQL) لدمجها في بيئة العمل.",
-   "risk": "الحاجة إلى تحديث البيانات لتتوافق مع معايير التقنية الحديثة كما أشار وصف المشروع.",
-   "url": "https://github.com/kaisdukes/quranic-corpus"
+   "title": "Qirab/MetadataTool",
+   "why_for_us": "يُعد أداة حيوية لضبط البيانات الوصفية وفق معايير دبلن كور، مما يعزز أرشفة المحتوى العربي في مشروع نواة.",
+   "first_step": "استنساخ المستودع وتجربة واجهة الإدخال المخصصة للغة العربية.",
+   "risk": "محدودية التوافق مع المعايير الوصفية الحديثة غير دبلن كور.",
+   "url": "https://github.com/Qirab/MetadataTool"
   },
   {
-   "title": "aosaimy/wasim",
-   "why_for_us": "يوفر أداة مرنة للتعليق الصرفي والنحوي (Annotation) تساعد في بناء مجموعات بيانات لغوية دقيقة.",
-   "first_step": "تثبيت الأداة محلياً وتجربة واجهة التعليق على عينة نصية لغوية.",
-   "risk": "قد يتطلب تخصيص الأداة لتناسب متطلبات مشروع ضاد الخاصة في معالجة اللغات الطبيعية.",
-   "url": "https://github.com/aosaimy/wasim"
+   "title": "refineaidev/mind-the-gap",
+   "why_for_us": "يساعد في تقييم واستخراج بيانات المجموعات التدريبية العربية، مما يضمن جودة البيانات المستخدمة في بناء النموذج.",
+   "first_step": "تثبيت المكتبات المطلوبة وتشغيل أداة التحليل على عينة من بيانات التدريب.",
+   "risk": "اعتماده الكلي على بيئة Hugging Face قد يحد من مرونة الاستخدام مع قواعد بيانات محلية خاصة.",
+   "url": "https://github.com/refineaidev/mind-the-gap"
   },
   {
-   "title": "lAvArt/Quranic-Linguistics-Observatory",
-   "why_for_us": "يقدم أدوات تفاعلية للتحليل البصري (خرائط شعاعية، شبكات الجذور) مما يسهل استكشاف العلاقات اللغوية.",
-   "first_step": "تحليل الشيفرة المصدرية لفهم كيفية ربط البيانات الصرفية بالتمثيلات البصرية.",
-   "risk": "الاعتماد الكلي على جودة البيانات المستمدة من Quranic Arabic Corpus.",
-   "url": "https://github.com/lAvArt/Quranic-Linguistics-Observatory"
+   "title": "kareem2099/DotScramble",
+   "why_for_us": "يوفر حماية للخصوصية عبر تعمية البيانات الحساسة في الصور، مع دعم ممتاز للواجهات العربية.",
+   "first_step": "اختبار كفاءة التعمية على صور تحتوي على نصوص عربية لضمان عدم تأثر جودة المعالجة.",
+   "risk": "احتمالية حدوث أخطاء في التعرف على النصوص العربية المعقدة أثناء عملية التعتيم.",
+   "url": "https://github.com/kareem2099/DotScramble"
   },
   {
-   "title": "cu-clear/UMR-Writer-CU",
-   "why_for_us": "يدعم التمثيل المعنوي الموحد (UMR) للغة العربية، وهو ضروري لفهم الدلالات العميقة للنصوص.",
-   "first_step": "اختبار دعم الأداة للغة العربية وتجربة ترميز جملة نموذجية.",
-   "risk": "تعقيد معايير الـ UMR والحاجة إلى خبراء لغويين لضمان دقة التعليق.",
-   "url": "https://github.com/cu-clear/UMR-Writer-CU"
-  },
-  {
-   "title": "salsama/Arabic-Information-Extraction-Corpus",
-   "why_for_us": "يوفر بيانات محللة لغوياً تشمل مجالات متنوعة بما فيها المجال الديني، مما يثري تنوع التدريب.",
-   "first_step": "تحميل البيانات وتحويلها إلى تنسيق متوافق مع نماذج التعلم الآلي المستخدمة في ضاد.",
-   "risk": "محدودية النطاق في بعض المجالات مقارنة بحجم البيانات المطلوبة للنماذج الكبيرة.",
-   "url": "https://github.com/salsama/Arabic-Information-Extraction-Corpus"
+   "title": "meh313/youtube-mcp",
+   "why_for_us": "يسهل استخراج البيانات الوصفية وتفريغ النصوص من مقاطع الفيديو، مما يثري قاعدة المعرفة بمحتوى مرئي موثق.",
+   "first_step": "إعداد خادم FastAPI وربطه ببيئة تطوير متوافقة مع بروتوكول MCP.",
+   "risk": "تغير سياسات يوتيوب في الوصول إلى البيانات قد يؤدي إلى تعطل الأداة بشكل مفاجئ.",
+   "url": "https://github.com/meh313/youtube-mcp"
   }
  ]
 }
