@@ -9,7 +9,7 @@ from nawa_np import NawaNP
 from tokenizers import Tokenizer
 from huggingface_hub import hf_hub_download
 T0 = time.time(); TK = os.environ.get('HF_TOKEN'); SMOKE = os.environ.get('CHARS') == '1'; OUT = '/tmp/e13'; os.makedirs(OUT, exist_ok=True)
-TRAIN_N, TEST_N, DIST_N = (60, 40, 150) if SMOKE else (int(os.environ.get('E13_TRAIN') or 800), int(os.environ.get('E13_TEST') or 300), int(os.environ.get('E13_DIST') or 1200))
+TRAIN_N, TEST_N, DIST_N = (60, 40, 150) if SMOKE else (int(os.environ.get('E13_TRAIN') or 800), int(os.environ.get('E13_TEST') or 0), int(os.environ.get('E13_DIST') or 1200))
 MAXTOK = 64; REPOS = (os.environ.get('E13_REPOS') or 'kaledgmal/nawa-L9,kaledgmal/nawa-L3r').split(','); BUDGET = float(os.environ.get('E13_BUDGET_MIN') or 100) * 60
 dl = lambda repo, fp, typ='model': hf_hub_download(repo, fp, repo_type=typ, token=TK, local_dir=OUT + '/' + repo.split('/')[1])
 def pairs_of(fp):
@@ -22,6 +22,7 @@ def pairs_of(fp):
     return out
 held = pairs_of('musnad/takhrij_sft_held.jsonl'); train_all = pairs_of('musnad/takhrij_sft.jsonl')
 print('أزواج المحجوز', len(held), '| أزواج التدريب', len(train_all), flush=True)
+if not TEST_N: TEST_N = len(held)   # الاختبار الكامل: كل المحجوز فقط (لم يره النموذج في الضبط)
 h = lambda s: int(hashlib.md5(s.encode()).hexdigest(), 16)
 test = held[:TEST_N]; src = 'محجوز'
 if len(test) < TEST_N:
