@@ -1,32 +1,32 @@
 [
  {
   "title": "Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions",
-  "why_for_us": "يساعد في تطوير آليات التعامل مع الاستفسارات الغامضة في العلوم الشرعية لتقليل الهلوسة.",
-  "action": "استخدام المنهجية لتحسين قدرة نموذج ضاد على طرح أسئلة توضيحية عند غموض المسائل الفقهية.",
+  "why_for_us": "يساعدنا في تطوير وكلاء ذكاء اصطناعي شرعيين يطرحون أسئلة توضيحية عند غموض الاستفسارات الفقهية، مما يقلل الهلوسة.",
+  "action": "تحليل أساليب الاستيضاح لدمجها في وكيل نواة.",
   "url": "https://huggingface.co/papers/2612.49042"
  },
  {
-  "title": "The Data Foundations of Multimodal Intelligence: Part 1 Constructing Text and Visual Data for Pretraining and Mid-training",
-  "why_for_us": "يوفر أسسًا منهجية لبناء مجموعات بيانات نصية عالية الجودة، وهو جوهر مشروع نواة.",
-  "action": "تطبيق معايير بناء البيانات المقترحة لتعزيز جودة النصوص الشرعية في التدريب.",
-  "url": "https://huggingface.co/papers/2612.39124"
- },
- {
   "title": "CIPS: Correct-Incorrect Prefix Score as a Baseline for RL with Verifiable Rewards",
-  "why_for_us": "يوفر طريقة تقييم فعالة للتعلم التعزيزي باستخدام مكافآت قابلة للتحقق، مما يقلل الهلوسة في الاستدلال.",
-  "action": "تجربة خوارزمية CIPS لتقييم دقة إسناد النصوص الشرعية في نموذج ضاد.",
+  "why_for_us": "يوفر منهجية للتعلم التعزيزي بمكافآت قابلة للتحقق، وهو أمر حيوي لضبط النماذج على النصوص الشرعية الموثقة.",
+  "action": "استخدام تقنية CIPS لتقييم دقة إجابات النموذج الشرعية.",
   "url": "https://huggingface.co/papers/2612.36549"
  },
  {
-  "title": "When Offline Evaluation Picks the Wrong In-Context Agent",
-  "why_for_us": "يكشف ثغرات تقييم الوكلاء الأذكياء، وهو أمر حيوي لضمان دقة الإجابات الشرعية.",
-  "action": "تطوير معايير تقييم خاصة لنواة تتجاوز التقييمات غير المتصلة (Offline) التقليدية.",
-  "url": "https://huggingface.co/papers/2612.45616"
+  "title": "The Data Foundations of Multimodal Intelligence: Part 1 Constructing Text and Visual Data for Pretraining and Mid-training",
+  "why_for_us": "يقدم أسسًا منهجية لبناء مجموعات بيانات نصية عالية الجودة، وهو جوهر مشروعنا في جمع الموارد الشرعية.",
+  "action": "تطبيق معايير بناء البيانات الواردة في الورقة على كوربوس النصوص الشرعية.",
+  "url": "https://huggingface.co/papers/2612.39124"
  },
  {
-  "title": "Weight-Space Programming as Compilation",
-  "why_for_us": "يفتح آفاقًا لتعديل أوزان النماذج مباشرة، مما قد يقلل تكلفة الضبط الدقيق (Fine-tuning) للنماذج اللغوية.",
-  "action": "دراسة إمكانية تطبيق مفاهيم البرمجة في فضاء الأوزان لتحديث معارف النموذج الشرعية بكفاءة.",
-  "url": "https://huggingface.co/papers/2612.46094"
+  "title": "Harvesting SWE Benchmarks from Wild Vibe Coding Sessions",
+  "why_for_us": "يساعدنا في بناء معايير تقييم (Benchmarks) لأداء الوكلاء في مهام برمجية أو استدلالية معقدة.",
+  "action": "استلهام طريقة استخراج المهام لإنشاء معيار تقييم خاص بمهارات الاستنباط الفقهي.",
+  "url": "https://huggingface.co/papers/2611.02440"
+ },
+ {
+  "title": "When Offline Evaluation Picks the Wrong In-Context Agent",
+  "why_for_us": "يسلط الضوء على فجوات التقييم غير المتصل (Offline Evaluation)، وهو أمر بالغ الأهمية لضمان جودة استدلال الوكيل الشرعي.",
+  "action": "مراجعة منهجيات التقييم المتبعة في نواة لتجنب تحيزات التقييم غير المتصل.",
+  "url": "https://huggingface.co/papers/2612.45616"
  }
 ]
