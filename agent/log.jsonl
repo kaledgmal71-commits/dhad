@@ -470,3 +470,7 @@
 {"task": "research", "ok": true, "item": "و٤ موصّلات", "n": 2, "cands": 9, "at": "2026-12-31T17:14:15.811513Z"}
 {"task": "corpus", "ok": true, "class": "عام", "n": 20, "at": "2026-12-31T17:14:16.835669Z"}
 {"task": "inbox", "ok": true, "at": "2026-12-31T17:14:16.836096Z"}
+{"task": "digest", "ok": true, "n": 5, "at": "2026-12-31T21:33:09.157021Z"}
+{"task": "research", "ok": true, "item": "و٦ تخطيط وتحقق", "n": 5, "cands": 16, "at": "2026-12-31T21:33:15.335800Z"}
+{"task": "corpus", "ok": true, "class": "فقه", "n": 20, "at": "2026-12-31T21:33:16.680039Z"}
+{"task": "inbox", "ok": true, "at": "2026-12-31T21:33:16.680327Z"}
