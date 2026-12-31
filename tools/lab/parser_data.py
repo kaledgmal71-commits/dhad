@@ -11,13 +11,20 @@ T = {
  'معجم': ['ما ورد في «{lx}» في مادة ({r})؟', 'ماذا يقول {lx} في مادة {r}؟', 'هات مادة {r} من {lx}', 'شرح {r} في {lx}', 'معنى {r} في {lx}', 'افتح لي مادة ({r}) في «{lx}»', 'ما تفسير جذر {r} عند {lx}؟', 'أريد مادة {r} من معجم {lx}',
          'ابحث في {lx} عن {r}', 'إيه معنى {r} في {lx}؟', '{lx}: مادة {r} تقول إيه؟', 'نص مادة {r} عند {lx}'],
 }
+# صياغات تدريب إضافية (عامية ومختصرة) لا تدخل الاختبار أبدًا؛ تُفعَّل بـextra=True وتُعطى للمحلل النمطي أيضًا إنصافًا.
+EXTRA = {
+ 'حال_الراوي': ['عايز أعرف درجة الراوي {n}', 'قولي {n} مقبول ولا مجروح', 'الراوي {n} — الحكم عليه', 'درجة {n}', 'تقريب التهذيب: {n}', 'ما مرتبة {n} في الجرح والتعديل؟', 'ياريت تفيدني عن الراوي {n}', 'الراوي: {n}'],
+ 'أقوال_النقاد': ['عايز كلام الأئمة عن {n}', 'انقل لي أقوال علماء الرجال في {n}', 'جرح {n} وتعديله', '{n} — أقوال النقاد', 'تراجم الرجال: {n}', 'هات الجرح والتعديل للراوي {n}', 'أريد ما نُقل عن الأئمة في {n}', 'أقوال النقاد: {n}'],
+ 'تخريج': ['عايز تخريج الحديث ده: {m}', 'خرجلي: {m}', 'تخريج: {m}', 'الحديث {m} — مصادره', 'في أي كتاب ورد: {m}', 'من رواه: {m}', 'أريد معرفة من أخرج هذا الحديث {m}', 'ابحث عن تخريج «{m}»'],
+ 'معجم': ['عايز مادة {r} من {lx}', '{lx} — {r}', 'مادة {r}: {lx}', 'اعرض مادة {r} في معجم {lx}', 'قولي {lx} قال إيه في {r}', 'ماذا ذكر {lx} عن مادة {r}؟', 'ورد في {lx} مادة ({r})', 'المعجم {lx} والجذر {r}'],
+}
 def prog(tool, a): return '%s(%s)' % (tool, ', '.join('"%s"' % x.replace('"', "'") for x in a))
 _PRE = ['', '', '', 'لو سمحت ', 'يا نواة ', 'سؤال: ']
 def render(tool, tpl, args, rng):
     kw = dict(n=args[0], m=args[0]) if tool != 'معجم' else dict(lx=args[0], r=args[1]); q = _PRE[rng.randrange(len(_PRE))] + tpl.format(**kw)
     return q.strip()
 def split_key(s, mod=10): return int(hashlib.md5(s.encode()).hexdigest(), 16) % mod
-def make(entities, per_entity=3, seed=3):
+def make(entities, per_entity=3, seed=3, extra=False):
     """entities: {tool: [args-tuples]}. يعيد (train, test_seen, test_unseen): قوائم (سؤال، برنامج، أداة). الكيانات المحجوزة بالتجزئة (١٠٪) لا تظهر في التدريب أبدًا."""
     rng = random.Random(seed); tr, ts, tu = [], [], []
     for tool, ents in entities.items():
@@ -26,19 +33,21 @@ def make(entities, per_entity=3, seed=3):
             if held:
                 ts.append((render(tool, rng.choice(T[tool][SEEN]), a, rng), prog(tool, a), tool)); tu.append((render(tool, rng.choice(T[tool][HELD]), a, rng), prog(tool, a), tool))
             else:
-                for tpl in rng.sample(T[tool][SEEN], min(per_entity, 9)): tr.append((render(tool, tpl, a, rng), prog(tool, a), tool))
+                for tpl in rng.sample(T[tool][SEEN] + (EXTRA[tool] if extra else []), min(per_entity, 9 + (8 if extra else 0))): tr.append((render(tool, tpl, a, rng), prog(tool, a), tool))
     rng.shuffle(tr); return tr, ts, tu
-def regex_parser():
-    """الأساس التقليدي: ينسخ قوالب التدريب المرئية فقط إلى تعابير نمطية؛ لا يعمل خارجها."""
+def regex_parser(extra=False):
+    """الأساس التقليدي: ينسخ قوالب التدريب المرئية فقط إلى تعابير نمطية بمجموعات مسمّاة (فلا يتأثر بترتيب الوسائط في القالب)؛ لا يعمل خارجها."""
     R = []
     for tool, tpls in T.items():
-        for t in tpls[SEEN]:
-            ph = re.findall(r'\{(\w+)\}', t); pat = '^(?:لو سمحت |يا نواة |سؤال: )?' + re.escape(t)
-            for p in ph: pat = pat.replace(re.escape('{' + p + '}'), '(.+?)', 1)
+        for t in tpls[SEEN] + (EXTRA[tool] if extra else []):
+            pat = '^(?:لو سمحت |يا نواة |سؤال: )?' + re.escape(t)
+            for p in re.findall(r'\{(\w+)\}', t): pat = pat.replace(re.escape('{' + p + '}'), '(?P<%s>.+?)' % p, 1)
             R.append((tool, re.compile(pat + '$')))
     def parse(q):
         for tool, rx in R:
             m = rx.match(q.strip())
-            if m: return prog(tool, [g.strip() for g in m.groups()])
+            if m:
+                g = m.groupdict(); a = [g['lx'], g['r']] if tool == 'معجم' else [g.get('n') or g.get('m')]
+                return prog(tool, [x.strip() for x in a])
         return None
     return parse

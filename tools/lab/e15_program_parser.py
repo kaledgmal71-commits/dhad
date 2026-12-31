@@ -7,7 +7,7 @@ import parser_data as P
 import torch, torch.nn as nn, torch.nn.functional as F
 from huggingface_hub import hf_hub_download
 T0 = time.time(); TK = os.environ.get('HF_TOKEN'); SMOKE = os.environ.get('CHARS') == '1'; OUT = '/tmp/e15'; os.makedirs(OUT, exist_ok=True)
-MIN = 2.0 if SMOKE else float(os.environ.get('E15_MIN') or 85); NENT = 60 if SMOKE else 3000; NEV = 10 if SMOKE else 60; MAXLEN = 320; torch.manual_seed(0); random.seed(0); torch.set_num_threads(os.cpu_count() or 2)
+MIN = 2.0 if SMOKE else float(os.environ.get('E15_MIN') or 85); NENT = 60 if SMOKE else 3000; NEV = 10 if SMOKE else 60; MAXLEN = 320; SEED = int(os.environ.get('E15_SEED') or 0); EXTRA = os.environ.get('E15_EXTRA', '1') != '0'; torch.manual_seed(SEED); random.seed(SEED); torch.set_num_threads(os.cpu_count() or 2)
 dl = lambda fp: hf_hub_download('kaledgmal/nawa-books-private', fp, repo_type='dataset', token=TK, local_dir=OUT)
 def rows(fp):
     try:
@@ -32,8 +32,9 @@ for fp in ('lexicon/lexicon_sft.jsonl', 'lexicon/lexicon_sft_held.jsonl'):
         if m and len(m.group(2)) <= 12: ents['معجم'].add((m.group(1), m.group(2)))
 E = {k: sorted(v)[:] for k, v in ents.items()}; rnd = random.Random(1)
 for k in E: rnd.shuffle(E[k]); E[k] = E[k][:NENT]
+print('بذرة', SEED, 'صياغات إضافية', EXTRA, flush=True)
 print('كيانات', {k: len(v) for k, v in E.items()}, flush=True)
-tr, ts, tu = P.make(E, per_entity=3)
+tr, ts, tu = P.make(E, per_entity=4 if EXTRA else 3, extra=EXTRA)
 def cap(xs, n):
     by = collections.defaultdict(list)
     for x in xs: by[x[2]].append(x)
@@ -87,7 +88,7 @@ def link(q, pr, tool):
         if c: out.append(max(c, key=len)); continue
         cm = difflib.get_close_matches(a, list(tab), n=1, cutoff=0.8); out.append(cm[0] if cm else a)
     return '%s(%s)' % (m.group(1), ', '.join('"%s"' % x.replace('"', "'") for x in out))
-rx = P.regex_parser(); res = {}
+rx = P.regex_parser(extra=EXTRA); res = {}
 for name, S in (('قوالب مرئية', ts), ('قوالب غير مرئية', tu)):
     R = collections.defaultdict(lambda: collections.Counter()); shown = 0
     for q, gold, tool in S:
