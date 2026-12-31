@@ -1,0 +1,31 @@
+name: jami-derive2
+on:
+  push:
+    branches: [jami-derive2]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      NODE_OPTIONS: --max-old-space-size=6000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: derive
+        run: |
+          df -h . | tail -1
+          cd w && npm init -y >/dev/null && npm i @electric-sql/pglite@0.5.13 2>&1 | tail -1
+          node fetch_db.mjs /tmp/pgdata
+          node derive2.mjs /tmp/pgdata /tmp/out2
+          pip -q install huggingface_hub
+          python3 upload2.py
+      - name: publish compact indexes
+        run: |
+          cd /tmp && rm -rf pub && mkdir pub && cp out2/compact/* pub/ && cd pub
+          git init -q -b jami-index-out && git config user.email ci@example.com && git config user.name ci
+          git add -A && git commit -qm "compact jami indexes"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" jami-index-out
