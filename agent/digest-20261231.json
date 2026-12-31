@@ -1,0 +1,32 @@
+[
+ {
+  "title": "Dory2.0 4B: A Looped Language Model That Teaches Itself",
+  "why_for_us": "يوفر نموذجًا صغير الحجم (4B) عالي الكفاءة، مما يقلل تكاليف التدريب والضبط لمشروع نواة.",
+  "action": "دراسة آلية التكرار (Looping) لرفع أداء النماذج الصغيرة في المهام الشرعية.",
+  "url": "https://huggingface.co/papers/2612.47240"
+ },
+ {
+  "title": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
+  "why_for_us": "يساعد في فهم ومعالجة قضايا الذاكرة والهلوسة في الوكلاء الأذكياء، وهو أمر حيوي لضمان دقة الاستدلال الشرعي.",
+  "action": "تحليل أمن الذاكرة لمنع خلط المصادر أو الهلوسة في إجابات النموذج.",
+  "url": "https://huggingface.co/papers/2612.46914"
+ },
+ {
+  "title": "Variance Reduction in LLM Evaluation via Unbiased Adaptive Allocation",
+  "why_for_us": "يقدم منهجية إحصائية لتقليل تكلفة تقييم النماذج، وهو أمر ضروري عند اختبار دقة النماذج في العلوم الشرعية.",
+  "action": "تطبيق تقنيات تقليل التباين لتحسين معايير تقييم (Benchmarks) مشروع نواة.",
+  "url": "https://huggingface.co/papers/2612.43785"
+ },
+ {
+  "title": "MoganOCR-TR and TurkishOCR-Bench: A Vision-Language OCR Model and a Page-Level Benchmark for Turkish Document Parsing",
+  "why_for_us": "يوفر إطارًا لتعامل النماذج مع وثائق بلغات غير الإنجليزية، مما يفيد في تطوير OCR للمخطوطات والكتب الشرعية.",
+  "action": "الاستفادة من منهجية بناء معيار OCR للغة العربية والمخطوطات التراثية.",
+  "url": "https://huggingface.co/papers/2612.41708"
+ },
+ {
+  "title": "DECAF: Cost-based Dynamic Agentic Planning under Budget Constraints",
+  "why_for_us": "يساعد في تحسين التخطيط للوكلاء (Agents) ضمن ميزانية حوسبية محدودة، وهو مناسب لموارد المشروع المحدودة.",
+  "action": "استخدام خوارزميات التخطيط الديناميكي لتنفيذ مهام استرجاع النصوص الشرعية بكفاءة.",
+  "url": "https://huggingface.co/papers/2612.47551"
+ }
+]
