@@ -1,0 +1,46 @@
+{
+ "item": "و٤ موصّلات",
+ "status": "◐ Vercel/Zapier/Supabase «قريبًا»",
+ "queries": [
+  "Arabic legal datasets",
+  "Sharia linguistic models",
+  "Islamic text corpora"
+ ],
+ "items": [
+  {
+   "title": "Ahmed-Sleem/SaudiLegalCorpus",
+   "why_for_us": "يُعد أضخم قاعدة بيانات قانونية عربية مهيكلة، مما يجعله ركيزة أساسية لتدريب نماذج لغوية متخصصة في الفقه والقانون السعودي.",
+   "first_step": "تحميل البيانات ومعالجة النصوص لاستخراج الكيانات القانونية (Named Entity Recognition).",
+   "risk": "احتمالية وجود تباين في الصيغ القانونية بين الأنظمة القديمة والحديثة مما يتطلب تنقية دقيقة.",
+   "url": "https://github.com/Ahmed-Sleem/SaudiLegalCorpus"
+  },
+  {
+   "title": "ahmedeltaher/Hadith-AI",
+   "why_for_us": "يوفر بنية تحتية جاهزة لنظام استرجاع المعلومات (RAG) خاص بالنصوص الشرعية، وهو ما يخدم أهداف مشروع ضاد في دقة الاستشهاد.",
+   "first_step": "دمج قواعد بيانات الحديث الموثقة ضمن خط أنابيب الاسترجاع (Retrieval Pipeline) الخاص بالمشروع.",
+   "risk": "تحدي ضمان صحة السند والمتن عند الاسترجاع الآلي، مما يتطلب إشرافًا بشريًا موازيًا.",
+   "url": "https://github.com/ahmedeltaher/Hadith-AI"
+  },
+  {
+   "title": "AsmaaBoudjenane/arabic-legal-qa-dataset",
+   "why_for_us": "يضيف بعدًا تطبيقيًا من خلال أزواج الأسئلة والأجوبة، مما يساعد في تحسين قدرة النموذج على الإجابة عن الاستفسارات الشرعية والقانونية.",
+   "first_step": "تحويل صيغة البيانات لتتوافق مع معايير التدريب المتبعة في مشروع ضاد.",
+   "risk": "اختلاف المرجعية القانونية بين الأنظمة الجزائرية والأنظمة الأخرى قد يحد من تعميم النتائج.",
+   "url": "https://github.com/AsmaaBoudjenane/arabic-legal-qa-dataset"
+  },
+  {
+   "title": "abealshe/CS476-Arabic-Legal-NLP",
+   "why_for_us": "يقدم منهجية لتصنيف الوثائق القانونية، وهو أمر حيوي لفرز النصوص الشرعية وتصنيفها حسب الأبواب الفقهية.",
+   "first_step": "اختبار خوارزميات التصنيف على عينة من نصوص الفقه الإسلامي.",
+   "risk": "محدودية النطاق في المشروع الأصلي قد تتطلب إعادة تدريب النموذج على بيانات أوسع.",
+   "url": "https://github.com/abealshe/CS476-Arabic-Legal-NLP"
+  },
+  {
+   "title": "pseudobarbie8/legal-retrieval-fr-ar-pilot",
+   "why_for_us": "يفتح الباب لتقييم أداء النموذج في مهام الاسترجاع (Retrieval) بين لغتين، مما يعزز قدرة ضاد على التعامل مع المراجع القانونية المقارنة.",
+   "first_step": "بناء معيار قياس (Benchmark) خاص باللغة العربية بناءً على هيكلية هذا المشروع.",
+   "risk": "غياب المراجعة القانونية الدقيقة للبيانات في المشروع الأصلي يقلل من موثوقية النتائج المرجعية.",
+   "url": "https://github.com/pseudobarbie8/legal-retrieval-fr-ar-pilot"
+  }
+ ]
+}
