@@ -1,7 +1,7 @@
 # التجربة ١٥: هل يكفي نموذجٌ صغير جدًّا (~١٫٤ مليون) لـ«فهم» السؤال وتحويله إلى استدعاء أداة على جداولنا، بدل حفظ الوقائع في الأوزان؟
 # الأدوات: حال_الراوي، أقوال_النقاد، تخريج، معجم. التقسيم: كيانات محجوزة (أسماء رواة/متون/جذور لم تُرَ) × قوالب صياغة مرئية وغير مرئية. الأساس: محلِّل نمطي من قوالب التدريب.
 # المقياس: تطابق البرنامج تمامًا (الأداة والوسيط المنسوخ حرفيًّا). التشغيل: lab-cpu (يثبّت torch للمعالج عند اسم السكربت e15). CHARS=1 تجريبي سريع.
-import collections, json, math, os, random, re, sys, time
+import re, collections, json, math, os, random, re, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import parser_data as P
 import torch, torch.nn as nn, torch.nn.functional as F
@@ -73,13 +73,27 @@ def parse(q):
         if nx == EOS: break
         out.append(nx)
     return dec(out)
+import difflib
+TAB = {t: [set(a[k] for a in ents[t]) for k in range(2 if t == 'معجم' else 1)] for t in ents if t != 'تخريج'}
+def link(q, pr, tool):
+    """ربط الكيان بالجدول (كما سيفعل المنفِّذ): الوسيط الذي ليس في الجدول يُستبدل بأطول مدخل جدولي وارد حرفيًّا في السؤال، وإلا بأقرب مدخل."""
+    m = re.match(r'^([^(]+)\((.*)\)$', pr, re.S)
+    if not m or tool not in TAB: return pr
+    args = re.findall(r'"([^"]*)"', m.group(2)); out = []
+    for k, a in enumerate(args):
+        tab = TAB[tool][min(k, len(TAB[tool]) - 1)]
+        if a in tab: out.append(a); continue
+        c = [e for e in tab if e in q]
+        if c: out.append(max(c, key=len)); continue
+        cm = difflib.get_close_matches(a, list(tab), n=1, cutoff=0.8); out.append(cm[0] if cm else a)
+    return '%s(%s)' % (m.group(1), ', '.join('"%s"' % x.replace('"', "'") for x in out))
 rx = P.regex_parser(); res = {}
 for name, S in (('قوالب مرئية', ts), ('قوالب غير مرئية', tu)):
     R = collections.defaultdict(lambda: collections.Counter()); shown = 0
     for q, gold, tool in S:
         pr = parse(q); b = rx(q)
         for key in (tool, 'الكل'):
-            c = R[key]; c['n'] += 1; c['نموذج'] += pr == gold; c['نمطي'] += b == gold; c['أداة صحيحة'] += pr.split('(')[0] == gold.split('(')[0]
+            c = R[key]; c['n'] += 1; c['نموذج'] += pr == gold; c['نمطي'] += b == gold; c['أداة صحيحة'] += pr.split('(')[0] == gold.split('(')[0]; c['نموذج+ربط الجدول'] += link(q, pr, tool) == gold
         if pr != gold and shown < 4: shown += 1; print('\n## خطأ [%s]' % name, '\nالسؤال:', q[:140], '\nالمرجع:', gold[:140], '\nالنموذج:', pr[:140])
     res[name] = {k: {m: (round(v / c['n'], 4) if m != 'n' else v) for m, v in c.items()} for k, c in R.items()}
 print('\nنتيجة التجربة ١٥', json.dumps(res, ensure_ascii=False), flush=True)
