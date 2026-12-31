@@ -1,32 +1,32 @@
 [
  {
-  "title": "Dory2.0 4B: A Looped Language Model That Teaches Itself",
-  "why_for_us": "يساعد في تقليل تكاليف التدريب والاستدلال عبر نماذج ذات معايير برمجية أقل (4B) مع تحسين الأداء ذاتيًا، وهو مفيد لمواردنا المحدودة.",
-  "action": "دراسة بنية النماذج المتكررة (Looped Models) لتطبيقها على بياناتنا الشرعية.",
-  "url": "https://huggingface.co/papers/2612.47240"
+  "title": "CIPS: Correct-Incorrect Prefix Score as a Baseline for RL with Verifiable Rewards",
+  "why_for_us": "يساعد في تحسين دقة الاستنتاج في العلوم الشرعية عبر تعزيز التعلم التعزيزي بمكافآت قابلة للتحقق، مما يقلل من الهلوسة.",
+  "action": "استخدام خوارزمية CIPS لتقييم وتدريب النموذج على المسائل الفقهية ذات الإجابات القطعية.",
+  "url": "https://huggingface.co/papers/2612.36549"
  },
  {
-  "title": "Does Looping Really Reduce Chain-of-Thought Length in Reasoning LLMs?",
-  "why_for_us": "يحلل كفاءة استهلاك المعايير في نماذج الاستدلال، مما يساعدنا في ضبط النماذج لتكون أكثر كفاءة في معالجة النصوص الشرعية الطويلة.",
-  "action": "تحليل أثر تقنية التكرار على دقة الاستدلال المنطقي في النصوص العربية.",
-  "url": "https://huggingface.co/papers/2612.45939"
- },
- {
-  "title": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
-  "why_for_us": "يقدم رؤية حول 'الهلوسة' في ذاكرة الوكلاء، وهو أمر جوهري لضمان دقة النقل في العلوم الشرعية.",
-  "action": "استخدام منهجية البحث لتقييم مدى دقة استرجاع النصوص الشرعية في نظام ذاكرة المشروع.",
-  "url": "https://huggingface.co/papers/2612.46914"
+  "title": "The Data Foundations of Multimodal Intelligence: Part 1 Constructing Text and Visual Data for Pretraining and Mid-training",
+  "why_for_us": "يقدم منهجيات لبناء مجموعات بيانات نصية متينة، وهو أمر جوهري لتدريب نموذج 'ضاد' على النصوص التراثية.",
+  "action": "تطبيق معايير تنقية البيانات المذكورة لتحسين جودة النصوص الشرعية المستخدمة في التدريب.",
+  "url": "https://huggingface.co/papers/2612.39124"
  },
  {
   "title": "Multi-Turn FlowBalance: Outcome-Grounded Self-Improvement for Interactive Agents",
-  "why_for_us": "يدعم تطوير وكلاء تفاعليين قادرين على تحسين أدائهم بناءً على النتائج، وهو مفيد في بناء نظام تعليمي شرعي تفاعلي.",
-  "action": "تجربة تقنية FlowBalance لتحسين جودة إجابات الوكيل الذكي في الاستفسارات الفقهية.",
+  "why_for_us": "يدعم تطوير وكلاء قادرين على إجراء حوارات شرعية متعددة الخطوات مع التصحيح الذاتي.",
+  "action": "دمج آلية FlowBalance في الوكيل الذكي الخاص بالمشروع لتحسين جودة الإجابات التفاعلية.",
   "url": "https://huggingface.co/papers/2612.48151"
  },
  {
-  "title": "MoganOCR-TR and TurkishOCR-Bench: A Vision-Language OCR Model and a Page-Level Benchmark for Turkish Document Parsing",
-  "why_for_us": "نموذج يركز على لغة غير إنجليزية، مما يوفر مرجعية ومنهجية لبناء أدوات OCR للمخطوطات العربية.",
-  "action": "الاستفادة من معايير التقييم (Benchmark) لتطوير أدوات OCR متخصصة في الكتب الشرعية القديمة.",
-  "url": "https://huggingface.co/papers/2612.41708"
+  "title": "When Offline Evaluation Picks the Wrong In-Context Agent",
+  "why_for_us": "يبرز أهمية دقة تقييم الوكلاء، وهو أمر حيوي لضمان موثوقية الوكيل الشرعي في تقديم الفتاوى أو الشروحات.",
+  "action": "مراجعة منهجية تقييم الوكيل الخاص بنا لتجنب الأخطاء الشائعة في التقييم غير المتصل (Offline Evaluation).",
+  "url": "https://huggingface.co/papers/2612.45616"
+ },
+ {
+  "title": "Does Looping Really Reduce Chain-of-Thought Length in Reasoning LLMs?",
+  "why_for_us": "يقدم رؤية حول كفاءة النماذج في الاستنتاج، مما يساعدنا في تحسين استهلاك الموارد عند تنفيذ سلاسل التفكير الطويلة.",
+  "action": "دراسة إمكانية تطبيق تقنيات التكرار لتقليل تكلفة الاستدلال مع الحفاظ على جودة التحليل الشرعي.",
+  "url": "https://huggingface.co/papers/2612.45939"
  }
 ]
