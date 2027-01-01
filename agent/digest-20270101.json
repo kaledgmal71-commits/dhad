@@ -1,32 +1,32 @@
 [
  {
-  "title": "Tracing the Evidence: Faithful Token Attribution Through Vision-Language Reasoning",
-  "why_for_us": "يساعد في تطوير آليات للتحقق من صحة الإسناد الشرعي وتقليل الهلوسة في النصوص المرجعية.",
-  "action": "استخدام منهجية التتبع لربط استنتاجات النموذج بنصوص المصادر الشرعية.",
-  "url": "https://huggingface.co/papers/2609.37656"
- },
- {
   "title": "The Data Foundations of Multimodal Intelligence: Part 1 Constructing Text and Visual Data for Pretraining and Mid-training",
-  "why_for_us": "يوفر أسسًا منهجية لبناء مجموعات بيانات نصية عالية الجودة، وهو أمر حيوي لتدريب نموذج ضاد.",
-  "action": "اعتماد معايير بناء البيانات المقترحة لتحسين جودة النصوص الشرعية المجمعة.",
+  "why_for_us": "يضع أسسًا منهجية لبناء وتجهيز بيانات التدريب الضخمة، وهو أمر حيوي لنموذج متخصص في الشريعة.",
+  "action": "دراسة منهجيات تنقية وتجهيز البيانات النصية المذكورة لتطبيقها على المتون الشرعية.",
   "url": "https://huggingface.co/papers/2612.39124"
  },
  {
+  "title": "Tracing the Evidence: Faithful Token Attribution Through Vision-Language Reasoning",
+  "why_for_us": "يساعد في تطوير آليات لتقييم الإسناد والحد من الهلوسة عبر تتبع الأدلة النصية، وهو مطلب شرعي أساسي.",
+  "action": "استكشاف تقنيات إسناد الرموز (Token Attribution) لتعزيز دقة استشهاد النموذج بالمصادر الشرعية.",
+  "url": "https://huggingface.co/papers/2609.37656"
+ },
+ {
   "title": "Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents",
-  "why_for_us": "ضروري لتقييم وكلاء الشريعة لضمان دقة الإجابة وتجنب الأخطاء المنهجية في الاستنباط.",
-  "action": "تطبيق إطار عمل تقييم الأهداف المتعددة لاختبار صلابة الوكلاء في استرجاع الفتاوى.",
+  "why_for_us": "يقدم إطارًا لتقييم متانة الوكلاء البرمجيين، مما يضمن دقة استجابة الوكيل في المهام المعقدة.",
+  "action": "استخدام معايير التقييم متعددة الأهداف لاختبار وكلاء الاستشارات الشرعية.",
   "url": "https://huggingface.co/papers/2612.45789"
  },
  {
-  "title": "When Offline Evaluation Picks the Wrong In-Context Agent",
-  "why_for_us": "يبرز أهمية تقييم الوكلاء في سياق حقيقي، مما يحسن من أداء وكلاء الإفتاء والبحث.",
-  "action": "مراجعة منهجيات التقييم المتبعة في المشروع لتجنب التحيز الناتج عن التقييم غير المتصل.",
-  "url": "https://huggingface.co/papers/2612.45616"
+  "title": "CausalMix: Benchmarking Hybrid Causal Discovery with Language Models",
+  "why_for_us": "يساهم في فهم الاستنتاج السببي، وهو ضروري في فهم علل الأحكام والربط المنطقي في الفقه.",
+  "action": "تقييم قدرة النموذج على الاستنتاج السببي باستخدام معيار CausalMix.",
+  "url": "https://huggingface.co/papers/2612.47348"
  },
  {
-  "title": "Harvesting SWE Benchmarks from Wild Vibe Coding Sessions",
-  "why_for_us": "يساعد في بناء معايير تقييم (Benchmarks) برمجية مخصصة لأتمتة المهام البحثية في مشروع ضاد.",
-  "action": "محاكاة منهجية جمع البيانات التكرارية لبناء معيار تقييم خاص بمهارات الاستنباط الشرعي.",
-  "url": "https://huggingface.co/papers/2611.02440"
+  "title": "In Search of Lost Consistency in Dataset Distillation",
+  "why_for_us": "يقدم طرقًا لضغط البيانات (Dataset Distillation)، مما يقلل تكلفة التدريب ويجعل الموارد المحدودة أكثر فعالية.",
+  "action": "تجربة تقنيات تقليص البيانات لتدريب النماذج على مجموعات بيانات شرعية مصغرة وعالية الجودة.",
+  "url": "https://huggingface.co/papers/2612.43762"
  }
 ]

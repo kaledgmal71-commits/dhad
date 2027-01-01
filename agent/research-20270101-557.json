@@ -1,0 +1,46 @@
+{
+ "item": "نواة نموذج مستقل عن ضاد لا تستورد شيئًا",
+ "status": "◐ مبدأ ملزم؛ تُتحقَّق بقياس عدم التسرّب (✅ ٥٧ فحصًا)",
+ "queries": [
+  "independent Arabic legal model",
+  "zero‑dependency language corpus",
+  "Arabic jurisprudence dataset without imports"
+ ],
+ "items": [
+  {
+   "title": "Eric-Lautanen/datasets",
+   "why_for_us": "يوفر خط معالجة بيانات بلغة Rust خالٍ من التبعيات، مما يخدم استقلالية نواة في بناء قواعد بيانات لغوية.",
+   "first_step": "استنساخ المستودع وفحص بنية خط معالجة البيانات المعتمد على Rust.",
+   "risk": "تعقيدات دمج لغة Rust مع بيئات ضاد الحالية.",
+   "url": "https://github.com/Eric-Lautanen/datasets"
+  },
+  {
+   "title": "awa21212/decay-rag",
+   "why_for_us": "يقدم آلية استرجاع معلومات زمنية خفيفة جداً (Zero-dependency)، تساهم في تطوير ذاكرة سياقية لنواة.",
+   "first_step": "تحليل كود الاسترجاع المعتمد على الطوابع الزمنية لدمجه في محرك البحث الخاص بنواة.",
+   "risk": "احتمالية عدم توافق منطق 'الاضمحلال' مع متطلبات الاسترجاع الشرعي الدقيق.",
+   "url": "https://github.com/awa21212/decay-rag"
+  },
+  {
+   "title": "OpeningBlackBox/crucible",
+   "why_for_us": "أداة لإنشاء رسوم بيانية دلالية (Semantic Graph) في ملف C واحد، مما يدعم هيكلة البيانات المعرفية لنواة.",
+   "first_step": "اختبار قدرة الأداة على معالجة نصوص عربية وتحويلها إلى رسوم بيانية دلالية.",
+   "risk": "محدودية الأداة في التعامل مع تعقيدات اللغة العربية الصرفية والنحوية.",
+   "url": "https://github.com/OpeningBlackBox/crucible"
+  },
+  {
+   "title": "mihirtiwari076-source/asml",
+   "why_for_us": "يوفر بيئة محاكاة حتمية (Deterministic) لـ Intel 8086، تصلح لاختبار استقرار نواة برمجياً.",
+   "first_step": "تثبيت محرك المحاكاة وتشغيل اختبارات التحقق من الحالة.",
+   "risk": "قد لا تكون بيئة 8086 كافية لاختبار النماذج اللغوية الحديثة أو تعقيدات ضاد.",
+   "url": "https://github.com/mihirtiwari076-source/asml"
+  },
+  {
+   "title": "Cross-solver multibody modelling and verification with language-model agents",
+   "why_for_us": "يساعد في وضع معايير للتحقق من دقة وكلاء النماذج اللغوية عند التعامل مع معطيات متغيرة.",
+   "first_step": "استخلاص منهجية التحقق (Verification) المذكورة في الورقة لتطبيقها على وكلاء ضاد.",
+   "risk": "الورقة تركز على النمذجة الفيزيائية، مما يتطلب مجهوداً لتكييفها مع العلوم الشرعية.",
+   "url": "https://arxiv.org/abs/2612.51172v1"
+  }
+ ]
+}
