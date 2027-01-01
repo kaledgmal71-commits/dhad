@@ -3,43 +3,43 @@
  "status": "⬜",
  "queries": [
   "Islamic language corpus",
-  "Arabic legal text dataset",
-  "Sharia NLP models"
+  "Arabic legal text datasets",
+  "Sharia law generation model"
  ],
  "items": [
   {
-   "title": "omran-intelligence/saudi-real-estate-law-qa",
-   "why_for_us": "يوفر قاعدة بيانات معرفية موثوقة ومطابقة للنصوص الرسمية، تدعم بناء وكلاء ذكاء اصطناعي متخصصين في الأنظمة السعودية.",
-   "first_step": "تحويل البيانات إلى صيغة متوافقة مع إطار عمل RAG (Retrieval-Augmented Generation) لربطها بنموذج لغوي.",
-   "risk": "محدودية النطاق في 78 سؤالًا فقط، مما قد يتطلب توسيع القاعدة لتغطية كافة جوانب النظام العقاري.",
-   "url": "https://github.com/omran-intelligence/saudi-real-estate-law-qa"
+   "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+   "why_for_us": "يساعدنا في بناء نماذج عالمية (World Models) تدمج المعرفة البصرية بالتحكم الروبوتي، مما يطور قدرات التفاعل الفيزيائي.",
+   "first_step": "تحميل كود النموذج والتدريب على بيانات المحاكاة المتاحة لتقييم قدرة التنبؤ بالحركات.",
+   "risk": "تعقيد نقل المعرفة من الفيديو إلى الأفعال المادية (Sim-to-Real gap).",
+   "url": "https://arxiv.org/abs/2612.51192v1"
   },
   {
-   "title": "Bayanat-Labs/license-check",
-   "why_for_us": "يساعد في حوكمة البيانات المستخدمة في مشروع ضاد وضمان امتثالنا للرخص القانونية عند تدريب النماذج.",
-   "first_step": "دمج الأداة ضمن خط أنابيب معالجة البيانات (Data Pipeline) لفحص رخص المصادر قبل إدراجها في التدريب.",
-   "risk": "تغير شروط الرخص بمرور الوقت، مما يتطلب تحديثًا دوريًا لقاعدة بيانات الأداة.",
-   "url": "https://github.com/Bayanat-Labs/license-check"
+   "title": "FIRST: Faithful, Interactive, Realistic, Simulation-ready Twins",
+   "why_for_us": "يدعم إنشاء توائم رقمية دقيقة للمحيط المادي، وهو أمر حيوي لمحاكاة البيئات الشرعية أو التاريخية افتراضيًا.",
+   "first_step": "تجربة إطار العمل على بيانات التقاط ثلاثية الأبعاد (3D scans) لاختبار دقة إعادة البناء.",
+   "risk": "الحاجة إلى موارد حوسبية عالية لمعالجة الهندسة المعقدة والمظهر الواقعي.",
+   "url": "https://arxiv.org/abs/2612.51199v1"
   },
   {
-   "title": "Tahsen77/Digital-Store",
-   "why_for_us": "يوفر بيانات ثنائية اللغة (عربي-ألماني) عالية الجودة للنصوص القانونية والحكومية، مما يعزز قدرات الترجمة والتعريب.",
-   "first_step": "تقييم جودة مواءمة الجمل (Alignment) داخل البيانات قبل دمجها في مجموعة بيانات التدريب.",
-   "risk": "اختلاف المصطلحات القانونية بين النظام الألماني والعربي قد يؤدي إلى ترجمة غير دقيقة سياقيًا.",
-   "url": "https://github.com/Tahsen77/Digital-Store"
+   "title": "WorldRW: Consistent Long-Range World Generation by Learning to Read and Write an Online 3D Gaussian Scene",
+   "why_for_us": "يوفر ذاكرة مكانية مستمرة، مما يتيح توليد بيئات افتراضية طويلة ومستقرة بصريًا.",
+   "first_step": "دمج تقنية Gaussian Splatting مع النموذج المقترح لضمان اتساق المشاهد الممتدة.",
+   "risk": "صعوبة الحفاظ على اتساق الذاكرة عند توليد مشاهد طويلة جدًا.",
+   "url": "https://arxiv.org/abs/2612.51197v1"
   },
   {
-   "title": "Forgetting Is the Easy Part: What Continual Learning Actually Requires",
-   "why_for_us": "يقدم منهجية علمية للتعامل مع تحدي 'التعلم المستمر' وتحديث المعلومات في النماذج دون فقدان المعرفة السابقة.",
-   "first_step": "دراسة آلية 'الذاكرة المشتركة' المقترحة لتطبيقها على تحديثات البيانات الشرعية واللغوية.",
-   "risk": "تعقيد التنفيذ التقني المطلوب للحفاظ على ثبات المعرفة السابقة أثناء إضافة معلومات جديدة.",
+   "title": "Forgetting Is the Easy Part: What Continual Learning Actually Requires, from Corrections to Shared Memory",
+   "why_for_us": "يعالج مشكلة نسيان النماذج للمعلومات المحدثة، وهو ضروري للحفاظ على دقة المراجع الشرعية المتغيرة.",
+   "first_step": "تطبيق استراتيجية الذاكرة المشتركة (Shared Memory) على قاعدة بيانات معرفية متغيرة.",
+   "risk": "خطر تضارب المعلومات القديمة والجديدة أثناء عملية التحديث المستمر.",
    "url": "https://arxiv.org/abs/2612.51103v1"
   },
   {
    "title": "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior",
-   "why_for_us": "يساعدنا في فهم كيفية تفاعل وكلاء الذكاء الاصطناعي مع بعضهم، وهو أمر حيوي عند تصميم أنظمة متعددة الوكلاء لمهام شرعية.",
-   "first_step": "إجراء تجارب محاكاة لقياس تأثير السياق المتبادل بين الوكلاء على دقة الفتاوى أو التحليلات الفقهية.",
-   "risk": "احتمالية انتقال التحيزات أو الأخطاء بين الوكلاء بسبب السياق المتبادل (Propagation of bias).",
+   "why_for_us": "يساعدنا في فهم كيفية تأثير سياق الوكلاء على مخرجات النماذج، لتحسين استجابات المساعد الذكي.",
+   "first_step": "تصميم تجربة قياس تأثير السياق البيني على دقة استدلال النموذج في المهام المركبة.",
+   "risk": "احتمالية تحيز النماذج بناءً على سياقات غير مقصودة من تفاعلات سابقة.",
    "url": "https://arxiv.org/abs/2612.51184v1"
   }
  ]
