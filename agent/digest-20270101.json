@@ -1,32 +1,32 @@
 [
  {
-  "title": "The Data Foundations of Multimodal Intelligence: Part 1 Constructing Text and Visual Data for Pretraining and Mid-training",
-  "why_for_us": "يضع أسسًا منهجية لبناء وتجهيز بيانات التدريب الضخمة، وهو أمر حيوي لنموذج متخصص في الشريعة.",
-  "action": "دراسة منهجيات تنقية وتجهيز البيانات النصية المذكورة لتطبيقها على المتون الشرعية.",
-  "url": "https://huggingface.co/papers/2612.39124"
- },
- {
   "title": "Tracing the Evidence: Faithful Token Attribution Through Vision-Language Reasoning",
-  "why_for_us": "يساعد في تطوير آليات لتقييم الإسناد والحد من الهلوسة عبر تتبع الأدلة النصية، وهو مطلب شرعي أساسي.",
-  "action": "استكشاف تقنيات إسناد الرموز (Token Attribution) لتعزيز دقة استشهاد النموذج بالمصادر الشرعية.",
+  "why_for_us": "يساعد في تطوير آليات التحقق من الإسناد وتقليل الهلوسة في نماذج الشريعة.",
+  "action": "استخدام منهجية التتبع لتعزيز دقة الاستدلال بالنصوص الشرعية.",
   "url": "https://huggingface.co/papers/2609.37656"
  },
  {
-  "title": "Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents",
-  "why_for_us": "يقدم إطارًا لتقييم متانة الوكلاء البرمجيين، مما يضمن دقة استجابة الوكيل في المهام المعقدة.",
-  "action": "استخدام معايير التقييم متعددة الأهداف لاختبار وكلاء الاستشارات الشرعية.",
-  "url": "https://huggingface.co/papers/2612.45789"
+  "title": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?",
+  "why_for_us": "تطوير وكلاء ذكاء اصطناعي قادرين على بناء أدوات برمجية لخدمة البحث العلمي الشرعي.",
+  "action": "اختبار قدرة الوكلاء على بناء أدوات مؤتمتة لتحليل النصوص.",
+  "url": "https://huggingface.co/papers/2612.44359"
+ },
+ {
+  "title": "The Data Foundations of Multimodal Intelligence: Part 2 Constructing Speech, Audio-Visual, and Embodied Data for Pretraining and Mid-training",
+  "why_for_us": "يوفر أسسًا منهجية لبناء بيانات متعددة الوسائط، وهو أمر جوهري لمشروع نواة.",
+  "action": "الاستفادة من طرق بناء البيانات لتحسين جودة التدريب المسبق.",
+  "url": "https://huggingface.co/papers/2612.47699"
+ },
+ {
+  "title": "Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions",
+  "why_for_us": "تحسين تجربة المستخدم في التفاعل مع نماذج الشريعة عند طرح أسئلة غامضة.",
+  "action": "تطوير قدرة النموذج على طرح أسئلة توضيحية دقيقة.",
+  "url": "https://huggingface.co/papers/2612.49042"
  },
  {
   "title": "CausalMix: Benchmarking Hybrid Causal Discovery with Language Models",
-  "why_for_us": "يساهم في فهم الاستنتاج السببي، وهو ضروري في فهم علل الأحكام والربط المنطقي في الفقه.",
-  "action": "تقييم قدرة النموذج على الاستنتاج السببي باستخدام معيار CausalMix.",
+  "why_for_us": "تعزيز قدرة النماذج على فهم العلاقات السببية في النصوص، وهو حيوي في استنباط الأحكام.",
+  "action": "استخدام معايير الاكتشاف السببي لتقييم قدرة النموذج على الاستنباط.",
   "url": "https://huggingface.co/papers/2612.47348"
- },
- {
-  "title": "In Search of Lost Consistency in Dataset Distillation",
-  "why_for_us": "يقدم طرقًا لضغط البيانات (Dataset Distillation)، مما يقلل تكلفة التدريب ويجعل الموارد المحدودة أكثر فعالية.",
-  "action": "تجربة تقنيات تقليص البيانات لتدريب النماذج على مجموعات بيانات شرعية مصغرة وعالية الجودة.",
-  "url": "https://huggingface.co/papers/2612.43762"
  }
 ]

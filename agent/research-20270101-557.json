@@ -2,45 +2,45 @@
  "item": "نواة نموذج مستقل عن ضاد لا تستورد شيئًا",
  "status": "◐ مبدأ ملزم؛ تُتحقَّق بقياس عدم التسرّب (✅ ٥٧ فحصًا)",
  "queries": [
-  "independent Arabic legal model",
-  "zero‑dependency language corpus",
-  "Arabic jurisprudence dataset without imports"
+  "independent Arabic NLP model",
+  "zero‑resource Arabic corpus",
+  "sharia law dataset free"
  ],
  "items": [
   {
-   "title": "Eric-Lautanen/datasets",
-   "why_for_us": "يوفر خط معالجة بيانات بلغة Rust خالٍ من التبعيات، مما يخدم استقلالية نواة في بناء قواعد بيانات لغوية.",
-   "first_step": "استنساخ المستودع وفحص بنية خط معالجة البيانات المعتمد على Rust.",
-   "risk": "تعقيدات دمج لغة Rust مع بيئات ضاد الحالية.",
-   "url": "https://github.com/Eric-Lautanen/datasets"
+   "title": "NLPBook-Arabic",
+   "why_for_us": "يوفر مرجعًا منهجيًا لترجمة مصطلحات معالجة اللغات الطبيعية إلى العربية، مما يدعم استقلالية لغة ضاد.",
+   "first_step": "تحليل المصطلحات التقنية في الكتاب ومطابقتها مع المعجم التخصصي لنواة.",
+   "risk": "احتمالية تضارب الترجمة المقترحة مع المصطلحات الأكاديمية المستقرة في الجامعات العربية.",
+   "url": "https://github.com/serrysibaee/NLPBook-Arabic"
   },
   {
-   "title": "awa21212/decay-rag",
-   "why_for_us": "يقدم آلية استرجاع معلومات زمنية خفيفة جداً (Zero-dependency)، تساهم في تطوير ذاكرة سياقية لنواة.",
-   "first_step": "تحليل كود الاسترجاع المعتمد على الطوابع الزمنية لدمجه في محرك البحث الخاص بنواة.",
-   "risk": "احتمالية عدم توافق منطق 'الاضمحلال' مع متطلبات الاسترجاع الشرعي الدقيق.",
-   "url": "https://github.com/awa21212/decay-rag"
+   "title": "Two Parsers, One Tool Call: Measuring Whether Agent Governance Layers See the Arguments the Tool Receives",
+   "why_for_us": "يساعد في ضبط أمان استدعاء الأدوات في نواة ومنع تلاعب الوكلاء بالبيانات عبر اختلاف التفسير (JSON Parsing).",
+   "first_step": "مراجعة آلية تمرير الوسائط (Arguments) في نواة لضمان تطابق المفسر (Parser) بين طبقة الحوكمة والتنفيذ.",
+   "risk": "تعقيد إضافي في طبقة الحوكمة قد يؤدي إلى بطء في زمن الاستجابة.",
+   "url": "https://arxiv.org/abs/2612.50997v1"
   },
   {
-   "title": "OpeningBlackBox/crucible",
-   "why_for_us": "أداة لإنشاء رسوم بيانية دلالية (Semantic Graph) في ملف C واحد، مما يدعم هيكلة البيانات المعرفية لنواة.",
-   "first_step": "اختبار قدرة الأداة على معالجة نصوص عربية وتحويلها إلى رسوم بيانية دلالية.",
-   "risk": "محدودية الأداة في التعامل مع تعقيدات اللغة العربية الصرفية والنحوية.",
-   "url": "https://github.com/OpeningBlackBox/crucible"
-  },
-  {
-   "title": "mihirtiwari076-source/asml",
-   "why_for_us": "يوفر بيئة محاكاة حتمية (Deterministic) لـ Intel 8086، تصلح لاختبار استقرار نواة برمجياً.",
-   "first_step": "تثبيت محرك المحاكاة وتشغيل اختبارات التحقق من الحالة.",
-   "risk": "قد لا تكون بيئة 8086 كافية لاختبار النماذج اللغوية الحديثة أو تعقيدات ضاد.",
-   "url": "https://github.com/mihirtiwari076-source/asml"
+   "title": "Learning What to Improve: Group-Level Gap Detection for Self-Evolving Agents",
+   "why_for_us": "يمنح نواة القدرة على تطوير ذاتها بناءً على تقييم جماعي للأداء بدلاً من الاعتماد على مستخدم فردي.",
+   "first_step": "تصميم نموذج لاكتشاف الفجوات (Gap Detection) في أداء نواة عند التعامل مع طلبات متعددة.",
+   "risk": "صعوبة صياغة دالة تقييم (Reward Signal) موضوعية تعبر عن جودة المخرجات الشرعية واللغوية.",
+   "url": "https://arxiv.org/abs/2612.50973v1"
   },
   {
    "title": "Cross-solver multibody modelling and verification with language-model agents",
-   "why_for_us": "يساعد في وضع معايير للتحقق من دقة وكلاء النماذج اللغوية عند التعامل مع معطيات متغيرة.",
-   "first_step": "استخلاص منهجية التحقق (Verification) المذكورة في الورقة لتطبيقها على وكلاء ضاد.",
-   "risk": "الورقة تركز على النمذجة الفيزيائية، مما يتطلب مجهوداً لتكييفها مع العلوم الشرعية.",
+   "why_for_us": "يوفر منهجية للتحقق من صحة المخرجات عند تعدد النماذج أو الأدوات، وهو أمر حيوي لضمان دقة الإجابات الشرعية.",
+   "first_step": "تطوير وكيل للتحقق المتبادل بين مخرجات نواة ومصادر نصية موثوقة.",
+   "risk": "تطلب موارد حوسبية عالية للمقارنة والتحقق الآني.",
    "url": "https://arxiv.org/abs/2612.51172v1"
+  },
+  {
+   "title": "Semantic and Provenance-Aware Selection of Incident Response Playbooks through Attack-Graph-Based Repository Enrichment",
+   "why_for_us": "يفيد في بناء نظام استرجاع للمعلومات الشرعية يعتمد على السياق (Provenance) والترابط الدلالي.",
+   "first_step": "بناء رسم بياني دلالي (Semantic Graph) يربط بين المسائل الشرعية وأدلتها.",
+   "risk": "حاجة النظام إلى تحديث مستمر لضمان دقة الروابط الدلالية مع تغير المعطيات.",
+   "url": "https://arxiv.org/abs/2612.50988v1"
   }
  ]
 }
