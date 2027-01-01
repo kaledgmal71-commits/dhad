@@ -1,0 +1,32 @@
+[
+ {
+  "title": "CIPS: Correct-Incorrect Prefix Score as a Baseline for RL with Verifiable Rewards",
+  "why_for_us": "يساعد في تحسين دقة الاستدلال المنطقي والشرعي عبر تعزيز التعلم بالتعزيز بمكافآت قابلة للتحقق، مما يقلل من الهلوسة.",
+  "action": "استخدامه كإطار لتقييم صحة الاستنباطات الشرعية في النموذج.",
+  "url": "https://huggingface.co/papers/2612.36549"
+ },
+ {
+  "title": "Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions",
+  "why_for_us": "يعزز قدرة الوكيل الذكي على طرح أسئلة توضيحية عند الغموض، وهو أمر حيوي في الفتاوى والمسائل الشرعية الدقيقة.",
+  "action": "تطوير آلية استيضاح للنموذج عند ورود أسئلة شرعية تحتمل أكثر من وجه.",
+  "url": "https://huggingface.co/papers/2612.49042"
+ },
+ {
+  "title": "When Offline Evaluation Picks the Wrong In-Context Agent",
+  "why_for_us": "يسلط الضوء على فجوة التقييم في الوكلاء المعتمدين على السياق، وهو ضروري لضمان جودة الأداء في المهام التخصصية.",
+  "action": "مراجعة معايير تقييم الوكلاء الشرعيين لضمان دقة الأداء الواقعي.",
+  "url": "https://huggingface.co/papers/2612.45616"
+ },
+ {
+  "title": "The Data Foundations of Multimodal Intelligence: Part 1 Constructing Text and Visual Data for Pretraining and Mid-training",
+  "why_for_us": "يوفر منهجية علمية لبناء مجموعات بيانات نصية عالية الجودة، وهو أساس تدريب نموذج 'ضاد'.",
+  "action": "استخلاص معايير تنقية ومعالجة النصوص الشرعية من الورقة.",
+  "url": "https://huggingface.co/papers/2612.39124"
+ },
+ {
+  "title": "Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents",
+  "why_for_us": "يقدم إطارًا لتقييم متانة الوكلاء ومنع الآثار الجانبية غير المرغوبة، مما يرفع من أمان النموذج.",
+  "action": "تطبيق اختبارات المتانة متعددة الأهداف على وكلاء الفتوى والبحث الشرعي.",
+  "url": "https://huggingface.co/papers/2612.45789"
+ }
+]

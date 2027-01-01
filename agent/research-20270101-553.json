@@ -1,0 +1,32 @@
+{
+ "item": "و٨ أعمال مجدولة",
+ "status": "⬜",
+ "queries": [
+  "Islamic project tasks",
+  "Arabic language development schedule",
+  "Sharia compliance workflow"
+ ],
+ "items": [
+  {
+   "title": "Islamic-task",
+   "why_for_us": "يساهم في تنظيم المهام الشرعية اليومية وتذكير المستخدم بالعبادات والواجبات الدينية.",
+   "first_step": "تحميل الكود المصدري من المستودع وفحص هيكلية قاعدة البيانات للمهام المقترحة.",
+   "risk": "محدودية الميزات الحالية للحاجة إلى تطوير واجهة مستخدم أكثر تفاعلية.",
+   "url": "https://github.com/kamruzzaman-leeon/Islamic-task"
+  },
+  {
+   "title": "thesisflow",
+   "why_for_us": "يوفر نموذجاً تقنياً لأتمتة التدقيق الأكاديمي مع ضمان الامتثال للضوابط الشرعية.",
+   "first_step": "تحليل آلية التحقق من الامتثال الشرعي المدمجة في سير العمل البرمجي.",
+   "risk": "تعقيد النظام وتطلبه لتخصيصات دقيقة لتناسب المعايير الأكاديمية العربية.",
+   "url": "https://github.com/Bufv/thesisflow"
+  },
+  {
+   "title": "Islamicshopdk-Web-Automation-Project",
+   "why_for_us": "استخدام تقنيات الأتمتة لاختبار استقرار المواقع التجارية الإسلامية وتسهيل عمليات الطلب.",
+   "first_step": "تجربة سيناريوهات الأتمتة (Locators) على بيئة تجريبية مطابقة.",
+   "risk": "تغير هيكلية المواقع المستهدفة قد يؤدي إلى تعطل أدوات الأتمتة.",
+   "url": "https://github.com/SafatManzurDurjay/Islamicshopdk-Web-Automation-Project"
+  }
+ ]
+}
