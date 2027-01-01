@@ -1,32 +1,32 @@
 [
  {
-  "title": "Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents",
-  "why_for_us": "يساعد في تطوير آليات تقييم دقيقة لوكلاء الذكاء الاصطناعي لضمان عدم الهلوسة في الردود الشرعية.",
-  "action": "استخدام منهجية البحث متعدد الأهداف لتقييم وكيل الإفتاء.",
-  "url": "https://huggingface.co/papers/2612.45789"
- },
- {
-  "title": "CIPS: Correct-Incorrect Prefix Score as a Baseline for RL with Verifiable Rewards",
-  "why_for_us": "يوفر طريقة فعالة لضبط النماذج باستخدام التعلم التعزيزي بناءً على مكافآت قابلة للتحقق، وهو مفيد لضبط دقة النصوص الشرعية.",
-  "action": "تطبيق مقياس CIPS كقاعدة أساسية لتقييم جودة الإجابات الفقهية.",
-  "url": "https://huggingface.co/papers/2612.36549"
+  "title": "Tracing the Evidence: Faithful Token Attribution Through Vision-Language Reasoning",
+  "why_for_us": "يساعد في تطوير آليات للتحقق من صحة الإسناد الشرعي وتقليل الهلوسة في النصوص المرجعية.",
+  "action": "استخدام منهجية التتبع لربط استنتاجات النموذج بنصوص المصادر الشرعية.",
+  "url": "https://huggingface.co/papers/2609.37656"
  },
  {
   "title": "The Data Foundations of Multimodal Intelligence: Part 1 Constructing Text and Visual Data for Pretraining and Mid-training",
-  "why_for_us": "يضع أسسًا منهجية لبناء مجموعات بيانات نصية ضخمة، وهو أمر حيوي لتدريب نموذج ضاد على المتون الحديثية.",
-  "action": "استخلاص منهجيات بناء البيانات لتحسين جودة النصوص العربية المستخدمة في التدريب.",
+  "why_for_us": "يوفر أسسًا منهجية لبناء مجموعات بيانات نصية عالية الجودة، وهو أمر حيوي لتدريب نموذج ضاد.",
+  "action": "اعتماد معايير بناء البيانات المقترحة لتحسين جودة النصوص الشرعية المجمعة.",
   "url": "https://huggingface.co/papers/2612.39124"
  },
  {
-  "title": "Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions",
-  "why_for_us": "يعزز قدرة الوكيل على طرح أسئلة توضيحية عند غموض الاستفسار الشرعي، مما يقلل من احتمالية الإفتاء الخاطئ.",
-  "action": "دمج استراتيجيات طرح الأسئلة التوضيحية في واجهة التفاعل مع المستخدم.",
-  "url": "https://huggingface.co/papers/2612.49042"
+  "title": "Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents",
+  "why_for_us": "ضروري لتقييم وكلاء الشريعة لضمان دقة الإجابة وتجنب الأخطاء المنهجية في الاستنباط.",
+  "action": "تطبيق إطار عمل تقييم الأهداف المتعددة لاختبار صلابة الوكلاء في استرجاع الفتاوى.",
+  "url": "https://huggingface.co/papers/2612.45789"
  },
  {
   "title": "When Offline Evaluation Picks the Wrong In-Context Agent",
-  "why_for_us": "يبرز أهمية تقييم الوكلاء في سياق حقيقي، مما يمنع الاعتماد على مقاييس سطحية قد تضلل في تقييم دقة النماذج المتخصصة.",
-  "action": "مراجعة بروتوكولات تقييم الوكلاء لضمان مطابقتها للأداء الواقعي في المسائل الشرعية.",
+  "why_for_us": "يبرز أهمية تقييم الوكلاء في سياق حقيقي، مما يحسن من أداء وكلاء الإفتاء والبحث.",
+  "action": "مراجعة منهجيات التقييم المتبعة في المشروع لتجنب التحيز الناتج عن التقييم غير المتصل.",
   "url": "https://huggingface.co/papers/2612.45616"
+ },
+ {
+  "title": "Harvesting SWE Benchmarks from Wild Vibe Coding Sessions",
+  "why_for_us": "يساعد في بناء معايير تقييم (Benchmarks) برمجية مخصصة لأتمتة المهام البحثية في مشروع ضاد.",
+  "action": "محاكاة منهجية جمع البيانات التكرارية لبناء معيار تقييم خاص بمهارات الاستنباط الشرعي.",
+  "url": "https://huggingface.co/papers/2611.02440"
  }
 ]
