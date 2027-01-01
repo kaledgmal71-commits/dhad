@@ -1,32 +1,32 @@
 [
  {
+  "title": "Remembering Can Cause Forgetting, and Should: Retrieval-Induced Inhibition Against Proactive Interference in LLMs",
+  "why_for_us": "يساعد في معالجة مشكلة الهلوسة وتحديث المعلومات الشرعية المتغيرة في النموذج.",
+  "action": "استخدام تقنيات التثبيط المستحث بالاسترجاع لتقليل التداخل الاستباقي عند تحديث المعارف الشرعية.",
+  "url": "https://huggingface.co/papers/2612.48018"
+ },
+ {
+  "title": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
+  "why_for_us": "يوفر منهجية علمية لتصميم تجارب الضبط الدقيق (Fine-tuning) بكفاءة عالية.",
+  "action": "تطبيق منهجية ABForge لتحسين أداء النموذج في فهم النصوص الشرعية المعقدة عبر تجارب ضبط دقيقة وموجهة.",
+  "url": "https://huggingface.co/papers/2612.49973"
+ },
+ {
   "title": "Tracing the Evidence: Faithful Token Attribution Through Vision-Language Reasoning",
-  "why_for_us": "يساعد في تطوير آليات التحقق من الإسناد وتقليل الهلوسة في نماذج الشريعة.",
-  "action": "استخدام منهجية التتبع لتعزيز دقة الاستدلال بالنصوص الشرعية.",
+  "why_for_us": "تعزيز أمانة النموذج في عزو الأحكام الشرعية إلى مصادرها النصية الأصلية.",
+  "action": "تطوير آلية استدلال لربط الإجابات الفقهية بنصوص الكتاب والسنة كأدلة مرجعية.",
   "url": "https://huggingface.co/papers/2609.37656"
  },
  {
-  "title": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?",
-  "why_for_us": "تطوير وكلاء ذكاء اصطناعي قادرين على بناء أدوات برمجية لخدمة البحث العلمي الشرعي.",
-  "action": "اختبار قدرة الوكلاء على بناء أدوات مؤتمتة لتحليل النصوص.",
-  "url": "https://huggingface.co/papers/2612.44359"
- },
- {
-  "title": "The Data Foundations of Multimodal Intelligence: Part 2 Constructing Speech, Audio-Visual, and Embodied Data for Pretraining and Mid-training",
-  "why_for_us": "يوفر أسسًا منهجية لبناء بيانات متعددة الوسائط، وهو أمر جوهري لمشروع نواة.",
-  "action": "الاستفادة من طرق بناء البيانات لتحسين جودة التدريب المسبق.",
-  "url": "https://huggingface.co/papers/2612.47699"
+  "title": "Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents",
+  "why_for_us": "تحسين متانة الوكلاء الأذكياء في التعامل مع الاستفسارات الشرعية الحساسة.",
+  "action": "اعتماد إطار عمل التقييم متعدد الأهداف لضمان دقة استجابة الوكيل وتجنب الأخطاء في الفتاوى.",
+  "url": "https://huggingface.co/papers/2612.45789"
  },
  {
   "title": "Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions",
-  "why_for_us": "تحسين تجربة المستخدم في التفاعل مع نماذج الشريعة عند طرح أسئلة غامضة.",
-  "action": "تطوير قدرة النموذج على طرح أسئلة توضيحية دقيقة.",
+  "why_for_us": "تحسين قدرة الوكيل على طرح أسئلة توضيحية عند غموض السؤال الشرعي.",
+  "action": "تدريب الوكيل على استراتيجيات الاستيضاح لضمان فهم مقاصد السائل وتجنب الإجابات المضللة.",
   "url": "https://huggingface.co/papers/2612.49042"
- },
- {
-  "title": "CausalMix: Benchmarking Hybrid Causal Discovery with Language Models",
-  "why_for_us": "تعزيز قدرة النماذج على فهم العلاقات السببية في النصوص، وهو حيوي في استنباط الأحكام.",
-  "action": "استخدام معايير الاكتشاف السببي لتقييم قدرة النموذج على الاستنباط.",
-  "url": "https://huggingface.co/papers/2612.47348"
  }
 ]
