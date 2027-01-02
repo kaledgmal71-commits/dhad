@@ -1,0 +1,46 @@
+{
+ "item": "خط الإنتاج البحثي (مسودة ← تفكيك ← بحث ويب ← إعادة صياغة مقالًا/ورقة تحكيم)",
+ "status": "⬜",
+ "queries": [
+  "research paper templates",
+  "Islamic studies datasets",
+  "Arabic scholarly article corpus"
+ ],
+ "items": [
+  {
+   "title": "Research-Paper-Reading-Template",
+   "why_for_us": "يساعدنا في أتمتة مرحلة تفكيك الأوراق البحثية واستخلاص النتائج منها بصيغة موحدة ومنظمة.",
+   "first_step": "تحميل القالب وتجهيز هيكل الملاحظات الخاص بنا بناءً على الحقول المقترحة في المستودع.",
+   "risk": "قد لا يتناسب التنسيق مع طبيعة الأوراق الشرعية التي تتطلب تركيزاً على الاستدلال والنقد.",
+   "url": "https://github.com/KaleabTessera/Research-Paper-Reading-Template"
+  },
+  {
+   "title": "academic-project-astro-template",
+   "why_for_us": "يوفر بنية تقنية جاهزة لنشر مخرجات أبحاثنا العلمية بشكل احترافي ومفتوح للجمهور.",
+   "first_step": "تثبيت إطار العمل Astro وتجربة استضافة النسخة التجريبية الأولى من ورقة بحثية.",
+   "risk": "يتطلب مهارات تقنية في التعامل مع Markdown وGit قد تعيق الباحثين غير المتخصصين في البرمجة.",
+   "url": "https://github.com/RomanHauksson/academic-project-astro-template"
+  },
+  {
+   "title": "claude-emotion-prompting",
+   "why_for_us": "يعزز دقة إعادة صياغة النصوص من خلال توجيه النماذج اللغوية بأسلوب منهجي ومدروس.",
+   "first_step": "دراسة تقنيات التوجيه (Prompting) المذكورة وتطبيقها على مسوداتنا الأولية.",
+   "risk": "الاعتماد الزائد على الأنماط العاطفية قد يؤثر على رصانة الأسلوب العلمي الشرعي.",
+   "url": "https://github.com/OuterSpacee/claude-emotion-prompting"
+  },
+  {
+   "title": "paper_template",
+   "why_for_us": "يؤسس لنموذج موحد لكتابة الأوراق البحثية يضمن اتساق المنهجية في مشروع نواة.",
+   "first_step": "اعتماد القالب كمرجع أساسي لتنسيق أي ورقة بحثية جديدة يتم إنتاجها.",
+   "risk": "قد يفرض قيوداً هيكلية لا تتوافق مع التنوع المطلوب في البحوث الشرعية واللغوية.",
+   "url": "https://github.com/rdahis/paper_template"
+  },
+  {
+   "title": "Cross-solver multibody modelling and verification with language-model agents",
+   "why_for_us": "يقدم رؤية حول استخدام وكلاء الذكاء الاصطناعي في التحقق من صحة الموديلات العلمية.",
+   "first_step": "تحليل الورقة لفهم كيفية دمج وكلاء الذكاء الاصطناعي في دورة مراجعة الأبحاث.",
+   "risk": "الورقة تركز على النمذجة الرياضية، مما يتطلب جهداً في تكييف مفاهيمها مع العلوم الشرعية.",
+   "url": "https://arxiv.org/abs/2612.51172v1"
+  }
+ ]
+}
