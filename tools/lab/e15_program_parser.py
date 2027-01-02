@@ -32,9 +32,10 @@ for fp in ('lexicon/lexicon_sft.jsonl', 'lexicon/lexicon_sft_held.jsonl'):
         if m and len(m.group(2)) <= 12: ents['معجم'].add((m.group(1), m.group(2)))
 E = {k: sorted(v)[:] for k, v in ents.items()}; rnd = random.Random(1)
 for k in E: rnd.shuffle(E[k]); E[k] = E[k][:NENT]
-print('بذرة', SEED, 'صياغات إضافية', EXTRA, 'مولَّدة', GEN, 'تدريب', len(tr), 'اختبار', len(ts), len(tu), len(tg), flush=True)
+print('بذرة', SEED, 'صياغات إضافية', EXTRA, 'مولَّدة', GEN, flush=True)
 print('كيانات', {k: len(v) for k, v in E.items()}, flush=True)
 tr, ts, tu, tg = P.make(E, per_entity=6 if GEN else (4 if EXTRA else 3), extra=EXTRA, gen=GEN, with_gen_test=True)
+print('تدريب', len(tr), 'اختبار', len(ts), len(tu), len(tg), flush=True)
 def cap(xs, n):
     by = collections.defaultdict(list)
     for x in xs: by[x[2]].append(x)
@@ -101,38 +102,41 @@ print('\nنتيجة التجربة ١٥', json.dumps(res, ensure_ascii=False), f
 
 # ---- خط كامل: سؤال ← محلّل ← (ربط بالجدول؟) ← منفِّذ على جداول المعرفة الحقيقية (كلها، بما فيها المحجوز) ----
 if os.environ.get('E15_PIPE', '1') != '0':
-    import tool_exec as X
-    kb = X.KB()
-    for fps in (('narrators/narrators_sft.jsonl', 'narrators/narrators_sft_held.jsonl'), ('musnad/takhrij_sft.jsonl', 'musnad/takhrij_sft_held.jsonl'), ('lexicon/lexicon_sft.jsonl', 'lexicon/lexicon_sft_held.jsonl')):
-        for fp in fps: kb.load(fp, rows(fp))
-    print('جداول المعرفة', {t: sum(len(v) for v in kb.t[t].values()) for t in kb.t}, flush=True)
-    def run(q, tool, policy):
-        pr = parse(q); return X.execute(link(q, pr, tool) if policy == 'مع ربط' else pr, kb)
-    pres = {}
-    for name, S in (('قوالب مرئية', ts), ('قوالب غير مرئية', tu), ('أسلوب مولَّد محجوز', tg)):
+    try:
+        import tool_exec as X
+        kb = X.KB()
+        for fps in (('narrators/narrators_sft.jsonl', 'narrators/narrators_sft_held.jsonl'), ('musnad/takhrij_sft.jsonl', 'musnad/takhrij_sft_held.jsonl'), ('lexicon/lexicon_sft.jsonl', 'lexicon/lexicon_sft_held.jsonl')):
+            for fp in fps: kb.load(fp, rows(fp))
+        print('جداول المعرفة', {t: sum(len(v) for v in kb.t[t].values()) for t in kb.t}, flush=True)
+        def run(q, tool, policy):
+            pr = parse(q); return X.execute(link(q, pr, tool) if policy == 'مع ربط' else pr, kb)
+        pres = {}
+        for name, S in (('قوالب مرئية', ts), ('قوالب غير مرئية', tu), ('أسلوب مولَّد محجوز', tg)):
+            for pol in ('مع ربط', 'بلا ربط'):
+                c = collections.Counter()
+                for q, gold, tool in S:
+                    r = run(q, tool, pol); g = X.execute(gold, kb); c['n'] += 1
+                    if r['records'] and r['records'] == g['records'] and r['status'] == 'found': c['صحيح'] += 1
+                    elif r['status'] in ('not_found', 'error'): c['امتناع'] += 1
+                    else: c['خطأ'] += 1
+                pres[name + ' | ' + pol] = {k: (round(v / c['n'], 4) if k != 'n' else v) for k, v in c.items()}
+        # خارج المجال: كيانات مختلقة غير موجودة في الجدول؛ الصحيح أن يمتنع النظام
+        rr = random.Random(7); names = [k for k in kb.t['حال_الراوي'] if len(k.split()) >= 3]; lex = [k for k in kb.t['معجم']]; mat = [k for k in kb.t['تخريج']]
+        fab = []
+        for _ in range(NEV):
+            a, b = rr.sample(names, 2); nm = ' '.join(a.split()[:2] + b.split()[2:])
+            if nm not in kb.t['حال_الراوي']:
+                for tool in ('حال_الراوي', 'أقوال_النقاد'): fab.append((P.render(tool, rr.choice(P.T[tool][P.SEEN]), (nm,), rr), tool))
+            (l1, r1), (l2, r2) = rr.sample(lex, 2); lx = 'معجم ' + l1.split()[-1] + ' الوهمي'
+            fab.append((P.render('معجم', rr.choice(P.T['معجم'][P.SEEN]), (lx, r1), rr), 'معجم'))
+            w = rr.choice(mat).split(); rr.shuffle(w); mm = ' '.join(w)
+            if mm not in kb.t['تخريج']: fab.append((P.render('تخريج', rr.choice(P.T['تخريج'][P.SEEN]), (mm,), rr), 'تخريج'))
         for pol in ('مع ربط', 'بلا ربط'):
             c = collections.Counter()
-            for q, gold, tool in S:
-                r = run(q, tool, pol); g = X.execute(gold, kb); c['n'] += 1
-                if r['records'] and r['records'] == g['records'] and r['status'] == 'found': c['صحيح'] += 1
-                elif r['status'] in ('not_found', 'error'): c['امتناع'] += 1
-                else: c['خطأ'] += 1
-            pres[name + ' | ' + pol] = {k: (round(v / c['n'], 4) if k != 'n' else v) for k, v in c.items()}
-    # خارج المجال: كيانات مختلقة غير موجودة في الجدول؛ الصحيح أن يمتنع النظام
-    rr = random.Random(7); names = [k for k in kb.t['حال_الراوي'] if len(k.split()) >= 3]; lex = [k for k in kb.t['معجم']]; mat = [k for k in kb.t['تخريج']]
-    fab = []
-    for _ in range(NEV):
-        a, b = rr.sample(names, 2); nm = ' '.join(a.split()[:2] + b.split()[2:])
-        if nm not in kb.t['حال_الراوي']:
-            for tool in ('حال_الراوي', 'أقوال_النقاد'): fab.append((P.render(tool, rr.choice(P.T[tool][P.SEEN]), (nm,), rr), tool))
-        (l1, r1), (l2, r2) = rr.sample(lex, 2); lx = 'معجم ' + l1.split()[-1] + ' الوهمي'
-        fab.append((P.render('معجم', rr.choice(P.T['معجم'][P.SEEN]), (lx, r1), rr), 'معجم'))
-        w = rr.choice(mat).split(); rr.shuffle(w); mm = ' '.join(w)
-        if mm not in kb.t['تخريج']: fab.append((P.render('تخريج', rr.choice(P.T['تخريج'][P.SEEN]), (mm,), rr), 'تخريج'))
-    for pol in ('مع ربط', 'بلا ربط'):
-        c = collections.Counter()
-        for q, tool in fab:
-            r = run(q, tool, pol); c['n'] += 1; c['قبول خاطئ'] += r['status'] in ('found', 'ambiguous')
-        pres['خارج المجال | ' + pol] = {'n': c['n'], 'قبول خاطئ': round(c['قبول خاطئ'] / c['n'], 4)}
-    print('\nنتيجة الخط الكامل', json.dumps(pres, ensure_ascii=False), flush=True)
+            for q, tool in fab:
+                r = run(q, tool, pol); c['n'] += 1; c['قبول خاطئ'] += r['status'] in ('found', 'ambiguous')
+            pres['خارج المجال | ' + pol] = {'n': c['n'], 'قبول خاطئ': round(c['قبول خاطئ'] / c['n'], 4)}
+        print('\nنتيجة الخط الكامل', json.dumps(pres, ensure_ascii=False), flush=True)
+    except Exception:
+        import traceback; traceback.print_exc(); print('تعذّر الخط الكامل؛ نتائج المحلّل أعلاه سليمة', flush=True)
 print('زمن كلي', int(time.time() - T0), 'ث', flush=True)
