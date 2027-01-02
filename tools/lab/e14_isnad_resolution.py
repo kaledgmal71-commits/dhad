@@ -10,7 +10,7 @@ def load(fp):
     for ln in open(dl(fp), encoding='utf8'):
         try: yield json.loads(ln)
         except Exception: pass
-E_ = I.parse_table([r['text'] for fp in ('narrators/narrators_sft.jsonl', 'narrators/narrators_sft_held.jsonl') for r in load(fp) if r['task'] == 'rawi_hukm'])
+E_ = (I.parse_index(load('narrators/narrator_index.jsonl')) if os.environ.get('E14_INDEX', '1') != '0' else I.parse_table([r['text'] for fp in ('narrators/narrators_sft.jsonl', 'narrators/narrators_sft_held.jsonl') for r in load(fp) if r['task'] == 'rawi_hukm']))
 idx = I.Index(E_); print('سجلات الجدول', len(E_), '| بطبقة', sum(e['tab'] is not None for e in E_), '| بوفاة', sum(e['death'] is not None for e in E_), flush=True)
 chains = []
 for fp in ('musnad/takhrij_sft.jsonl', 'musnad/takhrij_sft_held.jsonl'):

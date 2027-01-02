@@ -21,6 +21,9 @@ def parse_table(texts):
         al = _aliases(m.group(1)); a = m.group(2); tb = re.search(r'طبقته في التقريب:\s*([^.]+)\.', a); rk = re.search(r'رتبته عند ابن حجر:\s*([^.]+)\.', a); dt = re.search(r'وفاته:\s*(\d+)', a)
         if al: E.append(dict(id=len(E), aliases=al, tab=TAB.get(V.norm(tb.group(1))) if tb else None, rank=rk.group(1).strip() if rk else None, death=int(dt.group(1)) if dt else None))
     return E
+def parse_index(rows):
+    """سجلات narrator_index.jsonl ← نفس بنية parse_table (aliases مطبَّعة جاهزة، tab، rank، death)."""
+    return [dict(id=i, aliases=[list(a) for a in r['aliases']], tab=r.get('tab'), rank=r.get('rank'), death=r.get('death'), short=r.get('short')) for i, r in enumerate(rows) if r.get('aliases')]
 _STOP = {'قال', 'ان', 'انه', 'يقول', 'سمعت', 'ح'}
 def chain_names(question):
     """سؤال تخريج → أسماء الرواة بترتيب السند (الأحدث أولًا)، أو []."""
