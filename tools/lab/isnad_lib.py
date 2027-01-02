@@ -3,10 +3,13 @@ import re, collections
 import variant_lib as V
 TAB = {'الاولي': 1, 'الثانيه': 2, 'الثالثه': 3, 'الرابعه': 4, 'الخامسه': 5, 'السادسه': 6, 'السابعه': 7, 'الثامنه': 8, 'التاسعه': 9, 'العاشره': 10, 'الحاديه عشره': 11, 'الثانيه عشره': 12}
 _Q = re.compile(r'ما حال الراوي (.+?)؟\n<\|جواب\|>\n(.*)$', re.S)
+def kun(t):
+    """توحيد إعراب الكنية: أبي/أبا ← أبو (الجدول يخزّن الرفع والسند يأتي مجرورًا بعد «عن»)."""
+    return ['ابو' if w in ('ابي', 'ابا') and not (i + 1 < len(t) and t[i + 1] == 'بن') else w for i, w in enumerate(t)]   # «أُبيّ بن كعب» اسمٌ لا كنية
 def _aliases(name):
     out = []
     for seg in re.split(r'[:؛]|،\s*وقيل\s*:?|\bوقيل\b\s*:?', name):
-        t = V.norm(seg).split(' ')
+        t = kun(V.norm(seg).split(' '))
         if len(t) >= 2 and t != ['']: out.append(t)
     return out
 def parse_table(texts):
@@ -26,7 +29,7 @@ def chain_names(question):
     s = re.sub(r'[؛:]\s*$', '', m.group(1).strip()); s = re.sub(r'\s+(قال|أن|أنه|يقول|سمعت)\s*$', '', s)
     names = []
     for p in re.split(r'(?:^|[\s،؛])عن\s+', ' ' + s):
-        p = re.sub(r'[\u0610-\u061A\uFD3E-\uFDFF]', '', p.split('،')[0].split('؛')[0]); t = [w for w in V.norm(p).split(' ') if w and w not in _STOP]
+        p = re.sub(r'[\u0610-\u061A\uFD3E-\uFDFF]', '', p.split('،')[0].split('؛')[0]); t = kun([w for w in V.norm(p).split(' ') if w and w not in _STOP])
         if len(t) >= 2 and t[:2] != ['رسول', 'الله'] and t[0] != 'النبي' and (not names or names[-1] != t): names.append(t)   # النبي ﷺ ليس راويًا في الجدول؛ والمكرَّر المتتالي من صياغة السؤال
     return names
 class Index:
