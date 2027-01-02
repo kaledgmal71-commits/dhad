@@ -14,9 +14,15 @@ def why(r):
     if len(nm.split()) > 25: return 'اسم طويل'
     return 'مقبول' if N.hukm(s) else 'بلا رتبة عند ابن حجر (مفاتيح الملخص: %s)' % ','.join(list(s)[:6])
 c = collections.Counter(why(r).split(' (')[0].split(' ×')[0] for r in recs); print('\nأسباب الاستبعاد/القبول:', dict(c))
-for pat in ('هريرة', 'جابر بن عبد الله', 'عبد الله بن مسعود', 'سعيد الخدري', 'ثابت بن أسلم', 'سعيد بن أبي سعيد', 'محمد بن سيرين', 'عكرمة مولى'):
-    hit = [r for r in recs if re.search(pat, N.clean(r.get('long_name')) or '') or re.search(pat, N.clean(r.get('name') or ''))]
+for pat in ('هريرة', 'جابر بن عبد الله', 'عبد الله بن مسعود', 'سعيد الخدري', 'ثابت', 'محمد بن سيرين', 'عكرمة'):
+    hit = [r for r in recs if re.search(pat, N.clean(r.get('long_name')) or '') or re.search(pat, N.clean(r.get('short_name') or ''))]
     print('\n##', pat, len(hit))
-    for r in hit[:4]: print('   ', str(r.get('id')), '|', N.clean(r.get('long_name'))[:70], '|', why(r)[:90])
+    for r in hit[:6]: print('   ', str(r.get('id')), '| قصير:', N.clean(r.get('short_name'))[:40], '| طويل:', N.clean(r.get('long_name'))[:70], '| نوع:', r.get('narrator_type'), '|', why(r)[:70])
 tot = sum(1 for r in recs if why(r).startswith('مقبول')); print('\nمقبول (rawi_hukm):', tot)
 dup = [(nm, k) for nm, k in names.most_common(25) if k > 1]; print('\nأكثر الأسماء تكرارًا:', dup[:15])
+
+sn = collections.Counter(bool(N.clean(r.get('short_name'))) for r in recs); print('\nسجلات لها short_name:', dict(sn))
+print('\nعيّنة ١٢ سجلًّا بلا رتبة: (قصير | نوع | مفاتيح الملخص)')
+import random; random.seed(3)
+for r in random.sample([r for r in recs if not N.hukm(N.summary(r))], 12): print('  ', N.clean(r.get('short_name'))[:30], '|', r.get('narrator_type'), '|', ','.join(list(N.summary(r))[:8]))
+print('\nأنواع الراوي:', dict(collections.Counter(str(r.get('narrator_type')) for r in recs).most_common(8)))
