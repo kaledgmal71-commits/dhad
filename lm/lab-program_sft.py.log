@@ -1,0 +1,46 @@
+كيانات {'حال_الراوي': 10205, 'أقوال_النقاد': 10205, 'تخريج': 14243, 'معجم': 15577}
+Processing Files (0 / 0)      : |          |  0.00B /  0.00B            
+New Data Upload               : |          |  0.00B /  0.00B            [A
+
+  /tmp/ps/program_sft.jsonl   :  17%|█▋        | 2.09MB / 12.3MB            [A[A
+
+  /tmp/ps/program_sft.jsonl   :  17%|█▋        | 2.09MB / 12.3MB            [A[AProcessing Files (0 / 1)      :  17%|█▋        | 2.09MB / 12.3MB,  207kB/s  
+New Data Upload               :  17%|█▋        | 2.09MB / 12.3MB,  207kB/s  [A
+
+  /tmp/ps/program_sft.jsonl   :  17%|█▋        | 2.09MB / 12.3MB            [A[A
+
+  /tmp/ps/program_sft.jsonl   : 100%|█████████▉| 12.3MB / 12.3MB            [A[AProcessing Files (0 / 1)      : 100%|█████████▉| 12.3MB / 12.3MB, 1.21MB/s  
+New Data Upload               : 100%|█████████▉| 12.3MB / 12.3MB, 1.21MB/s  [A
+
+  /tmp/ps/program_sft.jsonl   : 100%|█████████▉| 12.3MB / 12.3MB            [A[A
+
+  /tmp/ps/program_sft.jsonl   : 100%|█████████▉| 12.3MB / 12.3MB            [A[A
+
+  /tmp/ps/program_sft.jsonl   : 100%|█████████▉| 12.3MB / 12.3MB            [A[A
+
+  /tmp/ps/program_sft.jsonl   : 100%|██████████| 12.3MB / 12.3MB            [A[AProcessing Files (1 / 1)      : 100%|██████████| 12.3MB / 12.3MB, 1.16MB/s  
+New Data Upload               : 100%|██████████| 12.3MB / 12.3MB, 1.16MB/s  [A
+
+
+Validating                    :           |   0%            [A[A[A
+
+
+Validating                    :           |   0%            [A[A[A
+
+  /tmp/ps/program_sft.jsonl   : 100%|██████████| 12.3MB / 12.3MB            [A[A
+
+
+Validating                    : ██████████| 100%            [A[A[AProcessing Files (1 / 1)      : 100%|██████████| 12.3MB / 12.3MB, 1.15MB/s  
+New Data Upload               : 100%|██████████| 12.3MB / 12.3MB, 1.15MB/s  
+Validating                    : ██████████| 100%            
+  /tmp/ps/program_sft.jsonl   : 100%|██████████| 12.3MB / 12.3MB            
+رُفع program_sft.jsonl 40000 12265662
+رُفع program_sft_held.jsonl 14889 4541471
+<|سؤال|>
+سؤال: ألتمس منكم الدلالة على كتب الرواية التي تضمنت هذا النص: يا رسول الله، الرجل يعمل العمل فيحمده الناس عليه، ويثنون عليه به؟ فقال رسول.
+<|جواب|>
+تخريج("يا رسول الله، الرجل يعمل العمل فيحمده الناس عليه، ويثنون عليه به؟ فقال رسول")
+<|سؤال|>
+ما طبقة أبان بن طارق في التقريب؟
+<|جواب|>
+حال_الراوي("أبان بن طارق") | مرئية
