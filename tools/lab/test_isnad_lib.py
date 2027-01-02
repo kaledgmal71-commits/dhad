@@ -14,3 +14,8 @@ assert I.chain_names('خرّج الحديث: عن عطاء، عن جابر بن 
 E2 = I.parse_table([T('عبد الرحمن بن صخر الدوسي: أبو هريرة', 'طبقته في التقريب: الأولى. رتبته عند ابن حجر: صحابي. وفاته: 57 هـ.')])
 assert I.Index(E2).candidates(I.chain_names('خرّج الحديث: عن أبي هريرة؛ «x»')[0]), 'كنية مجرورة لا تطابق المرفوعة'
 print('محلِّل الأسانيد: نجح')
+# علاقات الراوي تحسم الالتباس: مرشّحان لـ«محمد بن علي»، أحدهما يذكر شيخه «أبو صالح السمان» في علاقاته
+R = [dict(aliases=[['محمد', 'بن', 'علي']], tab=5, rank=None, death=None, short='محمد بن علي', rel=None), dict(aliases=[['محمد', 'بن', 'علي']], tab=5, rank=None, death=None, short='محمد بن علي', rel='روى عن ابو صالح السمان'), dict(aliases=[['ابو', 'صالح', 'السمان']], tab=3, rank=None, death=None, short='ابو صالح', rel=None)]
+ix = I.Index(I.parse_index([dict(aliases=r['aliases'], tab=r['tab'], rank=None, death=None, short=r['short'], rel=r['rel']) for r in R]))
+assert I.resolve(ix, [['محمد', 'بن', 'علي'], ['ابو', 'صالح', 'السمان']], context=True, rel=True) == [1, 2], I.resolve(ix, [['محمد', 'بن', 'علي'], ['ابو', 'صالح', 'السمان']], context=True, rel=True)
+print('علاقات الراوي: نجح')

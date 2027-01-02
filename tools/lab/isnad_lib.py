@@ -23,7 +23,7 @@ def parse_table(texts):
     return E
 def parse_index(rows):
     """سجلات narrator_index.jsonl ← نفس بنية parse_table (aliases مطبَّعة جاهزة، tab، rank، death)."""
-    return [dict(id=i, aliases=[list(a) for a in r['aliases']], tab=r.get('tab'), rank=r.get('rank'), death=r.get('death'), short=r.get('short')) for i, r in enumerate(rows) if r.get('aliases')]
+    return [dict(id=i, aliases=[list(a) for a in r['aliases']], tab=r.get('tab'), rank=r.get('rank'), death=r.get('death'), short=r.get('short'), rel=' '.join(kun(V.norm(r['rel']).split(' '))) if r.get('rel') else None) for i, r in enumerate(rows) if r.get('aliases')]
 _STOP = {'قال', 'ان', 'انه', 'يقول', 'سمعت', 'ح'}
 def chain_names(question):
     """سؤال تخريج → أسماء الرواة بترتيب السند (الأحدث أولًا)، أو []."""
@@ -49,7 +49,13 @@ class Index:
 def _cost(ta, tb):
     if ta is None or tb is None: return 0.5
     d = ta - tb; return 0.0 if d in (1, 2) else 1.0 if d in (0, 3) else 3.0
-def resolve(idx, chain, context=True):
+def _mention(rel, e):
+    return bool(rel) and any(len(al) >= 2 and ' '.join(al) in rel for al in e['aliases'][:3])
+def _linked(idx, i, j):
+    """هل يذكر أحد السجلين الآخر في «علاقات الراوي» (شيخ/تلميذ)؟"""
+    if i is None or j is None: return False
+    a, b = idx.E[i], idx.E[j]; return _mention(a.get('rel'), b) or _mention(b.get('rel'), a)
+def resolve(idx, chain, context=True, rel=False):
     """chain: قائمة رموز أسماء. يعيد لكل موضع id المختار (أو None). context=False: أخصّ اسم مطابق فقط؛ True: فيتربي على تناسق الطبقات."""
     C = [idx.candidates(q) for q in chain]
     if not context: return [c[0][0] if c else None for c in C]
@@ -58,7 +64,7 @@ def resolve(idx, chain, context=True):
     for p in range(1, len(cand)):
         cur = {}
         for i in cand[p]:
-            opts = [(best[p - 1][j][0] + _cost(tab(j), tab(i)) + un[p].get(i, 0.0), j) for j in cand[p - 1]]; cur[i] = min(opts, key=lambda o: o[0])
+            opts = [(best[p - 1][j][0] + _cost(tab(j), tab(i)) + un[p].get(i, 0.0) - (1.5 if rel and _linked(idx, j, i) else 0.0), j) for j in cand[p - 1]]; cur[i] = min(opts, key=lambda o: o[0])
         best.append(cur)
     k = min(best[-1], key=lambda i: best[-1][i][0]); out = [k]
     for p in range(len(cand) - 1, 0, -1): k = best[p][k][1]; out.append(k)
