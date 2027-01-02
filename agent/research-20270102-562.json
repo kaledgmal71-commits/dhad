@@ -1,0 +1,46 @@
+{
+ "item": "أن **تبني تطبيقات** (بيئة بسفينة فوق محيط الذكاء)",
+ "status": "◐ تطبيق من الدردشة بقالب",
+ "queries": [
+  "Islamic language models",
+  "Arabic legal NLP datasets",
+  "Sharia compliance chatbot"
+ ],
+ "items": [
+  {
+   "title": "SunnahGPT",
+   "why_for_us": "يُسهم في بناء نموذج لغوي متخصص لاسترجاع الأحاديث النبوية باستخدام تقنية التضمينات النصية (Embeddings).",
+   "first_step": "استنساخ المستودع وتحليل كود الكاشطة (Scraper) المخصص لموقع الدرر السنية أو sunnah.com.",
+   "risk": "دقة البيانات المستخرجة من المواقع تتطلب مراجعة بشرية لضمان صحة الإسناد والمتن.",
+   "url": "https://github.com/hazemabdelkawy/SunnahGPT"
+  },
+  {
+   "title": "Multilingual-NLP-for-Islamic-Theology",
+   "why_for_us": "يوفر إطار عمل لبناء محركات بحث متقدمة باللغات المتعددة للقرآن والحديث.",
+   "first_step": "دراسة نماذج اللغة المستخدمة وتجربة دمج نصوص عربية مشكولة لرفع جودة البحث.",
+   "risk": "تعقيد التعامل مع التعدد اللغوي (Cross-lingual) قد يؤدي إلى فقدان بعض الدلالات الشرعية الدقيقة.",
+   "url": "https://github.com/mobassir94/Multilingual-NLP-for-Islamic-Theology"
+  },
+  {
+   "title": "AI-Shariah-Assistant-AI-Chatbot-Crawler-UCIMFIQOLBI",
+   "why_for_us": "نموذج عملي لبناء مساعد ذكي يعتمد على الزحف للمصادر الموثوقة (Compliance/Policy).",
+   "first_step": "تكييف الكاشطة (Crawler) للعمل على قواعد بيانات فقهية أو فتاوى معتمدة.",
+   "risk": "خطر الهلوسة الذكائية في الإجابات الفقهية إذا لم يتم ربطه بقاعدة معرفية صارمة (RAG).",
+   "url": "https://github.com/UbaidahAmran/AI-Shariah-Assistant-AI-Chatbot-Crawler-UCIMFIQOLBI"
+  },
+  {
+   "title": "CS476-Arabic-Legal-NLP",
+   "why_for_us": "يساعد في تصنيف النصوص الشرعية والقانونية العربية آليًا، وهو مهارة أساسية لتنظيم المحتوى.",
+   "first_step": "تجربة خوارزميات التصنيف على مجموعات بيانات (Datasets) فقهية مصنفة.",
+   "risk": "محدودية البيانات المصنفة (ALARB) قد لا تغطي المصطلحات الشرعية التراثية.",
+   "url": "https://github.com/abealshe/CS476-Arabic-Legal-NLP"
+  },
+  {
+   "title": "MoonAI",
+   "why_for_us": "تطبيق عملي يربط بين الذكاء الاصطناعي والبيانات الفلكية، وهو مفيد في تحديد المواقيت الشرعية.",
+   "first_step": "ربط واجهة البرمجة (API) بمصادر التقويم الهجري الموثوقة.",
+   "risk": "الاعتماد الكلي على النماذج اللغوية في الحسابات الفلكية قد يفتقر للدقة الرياضية المطلوبة شرعًا.",
+   "url": "https://github.com/yasir13001/MoonAI"
+  }
+ ]
+}

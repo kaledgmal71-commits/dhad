@@ -1,32 +1,32 @@
 [
  {
   "title": "Remembering Can Cause Forgetting, and Should: Retrieval-Induced Inhibition Against Proactive Interference in LLMs",
-  "why_for_us": "يساعد في معالجة إشكالية الهلوسة وتضارب المعلومات عند تحديث البيانات الشرعية في النموذج.",
-  "action": "دراسة آلية تثبيط المعلومات القديمة لضمان دقة الإجابات الفقهية.",
+  "why_for_us": "يساعد في معالجة مشكلة الهلوسة وتضارب المعلومات عند تحديث النصوص الشرعية.",
+  "action": "دراسة آلية تثبيط المعلومات القديمة لتحسين دقة النموذج في الفتاوى المتغيرة.",
   "url": "https://huggingface.co/papers/2612.48018"
  },
  {
   "title": "Tracing the Evidence: Faithful Token Attribution Through Vision-Language Reasoning",
-  "why_for_us": "يدعم تعزيز الموثوقية من خلال ربط الإجابات بمصادرها، وهو أمر حيوي في العلوم الشرعية.",
-  "action": "تطبيق تقنيات الإسناد لتعزيز دقة الاستدلال بالنصوص.",
+  "why_for_us": "يساهم في تعزيز موثوقية النموذج عبر ربط الإجابات بمصادرها (الإسناد).",
+  "action": "استخدام تقنيات تعقب الأدلة لضمان استناد النموذج إلى نصوص شرعية أصلية.",
   "url": "https://huggingface.co/papers/2609.37656"
  },
  {
   "title": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
-  "why_for_us": "يوفر منهجية علمية لاختبار مكونات النموذج، مما يساعد في تحسين ضبط الأداء بأقل الموارد.",
-  "action": "استخدام منهجية الاستدلال التجريبي لتحسين بنية النموذج.",
+  "why_for_us": "يوفر منهجية علمية لاختبار مكونات النموذج، مما يساعد في تحسين كفاءة التدريب.",
+  "action": "تطبيق منهجية الاستدلال التجريبي لتطوير بنية النموذج الشرعي.",
   "url": "https://huggingface.co/papers/2612.49973"
  },
  {
   "title": "Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents",
-  "why_for_us": "يساهم في بناء وكلاء (Agents) أكثر أمانًا وموثوقية عند التعامل مع الاستفسارات الشرعية المعقدة.",
-  "action": "تطوير معايير تقييم متعددة الأهداف لضمان سلامة مخرجات الوكيل.",
+  "why_for_us": "ضروري لضبط وكلاء الذكاء الاصطناعي الذين يتفاعلون مع المستخدمين في استفسارات شرعية.",
+  "action": "بناء معايير تقييم متعددة الأهداف لضمان دقة الوكيل في المهام الشرعية.",
   "url": "https://huggingface.co/papers/2612.45789"
  },
  {
-  "title": "Compiling Omni-Modality via Unified Programmatic Representation",
-  "why_for_us": "يدعم دمج الوسائط المتعددة (مثل المخطوطات والوثائق) في تمثيل موحد يسهل معالجته برمجياً.",
-  "action": "استكشاف التمثيل البرمجي الموحد لربط النصوص الشرعية بالبيانات البصرية.",
-  "url": "https://huggingface.co/papers/2612.48314"
+  "title": "Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions",
+  "why_for_us": "يعزز قدرة النموذج على طرح أسئلة استيضاحية عند غموض السؤال الشرعي.",
+  "action": "دمج استراتيجيات الاستيضاح لتقليل الخطأ الناتج عن سوء فهم مقاصد السائل.",
+  "url": "https://huggingface.co/papers/2612.49042"
  }
 ]
