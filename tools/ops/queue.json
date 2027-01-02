@@ -3,25 +3,6 @@
  "jobs": [],
  "done": [
   {
-   "id": "L3-train",
-   "workflow": "train.yml",
-   "inputs": {
-    "preset": "base",
-    "hours": "3",
-    "muon": "1",
-    "sft": "grounded",
-    "init_repo": "kaledgmal/nawa-L2",
-    "hf_repo": "kaledgmal/nawa-L3r"
-   },
-   "ladder": {
-    "level": 3,
-    "station": "train"
-   },
-   "dispatched": "2026-12-27T19:42:25Z",
-   "tries": 1,
-   "result": "ok"
-  },
-  {
    "id": "L3-eval",
    "workflow": "train.yml",
    "inputs": {
@@ -565,47 +546,64 @@
    "dispatched": "2026-12-29T06:52:55Z",
    "tries": 1,
    "result": "ok"
+  },
+  {
+   "id": "L9-eval",
+   "workflow": "train.yml",
+   "inputs": {
+    "preset": "base",
+    "hours": "0.1",
+    "centuries": "0300AH",
+    "init_repo": "kaledgmal/nawa-L9",
+    "hf_repo": "kaledgmal/nawa-lm-lab",
+    "lab": "/kaggle/working/dhad/tools/lab/e5_nb1.py"
+   },
+   "ladder": {
+    "level": 9,
+    "station": "eval"
+   },
+   "tries": 3,
+   "waits": 7,
+   "dispatched": "2027-01-02T01:36:14Z",
+   "result": "ok"
   }
  ],
  "perpetual": {
-  "id": "L9-eval",
+  "id": "continue",
   "workflow": "train.yml",
   "inputs": {
    "preset": "base",
-   "hours": "0.1",
-   "centuries": "0300AH",
-   "init_repo": "kaledgmal/nawa-L9",
-   "hf_repo": "kaledgmal/nawa-lm-lab",
-   "lab": "/kaggle/working/dhad/tools/lab/e5_nb1.py"
-  },
-  "ladder": {
-   "level": 9,
-   "station": "eval"
+   "hours": "4.5",
+   "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH",
+   "wiki_docs": "100000",
+   "hf_repo": "kaledgmal/nawa-lm-base-muon",
+   "init_repo": "kaledgmal/nawa-lm-base",
+   "muon": "1",
+   "steps": "200000",
+   "lib": "ilal"
   }
  },
  "running": {
-  "id": "L9-eval",
+  "id": "continue",
   "workflow": "train.yml",
   "inputs": {
    "preset": "base",
-   "hours": "0.1",
-   "centuries": "0300AH",
-   "init_repo": "kaledgmal/nawa-L9",
-   "hf_repo": "kaledgmal/nawa-lm-lab",
-   "lab": "/kaggle/working/dhad/tools/lab/e5_nb1.py"
+   "hours": "4.5",
+   "centuries": "0300AH,0400AH,0500AH,0600AH,0700AH,0800AH",
+   "wiki_docs": "100000",
+   "hf_repo": "kaledgmal/nawa-lm-base-muon",
+   "init_repo": "kaledgmal/nawa-lm-base",
+   "muon": "1",
+   "steps": "200000",
+   "lib": "ilal"
   },
-  "ladder": {
-   "level": 9,
-   "station": "eval"
-  },
-  "tries": 3,
-  "waits": 7,
-  "dispatched": "2027-01-02T01:36:14Z"
+  "dispatched": "2027-01-02T03:14:33Z",
+  "tries": 1
  },
- "fails": 23,
+ "fails": 0,
  "ladder": {
-  "level": 9,
-  "station": "eval",
+  "level": 10,
+  "station": "prep",
   "features": [
    "sft_mode"
   ],
@@ -1056,25 +1054,35 @@
      "val_loss=3.3022456216812133>1.7439"
     ],
     "t": "2026-12-29T06:52:55Z"
+   },
+   {
+    "level": 9,
+    "ok": true,
+    "metrics": {
+     "val_loss": 3.0545043325424195,
+     "pair_acc_Q": 1.0,
+     "pair_acc_H": 1.0
+    },
+    "thresholds": {
+     "val_loss_max": 3.5095
+    },
+    "why": [],
+    "t": "2027-01-02T03:14:33Z"
    }
   ],
   "thresholds": {
-   "val_loss_max": 3.5095
+   "pair_acc_Q_min": 0.99,
+   "pair_acc_H_min": 0.99
   },
   "attempts": {},
   "best": {
-   "val_loss": 1.7614677637815475,
-   "sft_faithful": 1.0,
-   "sft_responded": 1.0,
-   "sft_source_ok": 0.845,
-   "sft_abstained": 0.4,
-   "sft_raw_faithful": 0.73,
-   "sft_locate_key_hit": 0.4194,
-   "sft_continue_first5": 0.6977
+   "val_loss": 3.0545043325424195,
+   "pair_acc_Q": 1.0,
+   "pair_acc_H": 1.0
   },
   "data_done": 0,
   "eval_reads": 0,
-  "last_repo": "kaledgmal/nawa-L3r",
+  "last_repo": "kaledgmal/nawa-L9",
   "ملاحظة_تنظيف": "٢٠٢٦-١٢-٢٨: حُذفت 14 سجلات متطابقة بالحرف (val_loss 1.6599) من م٣؛ كانت جولات صفر خطوات لأن الاستئناف بلغ أفق الجدول ٦٠٠٠٠. أُصلح الأفق في train.py، فالمحاولة التالية تدرّب فعلًا."
  },
  "fallback": {
@@ -1094,6 +1102,5 @@
  },
  "ملاحظة_تجربة": "2026-12-16: L3 يُدرَّب في مستودع جديد nawa-L3r (مستودع nawa-L3 القديم فيه نقطة حفظ NaN فلا يُستأنف منها). أول تشغيل تجربة ساعة واحدة تحت حارس NaN (نجاحه شرط للتشغيلات الأطول)، والمجزّئ استُرجع من L1 إلى L2. | 2026-12-18: حُرّرت حصة HF الخاصة (٦٧٫٥٣ من ١٠٠ جيجا بعد حذف نسخ L3 القديمة بموافقة المالك) ونجح فحص الرفع المسبق الفعلي على nawa-L3r؛ رُفع التعليق.",
  "ملاحظة_تنظيف_٢٩": "فشل L9-eval ثلاثًا بسبب حارس «لا خطوة» الذي كسر تشغيلات المعمل (رمز ٧)؛ أُصلح في train.py فأُلغيت التهدئة وعُدّادات الفشل.",
- "ملاحظة_عتبة_٢٩": "عتبة م٩ صُحّحت من 1.7439 (خسارة ضبط م٣) إلى 3.5095 (م٢ 3.545 ناقص 1%)؛ فشل م٩ الأول كان مقارنة بين مجموعتي تحقق مختلفتين (قيس 3.302).",
- "hold_until": "2027-01-02T01:35:20Z"
+ "ملاحظة_عتبة_٢٩": "عتبة م٩ صُحّحت من 1.7439 (خسارة ضبط م٣) إلى 3.5095 (م٢ 3.545 ناقص 1%)؛ فشل م٩ الأول كان مقارنة بين مجموعتي تحقق مختلفتين (قيس 3.302)."
 }
