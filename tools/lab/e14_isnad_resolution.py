@@ -19,13 +19,19 @@ for fp in ('musnad/takhrij_sft.jsonl', 'musnad/takhrij_sft_held.jsonl'):
             c = I.chain_names(r['text'].split('\n<|جواب|>')[0])
             if c: chains.append(c)
 nn = sum(len(c) for c in chains); print('أسانيد مستخرجة', len(chains), '| أسماء', nn, '| متوسط طول السند', round(nn / max(len(chains), 1), 2), flush=True)
-st = collections.Counter(); amb = []
+st = collections.Counter(); amb = []; nores = collections.Counter()
 for c in chains:
     for q in c:
         cs = idx.candidates(q); ex = idx.candidates(q, exact=True)
         k = 'لا سجل' if not cs else 'سجل واحد' if len(cs) == 1 else 'ملتبس'; st[k] += 1; st['مطابق تمامًا:' + ('نعم' if ex else 'لا')] += 1
         if len(cs) > 1: amb.append(len(cs))
+        if not cs: nores[' '.join(q)] += 1
 print('تغطية الحل (بالبادئة):', json.dumps({k: round(v / nn, 4) for k, v in st.items()}, ensure_ascii=False), '| وسيط المرشَّحين للملتبس', sorted(amb)[len(amb) // 2] if amb else 0, flush=True)
+print('\nعيّنة أسماء بلا سجل — الأكثر تكرارًا (غالبًا ثغرات في الجدول):', flush=True)
+for nm, k in nores.most_common(40): print('  %4d  %s' % (k, nm[:90]))
+_u = sorted(nores); random.seed(9); print('\nعيّنة عشوائية من الأسماء بلا سجل (ضجيج المحلِّل أو ثغرات):', flush=True)
+for nm in random.sample(_u, min(40, len(_u))): print('  -', nm[:110])
+print('عدد الأسماء الفريدة بلا سجل', len(nores), '| مجموع ورودها', sum(nores.values()), flush=True)
 random.seed(5); acc = collections.defaultdict(lambda: [0, 0, 0, 0.0]); shown = 0
 for c in chains:
     gold = []
