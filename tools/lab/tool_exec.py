@@ -6,7 +6,8 @@ _A = re.compile(r'"([^"]*)"')
 _TASH = re.compile('[\u064B-\u0652\u0670\u0640]')
 def norm(s):
     s = _TASH.sub('', s or ''); s = re.sub('[إأآٱ]', 'ا', s).replace('ى', 'ي').replace('ة', 'ه')
-    return re.sub(r'\s+', ' ', s).strip()
+    s = re.sub(r'\s+', ' ', s).strip(); t = s.split(' ')
+    return ' '.join('ابو' if w in ('ابي', 'ابا') and not (i + 1 < len(t) and t[i + 1] == 'بن') else w for i, w in enumerate(t))   # إعراب الكنية (أبيّ بن كعب اسم لا كنية)
 ARITY = {'حال_الراوي': 1, 'أقوال_النقاد': 1, 'تخريج': 1, 'معجم': 2}
 def parse_program(s):
     """(أداة، [وسائط]) أو يرفع ValueError. لا يقبل إلا أداةً معروفة بعدد وسائطها."""
@@ -33,6 +34,16 @@ class KB:
                 if tool == 'تخريج': key = norm(' '.join(g.group(1).split()[:14]))
                 self.t[tool][key].append({'key': g.groups(), 'answer': a, 'source': source}); return True
         return False
+    def add_index(self, rows, name='narrator_index'):
+        """فهرس الرواة الكامل ← أداة حال_الراوي: المفتاح كل اسم/كنية للسجل، والجواب مركَّب حرفيًّا من حقوله (بلا توليد)."""
+        n = 0
+        for r in rows:
+            parts = ['الراوي: ' + r['short'] + '.'] + (['رتبته عند ابن حجر: ' + r['rank'] + '.'] if r.get('rank') else []) + (['طبقته في التقريب: ' + r['tab_name'] + '.'] if r.get('tab_name') else []) + (['وفاته: ' + r['death_raw'] + '.'] if r.get('death_raw') else []) + (['كنيته: ' + r['kunya'] + '.'] if r.get('kunya') else []) + (['نسبه: ' + r['nasab'] + '.'] if r.get('nasab') else []) + (['علاقاته: ' + r['rel'] + '.'] if r.get('rel') else [])
+            if len(parts) == 1: continue
+            rec = {'key': (r['short'],), 'answer': ' '.join(parts), 'source': (name, r['id'])}
+            for k in {norm(' '.join(a)) for a in r['aliases']}: self.t['حال_الراوي'][k].append(rec)
+            n += 1
+        return n
     def load(self, name, rows):
         n = 0
         for i, r in enumerate(rows): n += self.add_text(r.get('text', ''), (name, i))

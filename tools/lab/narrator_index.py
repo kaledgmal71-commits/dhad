@@ -11,7 +11,7 @@ def record(r):
             if tuple(a) not in seen: seen.add(tuple(a)); al.append(a)
     if not al and sh: al = [I.kun(I.V.norm(sh).split(' '))]
     return dict(id=r.get('id'), short=sh, long=lg[:300], aliases=al[:12], tab=I.TAB.get(I.V.norm(s.get('طبقة رواة التقريب', ''))) if s.get('طبقة رواة التقريب') else None,
-                rank=s.get('الرتبة عند ابن حجر') or None, death=(int(m.group(1)) if (m := re.search(r'(\d+)', s.get('تاريخ الوفاة', ''))) else None), kunya=s.get('الكنية') or None, nasab=(s.get('النسب') or '')[:120] or None, rel=(s.get('علاقات الراوي') or '')[:700] or None)
+                rank=s.get('الرتبة عند ابن حجر') or None, tab_name=s.get('طبقة رواة التقريب') or None, death_raw=s.get('تاريخ الوفاة') or None, death=(int(m.group(1)) if (m := re.search(r'(\d+)', s.get('تاريخ الوفاة', ''))) else None), kunya=s.get('الكنية') or None, nasab=(s.get('النسب') or '')[:120] or None, rel=(s.get('علاقات الراوي') or '')[:700] or None)
 if __name__ == '__main__':
     from huggingface_hub import hf_hub_download, HfApi
     T = os.environ.get('HF_TOKEN'); R = 'kaledgmal/nawa-books-private'; a = HfApi(token=T)

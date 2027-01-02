@@ -16,4 +16,8 @@ assert X.execute('حال_الراوي("فلان الفلاني")', kb)['status']
 assert X.execute('معجم("لسان العرب", "علم")', kb)['records'][0]['answer'] == 'نصٌّ'
 assert X.execute('تخريج("إنما الأعمال بالنيات وإنما لكل امرئ ما نوى فمن كانت هجرته")', kb)['status'] == 'found'
 assert X.execute('حال_الراوي(x)', kb)['status'] == 'error'
+kb2 = X.KB(); assert kb2.add_index([{'id': 3320, 'short': 'أبو هريرة', 'aliases': [['ابو', 'هريره'], ['عبد', 'الرحمن', 'بن', 'صخر']], 'rank': 'صحابي', 'tab_name': 'الأولى', 'death_raw': '57 هـ', 'kunya': 'أبو هريرة', 'nasab': None, 'rel': 'روى عنه: أبو صالح السمان'}, {'id': 9, 'short': 'فلان', 'aliases': [['فلان']]}]) == 1
+r = X.execute('حال_الراوي("أبي هريرة")', kb2); assert r['status'] == 'found' and 'رتبته عند ابن حجر: صحابي.' in r['records'][0]['answer'] and r['records'][0]['source'] == ('narrator_index', 3320), r
+assert X.execute('حال_الراوي("عبد الرحمن بن صخر")', kb2)['status'] == 'found' and X.execute('حال_الراوي("أُبيّ بن كعب")', kb2)['status'] == 'not_found'
+assert X.norm('أبي بن كعب') == 'ابي بن كعب' and X.norm('عن أبي هريرة') == 'عن ابو هريره'
 print('منفِّذ الأدوات: نجح')
