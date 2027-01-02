@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/runner/work/dhad/dhad/tools/lab/e16_s0.py", line 2, in <module>
+    import os, runpy; os.environ['E15_SEED'] = '0'; os.environ['E15_EXTRA'] = '1'; os.environ['E15_GEN'] = '1'; os.environ['E15_PIPE'] = '1'; runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'e15_program_parser.py'), run_name='__main__')
+                                                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 287, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/dhad/dhad/tools/lab/e15_program_parser.py", line 35, in <module>
+    print('بذرة', SEED, 'صياغات إضافية', EXTRA, 'مولَّدة', GEN, 'تدريب', len(tr), 'اختبار', len(ts), len(tu), len(tg), flush=True)
+                                                                             ^^
+NameError: name 'tr' is not defined. Did you mean: 't'?
