@@ -1,0 +1,39 @@
+{
+ "item": "أن **تكتب نواة دروسًا**",
+ "status": "⬜",
+ "queries": [
+  "Arabic religious language corpus",
+  "Islamic educational text datasets",
+  "Arabic jurisprudence lesson annotations"
+ ],
+ "items": [
+  {
+   "title": "Forgetting Is the Easy Part: What Continual Learning Actually Requires, from Corrections to Shared Memory",
+   "why_for_us": "يساعدنا في بناء آلية لتحديث معلومات نواة الشرعية واللغوية بمرور الوقت دون فقدان المعارف السابقة.",
+   "first_step": "تحليل استراتيجية الذاكرة المشتركة المقترحة للتعامل مع تحديثات الحقائق.",
+   "risk": "صعوبة الموازنة بين تعلم المعلومات الجديدة وتثبيت المعارف الشرعية الثابتة.",
+   "url": "https://arxiv.org/abs/2612.51103v1"
+  },
+  {
+   "title": "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior",
+   "why_for_us": "فهم كيفية توجيه سلوك النماذج عبر سياق بسيط، مما يحسن من جودة تفاعل نواة مع المستخدمين.",
+   "first_step": "تجربة تقليل السياق البيني بين وكلاء الذكاء الاصطناعي في نواة لملاحظة استقرار النتائج.",
+   "risk": "احتمالية تأثر النماذج بسياقات غير مقصودة قد تخرجها عن منهجيتها العلمية.",
+   "url": "https://arxiv.org/abs/2612.51184v1"
+  },
+  {
+   "title": "Cross-solver multibody modelling and verification with language-model agents",
+   "why_for_us": "تطوير قدرة نواة على التحقق من صحة النصوص الشرعية أو اللغوية المعقدة عبر استخدام وكلاء ذكاء اصطناعي متعددين.",
+   "first_step": "بناء تجربة للتحقق من اتساق النصوص باستخدام وكلاء ذوي أدوار متخصصة.",
+   "risk": "تعقيد التنسيق بين الوكلاء المختلفين لضمان عدم تضارب النتائج.",
+   "url": "https://arxiv.org/abs/2612.51172v1"
+  },
+  {
+   "title": "An Integrated Framework for Quantum-Risk Assessment and Automated Migration of Cryptographic Code",
+   "why_for_us": "تعزيز أمن البيانات في مشروع نواة من خلال تقييم أمن التشفير المستخدم.",
+   "first_step": "جرد خوارزميات التشفير المستخدمة في البنية التحتية لنواة لتقييم مدى قابليتها للترقية.",
+   "risk": "الحاجة إلى موارد تقنية عالية لتنفيذ عمليات الترحيل التشفيري الآلي.",
+   "url": "https://arxiv.org/abs/2612.50982v1"
+  }
+ ]
+}
