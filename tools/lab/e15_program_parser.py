@@ -89,6 +89,24 @@ def link(q, pr, tool):
         if c: out.append(max(c, key=len)); continue
         cm = difflib.get_close_matches(a, list(tab), n=1, cutoff=0.8); out.append(cm[0] if cm else a)
     return '%s(%s)' % (m.group(1), ', '.join('"%s"' % x.replace('"', "'") for x in out))
+FILL = {'إيه', 'ايه', 'لو', 'سمحت', 'من', 'فضلك', 'يا', 'نواة', 'رجاء', 'بسرعة', 'ده', 'دا', 'هذا', 'هذه', 'ياريت', 'لوسمحت', 'ممكن', 'الحديث', 'الراوي'}
+def glink(q, pr, tool):
+    """ربط محروس: لا يُستبدل الوسيط بمدخل الجدول إلا إن كان الفرق كلمات حشو فقط (أو حرفًا مبدَّلًا بكلمات متساوية)؛ وإلا يبقى كما هو فيمتنع المنفِّذ. يمنع تحويل اسم مختلَق إلى اسم حقيقي أقصر منه."""
+    m = re.match(r'^([^(]+)\((.*)\)$', pr, re.S)
+    if not m or tool not in TAB: return pr
+    args = re.findall(r'"([^"]*)"', m.group(2)); out = []
+    for k, a in enumerate(args):
+        tab = TAB[tool][min(k, len(TAB[tool]) - 1)]
+        if a in tab: out.append(a); continue
+        c = [e for e in tab if e in q]; best = max(c, key=len) if c else None
+        if best is None:
+            cm = difflib.get_close_matches(a, list(tab), n=1, cutoff=0.9); best = cm[0] if cm and len(cm[0].split()) == len(a.split()) else None
+        if best is not None:
+            aw, ew = a.split(), best.split()
+            if set(ew) <= set(aw) and set(aw) - set(ew) <= FILL: out.append(best); continue
+            if len(aw) == len(ew) and difflib.SequenceMatcher(None, a, best, autojunk=False).ratio() >= 0.9: out.append(best); continue
+        out.append(a)
+    return '%s(%s)' % (m.group(1), ', '.join('"%s"' % x.replace('"', "'") for x in out))
 rx = P.regex_parser(extra=EXTRA, gen=GEN); res = {}
 for name, S in (('قوالب مرئية', ts), ('قوالب غير مرئية', tu), ('أسلوب مولَّد محجوز', tg)):
     R = collections.defaultdict(lambda: collections.Counter()); shown = 0
@@ -109,16 +127,17 @@ if os.environ.get('E15_PIPE', '1') != '0':
             for fp in fps: kb.load(fp, rows(fp))
         print('جداول المعرفة', {t: sum(len(v) for v in kb.t[t].values()) for t in kb.t}, flush=True)
         def run(q, tool, policy):
-            pr = parse(q); return X.execute(link(q, pr, tool) if policy == 'مع ربط' else pr, kb)
+            pr = parse(q); return X.execute(link(q, pr, tool) if policy == 'مع ربط' else glink(q, pr, tool) if policy == 'ربط محروس' else pr, kb)
         pres = {}
         for name, S in (('قوالب مرئية', ts), ('قوالب غير مرئية', tu), ('أسلوب مولَّد محجوز', tg)):
-            for pol in ('مع ربط', 'بلا ربط'):
-                c = collections.Counter()
+            for pol in ('مع ربط', 'بلا ربط', 'ربط محروس'):
+                c = collections.Counter(); shown = 0
                 for q, gold, tool in S:
                     r = run(q, tool, pol); g = X.execute(gold, kb); c['n'] += 1
                     if r['records'] and r['records'] == g['records'] and r['status'] == 'found': c['صحيح'] += 1
                     elif r['status'] in ('not_found', 'error'): c['امتناع'] += 1
                     else: c['خطأ'] += 1
+                    if pol == 'ربط محروس' and not (r['records'] and r['records'] == g['records']) and shown < 6: shown += 1; print('   إخفاق [%s|%s] س: %s | برنامج: %s | مرجع: %s | حالة: %s' % (name, tool, q[:90], parse(q)[:110], gold[:80], r['status']), flush=True)
                 pres[name + ' | ' + pol] = {k: (round(v / c['n'], 4) if k != 'n' else v) for k, v in c.items()}
         # خارج المجال: كيانات مختلقة غير موجودة في الجدول؛ الصحيح أن يمتنع النظام
         rr = random.Random(7); names = [k for k in kb.t['حال_الراوي'] if len(k.split()) >= 3]; lex = [k for k in kb.t['معجم']]; mat = [k for k in kb.t['تخريج']]
@@ -131,7 +150,7 @@ if os.environ.get('E15_PIPE', '1') != '0':
             fab.append((P.render('معجم', rr.choice(P.T['معجم'][P.SEEN]), (lx, r1), rr), 'معجم'))
             w = rr.choice(mat).split(); rr.shuffle(w); mm = ' '.join(w)
             if mm not in kb.t['تخريج']: fab.append((P.render('تخريج', rr.choice(P.T['تخريج'][P.SEEN]), (mm,), rr), 'تخريج'))
-        for pol in ('مع ربط', 'بلا ربط'):
+        for pol in ('مع ربط', 'بلا ربط', 'ربط محروس'):
             c = collections.Counter()
             for q, tool in fab:
                 r = run(q, tool, pol); c['n'] += 1; c['قبول خاطئ'] += r['status'] in ('found', 'ambiguous')
